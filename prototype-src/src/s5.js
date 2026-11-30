@@ -487,7 +487,7 @@ function KyGuiDon(o) {
     o.bottom || null,
     o.camDoan ? h('div', { className: 'ph-commit' }, h(T.Checkbox, { label: o.camDoan, checked: cd[0], onChange: function (e) { cd[1](e.target.checked); } })) : null,
     sh[0] && host ? ReactDOM.createPortal(h(KySheet, { tep: o.tep, onClose: function () { sh[1](false); }, onKy: function () { sh[1](false); ky[1](true); } }), host) : null),
-    last: Btn(o.sendLabel || 'Gửi đơn', 'primary', (da || o.kyTuyChon) && cd[0] ? { 'data-pt-go': 'replace:' + o.ok } : { disabled: true, title: 'Cần ký số trước khi gửi' }) });
+    last: Btn(o.sendLabel || 'Gửi đơn', 'primary', (da || o.kyTuyChon) && cd[0] ? { 'data-pt-go': o.go || ('replace:' + o.ok) /* v663: web không có màn kết quả → về chi tiết + thông báo */ } : { disabled: true, title: 'Cần ký số trước khi gửi' }) });
 }
 /* màn kết quả */
 function OkScr(o) {
@@ -2953,7 +2953,7 @@ function Ykc4() {
 }
 function YkcOk() {
   return h(OkScr, { title: 'Đã gửi ý kiến thành công', text: 'Ý kiến của bạn đối với kháng cáo đã được gửi đến Tòa án và đưa vào hồ sơ vụ án.', info: [['Mã đơn', h('span', { className: 'tp-num' }, 'YCK-2026-0009')], ['Thời điểm gửi', '04-11-2026 09:30']],
-    btns: h(F, null, Btn('Về Quản lý đơn', 'primary', { 'data-pt-go': 'reset:records,appK_khangcao' }), Btn('Về Trang chủ', 'secondary', { 'data-pt-go': 'tab:home' })) });
+    /* v663: nút theo web */ btns: h(F, null, Btn('Xem chi tiết đơn', 'primary', { 'data-pt-go': 'dycXem' }), Btn('Về trang chủ', 'secondary', { 'data-pt-go': 'tab:home' })) });
 }
 
 /* ---- 5. Cung cấp tài liệu, chứng cứ theo yêu cầu của Tòa án – Mẫu 12-DS (ACTION_010) ---- */
@@ -3211,17 +3211,18 @@ function FaqScr(p) {
   var coLoc = !!q[0].trim() || cd[0] !== 'all', xoa = function () { q[1](''); cd[1]('all'); };
   var chips = [{ key: 'all', label: 'Tất cả chủ đề', count: FAQ_NHOM.reduce(function (s, n) { return s + n.ds.length; }, 0) }].concat(FAQ_NHOM.map(function (n) { return { key: n.id, label: n.ten, count: n.ds.length }; }));
   var chon = null; FAQ_NHOM.forEach(function (n) { n.ds.forEach(function (c) { if (c.id === mo[0]) chon = { c: c, nhom: n }; }); });
-  var dsBody = p.loi ? h(T.EmptyState, { variant: 'center', icon: 'alert', title: 'Không tải được danh sách câu hỏi.', actionLabel: 'Thử lại', actionIcon: 'swap', onAction: noop, className: 'nv-err' }) : h(F, null,
+  /* v661: lỗi tải, khối trống, danh sách góp ý nằm trong khối trắng tràn mép – không thẳng trên nền xám */
+  var dsBody = p.loi ? h('div', { className: 'faq-trang' }, h(T.EmptyState, { variant: 'center', icon: 'alert', title: 'Không tải được danh sách câu hỏi.', actionLabel: 'Thử lại', actionIcon: 'swap', onAction: noop, className: 'nv-err' })) : h(F, null,
     h(FaqLoc, { q: q[0], setQ: q[1], f: cd[0], setF: cd[1], chips: chips }),
     kq.length ? h('div', { className: 'faqk-ds' }, kq.map(function (n) {
       return h('section', { key: n.id, className: 'faqk', 'aria-label': n.ten },
         h('div', { className: 'faqk-h' }, h('span', { className: 'faqk-ic', 'aria-hidden': 'true' }, h(T.Icon, { name: faqIc(n.id) })), h('b', null, n.ten), h('small', null, n.ds.length + ' câu hỏi')),
         h('ul', { className: 'faqk-l' }, n.ds.map(function (c) { return h(FaqRow, { key: c.id, c: c, onMo: function () { mo[1](c.id); } }); })));
-    })) : h(IbEmpty, { icon: 'search', title: coLoc ? 'Không tìm thấy câu hỏi phù hợp' + (q[0].trim() ? ' với “' + q[0].trim() + '”' : '') + '.' : 'Chưa có câu hỏi nào.', text: '', action: coLoc ? 'Xóa bộ lọc' : null, onAction: xoa }));
-  var gyBody = gy.length ? h('ul', { className: 'qd-list' }, gy.map(function (g) {
+    })) : h('div', { className: 'faq-trang' }, h(IbEmpty, { icon: 'search', title: coLoc ? 'Không tìm thấy câu hỏi phù hợp' + (q[0].trim() ? ' với “' + q[0].trim() + '”' : '') + '.' : 'Chưa có câu hỏi nào.', text: '', action: coLoc ? 'Xóa bộ lọc' : null, onAction: xoa })));
+  var gyBody = gy.length ? h('ul', { className: 'qd-list faq-gy' }, gy.map(function (g) {
     return h('li', { key: g.ma, className: 'qd-c qc' }, h('div', { className: 'qc-th' }, h('b', { className: 'qc-t' }, g.q || '(Câu hỏi đã được gỡ khỏi danh sách)')),
       dsRows([['Mã', h('span', { className: 'tp-num' }, g.ma)], ['Ngày gửi', g.d], ['Nội dung góp ý', g.nd]]));
-  })) : h(IbEmpty, { icon: 'message', title: 'Bạn chưa gửi góp ý nào về câu hỏi thường gặp.', text: 'Khi xem một câu trả lời, chọn “Cần cải thiện” nếu câu trả lời chưa đầy đủ để gửi góp ý cho bộ phận biên tập.' });
+  })) : h('div', { className: 'faq-trang' }, h(IbEmpty, { icon: 'message', title: 'Bạn chưa gửi góp ý nào về câu hỏi thường gặp.', text: 'Khi xem một câu trả lời, chọn “Cần cải thiện” nếu câu trả lời chưa đầy đủ để gửi góp ý cho bộ phận biên tập.' }));
   return DsShell('Câu hỏi thường gặp', h(F, null,
     h('span', { ref: anchor, hidden: true }),
     p.guest ? null : h('div', { className: 'faq-tabs' }, h(T.Tabs, { label: 'Câu hỏi thường gặp', value: tab[0], onChange: tab[1], items: [{ key: 'ds', label: 'Câu hỏi thường gặp' }, { key: 'gy', label: 'Góp ý của tôi', count: gy.length }] })),
@@ -3661,7 +3662,7 @@ function KyGuiSd(o) {
     o.bottom || null,
     o.camDoan ? h('div', { className: 'ph-commit' }, h(T.Checkbox, { label: o.camDoan, checked: cd[0], onChange: function (e) { cd[1](e.target.checked); } })) : null,
     sh[0] && host ? ReactDOM.createPortal(h(KySheet, { tep: o.tep, onClose: function () { sh[1](false); }, onKy: function () { sh[1](false); ky[1](true); } }), host) : null),
-    last: Btn(o.sendLabel || 'Gửi đơn', 'primary', (da || o.kyTuyChon) && cd[0] ? { 'data-pt-go': 'replace:' + o.ok } : { disabled: true, title: 'Vui lòng ký số trước khi gửi' }) });
+    last: Btn(o.sendLabel || 'Gửi đơn', 'primary', (da || o.kyTuyChon) && cd[0] ? { 'data-pt-go': o.go || ('replace:' + o.ok) /* v663: web không có màn kết quả → về chi tiết + thông báo */ } : { disabled: true, title: 'Vui lòng ký số trước khi gửi' }) });
 }
 /* màn đã gửi kiểu "Đã gửi đơn thành công": bảng viền, giá trị đầu đỏ đậm, dòng Trạng thái "Đã gửi" */
 function OkSd(o) {
@@ -3676,7 +3677,7 @@ function OkSd(o) {
 function DlgOver(p) { return h(SdDlg, { illo: ['nopDon', 'alert'], title: p.title, desc: p.desc, ok: p.ok, huy: p.huy, go: p.go, body: p.body }); }
 /* bước Tài liệu kiểu bước 5 Soạn đơn: f = [[tên, tệp, loại]]; loi = câu lỗi (thiếu tài liệu / thiếu tên, loại) */
 function TlSd(p) {
-  return h('div', { className: 'q5s' }, h(TaiLieuCard, { title: p.title || 'Tài liệu kèm theo', desc: p.desc || 'Định dạng PDF, JPG, PNG, DOCX · tối đa 10MB/tệp.', he: p.he, bat: [], bb0: {},
+  return h('div', { className: 'q5s' }, h(TaiLieuCard, { title: p.title || 'Tài liệu kèm theo', desc: p.desc === null ? null : p.desc || 'Định dạng PDF, JPG, PNG, DOCX · tối đa 10MB/tệp.', he: p.he, bat: [], bb0: {},
     bs0: (p.f || []).map(function (x, i) { return { k: i + 1, tep: x[1], ten: x[0], loai: x[2] }; }),
     /* v641 (G17-018, áp mọi luồng dùng TlSd): dòng lỗi gộp vào cuối khối tài liệu, bỏ khối trắng riêng */
     cuoi: (p.loi || []).length ? h('div', { className: 'q5s-loi-in' }, p.loi.map(function (t) { return h('p', { key: t, className: 'q2-err', role: 'alert' }, h(T.Icon, { name: 'alert' }), t); })) : null }));
@@ -3785,7 +3786,7 @@ function Kcs4() {
 
 function KcsOk() {
   return h(OkSd, { title: 'Đã nộp đơn sửa đổi, bổ sung thành công', text: 'Đơn sửa đổi, bổ sung đã được gửi đến Tòa án và gắn vào đơn kháng cáo của bạn.', info: [['Mã hồ sơ sửa đổi', h('span', { className: 'tp-num' }, 'SDBS-2026-0021')], ['Gắn vào đơn', h('span', { className: 'tp-num' }, 'TN-20261023-0014')], ['Thời điểm gửi', '04-11-2026 09:30']],
-    btns: h(F, null, Btn('Về chi tiết đơn', 'primary', { 'data-pt-go': 'reset:records,appK_khangcao,appealDetail' }), Btn('Về Quản lý đơn', 'secondary', { 'data-pt-go': 'reset:records,appK_khangcao' })) });
+    /* v663: nút theo web */ btns: h(F, null, Btn('Xem chi tiết đơn', 'primary', { 'data-pt-go': 'reset:records,appK_khangcao,appealDetail' }), Btn('Về Quản lý đơn', 'secondary', { 'data-pt-go': 'reset:records,appK_khangcao' })) });
 }
 
 function KqhWz(n, body) { return WzSd({ tag: SD_KCQ,  title: 'Trình bày lý do kháng cáo quá hạn', steps: KQH_STEPS, n: n, go: 'kqh' + (n + 1), body: body }); }
@@ -3804,7 +3805,7 @@ function KqhOk() {
 function GrWz(k, n, body, go) { return WzSd({ tag: sdTagGdt(k),  title: 'Rút đơn', steps: GR_STEPS, n: n, go: go || ('gr' + k + (n + 1)), body: h(F, null, n === 1 ? Lead('Bạn đang đề nghị Tòa án cho rút đơn. Đơn chỉ được rút sau khi Tòa án phê duyệt.') : null, body) }); }
 
 function Gr3(p) {
-  return h(KyGuiSd, { tag: sdTagGdt(p.k), sua: 'gr' + p.k + '2',  title: 'Rút đơn', steps: GR_STEPS, kyTitle: 'Xem lại và ký gửi', lead: 'Cổng tự sinh đơn từ thông tin bạn đã khai. Muốn sửa, bấm Quay lại.', ok: 'gr' + p.k + 'Ok', tep: ['Xem trước đơn'], tepMeta: 'Đơn yêu cầu rút đơn đề nghị ' + grTen(p.k), vaiTro: 'Người đề nghị',
+  return h(KyGuiSd, { tag: sdTagGdt(p.k), sua: 'gr' + p.k + '2',  title: 'Rút đơn', steps: GR_STEPS, kyTitle: 'Xem lại và ký gửi', lead: 'Cổng tự sinh đơn từ thông tin bạn đã khai. Muốn sửa, bấm Quay lại.', ok: 'gr' + p.k + 'Ok', go: 'goSnack:gdtDetail|Đã gửi yêu cầu rút đơn đề nghị ' + grTen(p.k) + '.', tep: ['Xem trước đơn'], tepMeta: 'Đơn yêu cầu rút đơn đề nghị ' + grTen(p.k), vaiTro: 'Người đề nghị',
     top: FCard('Yêu cầu rút đơn', RvKV([['Đơn cần rút', h('span', { className: 'tp-num' }, 'GT-2026-0049')], ['Bản án, quyết định', 'Bản án phúc thẩm số 18/2026/DS-PT'], ['Lý do rút đơn', '[Các bên đã thỏa thuận được việc thi hành bản án]']]), true),
     camDoan: 'Tôi hiểu hệ quả của việc rút đơn và tự nguyện đề nghị Tòa án cho rút đơn này.' });
 }
@@ -3826,7 +3827,7 @@ function GsOk(p) {
   var t = grTen(p.k);
   return h(OkSd, { title: 'Đã gửi bản sửa đổi, bổ sung đơn đề nghị ' + t, text: 'Bản sửa đổi, bổ sung đã được gắn vào hồ sơ xem xét ' + t + ' của bản án. Tòa án có thẩm quyền kiểm tra lại và gửi thông báo kết quả giải quyết qua Hộp thư tống đạt.',
     info: [['Mã tiếp nhận', h('span', { className: 'tp-num' }, 'TN-20261104-0031')], ['Bản án đề nghị', 'Bản án số 18/2026/DS-PT'], ['Đơn đề nghị ban đầu', h('span', { className: 'tp-num' }, 'TN-20261029-0020')]],
-    btns: h(F, null, Btn('Về chi tiết đơn', 'primary', { 'data-pt-go': 'backTo:gdtDetail' }), Btn('Về Quản lý đơn', 'secondary', { 'data-pt-go': 'reset:records,applicationsGdt' })) });
+    /* v663: nút theo web */ btns: h(F, null, Btn('Về chi tiết đơn đề nghị', 'primary', { 'data-pt-go': 'backTo:gdtDetail' }), Btn('Về danh sách đơn', 'secondary', { 'data-pt-go': 'reset:records,applications' })) });
 }
 
 function Mg1(p) {
@@ -3858,7 +3859,7 @@ function Mg2() {
 }
 
 function Mg4() {
-  return h(KyGuiSd, { tag: SD_KK2, sua: 'mg2',  title: 'Miễn, giảm án phí', steps: MG_STEPS, lead: 'Kiểm tra lại đơn, ký số rồi gửi tới Tòa án.', ok: 'mgOk', tep: ['Đơn đề nghị miễn, giảm tạm ứng án phí', 'giay-xac-nhan-ho-ngheo.pdf'], tepMeta: 'Xem trước đơn',
+  return h(KyGuiSd, { tag: SD_KK2, sua: 'mg2',  title: 'Miễn, giảm án phí', steps: MG_STEPS, lead: 'Kiểm tra lại đơn, ký số rồi gửi tới Tòa án.', ok: 'mgOk', go: 'goSnack:appDetailFee|Đã gửi đơn đề nghị miễn, giảm tạm ứng án phí.', tep: ['Đơn đề nghị miễn, giảm tạm ứng án phí', 'giay-xac-nhan-ho-ngheo.pdf'], tepMeta: 'Xem trước đơn',
     kyNote: 'Cần ký số bản đơn và toàn bộ tài liệu chứng minh trước khi gửi.',
     top: FCard('Đề nghị', RvKV([['Loại đề nghị', MG_UI.loai === 'giam' ? 'Đề nghị giảm 50% tạm ứng án phí, án phí' : 'Đề nghị miễn 100% tạm ứng án phí, án phí'], ['Căn cứ', '[Căn cứ đã chọn]'], ['Tài liệu chứng minh (1 tệp)', 'giay-xac-nhan-ho-ngheo.pdf']]), true),
     /* v656: 3 hộp ghi chú vào chung một khối trắng, cách nhau 8px – không đặt thẳng trên nền xám */
@@ -3892,7 +3893,7 @@ function Rd3(p) {
       FCard('Yêu cầu rút đơn', RvKV([['Đơn cần rút', h('span', { className: 'tp-num' }, 'TN-20261020-0012')], ['Lý do rút đơn', 'Các bên đã tự thỏa thuận được với nhau']]), true)) }));
 }
 
-function RdOk() { return h(OkSd, { title: 'Đã gửi yêu cầu rút đơn.', btns: h(F, null, Btn('Về chi tiết đơn', 'primary', { 'data-pt-go': 'backTo:appDetail' }), Btn('Về Quản lý đơn', 'secondary', { 'data-pt-go': 'reset:records,applications' })) }); }
+function RdOk() { return h(OkSd, { title: 'Đã gửi yêu cầu rút đơn.', /* v663: nút theo web */ btns: h(F, null, Btn('Về đơn khởi kiện', 'primary', { 'data-pt-go': 'backTo:appDetail' }), Btn('Về trang chủ', 'secondary', { 'data-pt-go': 'tab:home' })) }); }
 
 function Sd1(p) {
   p = p || {}; var han = p.han || 'con';
@@ -3928,13 +3929,13 @@ function Sd4() {
       FCard('Tài liệu đính kèm (1 tệp)', DtDocs([['hop-dong-vay-ban-sao.pdf', 'Bản sao có chứng thực']]), true)) });
 }
 
-function SdOk() { return h(OkSd, { title: 'Đã gửi bản sửa đổi, bổ sung đơn', text: 'Bản sửa đã gắn vào đơn ban đầu, mã đơn và thời điểm nộp lần đầu giữ nguyên. Tòa án kiểm tra lại và thông báo kết quả qua Hộp thư tống đạt.', btns: h(F, null, Btn('Về chi tiết đơn', 'primary', { 'data-pt-go': 'backTo:appDetail' }), Btn('Về Quản lý đơn', 'secondary', { 'data-pt-go': 'reset:records,applications' })) }); }
+function SdOk() { return h(OkSd, { title: 'Đã gửi bản sửa đổi, bổ sung đơn', text: 'Bản sửa đã gắn vào đơn ban đầu, mã đơn và thời điểm nộp lần đầu giữ nguyên. Tòa án kiểm tra lại và thông báo kết quả qua Hộp thư tống đạt.', /* v663: nút theo web */ btns: h(F, null, Btn('Xem đơn liên quan', 'primary', { 'data-pt-go': 'backTo:appDetail' }), Btn('Về trang chủ', 'secondary', { 'data-pt-go': 'tab:home' })) }); }
 
 function Tr1() {
   var l = React.useState(TR_UI.loai); TR_UI.loai = l[0];
   return WzSd({ tag: SD_KK3,  title: 'Thay đổi, rút yêu cầu', steps: trSteps(), n: 1, go: 'tr2', body: h(F, null,
     FCard('Đơn và vụ án liên quan', RvKV([['Đơn khởi kiện', h('span', { className: 'tp-num' }, 'TN-20261005-0003')], ['Vụ án liên quan', h('span', { className: 'tp-num' }, 'DS-2026-0012')], ['Tên vụ án', 'Tranh chấp hợp đồng vay tài sản'], ['Trạng thái', 'Đang giải quyết']]), true),
-    FCard('Loại điều chỉnh', h(F, null, Lead('Chọn loại điều chỉnh bạn muốn thực hiện.'),
+    FCard('Loại điều chỉnh', h(F, null, /* v664: bỏ câu dẫn */
       h(ChonThe, { label: 'Loại điều chỉnh', v: l[0], onPick: l[1], items: [{ id: 'TD-01', t: 'Thay đổi, bổ sung yêu cầu khởi kiện', d: 'Sửa nội dung một yêu cầu đã nêu, hoặc thêm yêu cầu mới vào đơn đã nộp.' }, { id: 'TD-02', t: 'Rút một phần yêu cầu khởi kiện', d: 'Giữ vụ án nhưng bỏ bớt một hoặc vài yêu cầu. Muốn bỏ toàn bộ thì dùng đơn rút đơn khởi kiện.' }] })), true),
     KhT(h(NvCall, { tone: 'warning', title: 'Thời điểm được thay đổi yêu cầu:' }, 'Trước khi mở phiên họp kiểm tra việc giao nộp, tiếp cận, công khai chứng cứ, bạn được thay đổi, bổ sung yêu cầu không giới hạn. Sau thời điểm đó, Tòa án chỉ chấp nhận nếu việc thay đổi không vượt quá phạm vi khởi kiện ban đầu. Việc rút một phần yêu cầu thì được thực hiện ở bất kỳ giai đoạn nào.'))) });
 }
@@ -3959,7 +3960,7 @@ function Tr2(p) {
   return WzSd({ tag: SD_KK3,  title: 'Thay đổi, rút yêu cầu', steps: trSteps(), n: 2, go: 'tr3', body: h(F, null, p.ky ? KyKhoa(KY_KHOA_TR) : null, KhoaVung(p.ky, h(F, null,
     p.eform ? eform /* W15 */ : h(F, null,
       FCard(rut ? 'Chọn yêu cầu muốn rút' : 'Chọn yêu cầu muốn thay đổi', h(F, null,
-        Lead(rut ? 'Chọn (các) yêu cầu khởi kiện bạn muốn rút. Phần đã chọn sẽ bị đình chỉ giải quyết.' : 'Chọn (các) yêu cầu bạn muốn thay đổi, bổ sung, sau đó trình bày nội dung mới bên dưới.'),
+        /* v664-v665: bỏ câu dẫn cả 2 nhánh */
         h('div', { className: 'tr-yc' }, TR_YC.map(function (y, i) { return h(T.Checkbox, { key: y, label: y, checked: c[0].indexOf(i) >= 0, onChange: function (e) { c[1](e.target.checked ? c[0].concat([i]) : c[0].filter(function (x) { return x !== i; })); } }); }))), true),
       p.bang ? FCard('Nội dung thay đổi', bang, true) /* W14 */ : FCard('Nội dung thay đổi', Tf(rut ? 'Nêu rõ yêu cầu khởi kiện bạn muốn rút (theo đơn đã nộp ở trên)' : 'Nêu rõ nội dung thay đổi, bổ sung so với đơn đã nộp ở trên', { required: true, multiline: true }), true),
       FCard('Đơn khởi kiện (tải lên)', h(F, null, P('Nội dung yêu cầu của đơn khởi kiện đã nộp (tệp do bạn tải lên), chỉ để xem.', 'ph-muted dt-small'), DtDocs([['Đơn khởi kiện', 'don-khoi-kien.pdf']])), false))))) });
@@ -3978,7 +3979,7 @@ function Tr3() {
 
 function Tr5() {
   var rut = TR_UI.loai === 'TD-02';
-  return h(KyGuiSd, { tag: SD_KK3, sua: 'tr2',  title: 'Thay đổi, rút yêu cầu', steps: trSteps(), kyTitle: 'Xem lại và ký gửi', ok: 'trOk', vaiTro: 'Nguyên đơn', tep: [rut ? 'Bản in Đơn đề nghị rút một phần yêu cầu' : 'Bản in Đơn thay đổi, bổ sung yêu cầu'], tepMeta: 'Xem trước đơn',
+  return h(KyGuiSd, { tag: SD_KK3, sua: 'tr2',  title: 'Thay đổi, rút yêu cầu', steps: trSteps(), kyTitle: 'Xem lại và ký gửi', ok: 'trOk', vaiTro: 'Nguyên đơn', kyMoTa: false /* v664-v665 */, tep: [rut ? 'Đơn đề nghị rút một phần yêu cầu' : 'Đơn thay đổi, bổ sung yêu cầu'], tepMeta: 'Xem trước đơn',
     camDoan: rut ? 'Tôi tự nguyện rút phần yêu cầu đã chọn và hiểu rằng phần đó sẽ bị đình chỉ giải quyết, chịu mọi trách nhiệm trước pháp luật.' : 'Tôi cam đoan nội dung yêu cầu thay đổi, bổ sung và tài liệu kèm theo là đúng sự thật, chịu mọi trách nhiệm trước pháp luật.',
     top: h(F, null, FCard(rut ? 'Yêu cầu cần rút' : 'Yêu cầu cần thay đổi', RvKV([['Yêu cầu', TR_YC[1]], ['Lý do', '[Lý do đã chọn]'], ['Tài liệu đính kèm', 'Không đính kèm tài liệu bổ sung.']]), true),
       KhT(h(NvCall, { tone: 'warning', title: rut ? 'Việc rút yêu cầu không hủy được sau khi Tòa án chấp nhận:' : 'Tòa án có thể không chấp nhận nếu vượt quá phạm vi khởi kiện ban đầu:' },
@@ -3988,7 +3989,7 @@ function Tr5() {
 function TrOk() {
   var rut = TR_UI.loai === 'TD-02';
   return h(OkSd, { title: rut ? 'Đã gửi đơn rút một phần yêu cầu khởi kiện' : 'Đã gửi đơn thay đổi, bổ sung yêu cầu khởi kiện', text: rut ? 'Tòa án sẽ ra quyết định đình chỉ đối với phần yêu cầu đã rút và thông báo cho các đương sự khác. Vụ án tiếp tục với những yêu cầu còn lại.' : 'Tòa án sẽ chuyển nội dung yêu cầu mới cho bị đơn và người có quyền lợi, nghĩa vụ liên quan để lấy ý kiến, sau đó thông báo kết quả vào Hộp thư tống đạt.',
-    btns: h(F, null, Btn('Về chi tiết đơn', 'primary', { 'data-pt-go': 'backTo:appDetail' }), Btn('Về Quản lý đơn', 'secondary', { 'data-pt-go': 'reset:records,applications' })) });
+    /* v663: nút theo web */ btns: h(F, null, Btn('Xem đơn liên quan', 'primary', { 'data-pt-go': 'backTo:appDetail' }), Btn('Về danh sách đơn', 'secondary', { 'data-pt-go': 'reset:records,applications' })) });
 }
 
 function Bp1() {
@@ -4022,7 +4023,7 @@ function Bp4() {
 function BpOk() {
   return h(OkSd, { title: 'Đã gửi đơn yêu cầu áp dụng biện pháp khẩn cấp tạm thời', text: 'Đơn đã được gửi đến Tòa án. Văn bản trả lời (quyết định áp dụng hoặc thông báo không chấp nhận) và yêu cầu nộp biện pháp bảo đảm, nếu có, sẽ đến Hộp thư tống đạt và mục Nghĩa vụ tài chính.',
     info: [['Mã tiếp nhận', '[Mã tiếp nhận]', 1], ['Đơn liên quan', 'TN-20261020-0012', 1], ['Trạng thái', 'Đã gửi']],
-    btns: h(F, null, Btn('Xem đơn liên quan', 'primary', { 'data-pt-go': 'backTo:appDetail' }), Btn('Về Quản lý đơn', 'secondary', { 'data-pt-go': 'reset:records,applications' })) });
+    /* v663: nút theo web */ btns: h(F, null, Btn('Xem đơn liên quan', 'primary', { 'data-pt-go': 'backTo:appDetail' }), Btn('Về trang chủ', 'secondary', { 'data-pt-go': 'tab:home' })) });
 }
 
 function KyKhoa(t) { return h('div', { className: 'q5-ky', role: 'status' }, h(T.Icon, { name: 'checkCircle' }), h('p', null, t)); }
@@ -4059,7 +4060,7 @@ function Mg3(p) {
 function Bp3(p) {
   p = p || {}; var b = React.useState('chua');
   return WzSd({ title: 'Yêu cầu BPKCTT', tag: SD_KK, steps: BP_STEPS, n: 3, go: 'bp4', body: h(F, null,
-    FCard('Thực hiện biện pháp bảo đảm', h(F, null, Lead('Theo khoản 1 Điều 136, một số biện pháp buộc người yêu cầu gửi khoản bảo đảm. Nếu chưa gửi, Tòa án sẽ thông báo mức và hạn nộp.'),
+    FCard('Thực hiện biện pháp bảo đảm', h(F, null, /* v664: bỏ câu dẫn */
       h(ChonThe, { label: 'Biện pháp bảo đảm', v: b[0], onPick: b[1], items: [{ id: 'chua', t: 'Chưa thực hiện', d: 'Chờ Tòa án ấn định mức bảo đảm.' }, { id: 'co', t: 'Đã hoặc sẽ gửi khoản bảo đảm', d: 'Nhập giá trị khoản bảo đảm bên dưới.' }] }),
       b[0] === 'co' ? Tf('Giá trị bảo đảm (đồng)', { required: true, inputMode: 'numeric' }) : null), true),
     TlSd({ title: 'Tài liệu, chứng cứ chứng minh căn cứ áp dụng', desc: 'Tài liệu thể hiện nguy cơ hoặc quyền, lợi ích cần bảo vệ khẩn cấp. PDF, JPG, PNG, DOCX · tối đa 10MB/tệp.', f: [[p.err ? '' : 'Ảnh chụp tin rao bán nhà', 'anh-chup-tin-rao-ban-nha.jpg', p.err ? '' : 'Bản chính']], loi: p.err ? SD_LOI_TEP : [] })) });
@@ -4067,7 +4068,7 @@ function Bp3(p) {
 function Sd3(p) { p = p || {}; return WzSd({ title: 'Sửa đơn theo yêu cầu', tag: SD_KK, steps: SD_STEPS, n: 3, go: 'sd4', body: TlSd({ title: 'Tài liệu bổ sung', f: [[p.err ? '' : 'Hợp đồng vay tài sản', 'hop-dong-vay-ban-sao.pdf', p.err ? '' : 'Bản sao có chứng thực']], loi: p.err ? SD_LOI_TEP : [] }) }); }
 function Tr4(p) {
   p = p || {}; var rut = TR_UI.loai === 'TD-02';
-  return WzSd({ title: 'Thay đổi, rút yêu cầu', tag: SD_KK3, steps: trSteps(), n: 4, go: 'tr5', body: TlSd({ desc: rut ? 'Tài liệu chứng minh lý do rút, ví dụ biên bản bàn giao, biên nhận thanh toán, văn bản thỏa thuận.' : 'Chứng cứ cho phần yêu cầu thay đổi, bổ sung, ví dụ biên bản đối chiếu công nợ, chứng từ thiệt hại mới.',
+  return WzSd({ title: 'Thay đổi, rút yêu cầu', tag: SD_KK3, steps: trSteps(), n: 4, go: 'tr5', body: TlSd({ desc: null /* v664-v665 */,
     f: [['Biên nhận thanh toán', 'bien-nhan-thanh-toan.pdf', p.err ? '' : 'Bản chính']], loi: p.err ? ['Tài liệu 1: Vui lòng chọn loại tài liệu.'] : [] }) });
 }
 /* rút đơn đã có yêu cầu rút – hộp thoại kiểu Soạn đơn */
@@ -7845,4 +7846,257 @@ function VaNhapDong(v, dt, cuoi) {
   var m = vaMaDd(vaTim(v.nhapVao) || { ma: v.nhapVao });
   return h('button', { type: 'button', className: 'nh-c' + (dt ? ' nh-c-dt' : '') + (cuoi ? ' nh-c-cuoi' : ''), 'data-pt-go': 'caseDetail', onClickCapture: function (e) { e.stopPropagation(); window.__vaSel = { ma: v.nhapVao }; } },
     h(T.Icon, { name: 'info' }), h('span', null, 'Đã nhập vào ', h('b', { className: 'tp-num' }, m)), h(T.Icon, { name: 'chevronRight' }));
+}
+
+/* ===== v662 (30-11-2026): Đăng ký tài khoản theo web /dang-ky (develop 26-11, screens/dang-ky); lối vào "Đăng ký ngay" ở màn Đăng nhập.
+   Cá nhân: Thông tin cá nhân → Mật khẩu → Xác thực hai yếu tố → Cam kết (4 bước); Tổ chức: Thông tin tổ chức → Người đại diện pháp luật → Mật khẩu → Xác thực hai yếu tố → Cam kết (5 bước).
+   Bước Xác thực hai yếu tố có khi cờ xac-thuc-2-lop.bat bật (mặc định bật); "Để sau" chỉ hiện khi không bắt buộc. Câu lỗi lấy từ kiem-tra-dang-ky.ts. ===== */
+var DK_ST = { cn: ['Thông tin cá nhân', 'Mật khẩu', 'Xác thực hai yếu tố', 'Cam kết'], tc: ['Thông tin tổ chức', 'Người đại diện pháp luật', 'Mật khẩu', 'Xác thực hai yếu tố', 'Cam kết'] };
+var DK_GT = ['Nam', 'Nữ'], DK_QT = ['Việt Nam', '[Quốc tịch khác theo danh mục]'];
+var DK_TON_TAI = 'Tài khoản đã tồn tại. Vui lòng chuyển sang đăng nhập hoặc dùng định danh khác.';
+var DK_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function dkGo(t) { if (window.__ptGo) window.__ptGo(t); }
+function dkNgayLoi(v) {
+  if (!v) return 'Ngày sinh là bắt buộc.';
+  var m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(v); if (!m) return 'Ngày sinh không hợp lệ.';
+  var iso = m[3] + '-' + m[2] + '-' + m[1];
+  if (iso > new Date().toISOString().slice(0, 10)) return 'Ngày sinh không được lớn hơn ngày hiện tại.';
+  if (iso < '1900-01-01') return 'Ngày sinh không hợp lệ.';
+  return '';
+}
+function dkDinhDanhLoi(v, vn, tien) {
+  var g = (v || '').trim(), t = tien || 'Số định danh';
+  if (!g) return t + ' là bắt buộc.';
+  if (vn) return /^\d{12}$/.test(g) ? '' : t + ' phải gồm đúng 12 chữ số.';
+  return /^[A-Za-z0-9]{1,20}$/.test(g) ? '' : t + ' chỉ gồm chữ và số, tối đa 20 ký tự.';
+}
+function dkBo(o, k) { var m = Object.assign({}, o); delete m[k]; return m; }
+/* ô chọn có lỗi dưới ô (bảng từ đáy LvSheet + LvRows) */
+function DkSel(p) {
+  var o = React.useState(false), anchor = React.useRef(null), host = useHost(anchor);
+  return h('div', { className: 'ph-selsh' }, h('span', { ref: anchor, hidden: true }),
+    h(T.SelectField, { label: p.label, labelVisible: true, required: p.req, placeholder: 'Chọn ' + p.label.toLowerCase(), value: p.v || undefined, open: o[0], error: p.loi || undefined, onClick: function () { o[1](true); } }),
+    o[0] && host ? h(LvSheet, { host: host, title: 'Chọn ' + p.label.toLowerCase(), onClose: function () { o[1](false); } },
+      h(LvRows, { label: p.label, cur: p.v, items: p.opts.map(function (n) { return { id: n, name: n }; }), onPick: function (n) { p.onChange(n); o[1](false); } })) : null);
+}
+/* khối chọn loại tài khoản (web tab-loai.tsx) – hiện ở mọi bước thông tin; đổi loại thì về bước đầu của loại kia */
+function DkLoai(p) {
+  return KhT(h(F, null, h('p', { className: 'dk-lead' }, p.moTa),
+    h(T.SegmentedControl, { label: 'Loại tài khoản', value: p.loai, onChange: function (x) { if (x !== p.loai) dkGo('replace:' + (x === 'tc' ? 'dkTc' : 'dkCn')); }, options: [{ value: 'cn', label: 'Cá nhân' }, { value: 'tc', label: 'Tổ chức' }] })));
+}
+/* hộp lỗi chung (+ nút "Chuyển sang đăng nhập bằng tài khoản đã có" khi tài khoản đã tồn tại) */
+function DkLoiChung(p) {
+  return KhT(h(F, null, h(NvCall, { tone: 'danger' }, p.msg),
+    p.dangNhap ? Btn('Chuyển sang đăng nhập bằng tài khoản đã có', 'secondary', { block: true, 'data-pt-go': 'replace:login' }) : null));
+}
+function DkWz(o) {
+  return Wz({ title: 'Đăng ký tài khoản', steps: DK_ST[o.loai], n: o.n, save: false, cls: 'dk-body', body: o.body,
+    last: o.last || Btn(h(F, null, o.nut || 'Tiếp theo', o.nut ? null : h(T.Icon, { name: 'chevronRight' })), 'primary', Object.assign({ onClick: o.onNext }, o.dis ? { disabled: true } : {})) });
+}
+/* Bước 1 – Cá nhân (buoc-thong-tin-ca-nhan.tsx) */
+function DkCn(p) {
+  p = p || {};
+  var mau = p.tonTai ? { ten: 'Hoàng Dương', ns: '12-05-1990', gt: 'Nam', qt: 'Việt Nam', so: '001090012345', sdt: '0901234567', em: '' } : { ten: '', ns: '', gt: '', qt: 'Việt Nam', so: '', sdt: '', em: '' };
+  var d = React.useState(mau), l = React.useState({}), lc = React.useState(p.tonTai ? DK_TON_TAI : '');
+  var v = d[0], e = l[0], vn = v.qt === 'Việt Nam';
+  var set = function (k, x) { var n = Object.assign({}, v); n[k] = x; d[1](n); if (e[k]) l[1](dkBo(e, k)); };
+  var kiem = function () {
+    var m = {}, t = v.ten.trim();
+    if (!t) m.ten = 'Họ và tên là bắt buộc.'; else if (t.length > 100) m.ten = 'Họ và tên tối đa 100 ký tự.';
+    var ln = dkNgayLoi(v.ns); if (ln) m.ns = ln;
+    if (!v.gt) m.gt = 'Giới tính là bắt buộc.';
+    if (!v.qt) m.qt = 'Quốc tịch là bắt buộc.';
+    var ls = dkDinhDanhLoi(v.so, vn); if (ls) m.so = ls;
+    if (!/^\d{9,10}$/.test(v.sdt)) m.sdt = 'Số điện thoại phải gồm 9–10 chữ số.';
+    if (v.em && !DK_EMAIL.test(v.em)) m.em = 'Thư điện tử không đúng định dạng.';
+    return m;
+  };
+  React.useEffect(function () { if (p.loi) l[1](kiem()); }, []);
+  return DkWz({ loai: 'cn', n: 1, onNext: function () { var m = kiem(); l[1](m); lc[1](''); if (!Object.keys(m).length) dkGo('dkMk'); },
+    body: h(F, null,
+      DkLoai({ loai: 'cn', moTa: 'Nhập thông tin cá nhân. Định danh đăng nhập của tài khoản cá nhân là CCCD.' }),
+      lc[0] ? DkLoiChung({ msg: lc[0], dangNhap: true }) : null,
+      KhT(h(F, null,
+        Tf('Họ và tên', { required: true, placeholder: 'Nhập họ và tên', maxLength: 100, value: v.ten, error: e.ten, onChange: function (x) { set('ten', x.target.value); } }),
+        Tf('Ngày sinh', Dt({ required: true, value: v.ns, error: e.ns, onChange: function (x) { set('ns', x.target.value); } })),
+        h(DkSel, { label: 'Giới tính', req: true, v: v.gt, loi: e.gt, opts: DK_GT, onChange: function (x) { set('gt', x); } }),
+        h(DkSel, { label: 'Quốc tịch', req: true, v: v.qt, loi: e.qt, opts: DK_QT, onChange: function (x) { set('qt', x); } }),
+        Tf(vn ? 'Số căn cước công dân' : 'Số định danh / hộ chiếu', { required: true, placeholder: vn ? 'Nhập số căn cước công dân' : 'Nhập số định danh / hộ chiếu', inputMode: vn ? 'numeric' : 'text', maxLength: vn ? 12 : 20, value: v.so, error: e.so,
+          onChange: function (x) { set('so', vn ? x.target.value.replace(/\D/g, '').slice(0, 12) : x.target.value.replace(/[^A-Za-z0-9]/g, '').slice(0, 20)); } }),
+        Tf('Số điện thoại', { required: true, placeholder: 'Nhập số điện thoại', inputMode: 'tel', maxLength: 10, value: v.sdt, error: e.sdt, onChange: function (x) { set('sdt', x.target.value.replace(/\D/g, '').slice(0, 10)); } }),
+        Tf('Thư điện tử', { placeholder: 'Nhập thư điện tử', inputMode: 'email', maxLength: 100, value: v.em, error: e.em, onChange: function (x) { set('em', x.target.value); } }))))
+  });
+}
+/* Bước 1 – Tổ chức (buoc-thong-tin-to-chuc.tsx) */
+function DkTc(p) {
+  p = p || {};
+  var d = React.useState(p.tonTai ? { ten: 'Công ty TNHH ABC', mst: '0101234567', gp: '', dc: ['Thành phố Hà Nội', 'Phường Hoàn Kiếm', '[Địa chỉ chi tiết]'], sdt: '', em: '' } : { ten: '', mst: '', gp: '', dc: ['', '', ''], sdt: '', em: '' });
+  var l = React.useState({}), lc = React.useState(p.tonTai ? DK_TON_TAI : ''), v = d[0], e = l[0];
+  var set = function (k, x) { var n = Object.assign({}, v); n[k] = x; d[1](n); if (e[k]) l[1](dkBo(e, k)); };
+  var kiem = function () {
+    var m = {}, t = v.ten.trim(), ms = v.mst.trim();
+    if (!t) m.ten = 'Tên tổ chức là bắt buộc.'; else if (t.length > 255) m.ten = 'Tên tổ chức tối đa 255 ký tự.';
+    if (!ms) m.mst = 'Mã số thuế là bắt buộc.'; else if (!/^\d{10}$|^\d{13}$|^\d{10}-\d{3}$/.test(ms)) m.mst = 'Mã số thuế phải gồm 10 chữ số, 13 chữ số, hoặc 10 chữ số kèm gạch ngang và 3 chữ số (tối đa 14 ký tự).';
+    if (!v.dc[0]) m.tinh = 'Vui lòng chọn tỉnh/thành phố.';
+    if (!v.dc[1]) m.xa = 'Vui lòng chọn phường/xã.';
+    if (!(v.dc[2] || '').trim()) m.ct = 'Vui lòng nhập địa chỉ chi tiết.';
+    if (v.sdt.trim() && !/^0\d{9,10}$/.test(v.sdt)) m.sdt = 'Số điện thoại tổ chức phải bắt đầu bằng 0 và gồm 10–11 chữ số.';
+    if (v.em && !DK_EMAIL.test(v.em)) m.em = 'Thư điện tử tổ chức không đúng định dạng.';
+    return m;
+  };
+  React.useEffect(function () { if (p.loi) l[1](kiem()); }, []);
+  var doiDc = function (a) {
+    if (a.join('|') === v.dc.join('|')) return;
+    var m = Object.assign({}, e); if (a[0]) delete m.tinh; if (a[1]) delete m.xa; if ((a[2] || '').trim()) delete m.ct; l[1](m);
+    d[1](Object.assign({}, v, { dc: a }));
+  };
+  return DkWz({ loai: 'tc', n: 1, onNext: function () { var m = kiem(); l[1](m); lc[1](''); if (!Object.keys(m).length) dkGo('dkNdd'); },
+    body: h(F, null,
+      DkLoai({ loai: 'tc', moTa: 'Nhập thông tin tổ chức. Định danh đăng nhập của tài khoản tổ chức là mã số thuế.' }),
+      lc[0] ? DkLoiChung({ msg: lc[0], dangNhap: true }) : null,
+      KhT(h(F, null,
+        Tf('Tên tổ chức', { required: true, placeholder: 'Nhập tên tổ chức', maxLength: 255, value: v.ten, error: e.ten, onChange: function (x) { set('ten', x.target.value); } }),
+        Tf('Mã số thuế / mã doanh nghiệp', { required: true, placeholder: 'Nhập mã số thuế / mã doanh nghiệp', maxLength: 14, value: v.mst, error: e.mst, onChange: function (x) { set('mst', x.target.value.replace(/[^\d-]/g, '').slice(0, 14)); } }),
+        Tf('Giấy phép hoạt động', { placeholder: 'Nhập giấy phép hoạt động', maxLength: 255, value: v.gp, onChange: function (x) { set('gp', x.target.value); } }),
+        AddrG('Địa chỉ trụ sở', true, 'full', v.dc, false, { chon: true, onDoi: doiDc, loi: [e.tinh, e.xa, e.ct] }),
+        Tf('Số điện thoại tổ chức', { placeholder: 'Nhập số điện thoại tổ chức', inputMode: 'tel', maxLength: 11, value: v.sdt, error: e.sdt, onChange: function (x) { set('sdt', x.target.value.replace(/\D/g, '').slice(0, 11)); } }),
+        Tf('Thư điện tử tổ chức', { placeholder: 'Nhập thư điện tử tổ chức', inputMode: 'email', maxLength: 100, value: v.em, error: e.em, onChange: function (x) { set('em', x.target.value); } }))))
+  });
+}
+/* Bước 2 – Tổ chức: Người đại diện pháp luật (buoc-nguoi-dai-dien.tsx): mỗi người 1 khối, nhãn trạng thái xác minh, nút Xác minh danh tính; tối đa 20 người */
+var DK_NDD_MAU = { ten: 'Nguyễn Văn B', ns: '20-03-1980', gt: 'Nam', qt: 'Việt Nam', so: '001080001234', cv: 'Giám đốc', sdt: '0912345678', em: '', tu: '01-01-2026', den: '' };
+var DK_NDD_RONG = { ten: '', ns: '', gt: '', qt: 'Việt Nam', so: '', cv: '', sdt: '', em: '', tu: '', den: '' };
+var DK_TT = { chua: ['Chưa xác minh', 'neutral'], dang: ['Đang xác minh…', 'info'], da: ['Đã xác minh', 'success'], loi: ['Xác minh thất bại', 'danger'] };
+function DkNdd(p) {
+  p = p || {};
+  var ds = React.useState([Object.assign({}, p.tt ? DK_NDD_MAU : DK_NDD_RONG)]), tt = React.useState([p.tt || 'chua']), l = React.useState({});
+  var L = ds[0], e = l[0], du = L.length > 0 && tt[0].every(function (x) { return x === 'da'; }), tran = L.length >= 20;
+  var sua = function (i, k, x) {
+    var a = L.slice(); a[i] = Object.assign({}, a[i]); a[i][k] = x; ds[1](a);
+    if (tt[0][i] === 'da' || tt[0][i] === 'loi') { var b = tt[0].slice(); b[i] = 'chua'; tt[1](b); }
+    if (e[i + k]) l[1](dkBo(e, i + k));
+  };
+  var xm = function (i) { var b = tt[0].slice(); b[i] = 'dang'; tt[1](b); setTimeout(function () { var c = b.slice(); c[i] = L[i].so === '000000000000' ? 'loi' : 'da'; tt[1](c); }, 600); };
+  var xoa = function (i) { ds[1](L.filter(function (_, j) { return j !== i; })); tt[1](tt[0].filter(function (_, j) { return j !== i; })); l[1]({}); };
+  var kiem = function () {
+    var m = {}, da = {};
+    L.forEach(function (n, i) {
+      var t = n.ten.trim();
+      if (!t) m[i + 'ten'] = 'Họ và tên người đại diện pháp luật là bắt buộc.'; else if (t.length > 100) m[i + 'ten'] = 'Họ và tên người đại diện pháp luật tối đa 100 ký tự.';
+      var ln = dkNgayLoi(n.ns); if (ln) m[i + 'ns'] = ln;
+      if (!n.gt) m[i + 'gt'] = 'Giới tính là bắt buộc.';
+      var ls = dkDinhDanhLoi(n.so, n.qt === 'Việt Nam', 'Số định danh người đại diện pháp luật');
+      if (ls) m[i + 'so'] = ls; else if (da[n.so.trim()] != null) m[i + 'so'] = 'Số định danh này đã dùng cho một người đại diện pháp luật khác trong danh sách.'; else da[n.so.trim()] = i;
+      if (!n.cv.trim()) m[i + 'cv'] = 'Chức vụ người đại diện pháp luật là bắt buộc.';
+      if (!/^\d{9,10}$/.test(n.sdt)) m[i + 'sdt'] = 'Số điện thoại người đại diện pháp luật phải gồm 9–10 chữ số.';
+      if (n.em && !DK_EMAIL.test(n.em)) m[i + 'em'] = 'Thư điện tử người đại diện pháp luật không đúng định dạng.';
+      if (!n.tu) m[i + 'tu'] = 'Ngày bắt đầu hiệu lực là bắt buộc.';
+    });
+    return m;
+  };
+  return DkWz({ loai: 'tc', n: 2, dis: !du, nut: 'Xác minh và tiếp tục', onNext: function () { var m = kiem(); l[1](m); if (!Object.keys(m).length && du) dkGo('dkMkTc'); },
+    body: h(F, null,
+      DkLoai({ loai: 'tc', moTa: 'Nhập thông tin người đại diện pháp luật theo giấy tờ tùy thân.' }),
+      L.map(function (n, i) {
+        var s = tt[0][i] || 'chua', vn = n.qt === 'Việt Nam', k = function (x) { return e[i + x]; };
+        var duXm = !!(n.ten.trim() && n.ns && !dkDinhDanhLoi(n.so, vn));
+        return h(F, { key: i }, Blk('Người đại diện pháp luật ' + (i + 1), h(F, null,
+          h('div', { className: 'dk-ndd-tt' }, h(T.StatusBadge, { tone: DK_TT[s][1], icon: false }, DK_TT[s][0]),
+            L.length > 1 ? h('button', { type: 'button', className: 'tp-icon-btn dk-xoa', 'aria-label': 'Xóa người đại diện pháp luật ' + (i + 1), onClick: function () { xoa(i); } }, h(T.Icon, { name: 'trash' })) : null),
+          Tf('Họ và tên', { required: true, placeholder: 'Nhập họ và tên', maxLength: 100, value: n.ten, error: k('ten'), onChange: function (x) { sua(i, 'ten', x.target.value); } }),
+          Tf('Ngày sinh', Dt({ required: true, value: n.ns, error: k('ns'), onChange: function (x) { sua(i, 'ns', x.target.value); } })),
+          h(DkSel, { label: 'Giới tính', req: true, v: n.gt, loi: k('gt'), opts: DK_GT, onChange: function (x) { sua(i, 'gt', x); } }),
+          h(DkSel, { label: 'Quốc tịch', req: true, v: n.qt, opts: DK_QT, onChange: function (x) { sua(i, 'qt', x); } }),
+          Tf(vn ? 'Số căn cước' : 'Số định danh / hộ chiếu', { required: true, placeholder: vn ? 'Nhập số căn cước' : 'Nhập số định danh / hộ chiếu', inputMode: vn ? 'numeric' : 'text', maxLength: vn ? 12 : 20, value: n.so, error: k('so'),
+            onChange: function (x) { sua(i, 'so', vn ? x.target.value.replace(/\D/g, '').slice(0, 12) : x.target.value.replace(/[^A-Za-z0-9]/g, '').slice(0, 20)); } }),
+          Tf('Chức vụ', { required: true, placeholder: 'Nhập chức vụ', maxLength: 100, value: n.cv, error: k('cv'), onChange: function (x) { sua(i, 'cv', x.target.value); } }),
+          Tf('Số điện thoại', { required: true, placeholder: 'Nhập số điện thoại', inputMode: 'tel', maxLength: 10, value: n.sdt, error: k('sdt'), onChange: function (x) { sua(i, 'sdt', x.target.value.replace(/\D/g, '').slice(0, 10)); } }),
+          Tf('Thư điện tử', { placeholder: 'Nhập thư điện tử', inputMode: 'email', maxLength: 100, value: n.em, error: k('em'), onChange: function (x) { sua(i, 'em', x.target.value); } }),
+          Tf('Hiệu lực từ ngày', Dt({ required: true, value: n.tu, error: k('tu'), onChange: function (x) { sua(i, 'tu', x.target.value); } })),
+          Tf('Hiệu lực đến ngày', Dt({ value: n.den, help: 'Bỏ trống nếu vô thời hạn', onChange: function (x) { sua(i, 'den', x.target.value); } })),
+          Btn(s === 'da' ? 'Xác minh lại' : 'Xác minh danh tính', 'secondary', { block: true, disabled: !duXm || s === 'dang', onClick: function () { xm(i); } }),
+          s === 'loi' ? h(NvCall, { tone: 'danger' }, 'Thông tin không khớp dữ liệu dân cư. Kiểm tra lại họ tên, ngày sinh và số định danh rồi xác minh lại.') : null), { cls: 'bx-blk dk-ndd' }));
+      }),
+      KhT(h(F, null, Btn('Thêm người đại diện pháp luật', 'secondary', { block: true, icon: 'plus', disabled: tran, onClick: function () { ds[1](L.concat([Object.assign({}, DK_NDD_RONG)])); tt[1](tt[0].concat(['chua'])); } }),
+        tran ? h('p', { className: 'dk-lead' }, 'Danh bạ đã đạt tối đa 20 người đại diện pháp luật.') : null,
+        du ? null : h(NvCall, { tone: 'warning' }, 'Cần xác minh thành công tất cả người đại diện pháp luật trước khi tiếp tục.'))))
+  });
+}
+/* Bước Mật khẩu (buoc-mat-khau.tsx): định danh đăng nhập chỉ đọc, 6 yêu cầu đánh dấu khi đạt */
+function dkMkLoi(mk) {
+  var a = [];
+  if (mk.length < 8) a.push('Mật khẩu phải có ít nhất 8 ký tự'); else if (mk.length > 50) a.push('Mật khẩu tối đa 50 ký tự');
+  if (!/\p{Lu}/u.test(mk)) a.push('Mật khẩu phải có ít nhất một chữ hoa');
+  if (!/\p{Ll}/u.test(mk)) a.push('Mật khẩu phải có ít nhất một chữ thường');
+  if (!/\p{Nd}/u.test(mk)) a.push('Mật khẩu phải có ít nhất một chữ số');
+  if (!/[^\p{L}\p{Nd}\s]/u.test(mk)) a.push('Mật khẩu phải có ít nhất một ký tự đặc biệt');
+  return a.length ? a.join('. ') + '.' : '';
+}
+function DkMk(p) {
+  p = p || {};
+  var tc = p.loai === 'tc', mk = React.useState(''), xn = React.useState(''), l = React.useState({}), e = l[0], v = mk[0];
+  var qt = [[v.length >= 8, 'Ít nhất 8 ký tự'], [v.length > 0 && v.length <= 50, 'Tối đa 50 ký tự'], [/\p{Lu}/u.test(v), 'Có chữ hoa'], [/\p{Ll}/u.test(v), 'Có chữ thường'], [/\p{Nd}/u.test(v), 'Có chữ số'], [/[^\p{L}\p{Nd}\s]/u.test(v), 'Có ký tự đặc biệt']];
+  React.useEffect(function () { if (p.loi) l[1]({ mk: dkMkLoi(''), xn: 'Xác nhận mật khẩu không khớp.' }); }, []);
+  return DkWz({ loai: p.loai, n: tc ? 3 : 2, onNext: function () {
+      var m = {};
+      var lm = dkMkLoi(v); if (lm) m.mk = lm;
+      if (v !== xn[0]) m.xn = 'Xác nhận mật khẩu không khớp.';
+      l[1](m); if (!Object.keys(m).length) dkGo(tc ? 'dk2LopTc' : 'dk2Lop'); },
+    body: h(F, null,
+      KhT(h(F, null, h('p', { className: 'dk-lead' }, 'Đặt mật khẩu cho tài khoản. Mật khẩu phải đạt đủ các yêu cầu bên dưới.'),
+        h(NvCall, { tone: 'success', icon: 'checkCircle' }, 'Định danh đăng nhập của bạn: ', h('b', { className: 'tp-num' }, tc ? '0101234567' : '001090012345')))),
+      KhT(h(F, null,
+        Tf('Mật khẩu', { type: 'password', placeholder: 'Nhập mật khẩu', value: v, error: e.mk, onChange: function (x) { mk[1](x.target.value); if (e.mk) l[1](dkBo(e, 'mk')); } }),
+        h('ul', { className: 'dk-qt', 'aria-label': 'Yêu cầu mật khẩu' }, qt.map(function (q) { return h('li', { key: q[1], className: q[0] ? 'dk-qt-ok' : '' }, h(T.Icon, { name: 'check' }), h('span', null, q[1], h('span', { className: 'sr-only' }, q[0] ? ' – đã đạt' : ' – chưa đạt'))); })),
+        Tf('Xác nhận mật khẩu', { type: 'password', placeholder: 'Nhập xác nhận mật khẩu', value: xn[0], error: e.xn, onChange: function (x) { xn[1](x.target.value); if (e.xn) l[1](dkBo(e, 'xn')); } }))))
+  });
+}
+/* Bước Xác thực hai yếu tố (buoc-xac-thuc-2-lop.tsx + khoi-bat-xac-thuc-2-lop.tsx): quét QR → nhập mã 6 số → Xác nhận & bật → mã dự phòng → Tiếp tục; "Để sau" khi không bắt buộc */
+function Dk2Lop(p) {
+  p = p || {};
+  var tc = p.loai === 'tc', b = React.useState(p.ma ? 'ma' : 'qr'), ck = tc ? 'dkCkTc' : 'dkCk';
+  return Wz({ title: 'Đăng ký tài khoản', steps: DK_ST[p.loai], n: tc ? 4 : 3, save: false, cls: 'dk-body',
+    body: h(F, null,
+      KhT(h(F, null, h('p', { className: 'dk-lead' }, 'Bật xác thực hai yếu tố để bảo vệ tài khoản ngay từ lần đăng nhập đầu tiên.'),
+        b[0] === 'qr' ? h(AccQr, { noHead: true, nut: 'Xác nhận & bật', onOk: function () { b[1]('ma'); } })
+          : h(AccMaDp, { nut: 'Tiếp tục', onXong: function () { dkGo(ck); } }))),
+      p.batBuoc ? null : KhT(Btn('Để sau (bật ở trang tài khoản)', 'tonal', { block: true, 'data-pt-go': ck }))),
+    last: h(F, null) });
+}
+/* Bước Cam kết (buoc-cam-ket.tsx): điều khoản theo vai trò (cuộn hết mới tick được) → chọn vai trò (Đương sự tích sẵn) → xác nhận đã đọc → Cam kết và tạo tài khoản */
+var DK_VT = [{ id: 1, t: 'Đương sự' }, { id: 2, t: '[Vai trò khác theo danh mục]' }];
+function DkCk(p) {
+  p = p || {};
+  var tc = p.loai === 'tc', chon = React.useState([1]), xem = React.useState(1), doc = React.useState({}), dy = React.useState(false), lc = p.loi ? '[Thông báo lỗi từ hệ thống khi tạo tài khoản]' : '';
+  var dangXem = xem[0], daDoc = dangXem != null && !!doc[0][dangXem], tatCaDoc = chon[0].length > 0 && chon[0].every(function (id) { return doc[0][id]; }), du = dy[0] && tatCaDoc;
+  var docXong = function (el) { if (el && dangXem != null && el.scrollHeight - el.scrollTop - el.clientHeight < 16 && !doc[0][dangXem]) { var n = Object.assign({}, doc[0]); n[dangXem] = true; doc[1](n); } };
+  var bam = function (r) {
+    if (chon[0].indexOf(r.id) < 0) {
+      var chua = chon[0].filter(function (id) { return !doc[0][id]; })[0];
+      if (chua != null) { ptSnack('Vui lòng đọc hết nội dung điều khoản của vai trò đang chọn trước khi chọn thêm vai trò khác.'); xem[1](chua); return; }
+      chon[1](chon[0].concat([r.id]));
+    } else { chon[1](chon[0].filter(function (x) { return x !== r.id; })); doc[1](dkBo(doc[0], r.id)); }
+    xem[1](r.id);
+  };
+  var vtXem = DK_VT.filter(function (r) { return r.id === dangXem; })[0];
+  return Wz({ title: 'Đăng ký tài khoản', steps: DK_ST[p.loai], n: tc ? 5 : 4, save: false, cls: 'dk-body',
+    body: h(F, null,
+      KhT(h('p', { className: 'dk-h' }, 'Cam kết tham gia giao dịch điện tử với Tòa án')),
+      lc ? DkLoiChung({ msg: lc }) : null,
+      Blk('Điều khoản cam kết', !chon[0].length || !vtXem ? h('p', { className: 'gd-hd' }, 'Vui lòng chọn (các) vai trò bên dưới để xem nội dung cam kết.')
+        : h('div', { className: 'gd-dk' }, h('div', { key: dangXem, className: 'gd-dk-sc', ref: docXong, onScroll: function (ev) { docXong(ev.currentTarget); }, tabIndex: 0, 'aria-label': 'Nội dung điều khoản cam kết' },
+          h('span', { className: 'vk-tag' }, vtXem.t), h('h3', null, 'Quy chế giao dịch điện tử'), GD_QC.map(function (d) { return h('div', { key: d[0] }, h('b', null, d[0]), h('p', null, d[1])); }))), { cls: 'bx-blk' }),
+      Blk('Giao dịch điện tử với vai trò *', h('div', { className: 'gd-vt-l gd-vt-cb' }, DK_VT.map(function (r) { return h(T.Checkbox, { key: r.id, checked: chon[0].indexOf(r.id) >= 0, onChange: function () { bam(r); }, label: r.t }); })), { cls: 'bx-blk' }),
+      h('div', { className: 'ph-commit gd-agree' + (daDoc ? '' : ' gd-agree-off') }, h(T.Checkbox, { checked: dy[0], disabled: !daDoc, onChange: function (ev) { dy[1](ev.target.checked); },
+        label: h('span', null, 'Tôi đã đọc, hiểu và cam kết tuân thủ ', h('b', null, 'Quy chế giao dịch điện tử'), '. Tôi chịu trách nhiệm về tính chính xác của thông tin và việc bảo mật phương tiện xác thực.', daDoc ? null : h('small', { className: 'gd-agree-g' }, 'Cuộn hết nội dung điều khoản ở trên để tick xác nhận.')) }))),
+    last: Btn('Cam kết và tạo tài khoản', 'primary', du ? { 'data-pt-go': 'replace:dkOk' } : { disabled: true }) });
+}
+/* Kết quả (index.tsx + ket-qua-ky-cam-ket.tsx): Đăng ký thành công, số hiệu bản cam kết theo vai trò, nút Về trang chủ */
+function DkOk() {
+  return h(Phone, { cls: 'ph-ok' },
+    h(Body, { cls: 'ph-ok-b' },
+      h('div', { className: 'ph-success' }, h('span', { className: 'ph-success-ico' }, h(T.Icon, { name: 'checkCircle' })), h('h2', null, 'Đăng ký thành công'),
+        P('Tài khoản [Tên đăng nhập] đã được kích hoạt. Bạn có thể nộp đơn và nhận tống đạt văn bản điện tử ngay.', 'ph-muted')),
+      h('dl', { className: 'ph-rvkv ph-ok-rows' }, h('div', null, h('dt', null, 'Đương sự'), h('dd', { className: 'tp-num' }, '[Số hiệu bản cam kết]')))),
+    h('div', { className: 'ph-col ph-ok-foot' }, Btn('Về trang chủ', 'primary', { 'data-pt-go': 'tab:home' })));
 }

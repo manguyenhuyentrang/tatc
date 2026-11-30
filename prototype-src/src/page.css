@@ -4083,3 +4083,21 @@ button.tp-upload-add{border:0;cursor:pointer}.va4-ua-dang{background:var(--surfa
 .faqk{border-radius:0;box-shadow:none;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .faqk-h{padding:12px 16px 4px;background:var(--surface);border-bottom:1px solid var(--border)}
 .faqr-q{padding:12px 16px}
+/* v661: Câu hỏi thường gặp – lỗi tải / khối trống / thẻ Góp ý của tôi trong khối trắng tràn mép */
+.faq-trang{margin:0 -16px;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.faq-tabs+.faq-trang{margin-top:8px}
+.qd-list.faq-gy{margin:0 -16px;gap:8px}
+.qd-list.faq-gy>.qd-c{border-radius:0;box-shadow:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+/* v662: Đăng ký tài khoản */
+.dk-lead{margin:0;font-size:14px;line-height:20px;color:var(--ink-muted)}
+.dk-h{margin:0;font-size:16px;line-height:24px;font-weight:700;color:var(--ink)}
+.dk-body .kh-tr .tp-seg{margin:0}
+.dk-ndd-tt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px}
+.dk-xoa{color:var(--ink-muted)}
+.dk-qt{list-style:none;margin:-4px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.dk-qt li{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--ink-muted)}
+.dk-qt li .tp-ico{width:14px;height:14px;stroke-width:3;color:var(--border-strong,var(--ink-muted))}
+.dk-qt li.dk-qt-ok{color:var(--success)}.dk-qt li.dk-qt-ok .tp-ico{color:var(--success)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ph-addr-loi{color:var(--danger)}

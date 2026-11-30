@@ -68,7 +68,7 @@ function AccMaDp(p) {
     h('div', { className: 'acc-dp-g' }, ACC_MA_DP.map(function (x) { return h('code', { key: x, className: 'tp-num' }, x); })),
     AccBtn('Tải xuống (.txt)', 'secondary', { block: true, icon: 'download', onClick: function () { accSnack('Đã tải xuống ma-du-phong-xac-thuc-2-lop.txt'); } }),
     h('label', { className: 'acc-dp-ck' }, h('input', { type: 'checkbox', className: 'acc-l', checked: c[0], onChange: function (e) { c[1](e.target.checked); } }), h('span', null, 'Tôi đã lưu các mã dự phòng ở nơi an toàn.')),
-    AccBtn('Xong', 'primary', { block: true, disabled: !c[0], onClick: p.onXong, 'data-pt-go': p.xongGo && c[0] ? p.xongGo : undefined, onPointerDown: p.xongGo ? function () { window.__accBat = true; } : undefined }));
+    AccBtn(p.nut || 'Xong', 'primary', { block: true, disabled: !c[0], onClick: p.onXong, 'data-pt-go': p.xongGo && c[0] ? p.xongGo : undefined, onPointerDown: p.xongGo ? function () { window.__accBat = true; } : undefined }));
 }
 function Acc2Lop(p) {
   /* v292: trạng thái 2 lớp giữ ở màn (p.tt) để đổi tab demo không mất; mặc định chưa bật */
@@ -382,7 +382,7 @@ function Sf(l, o) { return h(T.SelectField, Object.assign({ label: l, labelVisib
 function Dt(o) { return Object.assign({ icon: 'calendar', placeholder: 'dd-mm-yyyy', inputMode: 'numeric' }, o || {}); }
 /* nhóm địa chỉ (chốt B 02/11/2026, áp dụng mọi bộ địa chỉ): 1 nhãn nhóm + Tỉnh/Phường-Xã không nhãn riêng (chữ gợi ý là tên trường) + Địa chỉ chi tiết; am = 'full' (Tỉnh/Thành phố) | 'short' (Tỉnh/TP); v = [tỉnh, xã, chi tiết]; lock = khóa (lấy từ định danh) */
 function AddrG(title, req, am, v, lock, o) {
-  if (o && o.chon) return h(AddrChon, { title: title, req: req, am: am, v: v || [], lock: lock, ctTuyChon: o.ctTuyChon, onDoi: o.onDoi }); /* demo NDKK: ô chọn Tỉnh, Phường/Xã bấm được (để kiểm tra bắt buộc như web) */
+  if (o && o.chon) return h(AddrChon, { title: title, req: req, am: am, v: v || [], lock: lock, ctTuyChon: o.ctTuyChon, onDoi: o.onDoi, loi: o.loi }); /* demo NDKK: ô chọn Tỉnh, Phường/Xã bấm được (để kiểm tra bắt buộc như web) */
   v = v || [];
   return h('div', { className: 'ph-addr', role: 'group', 'aria-label': title },
     Lbl(title, req),
@@ -391,6 +391,8 @@ function AddrG(title, req, am, v, lock, o) {
       h(T.SelectField, { label: title + ' – Phường/Xã', goiYGiu: true, placeholder: 'Chọn Phường/Xã', value: v[1], disabled: !!lock || !v[0] })), /* v537 (NDKK 1.28): chưa chọn Tỉnh/TP thì Phường/Xã khóa nền xám */
     h(T.TextField, { label: title + ' – Địa chỉ chi tiết', goiYGiu: true, placeholder: 'Nhập địa chỉ chi tiết', defaultValue: v[2], readOnly: !!lock }));
 }
+/* v662: câu lỗi dưới ô chọn Tỉnh/Phường của nhóm địa chỉ (ô không hiện nhãn nên SelectField không tự vẽ lỗi) */
+function addrLoi(m) { return m ? h('div', { className: 'tp-field-help ph-addr-loi', role: 'alert' }, h(T.Icon, { name: 'alert' }), m) : null; }
 function AddrChon(p) {
   var t = React.useState(p.v[0] || ''), x = React.useState(p.v[1] || ''), c = React.useState(p.v[2] || ''), o = React.useState(null), q = React.useState(''), anchor = React.useRef(null), host = useHost(anchor);
   var ph1 = p.am === 'full' ? 'Tỉnh/Thành phố' : 'Tỉnh/Thành phố', dsX = XA_MAU[t[0]] || ['[Phường/Xã 1]', '[Phường/Xã 2]', '[Phường/Xã 3]']; /* v544 (người dùng 23/11): mọi nhóm địa chỉ dùng "Tỉnh/Thành phố" (bỏ viết tắt Tỉnh/TP) */
@@ -401,9 +403,9 @@ function AddrChon(p) {
   return h('div', { className: 'ph-addr', role: 'group', 'aria-label': p.title, 'data-ct-tuy-chon': p.ctTuyChon ? '1' : undefined }, h('span', { ref: anchor, hidden: true }),
     Lbl(p.title, p.req),
     h('div', { className: 'ph-addr-col' },
-      h(T.SelectField, { label: p.title + ' – ' + ph1, goiYGiu: true, placeholder: 'Chọn ' + ph1, value: t[0] || undefined, disabled: !!p.lock, onClick: function () { mo('t'); } }), /* v541: chữ gợi ý Chọn/Nhập + tên trường */
-      h(T.SelectField, { label: p.title + ' – Phường/Xã', goiYGiu: true, placeholder: 'Chọn Phường/Xã', value: x[0] || undefined, disabled: !!p.lock || !t[0], onClick: function () { if (t[0]) mo('x'); } })), /* v537 (NDKK 1.28): chưa chọn Tỉnh/TP thì khóa nền xám, giữ chữ Phường/Xã; chọn tỉnh xong thì mở */
-    h(T.TextField, { label: p.title + ' – Địa chỉ chi tiết', goiYGiu: true, placeholder: 'Nhập địa chỉ chi tiết' + (p.ctTuyChon ? ' (nếu có)' : ''), value: c[0], readOnly: !!p.lock, onChange: function (e) { c[1](e.target.value); } }),
+      h(T.SelectField, { label: p.title + ' – ' + ph1, goiYGiu: true, placeholder: 'Chọn ' + ph1, value: t[0] || undefined, error: p.loi && p.loi[0] || undefined, disabled: !!p.lock, onClick: function () { mo('t'); } }), addrLoi(p.loi && p.loi[0]), /* v541: chữ gợi ý Chọn/Nhập + tên trường */
+      h(T.SelectField, { label: p.title + ' – Phường/Xã', goiYGiu: true, placeholder: 'Chọn Phường/Xã', value: x[0] || undefined, error: p.loi && p.loi[1] || undefined, disabled: !!p.lock || !t[0], onClick: function () { if (t[0]) mo('x'); } }), addrLoi(p.loi && p.loi[1])), /* v537 (NDKK 1.28): chưa chọn Tỉnh/TP thì khóa nền xám, giữ chữ Phường/Xã; chọn tỉnh xong thì mở */
+    h(T.TextField, { label: p.title + ' – Địa chỉ chi tiết', goiYGiu: true, placeholder: 'Nhập địa chỉ chi tiết' + (p.ctTuyChon ? ' (nếu có)' : ''), value: c[0], error: p.loi && p.loi[2] || undefined, readOnly: !!p.lock, onChange: function (e) { c[1](e.target.value); } }),
     o[0] && host ? h(LvSheet, { host: host, title: o[0] === 't' ? 'Chọn Tỉnh/Thành phố' : 'Chọn phường/xã', onClose: function () { o[1](null); },
       top: ds.length > 10 ? h('div', { className: 'fx-search' }, Tf('Tìm', { icon: 'search', placeholder: 'Nhập để tìm', value: q[0], onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } })) : null },
       loc.length ? h(LvRows, { key: o[0], label: p.title, cur: o[0] === 't' ? t[0] : x[0], items: loc.map(function (n) { return { id: n, name: n }; }),
