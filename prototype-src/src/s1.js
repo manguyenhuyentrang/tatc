@@ -195,60 +195,127 @@ function Home(all) {
 }
 
 /* ---------- bảng chọn ---------- */
+/* v647 (30-11-2026): bỏ 5 bảng chọn kiểu Trang chủ cũ (services, copies, complaints, reception, support – G02-005→009); đã thay bằng Tất cả chức năng (allFn) và tab Dịch vụ và hỗ trợ (services2) */
 var SHEETS = {
-  services: ['Dịch vụ tư pháp', 'Lựa chọn dịch vụ cần thực hiện.', [['nopDon', 'Nộp đơn trực tuyến', 'Khởi kiện, yêu cầu và các loại đơn'], ['hoaGiai', 'Hòa giải, đối thoại', 'Theo dõi vụ việc trước khi thụ lý'], ['chungCu', 'Giao nộp tài liệu, chứng cứ', 'Bổ sung tài liệu cho đơn, vụ án'], ['trichLuc', 'Cấp trích lục, bản sao', 'Gửi yêu cầu và theo dõi kết quả'], ['khieuNai', 'Khiếu nại, tố cáo', 'Nộp đơn và theo dõi giải quyết'], ['anPhi', 'Nghĩa vụ tài chính', 'Án phí, lệ phí và các khoản phải nộp'], ['lichTiepDan', 'Tiếp công dân', 'Đăng ký và quản lý lịch hẹn'], ['huongDan', 'Tra cứu và hỗ trợ', 'Thủ tục, tài liệu, trợ giúp pháp lý']]],
-  copies: ['Trích lục, bản sao', 'Yêu cầu cấp tài liệu của Tòa án.', [['trichLuc', 'Yêu cầu cấp trích lục', 'Bản án, quyết định của Tòa án'], ['banSao', 'Yêu cầu cấp bản sao', 'Bản án, quyết định của Tòa án'], ['saoChup', 'Sao chụp tài liệu, chứng cứ', 'Tài liệu trong hồ sơ có liên quan'], ['traCuuHoSo', 'Theo dõi yêu cầu', 'Trạng thái tiếp nhận, xử lý và kết quả']]],
-  complaints: ['Khiếu nại, tố cáo', 'Gửi đơn và theo dõi quá trình giải quyết.', [['khieuNai', 'Nộp đơn khiếu nại', 'Khiếu nại theo nhóm thủ tục'], ['toCao', 'Nộp đơn tố cáo', 'Thực hiện quyền tố cáo'], ['traCuuHoSo', 'Theo dõi đơn đã gửi', 'Tình trạng tiếp nhận và kết quả giải quyết']]],
   mediation: ['Hòa giải, đối thoại', '' /* v641 (G17-010): bỏ dòng mô tả */, [['hoaGiai', 'Vụ việc hòa giải, đối thoại', 'Theo dõi tình trạng và kết quả'], ['lichHen', 'Lịch hòa giải, đối thoại', 'Lịch làm việc của vụ việc'], ['doiNguoi', 'Thay đổi hòa giải viên', 'Đề nghị thay đổi theo vụ việc'], ['hoan', 'Đề nghị hoãn', 'Đề nghị hoãn phiên hòa giải, đối thoại'], ['xemXet', 'Xem xét lại công nhận hòa giải', 'Yêu cầu đối với kết quả công nhận'], ['banAn', 'Chuyển sang thụ lý', 'Khi hòa giải, đối thoại không thành']]],
-  reception: ['Tiếp công dân', 'Lịch hẹn tiếp công dân tại Tòa án.', [['lichTiepDan', 'Đăng ký lịch tiếp công dân', 'Chọn nhu cầu đăng ký lịch hẹn'], ['doiLich', 'Thay đổi, hủy lịch hẹn', 'Quản lý lịch đã đăng ký'], ['lichHen', 'Xác nhận lịch hẹn', 'Theo dõi thông tin xác nhận']]],
-  support: ['Tra cứu và hỗ trợ', 'Tìm hiểu trước khi thực hiện thủ tục.', [['huongDan', 'Hướng dẫn thủ tục', 'Thông tin về trình tự và thủ tục'], ['huongDanSD', 'Hướng dẫn sử dụng', 'Tài liệu và video thao tác trên Cổng'], ['hoTro', 'Trợ giúp pháp lý', 'Thông tin và điều kiện trợ giúp'], ['hoiDap', 'Câu hỏi thường gặp', 'Giải đáp những vấn đề phổ biến'], ['tinTuc', 'Tin tức', 'Thông tin hoạt động của Tòa án'], ['danhGia', 'Đánh giá mức độ hài lòng', 'Đánh giá chất lượng cung cấp dịch vụ']]],
   'application-list': ['Danh sách đơn và tiến trình', 'Chọn loại đơn cần theo dõi.', [['nopDon', 'Đơn khởi kiện', 'Theo dõi đơn khởi kiện đã tạo'], ['yeuCau', 'Đơn yêu cầu việc dân sự', 'Theo dõi yêu cầu giải quyết việc dân sự'], ['phaSan', 'Đơn yêu cầu phá sản, phục hồi', 'Theo dõi đơn theo nhóm thủ tục'], ['phanTo', 'Đơn phản tố, yêu cầu độc lập', 'Các đơn trong vụ án đang tham gia']]]
 };
 function Sheet(k, bg) { var s = SHEETS[k]; return MenuSheet(s[0], s[1], s[2], bg); }
 
 /* ---------- Trung tâm thông báo ---------- */
+/* v648 (30-11-2026): vẽ lại theo web /thong-bao (develop 26-11, screens/thong-bao) + skill gen-ui-mobile.
+   - 4 chip lọc như web: Tất cả / Chưa đọc / Nhắc hạn / Thông báo từ Tòa, đều có số (bỏ chip "Đã đọc" và nút "Mới nhất" – web không có).
+   - Ô tìm "Tìm trong thông báo"; dòng "N thông báo · M chưa đọc" + "Đánh dấu tất cả đã đọc" (khóa khi không còn thư chưa đọc).
+   - Mỗi thẻ: nhãn loại (ThongBaoMa.Nhan: Nhắc hạn, Thông báo từ Tòa, Lịch · phiên tòa, Cập nhật trạng thái, Bảo mật tài khoản – cặp màu --tag-N) + mã đơn/vụ án; nút ✓ "Đánh dấu đã đọc" khi chưa đọc (UX APP-30: không chỉ dựa nhấn giữ).
+   - Lần đầu chỉ hôm nay + hôm qua; cuộn tới cuối thì tự tải thêm nhóm "Trước đó" (v649, thay nút "Xem thông báo cũ hơn").
+   - Trống / không tìm thấy dùng câu của web; "Cài đặt" ở header mở bảng Cài đặt thông báo (2 công tắc, cảnh báo khi tắt cả hai). */
+var NOTI_LOAI = { DEADLINE: ['Nhắc hạn', 1], COURT_NOTICE: ['Thông báo từ Tòa', 9], SCHEDULE: ['Lịch · phiên tòa', 8], STATUS_UPDATE: ['Cập nhật trạng thái', 6], BAO_MAT: ['Bảo mật tài khoản', 11] };
 var NOTI_TODAY = [
-  { time: '09:45', title: 'Sắp đến hạn bổ sung tài liệu, chứng cứ', description: 'Tổng quan hồ sơ cần bổ sung tài liệu trước ngày 26-10-2026.', code: 'DS-2026-0018', unread: true },
-  { time: '08:30', title: 'Tòa án gửi văn bản tống đạt', description: 'Văn bản mới đã được gửi đến Hộp thư tống đạt.', code: 'DS-2026-0012', unread: true },
-  { time: '08:00', title: 'Đơn khởi kiện đã được tiếp nhận', description: 'Theo dõi trạng thái xử lý trong Quản lý đơn.', code: 'DS-2026-0021' }];
+  { time: '09:45', loai: 'DEADLINE', title: 'Sắp đến hạn bổ sung tài liệu, chứng cứ', description: 'Tổng quan hồ sơ cần bổ sung tài liệu trước ngày 26-10-2026.', code: 'DS-2026-0018', unread: true },
+  { time: '08:30', loai: 'COURT_NOTICE', title: 'Tòa án gửi văn bản tống đạt', description: 'Văn bản mới đã được gửi đến Hộp thư tống đạt.', code: 'DS-2026-0012', unread: true },
+  { time: '08:00', loai: 'STATUS_UPDATE', title: 'Đơn khởi kiện đã được tiếp nhận', description: 'Theo dõi trạng thái xử lý trong Quản lý đơn.', code: 'DS-2026-0021' }];
 var NOTI_YDAY = [
-  { time: '16:00', title: 'Lịch phiên tòa được cập nhật', description: 'Vui lòng xem lịch phiên tòa, phiên họp và phản hồi tham dự.', code: 'DS-2026-0012', unread: true },
-  { time: '10:15', title: 'Nhắc hạn tạm ứng án phí', description: 'Theo dõi nghĩa vụ tài chính và thời hạn nộp tạm ứng án phí.', code: 'DS-2026-0012', unread: true }];
-function NotiRow() { var v = React.useState('a'); return h(StRow, { label: 'Lọc thông báo', value: v[0], onChange: v[1], items: [{ key: 'a', label: 'Tất cả' }, { key: 'u', label: 'Chưa đọc', count: 3 }, { key: 'r', label: 'Đã đọc' }] }); }
-/* v266 (05/11/2026): Trung tâm thông báo vẽ lại, đổi tên chức năng thành "Thông báo"; bỏ biểu tượng đầu thẻ (chưa đọc: chấm đỏ trước tên + chữ đậm) – hàng chip Tất cả / Chưa đọc / Đã đọc + Mới nhất; nhóm Hôm nay / Hôm qua là nhãn xám; danh sách tràn mép:
-   biểu tượng chuông nền xám + chấm đỏ khi chưa đọc, tên đậm khi chưa đọc, giờ bên phải, mô tả 1 dòng, mã hồ sơ dạng nhãn xám; bỏ "Đánh dấu tất cả đã đọc".
-   Nhấn giữ 0,5 giây để chọn (ô tick đầu dòng) – thanh ghim đáy "✕ · Đã chọn N thông báo · Đánh dấu đã đọc" như Hộp thư (v257) */
-var NOTI_GO = { 'Sắp đến hạn bổ sung tài liệu, chứng cứ': 'evidence1', 'Tòa án gửi văn bản tống đạt': 'mailDetail', 'Đơn khởi kiện đã được tiếp nhận': 'appDetail', 'Lịch phiên tòa được cập nhật': 'calDue', 'Nhắc hạn tạm ứng án phí': 'finance' /* đối chiếu 2A.1 */ };
+  { time: '16:00', loai: 'SCHEDULE', title: 'Lịch phiên tòa được cập nhật', description: 'Vui lòng xem lịch phiên tòa, phiên họp và phản hồi tham dự.', code: 'DS-2026-0012', unread: true },
+  { time: '10:15', loai: 'DEADLINE', title: 'Nhắc hạn tạm ứng án phí', description: 'Theo dõi nghĩa vụ tài chính và thời hạn nộp tạm ứng án phí.', code: 'DS-2026-0012', unread: true }];
+var NOTI_OLD = [
+  { time: '27-11-2026 14:20', loai: 'COURT_NOTICE', title: '[Tiêu đề thông báo từ Tòa]', description: '[Nội dung thông báo]', code: 'DS-2026-0012' },
+  { time: '25-11-2026 09:05', loai: 'BAO_MAT', title: '[Tiêu đề thông báo bảo mật tài khoản]', description: '[Nội dung thông báo]' }];
+var NOTI_GO = { 'Sắp đến hạn bổ sung tài liệu, chứng cứ': 'evidence1', 'Tòa án gửi văn bản tống đạt': 'mailDetail', 'Đơn khởi kiện đã được tiếp nhận': 'appDetail', 'Lịch phiên tòa được cập nhật': 'calDue', 'Nhắc hạn tạm ứng án phí': 'finance', '[Tiêu đề thông báo từ Tòa]': 'mailDetail', '[Tiêu đề thông báo bảo mật tài khoản]': 'account' /* web: BAO_MAT mở /tai-khoan, còn lại theo hành động hoặc Hộp thư */ };
 function NotiItem(p) {
-  var x = p.x, tm = React.useRef(null), held = React.useRef(false), huy = function () { clearTimeout(tm.current); }, chon = p.sel !== undefined;
+  var x = p.x, tm = React.useRef(null), held = React.useRef(false), huy = function () { clearTimeout(tm.current); }, chon = p.sel !== undefined, lo = NOTI_LOAI[x.loai] || NOTI_LOAI.COURT_NOTICE;
   return h('li', { className: 'nt-it' + (x.unread ? ' nt-un' : '') },
     h('button', { type: 'button', className: 'ph-mail2-hit', role: chon ? 'checkbox' : undefined, 'aria-checked': chon ? !!p.sel : undefined, 'aria-label': (chon ? 'Chọn: ' : (x.unread ? 'Chưa đọc. ' : '')) + x.title, 'data-pt-go': chon ? undefined : NOTI_GO[x.title],
       onPointerDown: function () { if (chon) return; held.current = false; tm.current = setTimeout(function () { held.current = true; p.onHold(x); }, 500); },
       onPointerUp: huy, onPointerLeave: huy, onPointerCancel: huy, onContextMenu: function (e) { e.preventDefault(); },
-      onClickCapture: function (e) { if (held.current) { held.current = false; e.preventDefault(); e.stopPropagation(); return; } if (chon) { e.preventDefault(); e.stopPropagation(); p.onTick(x); } } }),
+      onClickCapture: function (e) { if (held.current) { held.current = false; e.preventDefault(); e.stopPropagation(); return; } if (chon) { e.preventDefault(); e.stopPropagation(); p.onTick(x); return; } if (x.unread) { x.unread = false; p.onRead(); } } }),
     chon ? h('span', { className: 'ib-ck nt-ck' + (p.sel ? ' on' : ''), 'aria-hidden': 'true' }, p.sel ? h(T.Icon, { name: 'check' }) : null) : null,
     h('span', { className: 'nt-tx' }, h('span', { className: 'nt-t1' }, h('b', null, x.unread ? h('i', { className: 'ib-dot' }) : null, x.title), h('small', { className: 'tp-num' }, x.time)),
-      h('span', { className: 'nt-d' }, x.description), h('span', { className: 'nt-code tp-num' }, x.code)));
+      x.description ? h('span', { className: 'nt-d' }, x.description) : null,
+      h('span', { className: 'nt-tags' }, h('span', { className: 'nt-loai nt-loai-' + lo[1] }, lo[0]), x.code ? h('span', { className: 'nt-code tp-num' }, x.code) : null)),
+    x.unread && !chon ? h('button', { type: 'button', className: 'tp-icon-btn nt-read', 'aria-label': 'Đánh dấu đã đọc: ' + x.title, onClick: function () { x.unread = false; p.onRead(); } }, h(T.Icon, { name: 'check' })) : null);
 }
-function NotiScr() {
-  var chon = React.useState(null), rr = React.useState(0);
+function notiDem(ds) {
+  return { all: ds.length, unread: ds.filter(function (x) { return x.unread; }).length, deadline: ds.filter(function (x) { return x.loai === 'DEADLINE'; }).length, court_notice: ds.filter(function (x) { return x.loai !== 'DEADLINE' && x.loai !== 'BAO_MAT'; }).length };
+}
+function notiHop(x, tab, tk) {
+  var okTab = tab === 'all' || (tab === 'unread' ? x.unread : tab === 'deadline' ? x.loai === 'DEADLINE' : x.loai !== 'DEADLINE' && x.loai !== 'BAO_MAT');
+  return okTab && (!tk || [x.title, x.description, x.code].join(' ').toLowerCase().indexOf(tk) >= 0);
+}
+/* Bảng Cài đặt thông báo (web cai-dat-modal.tsx): Hủy / đóng không lưu; tắt cả hai → cảnh báo, nút đổi thành Quay lại / Xác nhận lưu */
+var NOTI_CD = { court: true, deadline: true };
+function NotiCongTac(p) {
+  return h('div', { className: 'nt-cd-it' }, h('span', { className: 'nt-cd-tx' }, h('b', null, p.t), h('small', null, p.d)),
+    h('button', { type: 'button', role: 'switch', 'aria-checked': p.on, 'aria-label': p.t, className: 'nt-sw' + (p.on ? ' on' : ''), onClick: function () { p.onChange(!p.on); } }, h('span', { 'aria-hidden': 'true' })));
+}
+function NotiCaiDat(p) {
+  var c = React.useState(p.canhBao ? false : NOTI_CD.court), d = React.useState(p.canhBao ? false : NOTI_CD.deadline), cb = React.useState(!!p.canhBao);
+  var luu = function () {
+    if (!c[0] && !d[0] && !cb[0]) { cb[1](true); return; }
+    NOTI_CD.court = c[0]; NOTI_CD.deadline = d[0]; p.onClose(); if (window.__ptSnack) window.__ptSnack('Đã lưu cài đặt thông báo thành công.');
+  };
+  return h(LvSheet, { host: p.host, title: 'Cài đặt thông báo', onClose: p.onClose,
+    foot: h('div', { className: 'nt-cd-foot' }, h(T.Button, { variant: 'secondary', onClick: cb[0] ? function () { cb[1](false); } : p.onClose }, cb[0] ? 'Quay lại' : 'Hủy'), h(T.Button, { onClick: luu }, cb[0] ? 'Xác nhận lưu' : 'Lưu tùy chọn')) },
+    h('div', { className: 'nt-cd' }, h('p', { className: 'nt-cd-mo' }, 'Chọn loại sự kiện bạn muốn nhận thông báo trên Cổng.'),
+      /* v652: bỏ tiêu đề nhóm "Loại thông báo" */
+      h(NotiCongTac, { t: 'Thông báo từ Tòa', d: 'Thông báo, quyết định, văn bản do Tòa án gửi tới bạn.', on: c[0], onChange: function (v) { c[1](v); cb[1](false); } }),
+      h(NotiCongTac, { t: 'Nhắc hạn', d: 'Nhắc các mốc thời hạn sắp đến hoặc quá hạn.', on: d[0], onChange: function (v) { d[1](v); cb[1](false); } }),
+      cb[0] ? h('div', { className: 'nt-cd-warn', role: 'alert' }, h(T.Icon, { name: 'alert' }), h('p', null, h('b', null, 'Lưu ý quan trọng về thời hạn tố tụng: '), 'Nếu bạn tắt cả thông báo từ Tòa và nhắc hạn, bạn có thể bỏ lỡ các mốc thời hạn tố tụng quan trọng (như hạn nộp tạm ứng án phí, giấy triệu tập, thời hạn kháng cáo). Bạn vẫn chịu trách nhiệm theo dõi tiến trình hồ sơ theo quy định của pháp luật.')) : null));
+}
+function NotiScr(p) {
+  p = p || {};
+  var chon = React.useState(null), rr = React.useState(0), tab = React.useState(p.tab || 'all'), q = React.useState(p.tim || ''), cu = React.useState(!!p.cu), cd = React.useState(p.caiDat || null), bl = React.useState(!!p.boLoc);
+  var anchor = React.useRef(null), host = useHost(anchor), doi = function () { rr[1](rr[0] + 1); }, end = React.useRef(null), tai = React.useState(false);
+  /* v649: bỏ nút "Xem thông báo cũ hơn" – cuộn tới cuối danh sách thì tự tải nhóm Trước đó (như Hộp thư) */
+  React.useEffect(function () {
+    var el = end.current; if (!el || cu[0] || typeof IntersectionObserver === 'undefined') return;
+    var ob = new IntersectionObserver(function (e) { if (e[0].isIntersecting && !tai[0]) { tai[1](true); setTimeout(function () { cu[1](true); tai[1](false); }, 700); } });
+    ob.observe(el); return function () { ob.disconnect(); };
+  }, [cu[0], tai[0]]);
   var giu = function (x) { chon[1]([x]); };
   var tick = function (x) { var c = chon[0] || [], n = c.indexOf(x) >= 0 ? c.filter(function (y) { return y !== x; }) : c.concat([x]); chon[1](n.length ? n : null); };
-  var doc = function () { var c = chon[0] || []; c.forEach(function (x) { x.unread = false; }); chon[1](null); rr[1](rr[0] + 1); if (window.__ptSnack) window.__ptSnack('Đã đánh dấu đã đọc ' + c.length + ' thông báo.'); };
-  var nhom = function (t, list) { return h(F, { key: t }, h('p', { className: 'nt-gh' }, t), h('ul', { className: 'nt-list' }, list.map(function (x) { return h(NotiItem, { key: x.title, x: x, sel: chon[0] ? chon[0].indexOf(x) >= 0 : undefined, onHold: giu, onTick: tick }); }))); };
-  return h(Phone, { cls: 'ph-hd' }, h(T.AppBar, { variant: 'plain', title: 'Thông báo', onBack: noop }),
-    h(Body, { cls: 'ph-plain nt-body' }, h(NotiRow), nhom('Hôm nay', NOTI_TODAY), nhom('Hôm qua', NOTI_YDAY)),
+  var doc = function () { var c = chon[0] || []; c.forEach(function (x) { x.unread = false; }); chon[1](null); doi(); if (window.__ptSnack) window.__ptSnack('Đã đánh dấu đã đọc ' + c.length + ' thông báo.'); };
+  var nhomDs = p.rong ? [] : [['Hôm nay', NOTI_TODAY], ['Hôm qua', NOTI_YDAY]].concat(cu[0] ? [['Trước đó', NOTI_OLD]] : []);
+  var tatCa = p.rong ? [] : NOTI_TODAY.concat(NOTI_YDAY, NOTI_OLD), dem = notiDem(tatCa), tk = q[0].trim().toLowerCase();
+  var hien = nhomDs.map(function (g) { return [g[0], g[1].filter(function (x) { return notiHop(x, tab[0], tk); })]; }).filter(function (g) { return g[1].length; });
+  var docHet = function () { tatCa.forEach(function (x) { x.unread = false; }); doi(); if (window.__ptSnack) window.__ptSnack('Đã đánh dấu tất cả thông báo là đã đọc.'); };
+  var nhom = function (g) { return h(F, { key: g[0] }, h('p', { className: 'nt-gh' }, g[0]), h('ul', { className: 'nt-list' }, g[1].map(function (x) { return h(NotiItem, { key: x.title, x: x, sel: chon[0] ? chon[0].indexOf(x) >= 0 : undefined, onHold: giu, onTick: tick, onRead: doi }); }))); };
+  return h(Phone, { cls: 'ph-hd' }, h('span', { ref: anchor, hidden: true }),
+    /* v651: chữ "Cài đặt" đổi thành biểu tượng bánh răng – dựng header cùng lớp với AppBar plain vì Icon trong AppBar chỉ có bộ gốc */
+    h('header', { className: 'tp-appbar tp-appbar-plain' }, h('button', { type: 'button', className: 'tp-appbar-btn', 'aria-label': 'Quay lại', onClick: noop }, h(T.Icon, { name: 'chevronLeft' })),
+      h('div', { className: 'tp-appbar-title' }, h('span', { className: 'tp-appbar-name' }, 'Thông báo')),
+      h('button', { type: 'button', className: 'tp-appbar-btn', 'aria-label': 'Cài đặt thông báo', onClick: function () { cd[1]('mo'); } }, h(T.Icon, { name: 'caiDat' }))),
+    h(Body, { cls: 'ph-plain nt-body' },
+      h('div', { className: 'nt-loc' },
+        h('div', { className: 'fx-search' }, Tf('Tìm thông báo', { icon: 'search', placeholder: 'Tìm trong thông báo...', value: q[0], onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } })),
+        /* v654 (duyệt demo 30-11): 4 tab gom vào nút Bộ lọc (bảng chọn Hiển thị); "Đánh dấu đã đọc" cùng hàng bên trái, bỏ nút ở header */
+        h('div', { className: 'sf-row nt-loc-row' },
+          h('button', { type: 'button', className: 'nt-dd', disabled: !dem.unread, onClick: docHet }, h(T.Icon, { name: 'checkCheck' }), 'Đánh dấu đã đọc'), h('span', { className: 'sf-sp' }),
+          h('button', { type: 'button', className: 'sf-pill' + (tab[0] !== 'all' ? ' sf-on' : ''), 'aria-label': tab[0] !== 'all' ? 'Bộ lọc, đang lọc 1 điều kiện' : 'Bộ lọc', onClick: function () { bl[1](true); } }, h(T.Icon, { name: 'filter' }), 'Bộ lọc', tab[0] !== 'all' ? h('span', { className: 'sf-badge tp-num', 'aria-hidden': 'true' }, '1') : null))),
+      hien.length ? hien.map(nhom)
+        : h('div', { className: 'nt-rong' }, h(IbEmpty, { icon: 'bell', title: tk ? "Không tìm thấy thông báo phù hợp với từ khóa '" + q[0].trim() + "' trong hôm nay và hôm qua." : 'Không có thông báo nào trong hôm nay và hôm qua.' })),
+      !p.rong && !cu[0] ? h('div', { ref: end, className: 'ib-more nt-more', role: 'status' }, h('span', { className: 'tp-spinner', 'aria-hidden': 'true' }), h('span', null, 'Đang tải thêm thông báo…')) : null),
     chon[0] ? h('div', { className: 'ib-chon-bar', role: 'toolbar', 'aria-label': 'Thao tác với thông báo đã chọn' },
       h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Bỏ chọn', onClick: function () { chon[1](null); } }, h(T.Icon, { name: 'x' })),
       h('b', { role: 'status' }, 'Đã chọn ' + chon[0].length + ' thông báo'),
-      h(T.Button, { size: 'sm', icon: 'check', onClick: doc }, 'Đánh dấu đã đọc')) : null);
+      h(T.Button, { size: 'sm', icon: 'check', onClick: doc }, 'Đánh dấu đã đọc')) : null,
+    bl[0] && host ? h(NotiLocSheet, { host: host, value: tab[0], dem: dem, onClose: function () { bl[1](false); }, onApply: function (x) { tab[1](x); bl[1](false); } }) : null,
+    cd[0] && host ? h(NotiCaiDat, { host: host, canhBao: cd[0] === 'canhBao', onClose: function () { cd[1](null); } }) : null);
+}
+/* v654: bảng Bộ lọc của Thông báo – một nhóm Hiển thị, chọn một, có số */
+var NOTI_LOC = [['all', 'Tất cả'], ['unread', 'Chưa đọc'], ['deadline', 'Nhắc hạn'], ['court_notice', 'Từ Tòa']];
+function NotiLocSheet(p) {
+  var v = React.useState(p.value);
+  return h(LvSheet, { host: p.host, title: 'Bộ lọc', onClose: p.onClose,
+    foot: h(F, null, h(T.Button, { variant: 'secondary', onClick: function () { v[1]('all'); } }, 'Nhập lại'), h(T.Button, { onClick: function () { p.onApply(v[0]); } }, 'Áp dụng')) },
+    h('div', { className: 'nt-bl' }, h('p', { className: 'nt-bl-h' }, 'Hiển thị'),
+      h('ul', { className: 'nt-bl-list', role: 'radiogroup', 'aria-label': 'Hiển thị' }, NOTI_LOC.map(function (x) {
+        var on = v[0] === x[0];
+        return h('li', { key: x[0] }, h('button', { type: 'button', role: 'radio', 'aria-checked': on, className: 'nt-bl-it' + (on ? ' on' : ''), onClick: function () { v[1](x[0]); } },
+          h('span', { className: 'nt-bl-rd', 'aria-hidden': 'true' }), h('span', { className: 'nt-bl-t' }, x[1]), h('span', { className: 'nt-bl-n tp-num' }, p.dem[x[0]])));
+      }))));
 }
 function Notifications() { return h(NotiScr); }
-function NotiSettings() {
-  return h(Phone, { cls: 'ph-dlg' }, Notifications(), h(T.Dialog, { inline: true, variant: 'sheet', title: 'Cài đặt thông báo', description: 'Lựa chọn nhóm thông báo cần tiếp nhận.', onClose: noop, footer: h(F, null, Btn('Hủy', 'tonal'), Btn('Lưu tùy chọn')) },
-    h(T.Checkbox, { defaultChecked: true, label: h('span', null, h('b', { className: 'ph-b' }, 'Thông báo từ Tòa án'), h('br'), 'Tiếp nhận thông báo, quyết định và văn bản do Tòa án gửi.') }),
-    h(T.Checkbox, { defaultChecked: true, label: h('span', null, h('b', { className: 'ph-b' }, 'Nhắc hạn'), h('br'), 'Nhắc các mốc thời hạn sắp đến hoặc quá hạn.') })));
-}
+function NotiSettings() { return h(NotiScr, { caiDat: 'mo' }); }
 
 /* ---------- Lịch: v199 thay bằng Quản lý lịch, phiên tòa (s5 mục 11) ---------- */
 

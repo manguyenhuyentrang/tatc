@@ -2,7 +2,7 @@
 
 Bộ thư mục này chứa đủ thiết kế mới nhất để làm tiếp dự án từ **một tài khoản Claude khác**.
 
-- Bản prototype mới nhất: **v642** (30-11-2026) – xem mục "Cập nhật 26-11-2026" ngay dưới. (Số liệu v337 ở các mục sau là của lần xuất 12/11/2026.)
+- Bản prototype mới nhất: **v660** (30-11-2026) – xem mục "Cập nhật 26-11-2026" ngay dưới. (Số liệu v337 ở các mục sau là của lần xuất 12/11/2026.)
 - Ngày xuất: 11/11/2026 (bản đầu v307, v310); cập nhật lại ngày 12/11/2026 lên v337.
 - Từ v333 prototype có **2 luồng theo loại tài khoản**: chọn Cá nhân | Tổ chức ở màn Đăng nhập (mặc định Cá nhân; tải lại trang về Cá nhân). Tổ chức mẫu: "Công ty ABC", MST 0101234567, trụ sở Số 25 Láng Hạ, Phường Láng, Thành phố Hà Nội.
 - Vị trí trên máy: `E:\TATC\Mobile\Design_System`
@@ -12,9 +12,9 @@ Bộ thư mục này chứa đủ thiết kế mới nhất để làm tiếp d�
 ## Cập nhật 26-11-2026 – đọc mục này trước (thay cho số liệu cũ ở các mục dưới)
 
 **Trạng thái hiện tại**
-- Prototype mới nhất: **v642** (30-11-2026) – `prototype/Prototype-TATC-v642.html`; trên claude.ai: https://claude.ai/artifact/PiFmwVA8Pbg2X9WMkswd7S (trang mới của tài khoản hiện tại, tạo 26-11-2026; v609 = Version 1, v610 = Version 2, v611 = Version 3, v612 = Version 4, v613 = Version 5, v614 = Version 6, v615 = Version 7, v616 = Version 8, v617 = Version 9, v618 = Version 10, v619 = Version 11, v620 = Version 12, v621 = Version 13, v622 = Version 14, v623 = Version 15, v624 = Version 16, v625 = Version 17, v626 = Version 18, v627 = Version 19, v628 = Version 20, v629 = Version 21, v630 = Version 22, v631 = Version 23, v632 = Version 24, v633 = Version 25, v634 = Version 26, v635 = Version 27, v636 = Version 28, v637 = Version 29, v638 = Version 30). Trang của tài khoản khác: https://claude.ai/artifact/CKnVgGSByzDJD7vDSWCnDd (Version 596).
-- Git: https://github.com/manguyenhuyentrang/tatc nhánh `main`, đã push đến v642 ngày 30-11-2026 (commit v638–v642 `cd05b22`). Chỉ push phần đã chốt: `prototype-src/src`, `prototype-src/dist`, `prototype-app/index.html`, `prototype/Prototype-TATC-vNNN.html`, 2 tài liệu design system, `skills/`. Không push `de-xuat/`, `ra-soat-ux/`, `prototype-src/backups/`, `prototype-src/shots/`; tệp ghi chú khác trong `tai-lieu/` hỏi trước.
-- Nhật ký từng phiên bản (đến v642): cuối `tai-lieu/design-system-chot-2026-10-30.md` và `tai-lieu/design-system-day-du.md`, dòng dạng `- vNNN (DD-MM-YYYY): …`, chèn ngay sau dòng phiên bản trước.
+- Prototype mới nhất: **v660** (30-11-2026) – `prototype/Prototype-TATC-v660.html`; trên claude.ai: https://claude.ai/artifact/PiFmwVA8Pbg2X9WMkswd7S (trang mới của tài khoản hiện tại, tạo 26-11-2026; v609 = Version 1, v610 = Version 2, v611 = Version 3, v612 = Version 4, v613 = Version 5, v614 = Version 6, v615 = Version 7, v616 = Version 8, v617 = Version 9, v618 = Version 10, v619 = Version 11, v620 = Version 12, v621 = Version 13, v622 = Version 14, v623 = Version 15, v624 = Version 16, v625 = Version 17, v626 = Version 18, v627 = Version 19, v628 = Version 20, v629 = Version 21, v630 = Version 22, v631 = Version 23, v632 = Version 24, v633 = Version 25, v634 = Version 26, v635 = Version 27, v636 = Version 28, v637 = Version 29, v638 = Version 30). Trang của tài khoản khác: https://claude.ai/artifact/CKnVgGSByzDJD7vDSWCnDd (Version 596).
+- Git: https://github.com/manguyenhuyentrang/tatc nhánh `main`, đã push đến v660 ngày 30-11-2026 (commit "Prototype v643–v660" sau `c2deaca`; trước đó v638–v642 `cd05b22`, bỏ IP `c2deaca`). Chỉ push phần đã chốt: `prototype-src/src`, `prototype-src/dist`, `prototype-app/index.html`, `prototype/Prototype-TATC-vNNN.html`, 2 tài liệu design system, `skills/`. Không push `de-xuat/`, `ra-soat-ux/`, `prototype-src/backups/`, `prototype-src/shots/`; tệp ghi chú khác trong `tai-lieu/` hỏi trước.
+- Nhật ký từng phiên bản (đến v660): cuối `tai-lieu/design-system-chot-2026-10-30.md` và `tai-lieu/design-system-day-du.md`, dòng dạng `- vNNN (DD-MM-YYYY): …`, chèn ngay sau dòng phiên bản trước.
 - Skill: `skills/gen-ui-mobile/` (có `references/bo-mau-trang-thai.md` – bộ màu **Status-color**, 22 màu) và `skills/gen-ui-mobile.zip`.
 - Bộ nhớ Claude (quy tắc, quyết định của người dùng): bản sao ở `tai-lieu/ghi-nho-claude/` (đọc `MEMORY.md` trước). Ở tài khoản/phiên mới có thể nói "hãy ghi nhớ các tệp trong tai-lieu/ghi-nho-claude".
 - Demo đề xuất (không phải bản chốt): `de-xuat/` (mới nhất: `demo-dau-man-vu-an-pa3-2026-11-26.html`, `demo-dau-man-vu-an-2026-11-26.html` (+ ảnh .png cùng tên), `demo-thoat-soan-don-2026-11-25.html`, `demo-thoat-soan-don-khac-2026-11-25.html`, `demo-mau-don-va-da-nhap-2026-11-25.html`, `demo-status-color*.html`).
@@ -67,6 +67,24 @@ Bộ thư mục này chứa đủ thiết kế mới nhất để làm tiếp d�
 - v640 (30-11): áp kiểu đã chốt cho các màn tương tự trong G17 (hoãn phiên G17-007/008/030/034, bước 4 xem xét lại G17-016). File tổng hợp màn duy nhất: de-xuat/tong-hop-man/TATC_Mobile_TongHop_ManHinh.html.
 - v641 (30-11): G17-010 bỏ dòng mô tả bảng chọn Hòa giải; dòng lỗi tải tài liệu (TlSd) gộp vào khối tài liệu ở mọi luồng.
 - v642 (30-11): G17-026 hộp lỗi tải văn bản tống đạt hiện lại câu lỗi.
+- v643 (30-11): G06-004 bỏ dòng mô tả ghi chú; G06-023, G06-024 bỏ nút Quay lại.
+- v644 (30-11): ô tải lên đổi nét đứt thành nét liền mảnh ở mọi màn.
+- v645 (30-11): bỏ mọi viền nét đứt còn lại (khối trống, ô QR, nút +n việc khác) – nét liền mảnh.
+- v646 (30-11): G05-007 Loại đơn chuyển vào Bộ lọc, bỏ hàng chip và chip đang lọc.
+- v647 (30-11): bỏ 5 bảng chọn Trang chủ cũ G02-005→009, G05-010 theo bố cục mới (bỏ G05-012/013). Mức nền nerr nay là 4. Lệnh sửa của người dùng áp dụng luôn.
+- v648 (30-11): Thông báo G03 theo web /thong-bao (chip 4 loại, ô tìm, nhãn loại, Đánh dấu tất cả đã đọc, Xem thông báo cũ hơn, bảng Cài đặt thông báo); thêm G03-002→006.
+- v649 (30-11): Thông báo bỏ nút Xem thông báo cũ hơn, cuộn tới cuối tự tải.
+- v650 (30-11): Thông báo bỏ dòng tổng số, thu khoảng cách giữa các nhóm.
+- v651 (30-11): Thông báo – Cài đặt thành biểu tượng bánh răng (caiDat), thêm G03-007 tab Chưa đọc.
+- v652 (30-11): Thông báo PA A – Tabs 4 mục chia đều, nút ✓ đánh dấu tất cả ở header, bỏ "Loại thông báo" trong Cài đặt.
+- v653 (30-11): Thông báo – nút header Đánh dấu tất cả đã đọc đổi sang 2 dấu tích, ẩn khi hết chưa đọc.
+- v654 (30-11): Thông báo – 4 tab vào nút Bộ lọc, Đánh dấu đã đọc cùng hàng bên trái; thêm G03-008.
+- v655 (30-11): Miễn, giảm bước 1 – hộp đã ký số + hộp hạn nộp chung một khối trắng, cách 8px.
+- v656 (30-11): G07 – bước 4 ghi chú vào khối trắng; màn quá hạn / không có quyền theo style màn chặn. File tổng hợp chưa cập nhật (khớp đến v655).
+- v657 (30-11): Miễn, giảm bước 2 – bỏ tiêu đề khối và dòng Danh mục theo Điều. File tổng hợp chưa cập nhật (khớp đến v655).
+- v658 (30-11): Rút đơn G08-004 – hộp chặn vào khối trắng. File tổng hợp chưa cập nhật (khớp đến v657).
+- v659 (30-11): 24 màn G09–G15 – hộp ghi chú/cảnh báo/hạn vào khối trắng (hàm KhT). File tổng hợp chưa cập nhật (khớp đến v657).
+- v660 (30-11): Câu hỏi thường gặp PA A – khối lọc trắng, nút Chủ đề thay hàng chip, khối chủ đề tràn mép. File tổng hợp chưa cập nhật (khớp đến v659).
 
 **Rà soát kết quả test sheet 1 Vụ án (26-11-2026)**: file ghi 21 F (chạy 24-11 trên v582). Đối chiếu lại trên v612: 17 case không còn lỗi (đã sửa ở v583 hoặc web đã đổi, vd 1.26 web thay khối "Đơn gốc" bằng bảng ngày 23/11). Còn 4 case, người dùng quyết định: 1.1 không bổ sung (Trang chủ không có thẻ "Vụ án của tôi"), 1.9 giữ đã bỏ nút sao chép mã, 1.18 không thêm "Về danh sách" ở màn lỗi (giữ quy tắc 21/11; đã demo), 1.30 áp ở v613. File Excel chưa được ghi lại kết quả (chờ người dùng cho phép).
 

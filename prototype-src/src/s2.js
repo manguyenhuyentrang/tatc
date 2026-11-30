@@ -730,7 +730,8 @@ function DonChiTiet(p) {
   /* v350 (QLD1-W13): lỗi tải chi tiết / không tìm thấy đơn (Thử lại + Quay lại); lỗi tải tab Danh sách đơn, Tài liệu, Văn bản */
   if (p.loi) return h(Phone, { cls: 'ph-hd' }, h(T.AppBar, { variant: 'plain', title: 'Chi tiết đơn', onBack: noop }), h(Body, { cls: 'ph-plain dt-body' },
     h('div', { className: 'q1-err' }, h(T.EmptyState, { variant: 'center', icon: 'alert', title: p.loi === 'ko' ? 'Không tìm thấy đơn này.' : 'Không tải được chi tiết đơn.', className: 'nv-err' }),
-      h('div', { className: 'q1-err-b' }, p.loi === 'ko' ? null : h(T.Button, { size: 'sm', variant: 'secondary', icon: 'swap' }, 'Thử lại'), h(T.Button, { size: 'sm', variant: 'secondary', icon: 'chevronLeft', 'data-pt-go': 'back' }, 'Quay lại')))));
+      /* v643 (G06-023, G06-024): bỏ nút Quay lại – quay về bằng ‹ trên thanh tiêu đề */
+      p.loi === 'ko' ? null : h('div', { className: 'q1-err-b' }, h(T.Button, { size: 'sm', variant: 'secondary', icon: 'swap' }, 'Thử lại')))));
   var tabLoi = function (t) { return h(T.EmptyState, { variant: 'center', icon: 'alert', title: t, actionLabel: 'Thử lại', actionIcon: 'swap', onAction: noop, className: 'nv-err' }); };
   var chamVb = DT_VB.some(function (v, i) { return !IB_X[i].doc; }); /* v350 (QLD1-W10) */
   var yc = p.yc !== undefined ? p.yc : !p.viec && p.top === undefined ? 'con' : null; /* v350 (QLD1-W02): đơn đang có yêu cầu bổ sung */
