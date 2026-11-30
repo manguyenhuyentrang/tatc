@@ -4101,3 +4101,12 @@ button.tp-upload-add{border:0;cursor:pointer}.va4-ua-dang{background:var(--surfa
 .dk-qt li.dk-qt-ok{color:var(--success)}.dk-qt li.dk-qt-ok .tp-ico{color:var(--success)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ph-addr-loi{color:var(--danger)}
+/* v672 Hệ quả PA A (G10-003) */
+.hq-ds{display:flex;flex-direction:column}.hq-dong{display:flex;gap:10px;padding:10px 0}.hq-dong+.hq-dong{border-top:1px solid var(--line)}.hq-i{flex:none;margin-top:2px;color:var(--ink-muted)}.hq-i .tp-ico{width:18px;height:18px}.hq-dong b{display:block;font:600 14px/20px var(--font-sans);color:var(--ink)}.hq-dong p{margin:2px 0 0;font:400 13px/18px var(--font-sans);color:var(--ink-muted)}
+/* v673 G10-013 hộp cảnh báo màn chặn */
+.tr-chan-nv{width:100%;margin-top:12px;text-align:left}
+/* v676 G12-004 cảnh báo báo kết quả */
+.sg-bao-kq{margin:12px 0}
+/* v678 G12-005 hộp nghĩa vụ rộng 100% */
+.sg5-nv{background:var(--surface,#fff);padding:12px 16px} /* v679: khối trắng rộng 100%, hộp vàng giữ bo góc bên trong */
+.ph-body.ph-steps>.sg5-nv,.ph-body>.sg5-nv{margin-left:0;margin-right:0}
