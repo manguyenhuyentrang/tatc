@@ -431,7 +431,7 @@ function ProcList() {
       h('span', { className: 'ph-proc2-mark', 'aria-hidden': 'true' }, on ? h(T.Icon, { name: 'check' }) : null)));
   }));
 }
-/* Loại việc cụ thể theo danh mục web (DM_PHANLOAIDON, thủ tục Khởi kiện vụ án, hienCong = 1; đọc 02/11/2026 từ 10.15.73.100:5180): [mã, ký hiệu điều luật, tên, mô tả], thứ tự theo mã; loại việc chi tiết = danh mục con của loại việc; câu hỏi phân định theo field-defs.ts CAU_HOI_PHAN_DINH_LOAI_VIEC */
+/* Loại việc cụ thể theo danh mục web (DM_PHANLOAIDON, thủ tục Khởi kiện vụ án, hienCong = 1; đọc 02/11/2026 từ [web nội bộ]): [mã, ký hiệu điều luật, tên, mô tả], thứ tự theo mã; loại việc chi tiết = danh mục con của loại việc; câu hỏi phân định theo field-defs.ts CAU_HOI_PHAN_DINH_LOAI_VIEC */
 var LOAI_VIEC_LV = {
   ds: [
     ['VA-DS-1', 'Đ.26.1', 'Tranh chấp quốc tịch Việt Nam', 'Tranh chấp về quốc tịch Việt Nam giữa cá nhân với cá nhân.'],
@@ -2583,7 +2583,7 @@ function TlBatC(p) {
 /* ===================================================================================================
    Rà soát UI Nộp đơn khởi kiện (demo 20/11/2026) – sửa theo kết quả test đối chiếu Web – prototype
    (sheet 1 TATC_Mobile_TC_NopDonKhoiKien, các case người dùng chọn "Sửa"). Mã Web: nhánh develop 20/11/2026,
-   cấu hình nộp đơn và danh mục: CSDL 10.15.73.100 (chỉ đọc).
+   cấu hình nộp đơn và danh mục: CSDL [máy chủ nội bộ] (chỉ đọc).
    =================================================================================================== */
 /* đơn đang soạn – dùng chung giữa các bước (web: form.thuTucMa / caseType / caseSubTypeMa / loaiViecChiTietMa) */
 var ND_DON = { tt: 'a', lv: 'ds', v: 'VA-DS-3', ct: '' };

@@ -4939,7 +4939,7 @@ function DtDonThe(d) {
 }
 
 /* v542 (23/11/2026): thẻ nháp – nút "Tiếp tục soạn" cũng qua hộp "Đang tải đơn để chỉnh sửa…" (draftLoad) rồi mới vào màn soạn đơn, đồng nhất với chạm thẻ */
-/* ===== v379 (16/11/2026): Danh sách đơn và tiến trình – dữ liệu thẻ đơn mới: mỗi đơn 1 việc cần làm (thẻ đầu 2), đủ các hành động có đường dẫn trong DM_HANHDONG (CSDL 10.14.142.30), bỏ việc "Xem đơn" (trùng bấm thẻ).
+/* ===== v379 (16/11/2026): Danh sách đơn và tiến trình – dữ liệu thẻ đơn mới: mỗi đơn 1 việc cần làm (thẻ đầu 2), đủ các hành động có đường dẫn trong DM_HANHDONG (CSDL [CSDL nội bộ]), bỏ việc "Xem đơn" (trùng bấm thẻ).
    Trạng thái + tình trạng đơn (+ tình trạng vụ án) đúng với hành động: hành động ma trận theo Hanh_dong_theo_trang_thai (DM-03), hành động khác theo DM_TINHTRANG_HANHDONG / DM_TINHTRANG.
    Hạn mẫu đủ 3 trường hợp, thẻ việc tô màu: còn hạn (xanh) · sắp hết hạn (vàng) · quá hạn (đỏ; việc nộp tiền quá hạn bị khóa); hành động không theo ma trận: không có thời hạn.
    Giữ thẻ đơn phá sản cũ (không có hành động DM_HANHDONG thuộc loại này). Bảng đối chiếu: prototype-src/shots/viec-can-lam/bang-trang-thai.md ===== */

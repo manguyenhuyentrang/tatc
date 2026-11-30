@@ -1,6 +1,6 @@
 # So sánh Web – App: Quản lý đơn và các luồng con (12/11/2026)
 
-- Web: http://10.15.73.100:5180/quan-ly-don — tatc.congdichvu.web develop @ ae854d37, coreapi develop @ 97476918
+- Web: http://[web nội bộ]/quan-ly-don — tatc.congdichvu.web develop @ ae854d37, coreapi develop @ 97476918
 - App: prototype `prototype/Prototype-TATC-v349.html`
 - Phần đọc mã nguồn do 6 agent làm song song; đã kiểm tra lại vài điểm (nhóm "Đơn yêu cầu khác" trên web đang bị comment; app chưa có luồng thay đổi, rút kháng cáo). Các dòng khác lấy theo báo cáo agent.
 - Mã: QLDn-Wxx = Web có, app chưa có · QLDn-Mxx = App có, web không có (n = số nhóm).

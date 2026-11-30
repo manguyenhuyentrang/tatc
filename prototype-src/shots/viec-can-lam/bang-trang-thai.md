@@ -1,6 +1,6 @@
 # Việc cần làm – Danh sách đơn và tiến trình (v379, 16/11/2026)
 
-Nguồn hành động: DM_HANHDONG có đường dẫn (CSDL 10.14.142.30), bỏ "Xem đơn". Trạng thái, tình trạng: hành động ma trận theo `Hanh_dong_theo_trang_thai (1).xlsx` (DM-03); hành động khác theo DM_TINHTRANG_HANHDONG + DM_TINHTRANG; "suy ra" = không có trong hai nguồn. Hạn là dữ liệu mẫu để thể hiện 3 màu thẻ việc.
+Nguồn hành động: DM_HANHDONG có đường dẫn (CSDL [CSDL nội bộ]), bỏ "Xem đơn". Trạng thái, tình trạng: hành động ma trận theo `Hanh_dong_theo_trang_thai (1).xlsx` (DM-03); hành động khác theo DM_TINHTRANG_HANHDONG + DM_TINHTRANG; "suy ra" = không có trong hai nguồn. Hạn là dữ liệu mẫu để thể hiện 3 màu thẻ việc.
 
 | Thẻ | Tab | Mã hành động | Việc cần làm | Hạn mẫu | Trạng thái | Tình trạng đơn | Tình trạng vụ án | Mở màn | Nguồn |
 |---|---|---|---|---|---|---|---|---|---|

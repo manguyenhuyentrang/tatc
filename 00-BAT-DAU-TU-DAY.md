@@ -211,7 +211,7 @@ Trả lời:
 4. Cài thành app (Android và iPhone) cần mở qua HTTPS 8443 và cài chứng chỉ `preview-ca.crt` một lần.
 5. Chi tiết, xử lý khi đổi IP, gỡ bỏ: `prototype-app\HUONG-DAN.txt`.
 
-- [Unverified] Địa chỉ IP trong `HUONG-DAN.txt` (10.15.73.21) là IP lúc cấu hình; IP máy có thể đã đổi.
+- [Unverified] Địa chỉ IP trong `HUONG-DAN.txt` ([máy dựng prototype]) là IP lúc cấu hình; IP máy có thể đã đổi.
 - Thư mục `E:\TATC\sourcecode\tatc\prototype-app` (bản cũ) vẫn giữ nguyên; có thể dùng một trong hai.
 
 ---
