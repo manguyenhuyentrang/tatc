@@ -1389,6 +1389,7 @@ function TaiLieuCard(p) {
       h('button', { type: 'button', className: 'ph-up2-it', disabled: dang[0], onClick: taiBoSung }, h('span', { className: 'ph-up3-ic' }, dang[0] ? h('span', { className: 'tp-spinner', 'aria-hidden': 'true' }) : h(T.Icon, { name: 'upload' })), h('b', null, dang[0] ? 'Đang tải lên…' : 'Tải lên tài liệu bổ sung')),
       h('button', { type: 'button', className: 'ph-up2-it', onClick: function () { lib[1](nd ? { bs: 1 } : 'bs'); } }, h('span', { className: 'ph-up3-ic' }, h(T.Icon, { name: 'folder' })), h('b', null, 'Từ kho dữ liệu cá nhân'))), /* 03/11/2026: đổi chữ ô nét đứt */
     tl[0] ? h('p', { className: 'q2-err', role: 'alert' }, tl[0]) : null,
+    p.cuoi || null, /* v641: phần cuối khối (dòng lỗi của TlSd) */
     ed[0] && host ? ReactDOM.createPortal(h(TLSheet, { loai: p.loai, ktLoi: nd, r: ed[0].r, d: ed[0].d, set: setD, onClose: function () { ed[1](null); }, onSave: luu,
       onDev: function () { setD({ tep: KHO[1].tep, nguon: 'tb' }); }, onLib: function () { lib[1]('thay'); } }), host) : null,
     lib[0] && host ? ReactDOM.createPortal(h(LibSheet, { chosen: null, nhieu: nd && !!lib[0].bs, trang: lib[0].trang, daCo: nd ? daCo : null, moTa: nd ? 'Chỉ chọn được tệp PDF, JPG, PNG, DOCX tối đa 10MB.' : undefined, dinhDang: nd ? ['PDF', 'JPG', 'PNG', 'DOCX'] : undefined,
@@ -1684,7 +1685,7 @@ function Wz(o) {
     h('div', { className: 'ph-hd-step' }, h(T.AppBar, { variant: 'plain', title: o.title, onBack: noop, actions: o.save === false ? [] : [{ text: 'Lưu nháp' }] }),
       h(StepStrip, { cur: o.n, steps: o.steps })),
     h(Body, { cls: 'ph-plain ph-steps' + (o.cls ? ' ' + o.cls : '') }, o.body),
-    h('div', { className: 'ph-foot' }, o.n === 1 ? Bar(nx) : Bar(Btn('Quay lại', 'tonal'), nx)));
+    h('div', { className: 'ph-foot' }, o.n === 1 ? (o.huy ? Bar(Btn('Hủy', 'tonal'), nx) : Bar(nx)) : Bar(Btn('Quay lại', 'tonal'), nx))); /* v638: o.huy – nút Hủy ở bước 1 */
 }
 /* màn một khối (không nhiều bước) theo kiểu khối 100% */
 function SubS(title, body, footer) {
