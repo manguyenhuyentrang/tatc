@@ -1697,6 +1697,7 @@ body{margin:0;background:#dfe3ea;font-family:var(--font-sans);color:var(--ink);-
 .dm-sum-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .dm-sum-tx b{font:700 14px/20px var(--font-sans);color:var(--ink)}
 .dm-sum-tx small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.dm-sum-tx small.dm-sum-dc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* s10 */
 .dm-sum-chev{width:18px;height:18px;flex:none;color:var(--ink-subtle);transition:transform .15s}
 .dm-sum-open .dm-sum-chev{transform:rotate(180deg)}
 .dm-del{width:32px;height:32px;flex:none;display:grid;place-items:center;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--brand-text);cursor:pointer}
@@ -5532,6 +5533,50 @@ button.tp-upload-add{border:0;cursor:pointer}.va4-ua-dang{background:var(--surfa
 .knh-ky-blk{padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
 .knh-ky-blk>.kytc-ban{margin:0}
 .ph-steps>.knh-ky-blk{margin-inline:0}
+/* SDKK s02: bảng từ đáy nhập đương sự */
+.bs-nhap .tp-dlg-sheet{height:auto;max-height:80%;display:flex;flex-direction:column} /* s16: cao theo nội dung, tối đa 80% màn hình (s08 cố định 80%) */
+.bs-nhap .tp-dlg-body{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:16px}
+.bs-nhap .tp-dlg-foot{border-top:1px solid var(--border)}
+
+.dm-sum-t1{display:flex;align-items:center;gap:8px;min-width:0}.dm-sum-t1 b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} /* s12 */
+
+/* s17: Bước 1 gọn lại để đủ 3 nhóm chọn + ghi chú trên một màn */
+.ph-s1 .ph-pick-box{width:44px;height:44px}
+.ph-s1 .ph-pick-box .tp-illo{width:30px;height:30px}
+.ph-s1 .ph-pick-it{gap:4px}
+.ph-s1 .ph-s1-h{font:700 14px/20px var(--font-sans)}
+.ph-s1 .ph-s1-sec{gap:8px}
+.ph-s1>.ph-s1-sec{padding:10px 16px}
+.ph-s1 .ph-s1-note{padding:8px 10px}
+.ph-s1 .ph-s1-note p{font:400 12px/16px var(--font-sans)}
+.ph-s1 .ph-s1-note .ph-s1-note-law{margin-top:4px}
+.ph-s1 .ph-s1-law{padding:8px 10px;font:400 12px/16px var(--font-sans)}
+
+/* s17: thẻ chọn dọc Bước 1 */
+.ph-s1 .ph-proc2-cards{border:0;border-radius:0;overflow:visible;display:flex;flex-direction:column;gap:8px}
+.ph-proc2-cards li{border:0}
+.ph-proc2-cards li + li .tp-menu2-item::before{display:none}
+.ph-s1 .ph-proc2-cards{box-shadow:none;background:none}
+.ph-proc2-cards .tp-menu2-item{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);width:100%}
+.ph-proc2-cards .tp-menu2-item.ph-proc2-on{border-color:var(--brand-800);background:var(--brand-tint)}
+.ph-s1 .ph-proc2 .tp-menu2-text small{font:400 12px/16px var(--font-sans)}
+.ph-proc2-doibtn{flex:none;align-self:flex-start;margin-top:8px}
+.ph-proc2-cards .tp-menu2-text>span{font-weight:700} /* s18: in đậm tên loại thủ tục và lĩnh vực */
+.ph-proc2 .tp-menu2-text small:not(.ph-proc2-law){color:var(--ink)} /* s19: ghi chú loại thủ tục, lĩnh vực màu chữ chính */
+
+/* s20: UX Bước 1 – nút Đổi cùng hàng tiêu đề, thẻ đã chọn tô nền, loại việc dạng thẻ */
+.ph-s1-hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:24px}
+.ph-s1-doi{flex:none;border:0;background:none;padding:8px 0;margin:-8px 0;min-height:44px;font:500 14px/20px var(--font-sans);color:var(--brand-800);cursor:pointer}
+.ph-s1-tim{margin:0}
+.ph-proc2-gon .tp-menu2-item{border-color:var(--brand-800);background:var(--brand-tint)}
+
+/* s21: thẻ loại việc – mã điều đỏ đậm + tên đậm 14px, mô tả xám 12px */
+.ph-s1 .ph-proc2-lv .tp-menu2-item{padding:12px 14px}
+.ph-s1 .ph-proc2-lv .tp-menu2-text>span{font:700 14px/20px var(--font-sans);color:var(--ink)}
+.ph-s1 .ph-proc2-lv .tp-menu2-text small:not(.ph-proc2-law){color:var(--ink-muted)}
+/* s21: thẻ đã chọn thu gọn (thủ tục, lĩnh vực) trở lại nền trắng viền xám như s19 */
+.ph-proc2-gon .tp-menu2-item{border-color:var(--border);background:var(--surface)}
+.ph-s1 .ph-proc2-lv .tp-menu2-item{min-height:0} /* s21: thẻ loại việc không hình – cao theo nội dung */
 
 /* Bố cục: bảng điều khiển trái + sân khấu điện thoại; một giao diện sáng cố định (app chỉ có chế độ sáng) */
 :root{color-scheme:light;--pt-bg:#e3e7ee;--pt-panel:#ffffff;--pt-line:#d5dbe4;--pt-hot:#1d6fd8;--pt-hot-tint:#e8f0fc;--pt-shell:#1b2230}
@@ -8450,7 +8495,32 @@ function XnDoi(p) {
 }
 /* v324: web – đơn đã nhập bước 4, quay lại bước 1 đổi Loại thủ tục / Lĩnh vực / Loại việc → hộp "Đổi loại việc?"; Tiếp tục = áp dụng (xóa thông tin riêng theo loại việc ở bước 4), Hủy = giữ nguyên.
    Prototype: hỏi ở bước 1 của đơn soạn dở (sub1d – đã có nội dung bước 4) */
+var ND_MO_NKK = false; /* SDKK s03: vừa qua Bước 1 → sang Bước 2 mở sẵn bảng nhập người khởi kiện đầu tiên */
+var ND_MO_NBK = false; /* s09: ND_MO_NBK – vừa qua Bước 2 → sang Bước 3 mở sẵn bảng nhập người bị kiện đầu tiên */
+/* s17: nhóm chọn dạng thẻ dọc – mỗi mục kèm ghi chú riêng; chọn xong thu gọn còn thẻ đã chọn + nút Đổi; chọn nhóm trên xong mới hiện nhóm dưới (đã có sẵn) */
+function ChonTheGc(p) {
+  var mo = React.useState(!p.val), q = React.useState('');
+  React.useEffect(function () { if (!p.val && !mo[0]) mo[1](true); }, [p.val]);
+  function nd(t) { return [t.ten || (t.ngan || '').split(String.fromCharCode(10)).join(' '), t.moTa || (t.dieu ? t.dieu + ' · ' + t.so + ' loại việc' : '')]; }
+  function than(t) {
+    var x = nd(t);
+    return h(F, null, t.lvIllo || t.illo ? h('span', { className: 'tp-menu2-illo' }, t.lvIllo ? h(LvIllo, { name: t.lvIllo }) : h(T.Illustration, { name: t.illo })) : null,
+      h('span', { className: 'tp-menu2-text' }, h('span', null, t.code ? h('span', { className: 'ph-lv-code' }, t.code) : null, x[0]), x[1] ? h('small', null, x[1]) : null, t.luat ? h('small', { className: 'ph-proc2-law' }, t.luat) : null));
+  }
+  var c = p.items.filter(function (t) { return t.k === p.val; })[0], gon = !p.giu && !mo[0] && c;
+  var hd = h('div', { className: 'ph-s1-hrow' }, Hd(p.label, 1), gon ? h('button', { type: 'button', className: 'ph-s1-doi', onClick: function () { q[1](''); mo[1](true); } }, p.doi || 'Đổi') : null);
+  if (gon) return h(F, null, hd, h('ul', { className: 'tp-menu2-group tp-menu2-illos ph-proc2 ph-proc2-cards ph-proc2-gon' + (p.cls ? ' ' + p.cls : ''), 'aria-label': p.label },
+      h('li', null, h('div', { className: 'tp-menu2-item' }, than(c)))));
+  var kq = khongDau(q[0].trim()), loc = p.items.filter(function (t) { return !kq || khongDau((t.ten || '') + ' ' + (t.moTa || '')).indexOf(kq) >= 0; });
+  return h(F, null, hd, p.items.length > 6 ? h('div', { className: 'fx-search ph-s1-tim' }, Tf('Tìm nhanh loại việc', { icon: 'search', placeholder: 'Ví dụ: sở hữu trí tuệ, ly hôn, đất đai', value: q[0], onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } })) : null,
+    h('ul', { className: 'tp-menu2-group tp-menu2-illos ph-proc2 ph-proc2-cards' + (p.cls ? ' ' + p.cls : ''), role: 'radiogroup', 'aria-label': p.label }, loc.map(function (t) {
+    var on = p.val === t.k;
+    return h('li', { key: t.k }, h('button', { type: 'button', role: 'radio', 'aria-checked': on, className: 'tp-menu2-item' + (on ? ' ph-proc2-on' : ''),
+      onClick: function () { p.onPick(t.k); if (!p.giu) mo[1](false); } }, than(t)));
+  })));
+}
 function Step1Body(p) {
+  ND_MO_NKK = true;
   var dr = p && p.draft, s0 = dr ? ND_DON : {};
   var tt = React.useState(dr ? s0.tt : null), lv = React.useState(dr ? s0.lv : null), v = React.useState(dr ? s0.v || '' : ''), ct = React.useState(dr ? s0.ct || '' : ''), tl = React.useState(undefined);
   var cf = React.useState(p && p.mo ? { f: function () { lv[1]('hn'); v[1](''); ct[1](''); } } : null), anchor = React.useRef(null), host = useHost(anchor);
@@ -8468,18 +8538,18 @@ function Step1Body(p) {
   var coViec = !!t && (!dsLv.length || !!l);
   return h(F, null, h('span', { ref: anchor, hidden: true }),
     cf[0] && host ? ReactDOM.createPortal(h(XnDoi, { illo: ['xemXet', 'alert'], title: 'Đổi loại việc?', desc: 'Đổi loại việc sẽ xóa các thông tin riêng theo loại việc đã nhập ở bước Nội dung đơn. Thông tin các bên vẫn được giữ.', onOk: function () { var f = cf[0].f; cf[1](null); f(); }, onCancel: function () { cf[1](null); } }), host) : null,
-    h('section', { className: 'ph-s1-sec' }, Hd('Loại thủ tục', 1), PickRow('Loại thủ tục', THU_TUC, tt[0], chonTt),
-      lo.tt && !tt[0] ? LoiDong('Vui lòng chọn loại thủ tục.') : null,
-      t ? h('div', { className: 'ph-s1-note', 'aria-live': 'polite' }, h('p', null, t.moTa), h('p', { className: 'ph-s1-note-law' }, t.luat)) : null),
-    t && dsLv.length ? h('section', { className: 'ph-s1-sec' }, Hd('Lĩnh vực', 1), PickRow('Lĩnh vực', dsLv, lv[0], chonLv),
-      lo.lv && !lv[0] ? LoiDong('Vui lòng chọn lĩnh vực.') : null,
-      l ? h('p', { className: 'ph-s1-law', 'aria-live': 'polite' }, h('b', null, l.dieu), ' · ' + l.so + ' loại việc') : null) : null,
-    coViec ? h('section', { className: 'ph-s1-sec' }, Hd('Loại việc cụ thể', 1), h(CaseTypes, { lv: key, v: v[0], onChange: chonV, loi: lo.v && !v[0] }),
+    h('section', { className: 'ph-s1-sec' }, h(ChonTheGc, { label: 'Loại thủ tục', doi: 'Đổi thủ tục', items: THU_TUC, val: tt[0], onPick: chonTt }),
+      lo.tt && !tt[0] ? LoiDong('Vui lòng chọn loại thủ tục.') : null),
+    t && dsLv.length ? h('section', { className: 'ph-s1-sec' }, h(ChonTheGc, { label: 'Lĩnh vực', doi: 'Đổi lĩnh vực', items: dsLv, val: lv[0], onPick: chonLv }),
+      lo.lv && !lv[0] ? LoiDong('Vui lòng chọn lĩnh vực.') : null) : null,
+    coViec ? h('section', { className: 'ph-s1-sec' }, h(ChonTheGc, { label: 'Loại việc cụ thể', doi: 'Đổi loại việc', cls: 'ph-proc2-lv', giu: true, val: v[0], onPick: chonV,
+        items: (LOAI_VIEC_LV[key] || []).filter(function (x) { var c = ND_CFG[x[0]], lk = laTC() ? 'tc' : 'cn'; return !c || !c.d2 || c.d2.indexOf(lk) >= 0; }).map(function (x) { return { k: x[0], code: x[1], ten: x[2], moTa: x[3] }; }) }), /* s17: ghi chú loại việc đã chọn – mô tả + ký hiệu điều luật như bảng chọn */
       lo.v && !v[0] ? LoiDong('Vui lòng chọn loại việc cụ thể.') : null,
       gy ? h('div', { className: 'ph-goiy', role: 'note' }, h(T.Icon, { name: 'info' }), h('div', null, h('p', null, gy.nd),
         h(T.Button, { size: 'sm', variant: 'secondary', className: 'pt-chk', onClick: function () { chuyen(gy.ma); } }, gy.nut))) : null) : null,
     coViec && pd ? h(PhanDinh, { v: v[0], tl: tl[0], onTl: tl[1], onChuyen: chuyen }) : null,
-    coViec && ds ? h('section', { className: 'ph-s1-sec' }, Hd('Loại việc chi tiết', 1), h(LvChiTiet, { ds: ds, v: ct[0], onChange: ct[1], loi: lo.ct && !ct[0] }),
+    coViec && ds ? h('section', { className: 'ph-s1-sec' }, h(ChonTheGc, { label: 'Loại việc chi tiết', doi: 'Đổi loại việc chi tiết', cls: 'ph-proc2-lv', giu: true, val: ct[0], onPick: ct[1],
+        items: ds.filter(function (x) { return laTC() || LVCT_CHAN.indexOf(x) < 0; }).map(function (x) { return { k: x, ten: x }; }) }),
       lo.ct && !ct[0] ? LoiDong('Vui lòng chọn loại việc chi tiết.') : null) : null);
 }
 /* Bước 1 (sửa theo ảnh mẫu 02/11/2026): các mục đặt phẳng trên nền trắng, tiêu đề đậm có dấu * bắt buộc; Loại thủ tục và Lĩnh vực là hàng chọn ngang + ô chú thích điều khoản; Loại việc cụ thể là ô chọn mở bảng từ đáy */
@@ -8546,18 +8616,19 @@ function Sum(p) {
   var the = p.the ? p.the() : null;
   return h('div', { ref: me, className: 'dm-sum' + (op[0] ? ' dm-sum-open' : '') },
     h('div', { className: 'dm-sum-head' },
-      h('button', { type: 'button', className: 'dm-sum-hit', 'aria-expanded': op[0], onClick: function () { op[1](!op[0]); } },
+      h('button', { type: 'button', className: 'dm-sum-hit', 'aria-expanded': p.onTap ? undefined : op[0], onClick: p.onTap || function () { op[1](!op[0]); } },
         p.lbl || the ? null : h('span', { className: 'dm-sum-no' }, p.no),
         /* v548 (người dùng 23/11, theo web): tiêu đề thẻ đương sự – số tròn (chỉ khi danh sách trên 1 người) + "Người … n" + dòng "Họ tên · số giấy tờ" (thiếu thì bỏ phần thiếu); p.the() trả { lbl, no, ten, so } */
-        the ? h(F, null, the.no ? h('span', { className: 'dm-sum-no' }, String(the.no)) : null,
-          h('span', { className: 'dm-sum-tx' }, h('b', null, the.lbl), [the.ten, the.so].filter(Boolean).length ? h('small', null, [the.ten, the.so].filter(Boolean).join(' · ')) : null))
+        the ? h(F, null, /* s11: bỏ số tròn đầu thẻ đương sự – số thứ tự đã có trong nhãn "Người … n" */
+          h('span', { className: 'dm-sum-tx' }, the && p.tag ? h('span', { className: 'dm-sum-t1' }, h('b', null, the.lbl), h('span', { className: 'dm-sum-tag' }, p.tag)) : h('b', null, the.lbl), /* s12: nhãn loại cùng hàng tiêu đề thẻ */ [the.ten, the.so].filter(Boolean).length ? h('small', null, [the.ten, the.so].filter(Boolean).join(' · ')) : null, the.dc ? h('small', { className: 'dm-sum-dc' }, the.dc) : null)) /* s10: dòng địa chỉ thường trú (chi tiết, xã/phường, tỉnh/TP – phần nào có nhập) */
         : p.lbl ? h('span', { className: 'dm-sum-tx' }, h('b', null, p.lbl)) : h('span', { className: 'dm-sum-tx' }, h('b', null, p.ten), h('small', null, p.sub), p.sub2 ? h('small', null, p.sub2) : null),
-        p.tag ? h('span', { className: 'dm-sum-tag' }, p.tag) : null), /* demo NDKK 1.24, 1.45: nhãn loại Cá nhân / Tổ chức / Cơ quan */
+        p.tag && !the ? h('span', { className: 'dm-sum-tag' }, p.tag) : null), /* demo NDKK 1.24, 1.45: nhãn loại Cá nhân / Tổ chức / Cơ quan */
       p.onEdit ? h('button', { type: 'button', className: 'dm-del dm-edit', 'aria-label': 'Sửa ' + (p.lbl || p.ten), onClick: p.onEdit }, h(T.Icon, { name: 'pen' })) : null, /* demo NDKK 1.35 */
       p.onDel ? h('button', { type: 'button', className: 'dm-del', 'aria-label': 'Xóa ' + (p.lbl || p.ten), onClick: p.onDel }, h(T.Icon, { name: 'trash' })) : null,
       /* 1.22 (người dùng 20/11): mũi tên thu gọn/mở ở ngoài cùng bên phải, sau nút sửa, xóa (như web: nhãn loại → sửa → xóa → mũi tên) */
-      h('button', { type: 'button', className: 'dm-sum-tg', 'aria-label': op[0] ? 'Thu gọn' : 'Mở rộng', 'aria-expanded': op[0], onClick: function () { op[1](!op[0]); } }, h(T.Icon, { name: 'chevronDown', className: 'dm-sum-chev' }))),
-    op[0] ? h('div', { className: 'dm-sum-body' }, p.children) : null);
+      p.onTap ? h('button', { type: 'button', className: 'dm-sum-tg', 'aria-label': 'Mở ' + (p.lbl || p.ten), onClick: p.onTap }, h(T.Icon, { name: p.tgIcon || 'chevronRight', className: p.tgIcon ? 'dm-sum-chev' : undefined }))
+        : h('button', { type: 'button', className: 'dm-sum-tg', 'aria-label': op[0] ? 'Thu gọn' : 'Mở rộng', 'aria-expanded': op[0], onClick: function () { op[1](!op[0]); } }, h(T.Icon, { name: 'chevronDown', className: 'dm-sum-chev' }))),
+    op[0] && !p.onTap ? h('div', { className: 'dm-sum-body' }, p.children) : null); /* SDKK s02: p.onTap – chạm thẻ mở bảng từ đáy */
 }
 /* popup xác nhận xóa (chọn 02/11/2026): icon thùng rác, "Xóa người …?", "<Tên> sẽ bị xóa khỏi danh sách …", Hủy / Xóa */
 function ConfirmDel(p) {
@@ -8579,6 +8650,20 @@ function Proxy(pp) {
   var st = React.useState(!!pp.on), open = React.useState(pp.moSan ? { san: pp.moSan } : null), list = React.useState(pp.init || []), cf = React.useState(null), bo = React.useState(false), seq = React.useRef((pp.init || []).length), box = React.useRef(null), anchor = React.useRef(null), host = useHost(anchor);
   var ben = ND_BUOC_HT === 3 ? 3 : 2;
   React.useEffect(function () { ND_DD_BEN[ben] = list[0].map(function (x) { return x.so; }).filter(Boolean); }, [list[0]]);
+  /* SDKK s07: vừa chọn "Có người đại diện…" thì vùng cuộn gần nhất tự đẩy lên cho thấy đủ khối mới hiện (không cuộn khi vào màn đã chọn sẵn) */
+  var lanDau = React.useRef(true);
+  React.useEffect(function () {
+    if (lanDau.current) { lanDau.current = false; return; }
+    if (!st[0]) return;
+    setTimeout(function () {
+      var b = box.current, x = b && b.parentElement;
+      while (x && !/(auto|scroll)/.test(getComputedStyle(x).overflowY)) x = x.parentElement;
+      if (!b || !x) return;
+      var r = b.getBoundingClientRect(), v = x.getBoundingClientRect();
+      var d = Math.min(r.bottom - v.bottom + 12, r.top - v.top - 8); /* khối cao hơn vùng nhìn thì dừng ở đầu khối */
+      if (d > 0) x.scrollTo({ top: x.scrollTop + d, behavior: 'smooth' });
+    }, 30);
+  }, [st[0]]);
   if (!q.pl && !q.uq) return null;
   var nhan = q.pl && q.uq ? 'Có người đại diện hợp pháp (Đại diện theo ủy quyền và đại diện theo pháp luật)' : q.pl ? 'Có người đại diện theo pháp luật' : 'Có người đại diện theo ủy quyền';
   function luu(v) {
@@ -8588,7 +8673,8 @@ function Proxy(pp) {
     open[1](null);
   }
   function coDuLieu() { var r = box.current; return list[0].length > 0 || !!(r && (r.querySelector('.nd-chosen li, .nd-pltay') || [].some.call(r.querySelectorAll('.nd-tay input'), function (i) { return i.value.trim(); }))); }
-  function bam() { if (st[0] && coDuLieu()) { bo[1](true); return; } st[1](!st[0]); } /* 1.34: bỏ đánh dấu khi đã có dữ liệu → hỏi xác nhận */
+  function bam() { if (st[0] && coDuLieu()) { bo[1](true); return; } st[1](!st[0]); /* 1.34: bỏ đánh dấu khi đã có dữ liệu → hỏi xác nhận */
+    if (!st[0] && q.uq && !q.pl && !list[0].length) open[1]({}); } /* s08: tích "Có người đại diện theo ủy quyền" (chưa có ai) → mở luôn bảng Thêm người đại diện */
   var suaK = open[0] && open[0].sua ? open[0].sua.k : null;
   return h('div', { className: 'ph-rep', ref: box }, h('span', { ref: anchor, hidden: true }),
     h(Radio, { label: nhan, checked: st[0], onClick: bam }),
@@ -8898,11 +8984,21 @@ function CoSheet(p) {
 }
 /* demo NDKK 1.21 / 1.22 / 1.24 / 1.25: p.chinh – danh sách người khởi kiện (mục 1 là tài khoản đăng nhập); p.nhan – từ chỉ người trong danh sách; p.tuNhan – nhãn bước 2 viết thường (câu lỗi "Đồng …");
    p.kinds – đối tượng được thêm; p.tieuDeThem / p.nutThem – chữ bảng và nút Thêm; p.tc – người khởi kiện là tổ chức; p.o – tùy chọn form người khởi kiện; thanh công cụ tìm / đếm / thu gọn tất cả; nhãn loại trên đầu thẻ */
+/* SDKK s02 (01-12-2026): bảng từ đáy nhập thông tin đương sự – chỉ tiêu đề (= nhãn thẻ), ✕ và form; không thêm nút */
+function BsNhap(p) {
+  return h('div', { className: 'tp-dlg-wrap tp-dlg-inline ph-co-sheet bs-nhap' }, h('div', { className: 'ph-scrim', onClick: p.onClose }),
+    h('div', { className: 'tp-dlg tp-dlg-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': p.t },
+      h('div', { className: 'tp-dlg-head' }, h('h3', null, p.t), h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Đóng', onClick: p.onClose }, h(T.Icon, { name: 'x' }))),
+      h('div', { className: 'tp-dlg-body' }, p.children),
+      h('div', { className: 'tp-dlg-foot' }, h(T.Button, { block: true, onClick: p.onClose }, 'Xác nhận')))); /* s04: nút xác nhận ở đáy bảng */
+}
+function dcThe(d) { return d ? [d.ct, d.xa, d.tinh].filter(Boolean).join(', ') : ''; } /* s10 */
 function CoList(p) {
   p = p || {};
   var nhan = p.nhan || 'người khởi kiện';
   var st = React.useState(p.init || []), seq = React.useRef(p.init ? p.init.length : 0), open = React.useState(!!p.mo), cf = React.useState(null), q = React.useState(''), gon = React.useState(false), ver = React.useState(0), anchor = React.useRef(null), host = useHost(anchor);
-  function add(v) { seq.current += 1; st[1](st[0].concat([{ k: seq.current, v: v, isNew: true }])); open[1](false); q[1](''); }
+  var bs = React.useState(function () { var m = p.chinh && ND_MO_NKK; if (p.chinh) ND_MO_NKK = false; return m ? { k: 'chinh' } : null; }); /* SDKK s02: { k } – thẻ đang mở bảng nhập từ đáy; s03: từ Bước 1 sang thì mở sẵn thẻ đầu */
+  function add(v) { seq.current += 1; st[1](st[0].concat([{ k: seq.current, v: v, isNew: true }])); open[1](false); q[1](''); bs[1]({ k: seq.current }); }
   var chinhTc = !!(p.tc || laTC()), chinh = chinhTc ? ORG_MAU : ME_MAU;
   var rows = st[0].map(function (x, i) { var dc = Object.assign({}, x.v.loai === 'tc' ? ORG_CO_MAU : CO_MAU[(x.k - 1) % CO_MAU.length]); if (x.v.so) dc.so = x.v.so; return { x: x, i: i, d: dc }; });
   var tong = rows.length + (p.chinh ? 1 : 0), hienChinh = p.chinh && khop(q[0], chinh.ten + ' ' + chinh.so), hien = rows.filter(function (r) { return khop(q[0], r.d.ten + ' ' + r.d.so); });
@@ -8912,13 +9008,20 @@ function CoList(p) {
     tong ? h(DsCongCu, { ph: 'Tìm theo tên, CCCD hoặc mã số thuế…', q: q[0], onQ: q[1], dem: tong + ' người', /* v704: chỉ số lượng + người */ gon: gon[0], onGon: function () { gon[1](!gon[0]); ver[1](ver[0] + 1); }, them: nutThem }) : null,
     DsThem(tong, nutThem),
     /* 03/11/2026 (chinh): thẻ "Người khởi kiện 1" là người đăng nhập, mở sẵn, không xóa; người thêm qua bảng tra CCCD/MST là "Người khởi kiện 2, 3…" */
-    hienChinh ? h(Sum, { key: 'chinh', open: true, cuon: false, ver: ver[0], mo: !gon[0], lbl: hoaDau(nhan) + (rows.length ? ' 1' : ''), ten: hoaDau(nhan), tag: chinhTc ? 'Tổ chức' : 'Cá nhân', the: function () { return { lbl: hoaDau(nhan) + (rows.length ? ' 1' : ''), no: rows.length ? 1 : null, ten: chinh.ten, so: chinh.so }; } }, PersonForm(true, chinhTc ? { loai: 'tc' } : null, null, p.o)) : null,
+    hienChinh ? h(Sum, { key: 'chinh', open: false, cuon: false, tgIcon: 'chevronDown' /* s11 */, onTap: function () { bs[1]({ k: 'chinh' }); }, lbl: hoaDau(nhan) + (rows.length ? ' 1' : ''), ten: hoaDau(nhan), tag: chinhTc ? 'Tổ chức' : 'Cá nhân', the: function () { return { lbl: hoaDau(nhan) + (rows.length ? ' 1' : ''), no: rows.length ? 1 : null, ten: chinh.ten, so: chinh.so, dc: dcThe(chinh) }; } }, PersonForm(true, chinhTc ? { loai: 'tc' } : null, null, p.o)) : null,
     hien.map(function (r) {
       var x = r.x, kk = x.v.loai === 'tc' ? 'Tổ chức' : 'Cá nhân';
-      if (p.chinh) { var lb = hoaDau(nhan) + ' ' + (r.i + 2); return h(Sum, { key: x.k, open: x.isNew, ver: ver[0], mo: !gon[0], lbl: lb, ten: lb, tag: kk, the: function () { return { lbl: lb, no: r.i + 2, ten: r.d.ten, so: r.d.so }; }, onDel: function () { cf[1]({ k: x.k, ten: lb }); } }, PersonForm(true, x.v, r.d)); }
-      return h(Sum, { key: x.k, open: x.isNew, ver: ver[0], mo: !gon[0], no: rows.length > 1 ? r.i + 1 : null, the: function () { return { lbl: hoaDau(nhan) + (rows.length > 1 ? ' ' + (r.i + 1) : ''), no: rows.length > 1 ? r.i + 1 : null, ten: r.d.ten, so: r.d.so }; }, ten: r.d.ten, sub: (x.v.loai === 'tc' ? 'Mã số thuế: ' : 'Số CCCD: ') + r.d.so, tag: kk, onDel: function () { cf[1]({ k: x.k, ten: r.d.ten }); } }, PersonForm(true, x.v, r.d));
+      if (p.chinh) { var lb = hoaDau(nhan) + ' ' + (r.i + 2); return h(Sum, { key: x.k, open: false, cuon: false, tgIcon: 'chevronDown' /* s11 */, onTap: function () { bs[1]({ k: x.k }); }, lbl: lb, ten: lb, tag: kk, the: function () { return { lbl: lb, no: r.i + 2, ten: r.d.ten, so: r.d.so, dc: dcThe(r.d) }; }, onDel: function () { cf[1]({ k: x.k, ten: lb }); } }, PersonForm(true, x.v, r.d)); }
+      return h(Sum, { key: x.k, open: false, cuon: false, tgIcon: 'chevronDown' /* s11 */, onTap: function () { bs[1]({ k: x.k }); }, no: rows.length > 1 ? r.i + 1 : null, the: function () { return { lbl: hoaDau(nhan) + (rows.length > 1 ? ' ' + (r.i + 1) : ''), no: rows.length > 1 ? r.i + 1 : null, ten: r.d.ten, so: r.d.so, dc: dcThe(r.d) }; }, ten: r.d.ten, sub: (x.v.loai === 'tc' ? 'Mã số thuế: ' : 'Số CCCD: ') + r.d.so, tag: kk, onDel: function () { cf[1]({ k: x.k, ten: r.d.ten }); } }, PersonForm(true, x.v, r.d));
     }),
     tong && !hienChinh && !hien.length ? DsRong('Không có ' + nhan + ' khớp «' + q[0] + '».') : null,
+    bs[0] && host ? ReactDOM.createPortal((function () {
+      var k = bs[0].k, dong = function () { bs[1](null); };
+      if (k === 'chinh') return h(BsNhap, { t: hoaDau(nhan) + (rows.length ? ' 1' : ''), onClose: dong }, PersonForm(true, chinhTc ? { loai: 'tc' } : null, null, p.o));
+      var r = rows.filter(function (y) { return y.x.k === k; })[0]; if (!r) return null;
+      var t = p.chinh ? hoaDau(nhan) + ' ' + (r.i + 2) : hoaDau(nhan) + (rows.length > 1 ? ' ' + (r.i + 1) : '');
+      return h(BsNhap, { t: t, onClose: dong }, PersonForm(true, r.x.v, r.d));
+    })(), host) : null,
     open[0] && host ? ReactDOM.createPortal(h(CoSheet, { san: p.coSan, tieuDe: p.tieuDeThem || 'Thêm ' + nhan, kinds: p.kinds, daCo: daCo, tuNhan: p.tuNhan || nhan, onClose: function () { open[1](false); }, onOk: add }), host) : null,
     cf[0] && host ? ReactDOM.createPortal(h(ConfirmDel, { title: 'Xóa ' + nhan + '?', desc: cf[0].ten + ' sẽ bị xóa khỏi danh sách ' + nhan,
       onNo: function () { cf[1](null); }, onYes: function () { st[1](st[0].filter(function (y) { return y.k !== cf[0].k; })); cf[1](null); } }), host) : null);
@@ -8931,6 +9034,7 @@ function Sub2(p) {
   /* v537 (NDKK 1.14): bỏ thẻ chặn Bước 2 – loại việc không dành cho loại tài khoản đã ẩn ở Bước 1 */
   var nhieu = cfg ? cfg.n2 : false, dong = cfg ? cfg.dong : true, nhan = thuongDau(ten[0]);
   var fo = { tc: tc, thieu: p.thieu, ndpl: p.ndpl, ghiChu: p.ghiChu, dd: p.dd, psMau: p.psMau };
+  ND_MO_NBK = true;
   return Submit(2, h(F, null,
     h(BannerThieu, { tc: tc }), p.thieu ? h(TuKt, { b: 2 }) : null,
     nhieu ? FCard('Danh sách ' + nhan, h(CoList, { chinh: true, tc: tc, nhan: nhan, tuNhan: nhan, kinds: k2, o: fo, init: p.chinhInit }), true)
@@ -8943,8 +9047,10 @@ function KindSeg(label, v, set) { return h('div', { className: 'ph-seg-gon' }, h
 /* danh sách thẻ tóm tắt dùng chung bước 3: dòng đếm "n …", thẻ thu gọn (03/11/2026: chỉ nhãn vai trò + STT, ví dụ "Người bị kiện 1"; xóa có popup xác nhận), thêm mới → thẻ trống mở sẵn và cuộn tới (chọn 02/11/2026) */
 /* demo NDKK 1.45 / 1.46: thanh công cụ (ô tìm, số đếm, Thu gọn / Mở rộng tất cả), nhãn loại trên đầu thẻ, câu "Không có … khớp «…»."; p.ph – chữ gợi ý ô tìm, p.rong – danh từ trong câu không khớp */
 function PartyList(p) {
-  var st = React.useState(p.init.map(function (v, i) { return { k: i + 1, v: v, isNew: !!v.moi }; })), seq = React.useRef(p.init.length), cf = React.useState(null), q = React.useState(''), gon = React.useState(false), ver = React.useState(0), ten = React.useRef({}), loai = React.useState({}), anchor = React.useRef(null), host = useHost(anchor);
-  function add() { seq.current += 1; st[1](st[0].concat([{ k: seq.current, v: {}, isNew: true }])); q[1](''); }
+  var st = React.useState(p.init.map(function (v, i) { return { k: i + 1, v: v, isNew: !!v.moi }; })), seq = React.useRef(p.init.length), cf = React.useState(null), q = React.useState(''), gon = React.useState(false), ver = React.useState(0), ten = React.useRef({}), loai = React.useState({}), anchor = React.useRef(null), host = useHost(anchor), dcv = React.useState(0);
+  function dcCb(x) { return function (a) { var c = (x.v.dc || []).join('|'); if (c === a.join('|')) return; x.v.dc = a; dcv[1](function (n) { return n + 1; }); }; } /* s14: địa chỉ thường trú / trụ sở / địa chỉ nhập ở bảng → dòng địa chỉ trên thẻ, mở lại bảng giữ giá trị */
+  var bsk = React.useState(function () { var m = p.bs && (p.moDau && ND_MO_NBK || p.moNgay); /* s15: moNgay – tích Có thì mở luôn bảng nhập thẻ đầu */ if (p.moDau) ND_MO_NBK = false; return m ? 1 : null; }); /* s09: k của thẻ đang mở bảng nhập từ đáy */
+  function add() { seq.current += 1; st[1](st[0].concat([{ k: seq.current, v: {}, isNew: true }])); q[1](''); if (p.bs) bsk[1](seq.current); }
   var hien = st[0].filter(function (x) { return khop(q[0], (ten.current[x.k] != null ? ten.current[x.k] : x.v.ten || '') + ' ' + (x.v.gt || '') + ' ' + (x.v.tim || '')); });
   return h(F, null, h('span', { ref: anchor, hidden: true }),
     st[0].length ? h(DsCongCu, { ph: p.ph, q: q[0], onQ: q[1], dem: st[0].length + ' người', gon: gon[0], onGon: function () { gon[1](!gon[0]); ver[1](ver[0] + 1); }, them: ThemNut(p.them, add) }) : null,
@@ -8953,10 +9059,15 @@ function PartyList(p) {
       var i = st[0].indexOf(x), stt = st[0].length > 1 ? ' ' + (i + 1) : '', nhan = x.v.ten || p.goi + stt; /* v386 */
       var xoa = p.giuMot && st[0].length < 2 ? null : function () { cf[1]({ k: x.k, ten: nhan }); };
       var kk = p.tag ? p.tag(loai[0][x.k] || x.v.loai) : null;
-      return h(Sum, { key: x.k, open: x.isNew || !!x.v.mo, cuon: !!x.isNew, ver: ver[0], mo: !gon[0], lbl: p.goi + stt, ten: nhan, tag: kk, onDel: xoa, the: function () { var tn = ten.current[x.k] != null ? ten.current[x.k] : x.v.ten || ''; return { lbl: p.goi + stt, no: st[0].length > 1 ? i + 1 : null, ten: tn.trim(), so: x.v.gt || '' }; } },
-        p.form(x.v, { onTen: function (t) { ten.current[x.k] = t; }, onKind: function (k) { if (loai[0][x.k] !== k) { var o = Object.assign({}, loai[0]); o[x.k] = k; loai[1](o); } } }));
+      return h(Sum, { key: x.k, open: p.bs ? false : x.isNew || !!x.v.mo, cuon: p.bs ? false : !!x.isNew, onTap: p.bs ? function () { bsk[1](x.k); } : undefined, tgIcon: p.bs ? 'chevronDown' : undefined, ver: ver[0], mo: !gon[0], lbl: p.goi + stt, ten: nhan, tag: kk, onDel: xoa, the: function () { var tn = ten.current[x.k] != null ? ten.current[x.k] : x.v.ten || ''; return { lbl: p.goi + stt, no: st[0].length > 1 ? i + 1 : null, ten: tn.trim(), so: x.v.gt || '', dc: x.v.dc ? [x.v.dc[2], x.v.dc[1], x.v.dc[0]].filter(Boolean).join(', ') : '' }; } },
+        p.form(x.v, { onDc: dcCb(x), onTen: function (t) { ten.current[x.k] = t; }, onKind: function (k) { if (loai[0][x.k] !== k) { var o = Object.assign({}, loai[0]); o[x.k] = k; loai[1](o); } } }));
     }),
     st[0].length && !hien.length ? DsRong('Không có ' + p.rong + ' khớp «' + q[0] + '».') : null,
+    p.bs && bsk[0] != null && host ? ReactDOM.createPortal((function () { /* s09: bảng nhập từ đáy – tiêu đề = nhãn thẻ, ✕, biểu mẫu, Xác nhận */
+      var x = st[0].filter(function (y) { return y.k === bsk[0]; })[0]; if (!x) return null;
+      var i = st[0].indexOf(x), stt = st[0].length > 1 ? ' ' + (i + 1) : '';
+      return h(BsNhap, { t: p.goi + stt, onClose: function () { bsk[1](null); } }, p.form(x.v, { onDc: dcCb(x), onTen: function (t) { ten.current[x.k] = t; }, onKind: function (k) { if (loai[0][x.k] !== k) { var o = Object.assign({}, loai[0]); o[x.k] = k; loai[1](o); } } }));
+    })(), host) : null,
     cf[0] && host ? ReactDOM.createPortal(h(ConfirmDel, { title: 'Xóa ' + p.tu + '?', desc: cf[0].ten + ' sẽ bị xóa khỏi danh sách ' + p.tu,
       onNo: function () { cf[1](null); }, onYes: function () { st[1](st[0].filter(function (y) { return y.k !== cf[0].k; })); cf[1](null); } }), host) : null);
 }
@@ -8996,6 +9107,8 @@ function SoGiayTo(p) {
       h('input', { className: 'ph-gt-in', value: so[0], placeholder: p.ph || g.ph, maxLength: g.max, inputMode: l[0] === 'HOCHIEU' ? 'text' : 'numeric', 'aria-label': 'Số ' + g.t,
         onChange: function (e) { var r = e.target.value; so[1](l[0] === 'HOCHIEU' ? r.replace(/[^A-Za-z0-9]/g, '').toUpperCase() : r.replace(/\D/g, '')); } })),
     loi ? h('p', { className: 'ph-gt-msg', role: 'alert' }, h(T.Icon, { name: 'alert' }), loi) : null,
+    sh[0] && host ? h(LvSheet, { host: host, title: 'Chọn loại giấy tờ', onClose: function () { sh[1](false); } }, /* s12b: bảng chọn theo style chung (LvSheet + LvRows, như Chọn quốc tịch) */
+      h(LvRows, { label: 'Loại giấy tờ', cur: l[0], items: LOAI_GT.map(function (x) { return { id: x.v, name: x.t }; }), onPick: doi })) :
     sh[0] && host ? ReactDOM.createPortal(h('div', { className: 'tp-dlg-wrap tp-dlg-inline ph-co-sheet ph-gt-sheet' }, h('div', { className: 'ph-scrim', onClick: function () { sh[1](false); } }),
       h('div', { className: 'tp-dlg tp-dlg-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Chọn loại giấy tờ' },
         h('div', { className: 'tp-dlg-head' }, h('h3', null, 'Chọn loại giấy tờ'), h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Đóng', onClick: function () { sh[1](false); } }, h(T.Icon, { name: 'x' }))),
@@ -9018,27 +9131,28 @@ function BiKienForm(p) {
         Tf('Họ tên người có thẩm quyền', { required: true, placeholder: 'Nhập họ và tên', defaultValue: v.ten, onChange: tenCb }),
         h(SoGiayTo, { b3: true, label: 'Số giấy tờ', ph: 'Nhập số giấy tờ (nếu có)', init: v.gt }),
         Tf('Cơ quan làm việc', { required: true, placeholder: 'Nhập tên cơ quan làm việc' }),
-        AddrG('Địa chỉ trụ sở', true, 'short', null, false, { chon: true, ctTuyChon: true }))
+        AddrG('Địa chỉ trụ sở', true, 'short', v.dc || null, false, { onDoi: cb.onDc, chon: true, ctTuyChon: true }))
       : h(F, { key: 'cn' },
         Tf('Họ và tên', { required: true, defaultValue: v.ten, onChange: tenCb }), Tf('Số điện thoại', { type: 'tel' }), /* v459: tách 2 dòng */
         Tf('Địa chỉ thư điện tử', { type: 'email' }),
         h(SoGiayTo, { b3: true, init: v.gt }), TwoE(Tf('Ngày cấp', Dt()), Tf('Nơi cấp')),
         TwoE(Tf('Ngày sinh', Dt()), Sf('Quốc tịch')),
         h('div', { className: 'ph-gender-f' }, Lbl('Giới tính'), h(Gender, {})),
-        AddrG('Địa chỉ thường trú', true, 'short', null, false, { chon: true }), AddrG('Địa chỉ hiện tại', false, 'short', null, false, { chon: true }), AddrG('Địa chỉ tạm trú', false, 'short', null, false, { chon: true }),
+        AddrG('Địa chỉ thường trú', true, 'short', v.dc || null, false, { chon: true, onDoi: cb.onDc }), AddrG('Địa chỉ hiện tại', false, 'short', null, false, { chon: true }), AddrG('Địa chỉ tạm trú', false, 'short', null, false, { chon: true }),
         Tf('Nghề nghiệp', { placeholder: '(nếu có)' }), Tf('Nơi làm việc', { placeholder: '(nếu có)' })))
     : k[0] === 'cq' ? h(F, { key: 'cq' }, /* 1.47: Cơ quan – Tên cơ quan, Địa chỉ trụ sở (chi tiết không bắt buộc) */
         Tf('Tên cơ quan', { required: true, placeholder: 'Nhập tên đầy đủ của cơ quan', defaultValue: v.ten, onChange: tenCb }),
-        AddrG('Địa chỉ trụ sở', true, 'short', null, false, { chon: true, ctTuyChon: true }))
+        AddrG('Địa chỉ trụ sở', true, 'short', v.dc || null, false, { onDoi: cb.onDc, chon: true, ctTuyChon: true }))
     : h(F, { key: 'tc' },
         /* 1.49 (người dùng 21/11): Tên tổ chức, Mã số thuế mỗi ô một dòng */ Tf('Tên tổ chức', { required: true, placeholder: 'Tên tổ chức', defaultValue: v.ten, onChange: tenCb }), Tf('Mã số thuế', { placeholder: '(nếu có)' }),
-        AddrG('Địa chỉ trụ sở', true, 'short', null, false, { chon: true }),
+        AddrG('Địa chỉ trụ sở', true, 'short', v.dc || null, false, { onDoi: cb.onDc, chon: true }),
         ps ? h(PhanLoaiTc, { bi: true }) : null); /* 1.49 – 1.50: bỏ Số điện thoại, Thư điện tử của tổ chức */
   var dd = q.pl || q.uq ? h(F, null, h('hr', { className: 'ph-hr' }), h(Proxy, { key: k[0], quyen: q, on: !!v.dd, phapLuat: q.pl ? h(KhoiPlTay, { kind: k[0] }) : null })) : null;
   return h(F, null, seg, than, dd);
 }
 /* người có quyền lợi, nghĩa vụ liên quan (web relDescs): như người bị kiện + "Mối quan hệ / Lý do liên quan" bắt buộc; 1.47: thêm Cơ quan theo cấu hình */
 function LienQuanForm(p) {
+  var v = p.v || {}; /* s14 */
   var ks = p.kinds || ['cn', 'tc'], k = React.useState(ks[0]), cb = p.cb || {}, qh = Tf('Mối quan hệ / Lý do liên quan', { required: true, multiline: true, placeholder: 'Mối quan hệ / Lý do liên quan' });
   React.useEffect(function () { if (cb.onKind) cb.onKind(k[0]); }, [k[0]]);
   var tenCb = cb.onTen ? function (e) { cb.onTen(e.target.value); } : undefined, q = quyenBk(k[0]);
@@ -9048,31 +9162,31 @@ function LienQuanForm(p) {
       Tf('Địa chỉ thư điện tử', { type: 'email' }),
       h(SoGiayTo, { b3: true }),
       TwoE(Sf('Quốc tịch'), Tf('Ngày sinh', Dt())),
-      AddrG('Địa chỉ thường trú', true, 'short', null, false, { chon: true }), AddrG('Địa chỉ hiện tại', false, 'short', null, false, { chon: true }), AddrG('Địa chỉ tạm trú', false, 'short', null, false, { chon: true }),
+      AddrG('Địa chỉ thường trú', true, 'short', v.dc || null, false, { chon: true, onDoi: cb.onDc }), AddrG('Địa chỉ hiện tại', false, 'short', null, false, { chon: true }), AddrG('Địa chỉ tạm trú', false, 'short', null, false, { chon: true }),
       qh, Tf('Nghề nghiệp', { placeholder: '(nếu có)' }), Tf('Nơi làm việc', { placeholder: '(nếu có)' }))
     : k[0] === 'cq' ? h(F, { key: 'cq' },
       Tf('Tên cơ quan', { required: true, placeholder: 'Nhập tên đầy đủ của cơ quan', onChange: tenCb }),
-      AddrG('Địa chỉ trụ sở', true, 'short', null, false, { chon: true, ctTuyChon: true }), qh)
+      AddrG('Địa chỉ trụ sở', true, 'short', v.dc || null, false, { onDoi: cb.onDc, chon: true, ctTuyChon: true }), qh)
     : h(F, { key: 'tc' },
       /* 1.49 (người dùng 21/11): mỗi ô một dòng */ Tf('Tên tổ chức', { required: true, onChange: tenCb }), Tf('Mã số thuế', { placeholder: '(nếu là doanh nghiệp)' }),
-      AddrG('Địa chỉ trụ sở', true, 'short', null, false, { chon: true }), qh),
+      AddrG('Địa chỉ trụ sở', true, 'short', v.dc || null, false, { onDoi: cb.onDc, chon: true }), qh),
     q.pl || q.uq ? h(F, null, h('hr', { className: 'ph-hr' }), h(Proxy, { key: k[0], quyen: q, phapLuat: q.pl ? h(KhoiPlTay, { kind: k[0] }) : null })) : null);
 }
 function LamChungForm(p) {
   var v = p.v || {}, cb = p.cb || {};
   return h(F, null, Tf('Họ và tên người làm chứng', { required: true, defaultValue: v.ten, onChange: cb.onTen ? function (e) { cb.onTen(e.target.value); } : undefined }),
-    AddrG('Địa chỉ', true, 'short', v.tinh ? [v.tinh, v.xa] : null, false, { chon: true }),
+    AddrG('Địa chỉ', true, 'short', v.dc || (v.tinh ? [v.tinh, v.xa] : null), false, { chon: true, onDoi: cb.onDc }),
     Tf('Nội dung có thể làm chứng', { multiline: true, placeholder: 'Nhập nội dung có thể làm chứng' }));
 }
 /* khối người liên quan: chọn Có/Không (bắt buộc, mặc định chưa chọn như web); Có → danh sách, có sẵn 1 thẻ trống mở; 1.46: thanh công cụ; 1.55: kiểm tra Có/Không khi Tiếp theo */
 function LienQuanBlock(p) {
   p = p || {};
-  var co = React.useState(p.co === undefined ? null : p.co), nm = React.useRef('ph-lq' + (++rid));
+  var co = React.useState(p.co === undefined ? null : p.co), nm = React.useRef('ph-lq' + (++rid)), bam = React.useRef(false); /* s15: bam – người dùng vừa tích Có */
   return h('div', { className: 'ph-lq' },
     h('div', { className: 'ph-gender', role: 'radiogroup', 'aria-label': 'Có người có quyền lợi, nghĩa vụ liên quan' },
-      h(Radio, { name: nm.current, label: 'Có', checked: co[0] === true, onChange: function () { co[1](true); } }),
+      h(Radio, { name: nm.current, label: 'Có', checked: co[0] === true, onChange: function () { bam.current = true; co[1](true); } }),
       h(Radio, { name: nm.current, label: 'Không', checked: co[0] === false, onChange: function () { co[1](false); } })),
-    co[0] ? h(PartyList, { init: [{ moi: true }], dem: 'người', goi: 'Người liên quan', tu: 'người có quyền lợi, nghĩa vụ liên quan', them: 'Thêm người liên quan', ph: 'Tìm theo họ tên, CCCD hoặc mã số thuế…', rong: 'người liên quan',
+    co[0] ? h(PartyList, { bs: true, moNgay: bam.current, init: [{ moi: true }], dem: 'người', goi: 'Người liên quan', tu: 'người có quyền lợi, nghĩa vụ liên quan', them: 'Thêm người liên quan', ph: 'Tìm theo họ tên, CCCD hoặc mã số thuế…', rong: 'người liên quan',
       tag: (p.kinds || ['cn', 'tc']).length > 1 ? function (k) { return NHAN_KIND[k || (p.kinds || ['cn'])[0]]; } : null,
       form: function (v, cb) { return h(LienQuanForm, { v: v, kinds: p.kinds, cb: cb }); } }) : null);
 }
@@ -9086,11 +9200,11 @@ function Sub3(p) {
   var formBk = function (v, cb) { return h(BiKienForm, { v: v, kinds: d3, cb: cb }); };
   return Submit(3, h(F, null,
     p.kt ? h(TuKt, { b: 3 }) : null,
-    c3 ? (n3 ? FCard('Danh sách ' + nhan, h(PartyList, { init: [mau].concat(p.bkThem || []), dem: nhan, goi: ten[1], tu: nhan, them: 'Thêm ' + nhan, giuMot: true, ph: 'Tìm ' + nhan + ' theo tên, CCCD hoặc mã số thuế…', rong: nhan,
+    c3 ? (n3 ? FCard('Danh sách ' + nhan, h(PartyList, { bs: true, moDau: true, init: [mau].concat(p.bkThem || []), dem: nhan, goi: ten[1], tu: nhan, them: 'Thêm ' + nhan, giuMot: true, ph: 'Tìm ' + nhan + ' theo tên, CCCD hoặc mã số thuế…', rong: nhan,
         tag: function (k) { return nhanKind(k || d3[0], hc); }, form: formBk }), true)
       : FCard('Thông tin ' + nhan, formBk(mau), true)) : null,
     lq ? FCard('Danh sách người có quyền lợi, nghĩa vụ liên quan', h(LienQuanBlock, { kinds: dlq, co: p.lqCo }), true) : null,
-    lc ? FCard('Danh sách người làm chứng', h(PartyList, { init: p.lcInit || [], dem: 'người', goi: 'Người làm chứng', tu: 'người làm chứng', them: 'Thêm người làm chứng', ph: 'Tìm theo họ tên, địa chỉ hoặc nội dung làm chứng…', rong: 'người làm chứng',
+    lc ? FCard('Danh sách người làm chứng', h(PartyList, { bs: true, init: p.lcInit || [], dem: 'người', goi: 'Người làm chứng', tu: 'người làm chứng', them: 'Thêm người làm chứng', ph: 'Tìm theo họ tên, địa chỉ hoặc nội dung làm chứng…', rong: 'người làm chứng',
       form: function (v, cb) { return h(LamChungForm, { v: v, cb: cb }); } }), true) : null), null, null, { ro: p.ro, luuLoi: p.luuLoi });
 }
 function Sub3Trung() { return h(Sub3, { trung: true }); } /* v325: màn xem nhanh – người bị kiện trùng số giấy tờ người khởi kiện */

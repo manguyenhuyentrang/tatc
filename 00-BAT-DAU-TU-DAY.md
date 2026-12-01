@@ -2,7 +2,13 @@
 
 Bộ thư mục này chứa đủ thiết kế mới nhất để làm tiếp dự án từ **một tài khoản Claude khác**.
 
-- Bản prototype mới nhất: **v700** (01-12-2026) – xem mục "Cập nhật 26-11-2026" ngay dưới. (Số liệu v337 ở các mục sau là của lần xuất 12/11/2026.)
+- **Bàn giao 01-12-2026 (tối, đổi tài khoản Claude):**
+  - Prototype mới nhất **v706** – `prototype/Prototype-TATC-v706.html`; mã ở `prototype-src/src`. Đã push git (commit "Prototype v706 …").
+  - Trang claude.ai: v706 đăng ở https://claude.ai/artifact/CKnVgGSByzDJD7vDSWCnDd (Version 597) vì tài khoản lúc đó không ghi được trang PiFm…. Tài khoản mới: tự `read` trang mình sở hữu rồi publish kèm `url`; nếu không trang nào ghi được thì tạo trang mới và ghi địa chỉ vào đây.
+  - Bản riêng Soạn đơn khởi kiện: `prototype-soan-don-kk/` (HUONG-DAN.md, nhật ký s01–s21; s02–s21 đã áp về chính = v706). Trang https://claude.ai/artifact/QATCiyfiyv82vnPJMdf5zL. Thư mục này chưa đưa lên git.
+  - Bản sao bộ nhớ Claude mới nhất (101 tệp, 01-12): `tai-lieu/ghi-nho-claude/` (không đưa lên git). Tài khoản mới: chép các tệp này vào thư mục memory của dự án rồi đọc MEMORY.md. Quan trọng: [Demo trước, đồng ý mới áp] – mọi sửa prototype phải demo ảnh + 1 câu hỏi, chỉ sửa src khi người dùng đồng ý.
+  - Việc để sau: Chọn thủ tục khiếu nại, tố cáo kiểu Bước 1 Soạn đơn KK – đã demo 01-12, người dùng "để sau", không tự đề xuất lại.
+- Bản prototype mới nhất: **v706** (01-12-2026) – xem mục bàn giao ngay trên. (Số liệu v337 ở các mục sau là của lần xuất 12/11/2026.)
 - Ngày xuất: 11/11/2026 (bản đầu v307, v310); cập nhật lại ngày 12/11/2026 lên v337.
 - Từ v333 prototype có **2 luồng theo loại tài khoản**: chọn Cá nhân | Tổ chức ở màn Đăng nhập (mặc định Cá nhân; tải lại trang về Cá nhân). Tổ chức mẫu: "Công ty ABC", MST 0101234567, trụ sở Số 25 Láng Hạ, Phường Láng, Thành phố Hà Nội.
 - Vị trí trên máy: `E:\TATC\Mobile\Design_System`

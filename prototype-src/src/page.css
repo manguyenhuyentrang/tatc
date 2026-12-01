@@ -335,6 +335,7 @@ body{margin:0;background:#dfe3ea;font-family:var(--font-sans);color:var(--ink);-
 .dm-sum-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .dm-sum-tx b{font:700 14px/20px var(--font-sans);color:var(--ink)}
 .dm-sum-tx small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.dm-sum-tx small.dm-sum-dc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* s10 */
 .dm-sum-chev{width:18px;height:18px;flex:none;color:var(--ink-subtle);transition:transform .15s}
 .dm-sum-open .dm-sum-chev{transform:rotate(180deg)}
 .dm-del{width:32px;height:32px;flex:none;display:grid;place-items:center;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--brand-text);cursor:pointer}
@@ -4170,3 +4171,47 @@ button.tp-upload-add{border:0;cursor:pointer}.va4-ua-dang{background:var(--surfa
 .knh-ky-blk{padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
 .knh-ky-blk>.kytc-ban{margin:0}
 .ph-steps>.knh-ky-blk{margin-inline:0}
+/* SDKK s02: bảng từ đáy nhập đương sự */
+.bs-nhap .tp-dlg-sheet{height:auto;max-height:80%;display:flex;flex-direction:column} /* s16: cao theo nội dung, tối đa 80% màn hình (s08 cố định 80%) */
+.bs-nhap .tp-dlg-body{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:16px}
+.bs-nhap .tp-dlg-foot{border-top:1px solid var(--border)}
+
+.dm-sum-t1{display:flex;align-items:center;gap:8px;min-width:0}.dm-sum-t1 b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} /* s12 */
+
+/* s17: Bước 1 gọn lại để đủ 3 nhóm chọn + ghi chú trên một màn */
+.ph-s1 .ph-pick-box{width:44px;height:44px}
+.ph-s1 .ph-pick-box .tp-illo{width:30px;height:30px}
+.ph-s1 .ph-pick-it{gap:4px}
+.ph-s1 .ph-s1-h{font:700 14px/20px var(--font-sans)}
+.ph-s1 .ph-s1-sec{gap:8px}
+.ph-s1>.ph-s1-sec{padding:10px 16px}
+.ph-s1 .ph-s1-note{padding:8px 10px}
+.ph-s1 .ph-s1-note p{font:400 12px/16px var(--font-sans)}
+.ph-s1 .ph-s1-note .ph-s1-note-law{margin-top:4px}
+.ph-s1 .ph-s1-law{padding:8px 10px;font:400 12px/16px var(--font-sans)}
+
+/* s17: thẻ chọn dọc Bước 1 */
+.ph-s1 .ph-proc2-cards{border:0;border-radius:0;overflow:visible;display:flex;flex-direction:column;gap:8px}
+.ph-proc2-cards li{border:0}
+.ph-proc2-cards li + li .tp-menu2-item::before{display:none}
+.ph-s1 .ph-proc2-cards{box-shadow:none;background:none}
+.ph-proc2-cards .tp-menu2-item{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);width:100%}
+.ph-proc2-cards .tp-menu2-item.ph-proc2-on{border-color:var(--brand-800);background:var(--brand-tint)}
+.ph-s1 .ph-proc2 .tp-menu2-text small{font:400 12px/16px var(--font-sans)}
+.ph-proc2-doibtn{flex:none;align-self:flex-start;margin-top:8px}
+.ph-proc2-cards .tp-menu2-text>span{font-weight:700} /* s18: in đậm tên loại thủ tục và lĩnh vực */
+.ph-proc2 .tp-menu2-text small:not(.ph-proc2-law){color:var(--ink)} /* s19: ghi chú loại thủ tục, lĩnh vực màu chữ chính */
+
+/* s20: UX Bước 1 – nút Đổi cùng hàng tiêu đề, thẻ đã chọn tô nền, loại việc dạng thẻ */
+.ph-s1-hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:24px}
+.ph-s1-doi{flex:none;border:0;background:none;padding:8px 0;margin:-8px 0;min-height:44px;font:500 14px/20px var(--font-sans);color:var(--brand-800);cursor:pointer}
+.ph-s1-tim{margin:0}
+.ph-proc2-gon .tp-menu2-item{border-color:var(--brand-800);background:var(--brand-tint)}
+
+/* s21: thẻ loại việc – mã điều đỏ đậm + tên đậm 14px, mô tả xám 12px */
+.ph-s1 .ph-proc2-lv .tp-menu2-item{padding:12px 14px}
+.ph-s1 .ph-proc2-lv .tp-menu2-text>span{font:700 14px/20px var(--font-sans);color:var(--ink)}
+.ph-s1 .ph-proc2-lv .tp-menu2-text small:not(.ph-proc2-law){color:var(--ink-muted)}
+/* s21: thẻ đã chọn thu gọn (thủ tục, lĩnh vực) trở lại nền trắng viền xám như s19 */
+.ph-proc2-gon .tp-menu2-item{border-color:var(--border);background:var(--surface)}
+.ph-s1 .ph-proc2-lv .tp-menu2-item{min-height:0} /* s21: thẻ loại việc không hình – cao theo nội dung */
