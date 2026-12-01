@@ -1331,17 +1331,22 @@ function DqParty(o) {
       h('button', { type: 'button', className: 'dq-uq-xem', 'data-pt-go': 'attachment', onClickCapture: function () { window.__ibFile = 'Giay-uy-quyen.pdf'; } }, h(T.Icon, { name: 'eye' }), 'Xem Giấy ủy quyền')) : null);
 }
 function DqCacBen(o) {
-  if (o && o.rong) return FCard('Các bên trong đơn', h('div', null, h('p', { className: 'dq-cb-tom' }, 'Chưa có bên nào'), P('Chưa có thông tin đương sự.', 'ph-muted')), true);
+  if (o && o.rong) return FCard('Các bên trong đơn', P('Chưa có thông tin đương sự.', 'ph-muted') /* v695: bỏ dòng tóm tắt */, true);
+  /* v696 (PA C): theo khối Các bên đương sự của Chi tiết vụ án – thẻ của bạn mở sẵn (tên + "Bạn", vai trò dòng nhỏ), giữ phần Người đại diện theo ủy quyền, Giấy ủy quyền là dòng tệp có nút xem; "Đương sự khác (n)" dòng gọn chạm mở tại chỗ */
   var so = function (t) { return h('span', { className: 'tp-num' }, t); };
-  var nhom = [
-    ['NGUYÊN ĐƠN', [h(DqParty, { key: 1, ten: 'Hoàng Dương', ban: true, vt: 'Người khởi kiện · Cá nhân', rows: [['Số CCCD', so('001090012345')], ['Điện thoại', '0912345678'], ['Địa chỉ', 'Số 8 Phạm Hùng, Phường Từ Liêm, Thành phố Hà Nội']],
-        uq: [['Họ tên', 'Phạm Thu Trang'], ['Số CCCD', so('001195004321')], ['Quan hệ', 'Luật sư'], ['Thời hạn', '01-10-2026 – Tới khi kết thúc vụ án']] }),
-      h(DqParty, { key: 2, ten: 'Lê Văn Minh', dong: true, vt: 'Người khởi kiện · Cá nhân', rows: [['Số hộ chiếu', so('C1234567')], ['Điện thoại', '0903456789'], ['Địa chỉ', 'Số 21 Láng Hạ, Phường Láng, Thành phố Hà Nội']] })]],
-    ['BỊ ĐƠN', [h(DqParty, { key: 3, ten: 'Trần Văn Bình', vt: 'Người bị kiện · Cá nhân', rows: [['Số CMND', so('012345678')], ['Điện thoại', null], ['Địa chỉ', 'Số 12 Trần Thái Tông, Phường Cầu Giấy, Thành phố Hà Nội']] }),
-      h(DqParty, { key: 4, ten: 'Công ty TNHH Thương mại An Phú', vt: 'Người bị kiện · Tổ chức', rows: [['Mã số thuế', so('0105987654')], ['Điện thoại', '024 3766 8899'], ['Địa chỉ', 'Số 45 Nguyễn Chí Thanh, Phường Láng, Thành phố Hà Nội'], ['Người đại diện theo pháp luật', 'Nguyễn Văn Phúc · Giám đốc · ĐT 0904112233']] })]],
-    ['NGƯỜI CÓ QUYỀN LỢI, NGHĨA VỤ LIÊN QUAN', [h(DqParty, { key: 5, ten: 'Lê Thị Hoa', vt: 'Người có quyền lợi, nghĩa vụ liên quan · Cá nhân', rows: [['Số CCCD', so('001192034567')], ['Điện thoại', '0987654321'], ['Địa chỉ', 'Số 3 ngõ 15 Duy Tân, Phường Cầu Giấy, Thành phố Hà Nội']] })]]];
-  return FCard('Các bên trong đơn', h('div', null, h('p', { className: 'dq-cb-tom' }, '2 nguyên đơn · 2 bị đơn · 1 người liên quan'),
-    nhom.map(function (g) { return h('section', { key: g[0], className: 'dq-cb-g' }, h('p', { className: 'dq-cb-gh' }, g[0] + ' · ' + g[1].length), g[1]); })), true);
+  var dl = function (rows) { return h('dl', { className: 'sk-dl ct-dl' }, rows.map(function (r) { return h(F, { key: r[0] }, h('dt', null, r[0]), h('dd', null, vd(r[1]))); })); };
+  var uq = h('div', { className: 'dq-uq' }, h('p', { className: 'dq-uq-h' }, 'Người đại diện theo ủy quyền:'),
+    dl([['Họ tên', 'Phạm Thu Trang'], ['Số CCCD', so('001195004321')], ['Quan hệ', 'Luật sư'], ['Thời hạn', '01-10-2026 – Tới khi kết thúc vụ án']]),
+    h('ul', { className: 'ph-ky dq-uq-tep' }, h('li', null, h('div', null, h('b', null, 'Giay-uy-quyen.pdf'), h('small', null, 'Giấy ủy quyền')), IcoBtn('eye', 'Xem Giay-uy-quyen.pdf'))));
+  var khac = [
+    { ten: 'Lê Văn Minh', vt: 'Người khởi kiện · Cá nhân · Đồng nguyên đơn', rows: [['Số hộ chiếu', so('C1234567')], ['Điện thoại', '0903456789'], ['Địa chỉ', 'Số 21 Láng Hạ, Phường Láng, Thành phố Hà Nội']] },
+    { ten: 'Trần Văn Bình', vt: 'Người bị kiện · Cá nhân', rows: [['Số CMND', so('012345678')], ['Điện thoại', null], ['Địa chỉ', 'Số 12 Trần Thái Tông, Phường Cầu Giấy, Thành phố Hà Nội']] },
+    { ten: 'Công ty TNHH Thương mại An Phú', vt: 'Người bị kiện · Tổ chức', rows: [['Mã số thuế', so('0105987654')], ['Điện thoại', '024 3766 8899'], ['Địa chỉ', 'Số 45 Nguyễn Chí Thanh, Phường Láng, Thành phố Hà Nội'], ['Người đại diện theo pháp luật', 'Nguyễn Văn Phúc · Giám đốc · ĐT 0904112233']] },
+    { ten: 'Lê Thị Hoa', vt: 'Người có quyền lợi, nghĩa vụ liên quan · Cá nhân', rows: [['Số CCCD', so('001192034567')], ['Điện thoại', '0987654321'], ['Địa chỉ', 'Số 3 ngõ 15 Duy Tân, Phường Cầu Giấy, Thành phố Hà Nội']] }];
+  return FCard('Các bên trong đơn', h('div', { className: 'dq-cb-ds dq-cb-va' },
+    h(DtParty, { ten: 'Hoàng Dương', ban: true, vtNhan: true, vt: 'Người khởi kiện · Cá nhân', rows: [['Số CCCD', so('001090012345')], ['Điện thoại', '0912345678'], ['Địa chỉ', 'Số 8 Phạm Hùng, Phường Từ Liêm, Thành phố Hà Nội']], them: uq }),
+    h('div', { className: 'vds-oh' }, h('b', null, 'Đương sự khác (' + khac.length + ')')),
+    h('div', { className: 'vds-ds' }, khac.map(function (x) { return h(DtParty, Object.assign({ key: x.ten, vtNhan: true }, x)); }))), true);
 }
 
 /* ---------- 1.38: nội dung yêu cầu ---------- */

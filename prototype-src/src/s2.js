@@ -575,13 +575,14 @@ function DtTodo(o) {
 function DtParty(p) {
   var rows = p.rows || [], std = [/tổ chức|công ty|ủy ban|ubnd|sở |chi cục/i.test(p.vt + ' ' + p.ten) ? 'Mã số thuế' : 'Số CCCD', 'Điện thoại', 'Địa chỉ'];
   var get = function (l) { var r = rows.filter(function (x) { return x[0] === l; })[0]; return r ? r[1] : null; };
+  if (std[0] === 'Số CCCD' && !get('Số CCCD')) ['Số hộ chiếu', 'Số CMND'].some(function (l) { if (get(l)) { std[0] = l; return true; } return false; }); /* v696: giấy tờ là hộ chiếu/CMND thì không chèn dòng Số CCCD trống */
   var full = std.map(function (l) { return [l, get(l)]; }).concat(rows.filter(function (x) { return std.indexOf(x[0]) < 0; }));
   /* v234: kiểu thẻ chứng thư – dòng vai trò nhỏ ở trên, tên đậm, nhãn "Bạn" bên phải; nhãn – giá trị thẳng cột, căn trái */
   /* v612 (Chi tiết vụ án, p.vtNhan): tên + nhãn "Bạn" cùng hàng bên trái, vai trò thành nhãn kiểu "Bạn" bên phải */
   var dau = p.vtNhan ? h('div', { className: 'sk-ct-h dt-party-vt' }, h('b', null, p.ten, p.ban ? h(T.StatusBadge, { tone: 'info', icon: false }, 'Bạn') : null), h(T.StatusBadge, { tone: 'info', icon: false, title: p.vt }, p.vt))
     : h('div', { className: 'sk-ct-h' }, h('div', null, h('small', null, p.vt), h('b', null, p.ten)), p.ban ? h(T.StatusBadge, { tone: 'info', icon: false }, 'Bạn') : null);
   var dl = h('dl', { className: 'sk-dl ct-dl' }, full.map(function (r) { return h(F, { key: r[0] }, h('dt', null, r[0]), h('dd', null, vd(r[1]))); }));
-  if (p.vtNhan) return h(DtPartyGon, { p: p, dl: dl }); /* v621 (27/11/2026, PA 2 kiểu 1): Chi tiết vụ án – thẻ gọn, chạm mở rộng tại chỗ */
+  if (p.vtNhan) return h(DtPartyGon, { p: p, dl: p.them ? h(F, null, dl, p.them) : dl }); /* v696: p.them – nội dung thêm dưới bảng thông tin */ /* v621 (27/11/2026, PA 2 kiểu 1): Chi tiết vụ án – thẻ gọn, chạm mở rộng tại chỗ */
   return h('div', { className: 'sk-ct ctp dt-party' }, dau, dl);
 }
 /* v621: thẻ đương sự gọn – hàng 1 họ tên + "Bạn", hàng 2 tư cách chữ xám nhỏ; chạm mở/thu thông tin ngay dưới (mặc định thu, p.mo để mở sẵn) */

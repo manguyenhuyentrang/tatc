@@ -1940,19 +1940,22 @@ function SkThe(c) {
       h(T.Button, { size: 'sm', variant: 'secondary', icon: 'trash', 'data-pt-go': 'signDelCert' }, 'Xóa khỏi danh sách')));
 }
 function SkPhuongThuc(p) {
-  if (p.err) return h(T.EmptyState, { variant: 'center', icon: 'alert', title: 'Không tải được thông tin chữ ký số.', actionLabel: 'Thử lại', actionIcon: 'swap', onAction: noop, className: 'nv-err' });
+  if (p.err) return Blk(null, h(T.EmptyState, { variant: 'center', icon: 'alert', title: 'Không tải được thông tin chữ ký số.', actionLabel: 'Thử lại', actionIcon: 'swap', onAction: noop, className: 'nv-err' }), { cls: 'sk-blk' }); /* v689 */
   return h(F, null,
-    Blk('Chứng thư ký mặc định', h(F, null, Lead('Bước ký số sẽ chọn sẵn chứng thư mặc định này — bạn vẫn đổi được khi ký. Mặc định chọn từ chứng thư đã khai báo ở danh sách bên dưới; cũng có thể tích “Ghi nhớ lựa chọn này” ngay ở bước ký.'), (laTC() ? h(SkTcMacDinh, { none: p.none }) : h(SkMacDinh, { none: p.none })) /* v333 */)),
+    Blk('Chứng thư ký mặc định', h(F, null, p.call || null /* v688 */, Lead('Bước ký số sẽ chọn sẵn chứng thư mặc định này — bạn vẫn đổi được khi ký. Mặc định chọn từ chứng thư đã khai báo ở danh sách bên dưới; cũng có thể tích “Ghi nhớ lựa chọn này” ngay ở bước ký.'), (laTC() ? h(SkTcMacDinh, { none: p.none }) : h(SkMacDinh, { none: p.none })) /* v333 */), { cls: 'sk-blk' }),
     Blk('Chứng thư số của bạn', h(F, null, Lead('Khai báo chứng thư để hệ thống kiểm tra trước khi ký; chứng thư cũng được tự ghi nhận sau mỗi lần ký thành công. Xóa khỏi danh sách không ảnh hưởng các văn bản đã ký.'),
       h(T.Button, { variant: 'secondary', block: true, icon: 'plus', 'data-pt-go': 'cert' }, 'Khai báo chứng thư'),
       p.none ? h(T.EmptyState, { text: 'Chưa có chứng thư nào. Bấm “Khai báo chứng thư” để thêm chứng thư ký số từ xa — hệ thống kiểm tra ngay để bạn biết trước khi ký.' })
-        : skDs() /* v334 */)));
+        : skDs() /* v334 */), { cls: 'sk-blk' }));
 }
 /* v344: Lịch sử ký – chạm vùng thẻ mở bảng từ đáy danh sách tệp đã ký (thay nút Xem tệp/Thu gọn mở rộng tại chỗ) */
-function SkTepDs(p) {
-  return h('ul', { className: 'sk-tep sk-tep-sh2' }, p.ds.map(function (t) {
-    return h('li', { key: t[0] }, h('b', null, t[0]), h('div', null, h('span', { className: t[2] ? 'sk-ok' : 'sk-loi' }, t[1]), t[2] ? h('button', { type: 'button', className: 'me-link', 'data-pt-go': 'snack:Đang mở tệp đã ký' }, h(T.Icon, { name: 'eye' }), 'Xem') : null, t[3] ? h('small', null, t[3]) : null));
-  }));
+function SkTepDs(p) { /* v694: G42-010 PA A – danh sách kẻ ngăn như tệp ở bước ký gửi; dòng nhỏ Đã ký (xanh) / Lỗi · mô tả (đỏ); nút mắt chỉ cho tệp đã ký */
+  var d = p.d || {};
+  return h('div', { className: 'sk-tep2' }, d.don ? h('p', { className: 'sk-tep2-h' }, d.don + ' · ' + d.tep[0] + '/' + d.tep[1] + ' tệp đã ký') : null,
+    h('ul', { className: 'ph-ky' }, p.ds.map(function (t) {
+      return h('li', { key: t[0] }, h('div', null, h('b', null, t[0]), t[2] ? h('small', { className: 'sk-tep2-ok' }, t[1]) : h('small', { className: 'sk-tep2-loi' }, t[1] + (t[3] ? ' · ' + t[3] : ''))),
+        t[2] ? IcoBtn('eye', 'Xem ' + t[0], 'snack:Đang mở tệp đã ký') : null);
+    })));
 }
 function SkLsThe(p) {
   var d = p.d;
@@ -1963,23 +1966,35 @@ function SkLsThe(p) {
     h('div', { className: 'sk-ls-g' }, h('div', null, h('b', null, 'Ký số từ xa'), h('small', null, d.ca)), h('div', null, h('small', null, 'Cá nhân'), h('b', { className: 'tp-num sk-ls-n' }, d.tep[0] + '/' + d.tep[1] + ' tệp', h(T.Icon, { name: 'chevronRight' })))));
 }
 function SkLichSu(p) {
-  var sh = React.useState(false), mo = React.useState(p.open ? 0 : null), anchor = React.useRef(null), host = useHost(anchor), ds = p.rong || p.sai ? [] : SK_LS, d = mo[0] === null ? null : ds[mo[0]];
+  /* v690: G42-009 PA C3 – khoảng ngày + nút Bộ lọc liền dưới thanh tab; Từ ngày/Đến ngày chuyển vào bảng Lọc lịch sử ký */
+  var sh = React.useState(!!p.sai), mo = React.useState(p.open ? 0 : null), anchor = React.useRef(null), host = useHost(anchor), ds = p.rong ? [] : SK_LS, d = mo[0] === null ? null : ds[mo[0]];
   return h(F, null, h('span', { ref: anchor, hidden: true }),
-    Filt(h('div', { className: 'sk-ngay' }, Tf('Từ ngày', Dt({ value: p.sai ? '28-10-2026' : '05-10-2026' })), Tf('Đến ngày', Dt({ value: p.sai ? '01-10-2026' : '04-11-2026' }))),
-      h(T.Button, { variant: 'secondary', size: 'sm', icon: 'filter', className: 'sk-loc-b', onClick: function () { sh[1](true); } }, 'Đơn · Trạng thái')),
-    p.sai ? h('p', { className: 'sk-sai', role: 'alert' }, 'Khoảng thời gian không hợp lệ — “Đến ngày” phải sau “Từ ngày” và tối đa 12 tháng.')
-      : ds.length ? h(F, null, h('p', { className: 'nv-sub' }, ds.length + ' lần ký'), h('ul', { className: 'sk-lss' }, ds.map(function (x, i) { return h(SkLsThe, { key: i, d: x, onMo: function () { mo[1](i); } }); })))
-      : h(T.EmptyState, { icon: 'clock', text: 'Không có lần ký nào trong khoảng đã chọn.' }),
-    sh[0] && host ? h(LvSheet, { host: host, title: 'Lọc lịch sử ký', onClose: function () { sh[1](false); }, foot: h(F, null, h(T.Button, { variant: 'secondary', onClick: noop }, 'Nhập lại'), h(T.Button, { onClick: function () { sh[1](false); } }, 'Áp dụng')) },
-      h('div', { className: 'kn-loc' }, h(SelSheet, { label: 'Đơn', ph: 'Tất cả đơn', opts: SK_LS.map(function (x) { return x.don; }) }),
-        h(SelSheet, { label: 'Trạng thái', ph: 'Tất cả', opts: ['Thành công', 'Ký một phần', 'Thất bại', 'Hết thời gian chờ', 'Đang chờ'] }))) : null,
-    d && host ? h(LvSheet, { host: host, title: 'Danh sách tệp đã ký', onClose: function () { mo[1](null); } }, h(SkTepDs, { ds: d.ds })) : null);
+    h('section', { className: 'ph-blk sk-blk sk-ls-loc' }, h('div', { className: 'sk-ls-loc-t' }, h('small', null, 'Thời gian ký'), h('b', { className: 'tp-num' }, '05-10-2026 – 04-11-2026')),
+      h(T.Button, { variant: 'secondary', size: 'sm', icon: 'filter', onClick: function () { sh[1](true); } }, 'Bộ lọc')),
+    Blk(null, ds.length ? h(F, null, h('p', { className: 'nv-sub' }, ds.length + ' lần ký'), h('ul', { className: 'sk-lss' }, ds.map(function (x, i) { return h(SkLsThe, { key: i, d: x, onMo: function () { mo[1](i); } }); })))
+      : h(T.EmptyState, { icon: 'clock', text: 'Không có lần ký nào trong khoảng đã chọn.' }), { cls: 'sk-blk' }),
+    sh[0] && host ? h(SkLsLoc, { host: host, sai: p.sai, onClose: function () { sh[1](false); } }) : null,
+    d && host ? h(LvSheet, { host: host, title: 'Danh sách tệp đã ký', onClose: function () { mo[1](null); } }, h(SkTepDs, { ds: d.ds, d: d })) : null);
+}
+/* v691: bảng Lọc lịch sử ký theo kiểu Bộ lọc hộp thư (IbLocSheet): Trạng thái là viên chọn có số, Đơn là ô chọn, Thời gian ký 2 ô ngày; trường giữ như cũ */
+function SkLsLoc(p) {
+  var tt = React.useState('all'), don = React.useState(''), tu = React.useState(p.sai ? '28-10-2026' : '05-10-2026'), den = React.useState(p.sai ? '01-10-2026' : '04-11-2026');
+  return h(LvSheet, { host: p.host, title: 'Lọc lịch sử ký', onClose: p.onClose,
+    foot: h(F, null, h(T.Button, { variant: 'secondary', onClick: function () { tt[1]('all'); don[1](''); tu[1]('05-10-2026'); den[1]('04-11-2026'); } }, 'Nhập lại'),
+      h(T.Button, { onClick: function () { if (!p.sai) p.onClose(); } }, 'Áp dụng')) },
+    h('div', { className: 'ib-loc' },
+      h(IbPick, { host: p.host, label: 'Trạng thái', v: tt[0], onPick: tt[1], items: [['all', 'Tất cả'], ['Thành công', 'Thành công'], ['Ký một phần', 'Ký một phần'], ['Thất bại', 'Thất bại'], ['Hết thời gian chờ', 'Hết thời gian chờ'], ['Đang chờ', 'Đang chờ']].map(function (o) { return { id: o[0], name: o[1] }; }) }), /* v692: ô chọn như Đơn; v693: bỏ số đếm */
+      h(IbPick, { host: p.host, label: 'Đơn', v: don[0], onPick: don[1], items: [{ id: '', name: 'Tất cả' }].concat(SK_LS.map(function (x) { return { id: x.don, name: x.don }; })) }),
+      h('div', { className: 'ib-loc-2' } /* v692: bỏ nhãn Thời gian ký */,
+        h(NgayChonO, { label: 'Từ ngày', v: tu[0], maxNay: true, onDoi: tu[1] }),
+        h(NgayChonO, { label: 'Đến ngày', v: den[0], maxNay: true, onDoi: den[1] })),
+      p.sai ? h('p', { className: 'q2-err', role: 'alert' }, h(T.Icon, { name: 'alert' }), 'Khoảng thời gian không hợp lệ — “Đến ngày” phải sau “Từ ngày” và tối đa 12 tháng.') : null));
 }
 function SignScr(p) {
   var tab = React.useState(p.tab || 'pt'), t = tab[0];
   return Sub('Quản lý chữ ký số', h(F, null,
     h('div', { className: 'dg-tabs' }, h(T.Tabs, { label: 'Quản lý chữ ký số', value: t, onChange: tab[1], items: [{ key: 'pt', label: 'Chứng thư số' }, { key: 'ls', label: 'Lịch sử ký' }] })), /* v235: bỏ tab Hướng dẫn cài USB ký số */
-    t === 'pt' ? h(F, null, h(NvCall, { tone: 'info', title: 'Ký số từ xa trên điện thoại.' }, 'Ứng dụng chỉ hỗ trợ chữ ký số từ xa (VNPT, Viettel, BKAV, FPT…). Khi ký, bạn xác nhận trên ứng dụng ký số của nhà cung cấp.'), h(SkPhuongThuc, { none: p.none, err: p.err })) : h(SkLichSu, { rong: p.rong, sai: p.sai, open: p.open }),
+    t === 'pt' ? h(SkPhuongThuc, { none: p.none, err: p.err, call: h(NvCall, { tone: 'info', title: 'Ký số từ xa trên điện thoại.' }, 'Ứng dụng chỉ hỗ trợ chữ ký số từ xa (VNPT, Viettel, BKAV, FPT…). Khi ký, bạn xác nhận trên ứng dụng ký số của nhà cung cấp.') }) /* v688: hộp ký từ xa vào khối mặc định */ : h(SkLichSu, { rong: p.rong, sai: p.sai, open: p.open }),
     p.top || null));
 }
 function Sign() { return h(SignScr); }
@@ -1988,14 +2003,13 @@ function Cert(p) {
   p = p || {};
   var ca = React.useState(''), sdt = React.useState(p.ca ? '0912345678' : '');
   return Sub('Khai báo chứng thư ký số từ xa', h(F, null,
-    Lead('Hệ thống kiểm tra chứng thư ngay bây giờ để bạn biết trước khi ký. Khai báo không tự đặt mặc định — bạn chọn mặc định ở phần phía trên.'),
-    Blk(null, h(F, null, h(SelSheet, { label: 'Nhà cung cấp chứng thư số', ph: '— Chọn nhà cung cấp —', v: p.ca ? 'VNPT-CA' : '', opts: SK_CA, onChange: ca[1] }),
-      Tf('Tài khoản ký số từ xa', { required: true, value: sdt[0], onChange: function (e) { sdt[1](e.target.value); }, placeholder: 'Số điện thoại hoặc mã định danh đã đăng ký với nhà cung cấp', help: 'Hệ thống gửi yêu cầu kiểm tra đến ứng dụng ký số của nhà cung cấp.' })))),
+    Blk(null, h(F, null, Lead('Hệ thống kiểm tra chứng thư ngay bây giờ để bạn biết trước khi ký. Khai báo không tự đặt mặc định — bạn chọn mặc định ở phần phía trên.') /* v689 */, h(SelSheet, { label: 'Nhà cung cấp chứng thư số', ph: '— Chọn nhà cung cấp —', v: p.ca ? 'VNPT-CA' : '', opts: SK_CA, onChange: ca[1] }),
+      Tf('Tài khoản ký số từ xa', { required: true, value: sdt[0], onChange: function (e) { sdt[1](e.target.value); }, placeholder: 'Số điện thoại hoặc mã định danh đã đăng ký với nhà cung cấp', help: 'Hệ thống gửi yêu cầu kiểm tra đến ứng dụng ký số của nhà cung cấp.' })), { cls: 'sk-blk' })),
     Bar(Btn('Hủy', 'secondary', { 'data-pt-go': 'back' }), Btn('Kiểm tra và khai báo', 'primary', (p.ca || ca[0]) && sdt[0] ? { 'data-pt-go': 'backTo:sign', 'data-pt-snack': 'Đã khai báo chứng thư số' } : { disabled: true })));
 }
 function SignFile() {
-  return Sub('Thử ký tệp', h(F, null, h('p', { className: 'sk-note' }, '[Màn chỉ có ở bản chạy thử (dev/test) – không có mục điều hướng trên bản phát hành]'),
-    Blk('Thử ký tệp', h(T.FileUpload, { hint: 'Chưa chọn tài liệu', uploadLabel: 'Chọn tài liệu PDF', accept: '.pdf' }))), Bar(Btn('Kiểm tra trước khi ký')));
+  return Sub('Thử ký tệp', Blk('Thử ký tệp', h(F, null, h('p', { className: 'sk-note' }, '[Màn chỉ có ở bản chạy thử (dev/test) – không có mục điều hướng trên bản phát hành]'),
+    h(T.FileUpload, { hint: 'Chưa chọn tài liệu', uploadLabel: 'Chọn tài liệu PDF', accept: '.pdf' })), { cls: 'sk-blk' }) /* v689 */, Bar(Btn('Kiểm tra trước khi ký')));
 }
 
 /* ===== 11. Trợ giúp pháp lý (web /tro-giup-phap-ly, công khai: Tra cứu điểm · Điều kiện miễn phí) – v179 ===== */
@@ -3010,9 +3024,10 @@ function Bx2(p) {
 function Bx3(p) { return BxWz(p.k, 3, n7Tep('Tài liệu chứng minh cho đề nghị của bạn.', undefined, undefined, false)); }
 function Bx4(p) {
   var c = BX[p.k], hb = p.k === 'h';
-  return h(KyGuiDon, { title: c.ngan, steps: c.steps, ok: c.id + 'Ok', tep: [(hb ? 'Đơn đề nghị hủy bỏ BPKCTT' : 'Đơn đề nghị thay đổi BPKCTT') + '.pdf'], tepMeta: 'Bản in đơn đề nghị', vaiTro: 'Nguyên đơn',
-    top: FCard(hb ? 'Xem lại đơn đề nghị hủy bỏ' : 'Xem lại đơn đề nghị thay đổi', RvKV([['Loại đề nghị', c.ten], ['Quyết định điều chỉnh', 'Số 03/2026/QĐ-BPKCTT · Ban hành 12-10-2026'], hb ? ['Căn cứ hủy bỏ', BX_CANCU[5]] : ['Hướng thay đổi', BX_HUONG[1]], hb ? ['Trình bày', 'Căn cứ phong tỏa không còn vì bị đơn đã thanh toán toàn bộ số tiền tranh chấp ngày 28-10-2026.'] : ['Phạm vi sau thay đổi', 'Giảm số tiền phong tỏa từ 650.000.000 đ xuống 420.000.000 đ trên cùng tài khoản'], ['Vụ án', h('span', { className: 'tp-num' }, 'HC-2026-0023')], ['Tài liệu kèm theo', 'Không có']]), true),
-    bottom: HopGhi('Trách nhiệm khi đề nghị không đúng', hb ? 'Nếu việc hủy bỏ dẫn đến bên kia tẩu tán tài sản và gây thiệt hại cho chính bạn, bạn tự chịu hậu quả. Ngược lại, nếu biện pháp đã áp dụng là không đúng, người yêu cầu áp dụng phải bồi thường cho người bị áp dụng.' : 'Việc thay đổi biện pháp khẩn cấp tạm thời không đúng và gây thiệt hại thì bạn phải bồi thường theo biện pháp bảo đảm đã cam kết. Tòa án xem xét và ra quyết định trong thời hạn luật định.'),
+  /* v682 (G22-034) hủy bỏ, v683 thay đổi: bước Xem lại theo kiểu Miễn, giảm án phí – khối "Xem lại" có khối con gập/mở + nút sửa về bước 1; ghi chú trong khối trắng */
+  return h(KyGuiSd, { title: c.ngan, steps: c.steps, sua: c.id + '1', lead: 'Kiểm tra lại đơn, ký số rồi gửi tới Tòa án.', kyMoTa: false, ok: c.id + 'Ok', tep: [(hb ? 'Đơn đề nghị hủy bỏ BPKCTT' : 'Đơn đề nghị thay đổi BPKCTT') + '.pdf'], tepMeta: 'Bản in đơn đề nghị', vaiTro: 'Nguyên đơn',
+    top: FCard('Đề nghị', RvKV([['Loại đề nghị', c.ten], ['Quyết định điều chỉnh', 'Số 03/2026/QĐ-BPKCTT · Ban hành 12-10-2026'], hb ? ['Căn cứ hủy bỏ', BX_CANCU[5]] : ['Hướng thay đổi', BX_HUONG[1]], hb ? ['Trình bày', 'Căn cứ phong tỏa không còn vì bị đơn đã thanh toán toàn bộ số tiền tranh chấp ngày 28-10-2026.'] : ['Phạm vi sau thay đổi', 'Giảm số tiền phong tỏa từ 650.000.000 đ xuống 420.000.000 đ trên cùng tài khoản'], ['Vụ án', h('span', { className: 'tp-num' }, 'HC-2026-0023')], ['Tài liệu kèm theo', 'Không có']]), true),
+    bottom: Blk(null, HopGhi('Trách nhiệm khi đề nghị không đúng', hb ? 'Nếu việc hủy bỏ dẫn đến bên kia tẩu tán tài sản và gây thiệt hại cho chính bạn, bạn tự chịu hậu quả. Ngược lại, nếu biện pháp đã áp dụng là không đúng, người yêu cầu áp dụng phải bồi thường cho người bị áp dụng.' : 'Việc thay đổi biện pháp khẩn cấp tạm thời không đúng và gây thiệt hại thì bạn phải bồi thường theo biện pháp bảo đảm đã cam kết. Tòa án xem xét và ra quyết định trong thời hạn luật định.'), { cls: 'bx-blk mg-ghi' }),
     camDoan: N7_CAMDOAN });
 }
 function BxOk(p) {
@@ -3817,8 +3832,9 @@ function GsWz(k, n, body, go) { return WzSd({ tag: sdTagGdt(k),  title: 'Sửa �
 function Gs4(p) {
   return h(KyGuiSd, { tag: sdTagGdt(p.k), sua: 'gs' + p.k + '2',  title: 'Sửa đổi, bổ sung đơn', steps: GS_STEPS, kyTitle: 'Xem lại và ký gửi', lead: 'Kiểm tra lại đơn, ký số rồi gửi tới Tòa án.', ok: 'gs' + p.k + 'Ok', tep: ['Xem trước đơn', 'bien-ban-do-dac-hien-trang.pdf'], tepMeta: 'Đơn sửa đổi, bổ sung', vaiTro: 'Người đề nghị',
     top: h(F, null, FCard('Đơn đề nghị', RvKV([['Bản án / Quyết định bị đề nghị', 'Bản án số 18/2026/DS-PT'], ['Tên vụ án', 'Tranh chấp hợp đồng chuyển nhượng quyền sử dụng đất'], ['Đơn đề nghị ban đầu', h('span', { className: 'tp-num' }, 'TN-20261029-0020')], ['Tòa án ban hành', 'TAND cấp cao tại Hà Nội']]), true),
-      HopGhi('Đơn giữ nguyên mã và thời điểm nộp ban đầu', 'Bản sửa gắn vào đơn TN-20261029-0020, không tạo đơn mới và không làm mất thời hiệu đã bảo toàn khi nộp lần đầu.'),
-      HopGhi('Tòa án kiểm tra lại toàn bộ đơn', 'Sau khi nhận bản sửa, Tòa án xem xét và thông báo tiếp nhận hay tiếp tục yêu cầu sửa qua Hộp thư tống đạt.'),
+      /* v686 (G15-049, PA C): 2 ghi chú giữ chỗ cũ, thành hộp thông tin trong khối trắng rộng 100% – không đặt trên nền xám */
+      h('div', { className: 'nv-khoi' }, h(NvCall, { tone: 'info', title: 'Đơn giữ nguyên mã và thời điểm nộp ban đầu.' }, 'Bản sửa gắn vào đơn TN-20261029-0020, không tạo đơn mới và không làm mất thời hiệu đã bảo toàn khi nộp lần đầu.'),
+        h(NvCall, { tone: 'info', title: 'Tòa án kiểm tra lại toàn bộ đơn.' }, 'Sau khi nhận bản sửa, Tòa án xem xét và thông báo tiếp nhận hay tiếp tục yêu cầu sửa qua Hộp thư tống đạt.')),
       FCard('Tài liệu đính kèm (1 tệp)', DtDocs([['bien-ban-do-dac-hien-trang.pdf', 'Tài liệu bổ sung']]), true)),
     camDoan: 'Tôi cam đoan các thông tin và tài liệu sửa đổi, bổ sung trên đây là hoàn toàn đúng sự thật, tự nguyện và chịu mọi trách nhiệm trước pháp luật về nội dung đã khai.' });
 }
@@ -3833,7 +3849,7 @@ function GsOk(p) {
 function Mg1(p) {
   p = p || {}; var l = React.useState(MG_UI.loai); MG_UI.loai = l[0];
   var sap = p.han === 'sap';
-  return h(F, null, WzSd({ tag: SD_KK2,  title: 'Miễn, giảm án phí', steps: MG_STEPS, n: 1, go: 'mg2', body: h(F, null, /* v655 (duyệt demo 30-11, PA A): hộp đã ký số + hộp hạn nộp chung một khối trắng, cách nhau 8px – không đặt thẳng trên nền xám */ Blk(null, h(F, null, p.ky ? KyKhoa(KY_KHOA_MG) : null,
+  return h(F, null, WzSd({ tag: SD_KK2,  title: 'Miễn, giảm án phí', steps: MG_STEPS, n: 1, go: 'mg2', body: h(F, null, /* v655 (duyệt demo 30-11, PA A): hộp đã ký số + hộp hạn nộp chung một khối trắng, cách nhau 8px – không đặt thẳng trên nền xám */ Blk(null, h(F, null, p.ky ? KhoaNv(KY_KHOA_MG) /* v685 PA C */ : null,
     h('section', { className: 'q4-han' + (sap ? ' q4-han-do' : '') }, h('small', null, 'Hạn nộp tạm ứng án phí — sẽ tạm dừng khi bạn gửi đơn'), h('b', null, sap ? 'Còn 2 ngày' : 'Còn 6 ngày'), /* W04 */
       h('p', null, 'Bạn được nộp đơn miễn, giảm trong 07 ngày làm việc kể từ ngày nhận được thông báo nộp tiền (Điều 195 Bộ luật Tố tụng dân sự 2015).'))), { cls: 'bx-blk mg-dau' }),
     KhoaVung(p.ky, h(F, null,
@@ -3953,12 +3969,14 @@ function Tr2(p) {
     p.err ? h('p', { className: 'q2-err', role: 'alert' }, h(T.Icon, { name: 'alert' }), 'Vui lòng nhập ít nhất một yêu cầu khởi kiện') : null,
     h(T.Button, { variant: 'tint', size: 'sm', icon: 'plus', onClick: function () { rows[1](rows[0].concat([{ nd: '', gt: '', mt: '' }])); } }, 'Thêm nội dung yêu cầu'),
     h('p', { className: 'q5-tong' }, 'TỔNG GIÁ TRỊ KÊ KHAI: ', h('b', null, tong > 0 ? tong.toLocaleString('vi-VN') + ' đ' : '—')));
-  var eform = FCard('Biểu mẫu điện tử', h(F, null, rut ? null /* v672 */ : Lead('Điền biểu mẫu điện tử "Tranh chấp hợp đồng vay tài sản" bên dưới.'),
+  /* v684 (G10-010, PA C): hộp "đơn đã ký số" vào đầu khối đầu tiên, hộp vàng biểu tượng khóa, không đặt riêng trên nền xám */
+  var khoaNv = p.ky ? KhoaNv(KY_KHOA_TR) : null;
+  var eform = FCard('Biểu mẫu điện tử', h(F, null, khoaNv, rut ? null /* v672 */ : Lead('Điền biểu mẫu điện tử "Tranh chấp hợp đồng vay tài sản" bên dưới.'),
     Tf('Nội dung yêu cầu khởi kiện', { required: true, multiline: true, rows: 4, defaultValue: '1. Buộc bị đơn trả số tiền vay 200.000.000 đồng.\n2. Buộc bị đơn trả tiền lãi theo hợp đồng.\n3. Buộc bị đơn bồi thường chi phí đi lại 5.000.000 đồng.' }),
     Tf('Tóm tắt quá trình sự việc', { required: true, multiline: true, rows: 4, defaultValue: 'Ngày 10-01-2026 tôi cho ông Trần Văn Bình vay 200.000.000 đồng, có hợp đồng vay tài sản và giấy nhận tiền. Đến hạn ông Bình chỉ trả 100.000.000 đồng tiền gốc, tôi đã nhiều lần nhắc nhưng không trả phần còn lại.' })), true);
-  return WzSd({ tag: SD_KK3,  title: 'Thay đổi, rút yêu cầu', steps: trSteps(), n: 2, go: 'tr3', body: h(F, null, p.ky ? KyKhoa(KY_KHOA_TR) : null, KhoaVung(p.ky, h(F, null,
+  return WzSd({ tag: SD_KK3,  title: 'Thay đổi, rút yêu cầu', steps: trSteps(), n: 2, go: 'tr3', body: h(F, null, KhoaVung(p.ky, h(F, null,
     p.eform ? eform /* W15 */ : h(F, null,
-      FCard(rut ? 'Chọn yêu cầu muốn rút' : 'Chọn yêu cầu muốn thay đổi', h(F, null,
+      FCard(rut ? 'Chọn yêu cầu muốn rút' : 'Chọn yêu cầu muốn thay đổi', h(F, null, p.eform ? null : khoaNv,
         /* v664-v665: bỏ câu dẫn cả 2 nhánh */
         h('div', { className: 'tr-yc' }, TR_YC.map(function (y, i) { return h(T.Checkbox, { key: y, label: y, checked: c[0].indexOf(i) >= 0, onChange: function (e) { c[1](e.target.checked ? c[0].concat([i]) : c[0].filter(function (x) { return x !== i; })); } }); }))), true),
       p.bang ? FCard('Nội dung thay đổi', bang, true) /* W14 */ : FCard('Nội dung thay đổi', Tf(rut ? 'Nêu rõ yêu cầu khởi kiện bạn muốn rút (theo đơn đã nộp ở trên)' : 'Nêu rõ nội dung thay đổi, bổ sung so với đơn đã nộp ở trên', { required: true, multiline: true }), true),
@@ -4001,8 +4019,8 @@ function Bp1() {
 
 function Bp2(p) {
   p = p || {}; var d = React.useState('bd');
-  return WzSd({ tag: SD_KK,  title: 'Yêu cầu BPKCTT', steps: BP_STEPS, n: 2, go: 'bp3', body: h(F, null, p.ky ? KyKhoa(KY_KHOA_BP) : null, KhoaVung(p.ky, h(F, null,
-    FCard('Đối tượng bị áp dụng biện pháp', h(F, null, Lead('Chọn đương sự của hồ sơ, hoặc người khác nếu biện pháp nhắm vào người không phải đương sự.'),
+  return WzSd({ tag: SD_KK,  title: 'Yêu cầu BPKCTT', steps: BP_STEPS, n: 2, go: 'bp3', body: h(F, null, KhoaVung(p.ky, h(F, null,
+    FCard('Đối tượng bị áp dụng biện pháp', h(F, null, p.ky ? KhoaNv(KY_KHOA_BP) /* v685 PA C */ : null, Lead('Chọn đương sự của hồ sơ, hoặc người khác nếu biện pháp nhắm vào người không phải đương sự.'),
       h(ChonThe, { label: 'Đối tượng bị áp dụng', v: d[0], onPick: d[1], items: [{ id: 'bd', t: 'Trần Văn Bình', d: 'Bị đơn' }, { id: 'nk', t: 'Người khác, không phải đương sự' }, { id: 'kc', t: 'Không có đối tượng bị áp dụng' } /* v674: bỏ mô tả */] })), true),
     FCard('Nội dung yêu cầu', h(F, null,
       Tf('Giá trị đề nghị (đồng)', { inputMode: 'numeric' }),
@@ -4024,6 +4042,8 @@ function BpOk() {
     /* v663: nút theo web */ btns: h(F, null, Btn('Xem đơn liên quan', 'primary', { 'data-pt-go': 'backTo:appDetail' }), Btn('Về trang chủ', 'secondary', { 'data-pt-go': 'tab:home' })) });
 }
 
+/* v685: hộp "đã ký số" kiểu PA C (G10-010) – hộp vàng khóa, đặt ở đầu khối đầu tiên của bước */
+function KhoaNv(t) { return h('div', { className: 'ky-khoa-nv' }, h(NvCall, { tone: 'warning', icon: 'lock', title: 'Chỉ xem.' }, t)); }
 function KyKhoa(t) { return h('div', { className: 'q5-ky', role: 'status' }, h(T.Icon, { name: 'checkCircle' }), h('p', null, t)); }
 
 function KhoaVung(khoa, body) { return khoa ? h('div', { className: 'q5-khoa', inert: '' }, body) : body; }
@@ -5200,9 +5220,9 @@ function Dyc2(p) {
     Tf('Người tiến hành tố tụng bạn yêu cầu thay đổi', { required: true, placeholder: 'Họ và tên', help: 'Ghi rõ họ tên như trong thông báo, quyết định của Tòa án.', error: L('Nhập họ tên người tiến hành tố tụng bạn yêu cầu thay đổi.') }),
     DycTf('Căn cứ yêu cầu thay đổi', 'Nêu căn cứ cho rằng người này không vô tư khi làm nhiệm vụ…', true, { min: 100, help: 'Nêu quan hệ thân thích, việc đã tham gia vụ án với tư cách khác, hoặc căn cứ khác cho rằng người đó không vô tư khi làm nhiệm vụ.', err: L('Nêu căn cứ yêu cầu thay đổi.') })), { cls: 'bx-blk' });
   else body = h(F, null, the('Căn cứ đề nghị tạm đình chỉ', 'TDC', 'Chọn căn cứ đề nghị tạm đình chỉ.'), Blk(null, DycTf('Trình bày sự kiện làm căn cứ tạm đình chỉ', 'Sự kiện gì, xảy ra khi nào, ảnh hưởng thế nào đến việc giải quyết vụ án…', true, { min: 100, err: L('Trình bày sự kiện làm căn cứ tạm đình chỉ.') }), { cls: 'bx-blk' }));
-  var noi = h(F, null, Blk(null, P(dycTen(k), 'ph-muted'), { cls: 'bx-blk' }), body);
+  var noi = h(F, null, Blk(null, h(F, null, p.ky ? KhoaNv(KY_KHOA_TR) /* v685 PA C */ : null, P(dycTen(k), 'ph-muted')), { cls: 'bx-blk' }), body);
   /* câu 12: sau khi ký số quay lại các bước trước chỉ để xem */
-  return DycWz(k, 2, p.ky ? h(F, null, Blk(null, KyKhoa(KY_KHOA_TR), { cls: 'bx-blk' }), KhoaVung(true, noi)) : noi, k === 'gd' ? 'dycCp' : 'dyc3');
+  return DycWz(k, 2, p.ky ? KhoaVung(true, noi) : noi, k === 'gd' ? 'dycCp' : 'dyc3');
 }
 /* câu 9 PA A: nội dung, khoảng phí theo lựa chọn ở bước 2; hộp lưu ý trong khối trắng; bắt buộc tích xác nhận */
 function DycCp(p) {
@@ -7664,7 +7684,7 @@ function VaTab5(p, va, t) {
 /* v637 (câu 1 PA A): mục lọc "mã · cấp", lần hiện tại thêm "(hiện tại)", không hiện lần thụ lý bạn không tham gia (vaTh) */
 function VaLanTab(o) {
   var lan = o.d.lan, l = React.useState(lan[0] ? lan[0].id : '');
-  return h(F, null, h('div', { className: 'va5-locs va5-lan-locs' }, h(VaDonLoc, { title: 'Lần thụ lý', v: l[0], onPick: l[1], items: [{ id: '', name: 'Tất cả lần thụ lý' }].concat(lan) })), o.el);
+  return h(F, null, h('div', { className: 'va5-locs va5-lan-locs' }, h('div', { className: 'va5-lan-nhan' }, 'Lần thụ lý') /* v687 (G20-130, PA C): nhãn + ô chọn rộng hết, trong khối trắng 100% */, h(VaDonLoc, { title: 'Lần thụ lý', v: l[0], onPick: l[1], items: [{ id: '', name: 'Tất cả lần thụ lý' }].concat(lan) })), o.el);
 }
 /* 1.27: bảng "Chọn loại đơn cần tạo" – thêm miễn, giảm tạm ứng án phí (khi có thông báo nộp tiền), nhãn giai đoạn (GIAI_DOAN_MUC web), loại bị khóa mờ + lý do */
 var VA_TAO_GD = { rd1: 'Trước và sau thụ lý', bp1: 'Trước và sau thụ lý' };

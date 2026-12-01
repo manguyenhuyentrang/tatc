@@ -4110,3 +4110,33 @@ button.tp-upload-add{border:0;cursor:pointer}.va4-ua-dang{background:var(--surfa
 /* v678 G12-005 hộp nghĩa vụ rộng 100% */
 .sg5-nv{background:var(--surface,#fff);padding:12px 16px} /* v679: khối trắng rộng 100%, hộp vàng giữ bo góc bên trong */
 .ph-body.ph-steps>.sg5-nv,.ph-body>.sg5-nv{margin-left:0;margin-right:0}
+.ky-khoa-nv{margin:0 0 16px}.ky-khoa-nv .nv-call p{font-size:14px;line-height:20px} /* v684: hộp đã ký số trong khối đầu (PA C) */
+.mg-dau .ky-khoa-nv{margin:0}.mg-dau .ky-khoa-nv+.q4-han{margin-top:8px} /* v685 */
+.nv-khoi{background:var(--surface,#fff);padding:12px 16px;display:flex;flex-direction:column;gap:8px}.ph-body.ph-steps>.nv-khoi,.ph-body>.nv-khoi{margin-left:0;margin-right:0}.nv-khoi .nv-call p{font-size:14px;line-height:20px} /* v686: hộp ghi chú trong khối trắng 100% (PA C) */
+/* v687 (G20-130, PA C): bộ lọc lần thụ lý trong khối trắng rộng 100%, nhãn trên, ô chọn rộng hết */
+.ph-body .va5-lan-locs{display:block;margin:0 0 8px;padding:12px 16px 16px;background:var(--surface,#fff)}
+.va5-lan-nhan{font:500 14px/20px var(--font-sans);color:var(--ink);margin:0 0 6px}
+.va5-lan-locs .va5-loc,.va5-lan-locs .va5-loc-b{width:100%}
+.va5-lan-locs .va5-loc-b{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 12px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--border,#D1D5DB);background:var(--surface,#fff)}
+
+/* v688: G42-001 khối 100%, hộp ký từ xa trong khối mặc định, khung chọn chứng thư nền trắng viền */
+.ph-body>.sk-blk{margin-left:-16px;margin-right:-16px;border-radius:0} /* v689: cả nhóm G42 */
+.sk-blk>.ph-blk-head+.nv-call{margin:12px 0 0}
+.sk-blk .sk-md{background:var(--surface,#fff);box-shadow:inset 0 0 0 1px var(--border,#E5E7EB)}
+
+/* v689: G42 – chữ trong khối trắng: lời dẫn, ghi chú, số lần ký */
+.sk-blk>.ph-p+*,.sk-blk>.sk-note+*{margin-top:12px}
+.sk-blk>.nv-sub{margin:0 0 10px}
+
+/* v690: G42-009 dải khoảng ngày + Bộ lọc liền thanh tab */
+.ph-body>.sk-ls-loc{margin-top:-12px;display:flex;flex-direction:row;align-items:center;gap:12px;padding:10px 16px 12px;border-top:1px solid var(--border-subtle,#EEF0F3)}
+.sk-ls-loc-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.sk-ls-loc-t small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.sk-ls-loc-t b{font:500 14px/20px var(--font-sans);color:var(--ink)}
+.kn-loc .sk-sai{margin-top:8px}
+
+/* v694: G42-010 danh sách tệp đã ký – PA A */
+.sk-tep2-h{margin:0 0 4px;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.sk-tep2 .ph-ky li>div>b{font:500 14px/20px var(--font-sans);color:var(--ink);word-break:break-all}
+.sk-tep2 .ph-ky li small.sk-tep2-ok{font:500 12px/16px var(--font-sans);color:var(--success)}
+.sk-tep2 .ph-ky li small.sk-tep2-loi{font:400 12px/16px var(--font-sans);color:var(--danger)}

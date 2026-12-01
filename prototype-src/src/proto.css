@@ -174,3 +174,14 @@ body{font-family:var(--font-sans);color:var(--ink);-webkit-font-smoothing:antial
 .dq-tt-btn{margin-top:10px}
 /* 1.22: nút trong màn lỗi */
 .dq-err-b{display:flex;gap:8px;justify-content:center}
+
+/* v695: Các bên trong đơn – thẻ liền nhau, không tiêu đề nhóm */
+.dq-cb-ds{display:flex;flex-direction:column;gap:8px}
+
+/* v696: Các bên trong đơn theo kiểu Chi tiết vụ án (PA C) */
+.dq-cb-va{gap:0}
+.dq-cb-va .vds-oh{margin:16px 0 8px}
+.dq-uq-tep{margin-top:4px}
+.dq-uq-tep li{border-top:1px solid var(--border);border-bottom:0}
+.dq-uq-tep li>div>b{font:500 14px/20px var(--font-sans);color:var(--ink);word-break:break-all}
+.dq-uq-tep li>div>small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}

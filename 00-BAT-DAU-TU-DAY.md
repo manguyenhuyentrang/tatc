@@ -2,7 +2,7 @@
 
 Bộ thư mục này chứa đủ thiết kế mới nhất để làm tiếp dự án từ **một tài khoản Claude khác**.
 
-- Bản prototype mới nhất: **v681** (01-12-2026) – xem mục "Cập nhật 26-11-2026" ngay dưới. (Số liệu v337 ở các mục sau là của lần xuất 12/11/2026.)
+- Bản prototype mới nhất: **v696** (01-12-2026) – xem mục "Cập nhật 26-11-2026" ngay dưới. (Số liệu v337 ở các mục sau là của lần xuất 12/11/2026.)
 - Ngày xuất: 11/11/2026 (bản đầu v307, v310); cập nhật lại ngày 12/11/2026 lên v337.
 - Từ v333 prototype có **2 luồng theo loại tài khoản**: chọn Cá nhân | Tổ chức ở màn Đăng nhập (mặc định Cá nhân; tải lại trang về Cá nhân). Tổ chức mẫu: "Công ty ABC", MST 0101234567, trụ sở Số 25 Láng Hạ, Phường Láng, Thành phố Hà Nội.
 - Vị trí trên máy: `E:\TATC\Mobile\Design_System`
@@ -12,9 +12,9 @@ Bộ thư mục này chứa đủ thiết kế mới nhất để làm tiếp d�
 ## Cập nhật 26-11-2026 – đọc mục này trước (thay cho số liệu cũ ở các mục dưới)
 
 **Trạng thái hiện tại**
-- Prototype mới nhất: **v681** (01-12-2026) – `prototype/Prototype-TATC-v681.html`; trên claude.ai: https://claude.ai/artifact/PiFmwVA8Pbg2X9WMkswd7S (trang mới của tài khoản hiện tại, tạo 26-11-2026; v609 = Version 1, v610 = Version 2, v611 = Version 3, v612 = Version 4, v613 = Version 5, v614 = Version 6, v615 = Version 7, v616 = Version 8, v617 = Version 9, v618 = Version 10, v619 = Version 11, v620 = Version 12, v621 = Version 13, v622 = Version 14, v623 = Version 15, v624 = Version 16, v625 = Version 17, v626 = Version 18, v627 = Version 19, v628 = Version 20, v629 = Version 21, v630 = Version 22, v631 = Version 23, v632 = Version 24, v633 = Version 25, v634 = Version 26, v635 = Version 27, v636 = Version 28, v637 = Version 29, v638 = Version 30). Trang của tài khoản khác: https://claude.ai/artifact/CKnVgGSByzDJD7vDSWCnDd (Version 596).
+- Prototype mới nhất: **v696** (01-12-2026) – `prototype/Prototype-TATC-v696.html`; trên claude.ai: https://claude.ai/artifact/PiFmwVA8Pbg2X9WMkswd7S (trang mới của tài khoản hiện tại, tạo 26-11-2026; v609 = Version 1, v610 = Version 2, v611 = Version 3, v612 = Version 4, v613 = Version 5, v614 = Version 6, v615 = Version 7, v616 = Version 8, v617 = Version 9, v618 = Version 10, v619 = Version 11, v620 = Version 12, v621 = Version 13, v622 = Version 14, v623 = Version 15, v624 = Version 16, v625 = Version 17, v626 = Version 18, v627 = Version 19, v628 = Version 20, v629 = Version 21, v630 = Version 22, v631 = Version 23, v632 = Version 24, v633 = Version 25, v634 = Version 26, v635 = Version 27, v636 = Version 28, v637 = Version 29, v638 = Version 30). Trang của tài khoản khác: https://claude.ai/artifact/CKnVgGSByzDJD7vDSWCnDd (Version 596).
 - Git: https://github.com/manguyenhuyentrang/tatc nhánh `main`, đã push đến v681 ngày 01-12-2026 (commit `776abf1` "Prototype v666–v681"; trước đó v661–v665 `fa1ff54`; trước đó v643–v660 `8cfbdc0`; trước đó v638–v642 `cd05b22`, bỏ IP `c2deaca`). Chỉ push phần đã chốt: `prototype-src/src`, `prototype-src/dist`, `prototype-app/index.html`, `prototype/Prototype-TATC-vNNN.html`, 2 tài liệu design system, `skills/`. Không push `de-xuat/`, `ra-soat-ux/`, `prototype-src/backups/`, `prototype-src/shots/`; tệp ghi chú khác trong `tai-lieu/` hỏi trước.
-- Nhật ký từng phiên bản (đến v681): cuối `tai-lieu/design-system-chot-2026-10-30.md` và `tai-lieu/design-system-day-du.md`, dòng dạng `- vNNN (DD-MM-YYYY): …`, chèn ngay sau dòng phiên bản trước.
+- Nhật ký từng phiên bản (đến v696): cuối `tai-lieu/design-system-chot-2026-10-30.md` và `tai-lieu/design-system-day-du.md`, dòng dạng `- vNNN (DD-MM-YYYY): …`, chèn ngay sau dòng phiên bản trước.
 - Skill: `skills/gen-ui-mobile/` (có `references/bo-mau-trang-thai.md` – bộ màu **Status-color**, 22 màu) và `skills/gen-ui-mobile.zip`.
 - Bộ nhớ Claude (quy tắc, quyết định của người dùng): bản sao ở `tai-lieu/ghi-nho-claude/` (đọc `MEMORY.md` trước). Ở tài khoản/phiên mới có thể nói "hãy ghi nhớ các tệp trong tai-lieu/ghi-nho-claude".
 - Demo đề xuất (không phải bản chốt): `de-xuat/` (mới nhất: `demo-dau-man-vu-an-pa3-2026-11-26.html`, `demo-dau-man-vu-an-2026-11-26.html` (+ ảnh .png cùng tên), `demo-thoat-soan-don-2026-11-25.html`, `demo-thoat-soan-don-khac-2026-11-25.html`, `demo-mau-don-va-da-nhap-2026-11-25.html`, `demo-status-color*.html`).
@@ -109,6 +109,22 @@ Bộ thư mục này chứa đủ thiết kế mới nhất để làm tiếp d�
 - v680 (30-11): Quản lý đơn sheet 1 – áp 41 case F theo demo đã chốt; mã ở cuối proto.js/proto.css, 43 màn mới trong nhóm Theo dõi vụ án, vụ việc (khóa dq* → app*); file tổng hợp chưa cập nhật.
 - Cập nhật file tổng hợp theo v677–v680 (30-11): so mã HTML từng màn v676/v680, thay ảnh 50 mã màn (G04-102/103, G05, G06, G08-006, G12-001/002/003/005/006, G26-003/004/028/029/030); thêm 41 màn mới của Quản lý đơn sheet 1: G05-012–015, G06-036–069, G16-070, G26-038–039; 1666 → 1707 màn.
 - v681 (01-12): tên màn Quản lý đơn bỏ số testcase "1.x –", đặt theo thiết kế; không đổi giao diện, file tổng hợp không cần cập nhật.
+- v682 (01-12): G22-034 Hủy bỏ BPKCTT bước Xem lại kiểu Miễn, giảm án phí, nút sửa về bước 1; file tổng hợp chưa cập nhật.
+- v683 (01-12): Thay đổi BPKCTT bước Xem lại cùng kiểu v682, nút sửa về bước 1; file tổng hợp chưa cập nhật.
+- v684 (01-12): G10-010 hộp đã ký số vào đầu khối Biểu mẫu điện tử, hộp vàng khóa (PA C); file tổng hợp chưa cập nhật.
+- v685 (01-12): hộp đã ký số kiểu PA C cho Miễn giảm b1, BPKCTT b2, Đơn yêu cầu khác b2 (KhoaNv); file tổng hợp chưa cập nhật.
+- Cập nhật file tổng hợp theo v681–v685 (01-12): so mã HTML từng màn v680/v685, thay ảnh 6 màn (G07-010, G10-010, G11-006, G20-087, G22-029, G22-034), vẫn 1707 màn.
+- v686 (01-12): G15-049 (và Tái thẩm cùng hàm) 2 ghi chú thành hộp thông tin trong khối trắng 100% (PA C).
+- v687 (01-12): G20-130 bộ lọc lần thụ lý trong khối trắng, nhãn trên, ô chọn rộng hết (PA C), áp chung 5 tab.
+- v688 (01-12): G42-001 Chữ ký số – khối rộng 100%, hộp ký từ xa vào khối mặc định, khung chọn nền trắng viền (PA C).
+- v689 (01-12): nhóm G42 còn lại (khai báo chứng thư, thử ký tệp, lỗi tải, lịch sử ký) khối rộng 100%, chữ trong khối trắng. File tổng hợp đã cập nhật đến v689.
+- v690 (01-12): G42 Lịch sử ký – ngày gộp vào bảng lọc, dải khoảng ngày + Bộ lọc dưới thanh tab (PA C3).
+- v691 (01-12): bảng Lọc lịch sử ký theo kiểu Bộ lọc hộp thư (viên chọn Trạng thái có số, ô chọn Đơn, Thời gian ký).
+- v692 (01-12): Lọc lịch sử ký – Trạng thái thành ô chọn như Đơn, bỏ nhãn Thời gian ký.
+- v693 (01-12): Lọc lịch sử ký – bỏ số đếm ở Trạng thái.
+- v694 (01-12): G42-010 Danh sách tệp đã ký kiểu danh sách kẻ ngăn, Đã ký xanh / Lỗi đỏ, nút mắt (PA A).
+- v695 (01-12): Chi tiết đơn – Các bên trong đơn bỏ dòng tóm tắt số bên và tiêu đề nhóm.
+- v696 (01-12): Chi tiết đơn – Các bên trong đơn theo kiểu Chi tiết vụ án (PA C). File tổng hợp đã cập nhật đến v696.
 
 **Rà soát kết quả test sheet 1 Vụ án (26-11-2026)**: file ghi 21 F (chạy 24-11 trên v582). Đối chiếu lại trên v612: 17 case không còn lỗi (đã sửa ở v583 hoặc web đã đổi, vd 1.26 web thay khối "Đơn gốc" bằng bảng ngày 23/11). Còn 4 case, người dùng quyết định: 1.1 không bổ sung (Trang chủ không có thẻ "Vụ án của tôi"), 1.9 giữ đã bỏ nút sao chép mã, 1.18 không thêm "Về danh sách" ở màn lỗi (giữ quy tắc 21/11; đã demo), 1.30 áp ở v613. File Excel chưa được ghi lại kết quả (chờ người dùng cho phép).
 
