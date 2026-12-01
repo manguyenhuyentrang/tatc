@@ -926,10 +926,10 @@ function RepSheet(p) {
       loiTep[0] ? h('p', { className: 'q2-err', role: 'alert' }, h(T.Icon, { name: 'alert' }), loiTep[0]) : null));
   var step1 = ok[0]
     ? h('div', { className: 'ph-rep-ok-card' }, h('div', { className: 'ph-rep-ok-top' }, h('p', { className: 'ph-rep-n' }, o.ten), h(T.StatusBadge, { tone: 'success' }, 'Đã xác minh')),
-        cn ? h(F, null, h('p', null, 'Số định danh/Số CCCD: ' + o.so), h('p', null, 'Ngày, tháng, năm sinh: ' + o.ns)) : h('p', null, 'Mã số thuế/MSDN: ' + o.so))
+        cn ? h(F, null, h('p', null, 'Số định danh/Số CCCD: ' + o.so), h('p', null, 'Ngày sinh: ' + o.ns)) : h('p', null, 'Mã số thuế/MSDN: ' + o.so))
     : h(F, null, cn ? h(F, null,
         h(T.TextField, { label: 'Số định danh/Số CCCD', required: true, inputMode: 'numeric', placeholder: '12 số', value: o.so || '', onChange: set('so') }),
-        TwoE(Tf('Họ và tên', { required: true, placeholder: 'Nguyễn Văn A', value: o.ten || '', onChange: set('ten') }), Tf('Ngày, tháng, năm sinh', Dt({ required: true, value: o.ns || '', onChange: set('ns') }))))
+        TwoE(Tf('Họ và tên', { required: true, placeholder: 'Nguyễn Văn A', value: o.ten || '', onChange: set('ten') }), Tf('Ngày sinh', Dt({ required: true, value: o.ns || '', onChange: set('ns') }))))
       : TwoE(Tf('Tên tổ chức/doanh nghiệp', { required: true, placeholder: 'Nhập tên tổ chức/doanh nghiệp', value: o.ten || '', onChange: set('ten') }), h(T.TextField, { label: 'Mã số thuế/MSDN', required: true, inputMode: 'text', placeholder: '10 số, 13 số, hoặc 10 số-3 số', value: o.so || '', onChange: set('so') })),
       loi1[0] ? h('p', { className: 'q2-err ph-rep-loi', role: 'alert' }, h(T.Icon, { name: 'alert' }), loi1[0]) : null);
   var step2 = !ok[0] ? null : cn
@@ -1017,7 +1017,7 @@ function PersonBody(pp) {
     Tf('Địa chỉ thư điện tử', { type: 'email', defaultValue: ro ? d.email : undefined }),
     TwoE(T1('Số CCCD', 2, ro ? { required: true } : { required: true, defaultValue: pre && pre.so }), Tf('Ngày cấp', Dt({ defaultValue: ro ? d.nc : undefined }))),
     Tf('Nơi cấp', { defaultValue: ro ? d.noi : undefined }),
-    TwoE(T1('Ngày, tháng, năm sinh', 3, ro ? { required: true, icon: 'calendar' } : Dt({ required: true })), S1('Quốc tịch', 4, { required: true })),
+    TwoE(T1('Ngày sinh', 3, ro ? { required: true, icon: 'calendar' } : Dt({ required: true })), S1('Quốc tịch', 4, { required: true })),
     h('div', { className: 'ph-gender-f' }, Lbl('Giới tính', 1), h(Gender, { ro: ro, v: d && d.gt })),
     AddrG('Địa chỉ thường trú', true, 'short', ro ? [me[5], me[6], me[7]] : null, ro),
     AddrG('Địa chỉ hiện tại', true, 'short', ro ? [d.tinh, d.xa] : null, false, { chon: true }),
@@ -1186,7 +1186,7 @@ function BiKienForm(p) {
         Tf('Họ và tên', { required: true, defaultValue: v.ten, onChange: tenCb }), Tf('Số điện thoại', { type: 'tel' }), /* v459: tách 2 dòng */
         Tf('Địa chỉ thư điện tử', { type: 'email' }),
         h(SoGiayTo, { b3: true, init: v.gt }), TwoE(Tf('Ngày cấp', Dt()), Tf('Nơi cấp')),
-        TwoE(Tf('Ngày, tháng, năm sinh', Dt()), Sf('Quốc tịch')),
+        TwoE(Tf('Ngày sinh', Dt()), Sf('Quốc tịch')),
         h('div', { className: 'ph-gender-f' }, Lbl('Giới tính'), h(Gender, {})),
         AddrG('Địa chỉ thường trú', true, 'short', null, false, { chon: true }), AddrG('Địa chỉ hiện tại', false, 'short', null, false, { chon: true }), AddrG('Địa chỉ tạm trú', false, 'short', null, false, { chon: true }),
         Tf('Nghề nghiệp', { placeholder: '(nếu có)' }), Tf('Nơi làm việc', { placeholder: '(nếu có)' })))
@@ -1210,7 +1210,7 @@ function LienQuanForm(p) {
       Tf('Họ và tên', { required: true, onChange: tenCb }), Tf('Số điện thoại', { type: 'tel' }), /* v459: tách 2 dòng */
       Tf('Địa chỉ thư điện tử', { type: 'email' }),
       h(SoGiayTo, { b3: true }),
-      TwoE(Sf('Quốc tịch'), Tf('Ngày, tháng, năm sinh', Dt())),
+      TwoE(Sf('Quốc tịch'), Tf('Ngày sinh', Dt())),
       AddrG('Địa chỉ thường trú', true, 'short', null, false, { chon: true }), AddrG('Địa chỉ hiện tại', false, 'short', null, false, { chon: true }), AddrG('Địa chỉ tạm trú', false, 'short', null, false, { chon: true }),
       qh, Tf('Nghề nghiệp', { placeholder: '(nếu có)' }), Tf('Nơi làm việc', { placeholder: '(nếu có)' }))
     : k[0] === 'cq' ? h(F, { key: 'cq' },

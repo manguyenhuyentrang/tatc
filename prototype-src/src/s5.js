@@ -2374,7 +2374,8 @@ function BvList(p) {
     all.length ? h('div', { className: 'nv-stick qd-stick' }, h('div', { className: 'ph-ibar' }, h('div', { className: 'fx-search' }, Tf('Tìm kiếm đăng ký người bảo vệ', { icon: 'search', placeholder: 'Tìm mã đăng ký, mã hồ sơ, người bảo vệ…', maxLength: 100, value: q[0], onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } }))),
       h(StRow, { label: 'Lọc theo trạng thái đăng ký', value: tt[0], onChange: tt[1], items: LOC.map(function (x) { return { key: x[0], label: x[1], count: x[0] === 'all' ? all.length : all.filter(function (r) { return r.tt === x[0]; }).length }; }) })) : null,
     !all.length ? h(IbEmpty, { icon: 'shield', title: 'Bạn chưa có đăng ký người bảo vệ nào', text: 'Nhấn "Đăng ký mới" để tạo đăng ký người bảo vệ.' })
-      : ds.length ? h('ul', { className: 'qd-list' }, ds.map(function (r) { return BvCard(r); }))
+      : ds.length ? h(F, null, h('ul', { className: 'qd-list' }, ds.map(function (r) { return BvCard(r); })),
+        p.catBot ? h('p', { className: 'bv-catbot', role: 'status' }, 'Chỉ hiển thị 1.000 đăng ký mới nhất.') : null) /* v699: như web – máy chủ cắt danh sách (daCatBot, soDangKyToiDa = 1000) thì có dòng nhắc cuối danh sách, trong khối trắng */
       : h(IbEmpty, { icon: 'search', title: 'Không có đăng ký phù hợp', text: 'Thử từ khoá khác hoặc chọn bộ lọc "Tất cả".', action: 'Xóa bộ lọc', onAction: function () { tt[1]('all'); q[1](''); } })),
     'Đăng ký mới', 'bvd1');
 }

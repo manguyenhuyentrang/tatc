@@ -152,6 +152,7 @@ SCR.khv1Het = ['Hành vi người tiến hành tố tụng – bước 1, hết 
 /* v186: Đăng ký người bảo vệ (web /dang-ky-nguoi-bao-ve) – d: đương sự đăng ký cho mình, n: người bảo vệ tự đăng ký */
 SCR.defenders = ['Đăng ký người bảo vệ – danh sách', function () { return h(BvList); }];
 SCR.defendersEmpty = ['Đăng ký người bảo vệ – chưa có đăng ký', function () { return h(BvList, { rong: true }); }];
+SCR.defendersCatBot = ['Đăng ký người bảo vệ – danh sách quá 1.000 đăng ký', function () { return h(BvList, { catBot: true }); }]; /* v699 */
 [['d', 'đương sự đăng ký'], ['n', 'người bảo vệ tự đăng ký']].forEach(function (x) {
   var r = x[0], fs = [Bv1, Bv2, Bv3, Bv4, Bv5];
   fs.forEach(function (f, i) { SCR['bv' + r + (i + 1)] = ['Đăng ký người bảo vệ (' + x[1] + ') – bước ' + (i + 1) + ', ' + BV_STEPS[r][i], function () { return h(f, { r: r }); }]; });
@@ -199,7 +200,7 @@ var GROUPS2 = [
   ['Cá nhân', ['personal', 'account', 'accountSua', 'accountOtp', 'accountQr', 'accountMaDp', 'account2faBat', 'account2faBatMa', 'accountDaBat', 'accountSapHet', 'accountOrg', 'accountOrgThem', /* v290: bỏ contact, verify, review khỏi luồng */ 'commit', 'commitNone', 'commitOk', 'commitRegs', 'commitForm', 'commitFormNew', 'sign', 'signNone', 'signErr', 'signDelDef', 'signDelCert', 'signHist', 'signHistOpen', 'signHistEmpty', 'signHistBad', 'cert', 'certCa', 'signFile', 'method', 'methodEmpty', 'methodNone', 'methodErr', 'ptSus1', 'ptSus2', 'ptSus3', 'ptSusOk', 'ptSusNow', 'ptCan1', 'ptCan2', 'ptCan3', 'ptCanOk', 'ptCanNow', 'password', 'faq', 'answer', 'faqHelped', 'faqFbForm', 'faqFbDone', 'faqGuest', 'faqNone', 'faqErr', 'faqMine', 'faqMineEmpty', 'ratings', 'rating', 'ratingOk', 'ratingsEmpty', 'ratingsSent', 'ratingsPortal', 'ratingsPortalDone', 'ratingsPortalEdit', 'ratingsPublic', 'ratingsPublicNone', 'ratingsGuest', 'ratingsErr', 'ratingErrDa', 'ratingErrHet', 'ratingErrHs', 'ratingsPortalDaCo', 'ratingsPortalDong', 'ratingsPublicLow']],
   ['Giám đốc thẩm, tái thẩm', ['grgdt1', 'grgdt2', 'grgdt2Err', 'grgdt3', 'gsgdt1', 'gsgdt2', 'gsgdt2Err', 'gsgdt3', 'gsgdt4', 'gsgdtOk', 'grtt1', 'grtt2', 'grtt2Err', 'grtt3', 'gstt1', 'gstt2', 'gstt2Err', 'gstt3', 'gstt4', 'gsttOk', 'grgdt1sua', 'grgdt2sua', 'gdtDetailFix', 'gx1', 'gx1Manual', 'gx1Fixed', 'gx1Empty', 'gx2', 'gx2Err', 'gx3', 'gx3Err', 'gx4', 'gx5', 'gxOk', 'gxAgain', 'tx1', 'tx1Manual', 'tx1Fixed', 'tx1Empty', 'tx2', 'tx2Err', 'tx3', 'tx3Err', 'tx4', 'tx5', 'txOk', 'txAgain']],
   ['Phản tố, yêu cầu độc lập', ['px1', 'px1Fee', 'px2', 'px3', 'px3Err', 'px4', 'px4Err', 'px5', 'px6', 'pxOk', 'pxStage', 'pxNoRight', 'pxJudged', 'pxLate', 'yx1', 'yx1Fee', 'yx2', 'yx3', 'yx3Err', 'yx4', 'yx4Err', 'yx5', 'yx6', 'yxOk', 'yxStage', 'yxNoRight', 'yxJudged', 'yxLate', 'pyk1', 'pyk2', 'pyk2Err', 'pyk3', 'pyk4', 'pykOk', 'pykAgain', 'yyk1', 'yyk2', 'yyk2Err', 'yyk3', 'yyk4', 'yykOk', 'yykAgain', 'caseDetailDefendant', 'caseDetailRelated', 'caseDetailPending']],
-  ['Đăng ký người bảo vệ', ['defenders', 'defendersEmpty', 'bvd1', 'bvd1Err', 'bvd2', 'bvd2Xt', 'bvd2Err', 'bvd3', 'bvd4', 'bvd4Nhap', 'bvd5', 'bvd5KyLai', 'bvn1', 'bvn1Empty', 'bvn2', 'bvn2Err', 'bvn2Ld', 'bvn3', 'bvn4', 'bvn5', 'bvOk', 'defenderView', 'defenderViewOk', 'defenderViewNo', 'defenderPreview']],
+  ['Đăng ký người bảo vệ', ['defenders', 'defendersCatBot', 'defendersEmpty', 'bvd1', 'bvd1Err', 'bvd2', 'bvd2Xt', 'bvd2Err', 'bvd3', 'bvd4', 'bvd4Nhap', 'bvd5', 'bvd5KyLai', 'bvn1', 'bvn1Empty', 'bvn2', 'bvn2Err', 'bvn2Ld', 'bvn3', 'bvn4', 'bvn5', 'bvOk', 'defenderView', 'defenderViewOk', 'defenderViewNo', 'defenderPreview']],
   ['Dịch vụ', ['complaints', 'complaintsTt', 'complaintsEmpty', 'complaintsDraftDel', 'choose', 'chooseTc', 'complaintDetail', 'complaintDetailTt', 'complaintDetailLoi', 'complaintDetailTc', 'complaintDetailRut', 'complaintTt', 'complaintTtDone', 'complaintTtL2', 'withdraw', 'withdrawTc', 'withdrawConfirm', 'withdrawLoi', 'withdrawOrg', 'knSecond', 'knSecondTt', 'knNext', 'knOpinion', 'kr1', 'kr2', 'kr3', 'kr4', 'krOk', 'aid', 'aidNone', 'aidCond', 'aidCondNone', 'aidCondErr', 'aidPoint', 'news', 'article', 'guidesPortal', 'guidePortal', 'guidesProc', 'guideProc']],
   ['Cấp trích lục, bản sao', ['tl1', 'tl1k', 'tl2', 'tl2k', 'tl3', 'tl3k', 'tl4', 'tlOk', 'copyList', 'copyListEmpty', 'copyDetail', 'copyDetailSupp', 'copyDetailFee', 'copyDetailDone', 'copyDetailRejected', 'copyDetailDraft', 'copyDraftDelete', 'copySupp', 'copySuppLate', 'copyWithdraw']],
   ['Khiếu nại, tố cáo – soạn đơn', KN_IDS.concat(['khcOk', 'ktcOk', 'kpaOk', 'kvaOk'])],
@@ -1296,7 +1297,18 @@ function DqKhung(o) {
     })) : null);
 }
 /* 1.27, 1.48: Tòa yêu cầu bổ sung hồ sơ còn hạn (người bảo vệ: ẩn Nộp tài liệu bổ sung; Sửa đổi chỉ khi có ACTION_021) */
-function dqBsCon(nbv) { return h(DqKhung, { tone: 'warning', t: 'Tòa yêu cầu bổ sung hồ sơ – còn trong hạn đến 26-10-2026', btns: [{ l: 'Sửa đổi, bổ sung đơn', go: 'sd1' }].concat(nbv ? [] : [{ l: 'Nộp tài liệu bổ sung', v: 'secondary', go: 'bs1' }]) }); }
+function dqBsCon1(nbv) { return h(DqKhung, { tone: 'warning', t: 'Tòa yêu cầu bổ sung hồ sơ – còn trong hạn đến 26-10-2026', btns: [{ l: 'Sửa đổi, bổ sung đơn', go: 'sd1' }].concat(nbv ? [] : [{ l: 'Nộp tài liệu bổ sung', v: 'secondary', go: 'bs1' }]) }); }
+/* v697 (PA A): có từ 2 việc thì hiện như Việc cần làm của Chi tiết vụ án (VaViecDs) – việc đầu đủ, việc còn lại gom "+n việc khác"; 1 việc giữ khung cũ */
+function dqViecBs(het) {
+  var han = het ? 'Đã hết hạn · hạn 20-10-2026' : 'Hạn 26-10-2026 · còn 5 ngày', k = function (t, l, ic, go) {
+    return KhoiViec({ tone: het ? 'danger' : 'warning', t: t, han: han, note: het ? DQ_QUA : null, btns: [Btn(l, 'primary', het ? { icon: ic, disabled: true } : { icon: ic, 'data-pt-go': go })] }); };
+  return h(VaViecDs, { els: [k('Sửa đổi, bổ sung đơn theo yêu cầu của Tòa án', 'Sửa đổi, bổ sung đơn', 'pen', 'sd1'), k('Nộp tài liệu bổ sung theo yêu cầu của Tòa án', 'Nộp tài liệu bổ sung', 'upload', 'bs1')] });
+}
+function dqBsCon(nbv) { return nbv ? dqBsCon1(nbv) : dqViecBs(false); }
+/* v698: dựng Việc cần làm (VaViecDs) từ danh sách việc { t, han, note, l, ic, go, khoa, tone } – việc bị khóa: nút mờ, ghi chú lý do */
+function dqViecDs(ds) {
+  return h(VaViecDs, { els: ds.map(function (v) { return KhoiViec({ tone: v.tone || 'warning', t: v.t, han: v.han, note: v.khoa || v.note || null, btns: [Btn(v.l, 'primary', v.khoa ? { icon: v.ic, disabled: true } : { icon: v.ic, 'data-pt-go': v.go })] }); }) });
+}
 
 /* ---------- 1.32: tiến độ ký số theo đương sự ---------- */
 function DqKy(o) {
@@ -1526,9 +1538,11 @@ function AppDetailFee(tre, kieu) {
   var t = kieu === 'vo' ? 'Nộp tạm ứng án phí 1.250.000 đ – không có thời hạn' : kieu === 'chua' ? 'Nộp tạm ứng án phí theo thông báo của Tòa án' : 'Nộp tạm ứng án phí 1.250.000 đ – còn trong hạn đến 06-11-2026';
   return h(DonChiTiet, { nd: tre ? 'file' : 'nhap', tamUng: tre ? 'tre' : 'con', meta: h(F, null, h('span', { className: 'tp-num' }, 'TN-20261012-0007'), ' · Ngày tạo 12-10-2026'), name: 'Đơn khởi kiện – Tranh chấp hợp đồng cung ứng dịch vụ',
     badges: qdBadges(['Đang xử lý', 'info'], ['Chờ nộp tạm ứng án phí / lệ phí', 'warning']), tao: tre ? { dc: 1, bp: 1, mgHet: 1 } : { dc: 1, bp: 1, mg: 1 },
-    preEl: tre ? h(DqKhung, { tone: 'danger', t: 'Đã hết hạn nộp tạm ứng án phí (hạn 02-11-2026). Đã hết hạn nộp đề nghị miễn, giảm. Công dân không thể nộp sau khi hết hạn — vui lòng liên hệ Tòa án.',
-      btns: [{ l: 'Nộp tiền', khoa: DQ_QUA }, { l: 'Đề nghị miễn, giảm án phí', v: 'secondary', khoa: 'Đã hết hạn nộp đề nghị miễn, giảm' }] })
-      : h(DqKhung, { tone: 'warning', t: t, btns: [{ l: 'Nộp tiền', go: 'dvcqgExt' }, { l: 'Đề nghị miễn, giảm án phí', v: 'secondary', go: 'mg1' }] }) });
+    /* v698: 2 việc (Nộp tiền · Đề nghị miễn, giảm) hiện như Việc cần làm của Chi tiết vụ án */
+    preEl: tre ? dqViecDs([{ tone: 'danger', t: 'Nộp tạm ứng án phí 1.250.000 đ', han: 'Đã hết hạn · hạn 02-11-2026', l: 'Nộp tiền', ic: 'wallet', khoa: 'Công dân không thể nộp sau khi hết hạn — vui lòng liên hệ Tòa án.' },
+        { tone: 'danger', t: 'Đề nghị miễn, giảm tạm ứng án phí', han: 'Đã hết hạn · hạn 02-11-2026', l: 'Đề nghị miễn, giảm án phí', ic: 'filePlus', khoa: 'Đã hết hạn nộp đề nghị miễn, giảm' }])
+      : dqViecDs([{ t: kieu === 'chua' ? 'Nộp tạm ứng án phí theo thông báo của Tòa án' : 'Nộp tạm ứng án phí 1.250.000 đ', han: kieu === 'vo' ? 'Không có thời hạn' : kieu === 'chua' ? null : 'Hạn 06-11-2026 · còn 5 ngày', l: 'Nộp tiền', ic: 'wallet', go: 'dvcqgExt' },
+        { t: 'Đề nghị miễn, giảm tạm ứng án phí', han: kieu === 'vo' ? 'Không có thời hạn' : kieu === 'chua' ? null : 'Hạn 06-11-2026 · còn 5 ngày', l: 'Đề nghị miễn, giảm án phí', ic: 'filePlus', go: 'mg1' }]) });
 }
 /* 1.35, 1.48 */
 function DqLapLai(p) {
@@ -1544,15 +1558,15 @@ function AppDetailReturned(nbv) {
     badges: qdBadges(['Đã xử lý', 'success'], ['Đã trả lại đơn', 'neutral']), tao: { khoaHet: 1 }, preEl: null, topTt: h(DqLapLai, { nbv: nbv === true }) });
 }
 /* 1.28, 1.29 */
-function AppBsHet() { return h(DonChiTiet, { preEl: h(DqKhung, { tone: 'danger', t: 'Tòa yêu cầu bổ sung hồ sơ – Đã hết hạn (hạn 20-10-2026)', btns: [{ l: 'Sửa đổi, bổ sung đơn', khoa: DQ_QUA }, { l: 'Nộp tài liệu bổ sung', v: 'secondary', khoa: DQ_QUA }] }), tao: { dc: 1, bp: 1 } }); }
+function AppBsHet() { return h(DonChiTiet, { preEl: dqViecBs(true) /* v697 */, tao: { dc: 1, bp: 1 } }); }
 function AppBsDaNop() { return h(DonChiTiet, { preEl: h(DqKhung, { tone: 'success', t: 'Đã nộp bản sửa đổi, bổ sung đơn – Đang chờ Tòa án xem xét', badge: h(T.StatusBadge, { tone: 'info', icon: false }, 'Đang chờ xử lý') }), tao: { dc: 1, bp: 1 }, lai: ['sd'] }); }
 /* 1.30: Việc bạn cần làm */
 function dqVcl(kieu) {
   var qua = kieu === 'qua', chan = kieu === 'chan';
-  return h(DqKhung, { tone: qua ? 'danger' : 'warning', kick: 'Việc bạn cần làm', t: 'Chờ nộp tạm ứng chi phí tố tụng',
-    rows: [['Số tiền phải nộp', '[Số tiền phải nộp]'], ['Mã thông báo', '[Mã thông báo]'], ['Hạn nộp', qua ? '02-11-2026 · đã quá hạn 1 ngày' : '06-11-2026 · còn 3 ngày', qua]],
-    theo: 'Thông báo nộp tiền tạm ứng chi phí tố tụng · số [Số thông báo] · 20-10-2026',
-    btns: [{ l: 'Nộp tiền tạm ứng chi phí tố tụng', go: 'dvcqgExt', khoa: qua ? DQ_QUA : null }, { l: 'Khiếu nại thông báo nộp tiền', v: 'secondary', khoa: chan ? 'Đơn chưa nhận được văn bản tống đạt (bản án / quyết định) nên chưa mở được màn hình này. Nút sẽ dùng được ngay khi Tòa án tống đạt văn bản.' : 'Chức năng đang được phát triển' }] });
+  /* v698: 2 việc hiện như Việc cần làm của Chi tiết vụ án; số tiền, mã thông báo, văn bản đưa vào ghi chú việc nộp tiền */
+  var han = qua ? 'Hạn 02-11-2026 · đã quá hạn 1 ngày' : 'Hạn 06-11-2026 · còn 3 ngày', tone = qua ? 'danger' : 'warning';
+  return dqViecDs([{ tone: tone, t: 'Nộp tạm ứng chi phí tố tụng [Số tiền phải nộp]', han: han, note: 'Mã thông báo [Mã thông báo] · theo Thông báo nộp tiền tạm ứng chi phí tố tụng số [Số thông báo] ngày 20-10-2026', l: 'Nộp tiền tạm ứng chi phí tố tụng', ic: 'wallet', go: 'dvcqgExt', khoa: qua ? DQ_QUA : null },
+    { tone: tone, t: 'Khiếu nại thông báo nộp tiền tạm ứng chi phí tố tụng', han: han, l: 'Khiếu nại thông báo nộp tiền', ic: 'pen', khoa: chan ? 'Đơn chưa nhận được văn bản tống đạt (bản án / quyết định) nên chưa mở được màn hình này. Nút sẽ dùng được ngay khi Tòa án tống đạt văn bản.' : 'Chức năng đang được phát triển' }]);
 }
 function DqVclScr(kieu) { return h(DonChiTiet, { preEl: dqVcl(kieu), badges: qdBadges(['Đang xử lý', 'info'], ['Chờ nộp tạm ứng chi phí tố tụng', 'warning']), tao: { dc: 1, bp: 1 } }); }
 
