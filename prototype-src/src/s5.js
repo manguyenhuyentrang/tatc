@@ -1182,8 +1182,8 @@ function PtWz1(p) {
   PT_WZ_ST.ld = ld[0]; PT_WZ_ST.ok = ok[0];
   return Wz({ title: w.title, steps: PT_WZ_STEPS, n: 1, save: false, last: Btn(h(F, null, 'Tiếp tục', h(T.Icon, { name: 'chevronRight' })), 'primary', ptNut(du, tr[1], w.id + '2')),
     body: h(F, null,
-      h(NvCall, { tone: p.k === 'can' ? 'danger' : 'warning', title: 'Nghĩa vụ tố tụng và thời hạn không thay đổi.' }, 'Sau khi tạm ngưng, văn bản của Tòa án sẽ được tống đạt qua phương thức thay thế — có thể chậm hơn. Bạn vẫn phải theo dõi và thực hiện đúng hạn mọi thủ tục.'),
-      h(PtHoSo),
+      Blk(null, h(F, null, h(NvCall, { tone: p.k === 'can' ? 'danger' : 'warning', title: 'Nghĩa vụ tố tụng và thời hạn không thay đổi.' }, 'Sau khi tạm ngưng, văn bản của Tòa án sẽ được tống đạt qua phương thức thay thế — có thể chậm hơn. Bạn vẫn phải theo dõi và thực hiện đúng hạn mọi thủ tục.'),
+      h(PtHoSo)), { cls: 'bx-blk pt-wz1-blk' }),
       Tf('Lý do chuyển phương thức', { required: true, multiline: true, maxLength: 300, value: ld[0], onChange: function (e) { ld[1](e.target.value.slice(0, 300)); }, placeholder: 'Nhập lý do chuyển sang nhận văn bản giấy…', help: ld[0].length + '/300', error: tr[0] && !ld[0].trim() ? 'Vui lòng nhập lý do chuyển phương thức.' : undefined }),
       h('div', { className: 'ph-commit' }, h(T.Checkbox, { checked: ok[0], onChange: function (e) { ok[1](e.target.checked); }, error: tr[0] && !ok[0] ? 'Vui lòng xác nhận bạn đã hiểu hậu quả.' : undefined, label: 'Tôi đã đọc và hiểu rõ hệ quả của việc ' + w.title.toLowerCase() + ' đối với hồ sơ đang giải quyết.' }))) });
 }
@@ -1192,7 +1192,6 @@ function PtWz2(p) {
   PT_WZ_ST.m = m[0]; PT_WZ_ST.dc = dc[0];
   return Wz({ title: w.title, steps: PT_WZ_STEPS, n: 2, save: false, last: Btn(h(F, null, 'Tiếp tục', h(T.Icon, { name: 'chevronRight' })), 'primary', ptNut(du, tr[1], w.id + '3')),
     body: h(F, null, FCard('Phương thức nhận văn bản thay thế', h(F, null,
-      Lead('Theo Điều 9 NQ 01/2026, bạn phải đăng ký cách nhận văn bản của Tòa án khi không dùng giao dịch điện tử.'),
       h(ChonThe, { label: 'Phương thức nhận văn bản thay thế', v: m[0], onPick: m[1], items: PT_ALT }),
       m[0] === 'bc' ? Tf('Địa chỉ nhận bưu chính', { multiline: true, value: dc[0], onChange: function (e) { dc[1](e.target.value); }, error: tr[0] && !dc[0].trim() ? 'Vui lòng nhập địa chỉ nhận văn bản.' : undefined }) : null), true)) });
 }
@@ -4142,7 +4141,9 @@ function HgrOk() {
 /* ===== v357: soạn đơn khiếu nại, tố cáo, kiến nghị theo chuẩn Soạn đơn – tiêu đề là tên thủ tục như web, bỏ thẻ loại đơn đầu bước, Xem lại chia khối con có nút sửa, tài liệu kiểu bước 5, Rút đơn có thanh bước, màn đã gửi cho khiếu nại lần hai / tố cáo tiếp / ý kiến ===== */
 /* ===== Khiếu nại, tố cáo, kiến nghị – soạn đơn theo chuẩn Soạn đơn (giữ thứ tự khối, tab) ===== */
 /* bỏ khối thẻ loại đơn + tên thủ tục ở đầu bước; tiêu đề là tên thủ tục như tiêu đề trang của web */
-function KnhWz(k, n, body, last) { var t = knhTiep(); return Wz({ title: KNH[k].ten, steps: knhSteps(k), n: n, go: k + (n + 1) + (t ? 'T' : ''), body: t ? h(F, null, KnhTiepBanner(), body) : body, last: last }); } /* v458: tố cáo tiếp */
+function KnhWz(k, n, body, last) { var t = knhTiep();
+  if (KNH_O && KNH_O.ky) return Wz({ title: KNH[k].ten, steps: knhSteps(k), n: n, save: false, cls: 'ph-ro', go: k + (n + 1) + 'Ky', body: h(F, null, KnhKyBan(), body) }); /* v705 (duyệt 01-12): đơn đã ký số – bước chỉ xem */
+  return Wz({ title: KNH[k].ten, steps: knhSteps(k), n: n, go: k + (n + 1) + (t ? 'T' : ''), body: t ? h(F, null, KnhTiepBanner(), body) : body, last: last }); } /* v458: tố cáo tiếp */
 function KnvWz(k, n, body, last, o) { return Wz({ title: knvTen(k, o), steps: knvSteps(k), n: n, go: k + (n + 1) + knvSfx(o), body: body, last: last }); }
 /* chia các dòng xem lại thành khối con theo bước: chia = [[tên khối, [nhãn đầu dòng…], màn sửa]]; dòng không khớp → khối cuối */
 function knChia(rows, chia) {
@@ -4166,7 +4167,7 @@ function KyGui(o) {
   var last = o.dangGui ? h(T.Button, { loading: true, disabled: true }, 'Đang gửi yêu cầu…')
     : o.onGui && mo ? h(T.Button, { className: 'pt-chk', onClick: o.onGui }, o.btn)
     : Btn(o.btn, 'primary', mo ? { 'data-pt-go': 'replace:' + o.ok } : o.cdCtrl ? { disabled: true } : { disabled: true, title: 'Vui lòng ký số trước khi gửi' });
-  return (o.wz || Wz)({ title: o.title, sub: o.sub, nguonB: o.nguonB, steps: o.steps, n: o.n, body: h(F, null, h('span', { ref: anchor, hidden: true }), o.top || null, /* v458: khung đầu bước (tố cáo tiếp) */
+  return (o.wz || Wz)({ title: o.title, sub: o.sub, nguonB: o.nguonB, steps: o.steps, n: o.n, quayLai: da && o.kyBack ? 'replace:' + o.kyBack : undefined /* v705: đã ký → Quay lại sang bước chỉ xem */, body: h(F, null, h('span', { ref: anchor, hidden: true }), o.top || null, /* v458: khung đầu bước (tố cáo tiếp) */
     o.review ? FCard(o.rvTitle, h(F, null, o.rvDesc ? Lead(o.rvDesc) : null, o.chia ? knChia(o.review, o.chia) : RvKV(o.review)), true) : null, /* v406: qd không có khối xem lại như web */
     FCard('Ký số', h(F, null, o.moTa ? kyMoTa(o.moTa) : null, dsKy), true, da ? 'signed' : 'unsigned'),
     o.tl.length ? FCard('Tài liệu đính kèm (' + o.tl.length + ' tệp)', h('ul', { className: 'ph-ky' }, o.tl.map(function (d) {
@@ -4203,7 +4204,7 @@ function KnVanBan(p) {
 }
 function Knh5(k) {
   var x = KNH[k], t = knhTiep(); /* v458 */
-  return KyGui({ top: t ? KnhTiepBanner() : null, title: KNH[k].ten, steps: knhSteps(k), n: 5, rvTitle: 'Xem lại, ký số và gửi', rvDesc: 'Sau khi gửi, bạn không sửa được đơn. Muốn thay đổi thì rút đơn và gửi đơn mới.',
+  return KyGui({ top: t ? KnhTiepBanner() : null, title: KNH[k].ten, steps: knhSteps(k), n: 5, daKy0: !!(KNH_O && KNH_O.ky), kyBack: KNH_O && KNH_O.ky ? k + '4Ky' : null /* v705 */, rvTitle: 'Xem lại, ký số và gửi', rvDesc: 'Sau khi gửi, bạn không sửa được đơn. Muốn thay đổi thì rút đơn và gửi đơn mới.',
     chia: [[knhSteps(k)[0], ['Loại đơn', 'Hồ sơ đã tố cáo', 'Người đại diện', 'Tổ chức gửi đơn'], k + '1' + (t ? 'T' : '')], [knhSteps(k)[1], [x.b2], k + '2' + (t ? 'T' : '')], [knhSteps(k)[2], ['Tòa án nhận đơn', 'Tiêu đề đơn', 'Nội dung', 'Lý do tố cáo tiếp'], k + '3' + (t ? 'T' : '')], [knhSteps(k)[3], ['Tài liệu kèm theo', 'Tùy chọn tố cáo'], k + '4' + (t ? 'T' : '')]], review: [['Loại đơn', (t ? 'Tố cáo tiếp' : x.loai) + ' — ' + x.ten]].concat(t ? [['Hồ sơ đã tố cáo', h('span', { className: 'tp-num' }, 'TC-2026-0004')]] : [], [ [laTC() ? 'Tổ chức gửi đơn' : 'Người đại diện', 'Hoàng Dương · CCCD: 001090012345 · SĐT: 0912345678 · [địa chỉ liên hệ]'], [x.b2, t ? 'Phạm Văn Đức · Cán bộ bộ phận tiếp nhận hồ sơ · ' + COURT1 : '[Họ tên] · [Chức vụ] · [Nơi công tác]'], ['Tòa án nhận đơn', t ? 'Tòa án nhân dân Thành phố Hà Nội' : COURT1], ['Tiêu đề đơn', '[Tiêu đề đơn]'], [t ? 'Lý do tố cáo tiếp' : 'Nội dung', t ? '[Lý do tố cáo tiếp]' : '[Nội dung]'], ['Tài liệu kèm theo', t ? 'Kết luận nội dung tố cáo (văn bản kết quả hồ sơ gốc), Ảnh chụp biên bản (Khác)' : 'Ảnh chụp biên bản (Khác)']]).concat(k === 'ktc' ? [['Tùy chọn tố cáo', t ? 'Đề nghị áp dụng biện pháp bảo vệ người tố cáo' : 'Không']] : []),
     moTa: 'Đơn và toàn bộ tài liệu kèm theo được ký một lần bằng chữ ký số cá nhân của Hoàng Dương.', don: 'Đơn ' + x.w, donTep: 'don-' + k + '.pdf', vaiTro: 'Người gửi đơn', tl: (t ? [['Kết luận nội dung tố cáo', 'ket-luan-noi-dung-to-cao.pdf']] : []).concat([['Ảnh chụp biên bản', 'anh-chup-bien-ban.pdf']]),
     camDoan: 'Tôi cam đoan nội dung đơn và tài liệu kèm theo là đúng sự thật, chịu trách nhiệm trước pháp luật.', btn: 'Gửi đơn', ok: k + 'Ok' });
@@ -4231,8 +4232,8 @@ function Knv4(k, o) {
 function KnTiep(p) {
   var nd = React.useState(''), ck = React.useState(false), yk = React.useState(p.yKien ? '' : null), tr = React.useState(false), ky = React.useState(false), sh = React.useState(false), anchor = React.useRef(null), host = useHost(anchor);
   var loi = yk[0] === '' ? 'Chọn đồng ý hoặc không đồng ý với dự thảo kết luận.' : (p.yKien ? (yk[0] === 'khong' && nd[0].trim().length < 10 ? 'Nêu rõ căn cứ bạn không đồng ý (tối thiểu 10 ký tự).' : null) : (nd[0].trim().length < 15 ? p.loiNd : null)) || (!ck[0] ? 'Vui lòng xác nhận cam kết trước khi gửi.' : null);
-  return SubS(p.eyebrow, h(F, null, h('span', { ref: anchor, hidden: true }), h('p', { className: 'kn-eb' }, p.title),
-    FCard('Hồ sơ', RvKV([['Hồ sơ gốc', h('span', { className: 'tp-num' }, p.goc)], ['Mã hồ sơ mới', 'Cấp sau khi gửi']]), true),
+  return SubS(p.eyebrow, h(F, null, h('span', { ref: anchor, hidden: true }), p.boTieuDe ? null : h('p', { className: 'kn-eb' }, p.title), /* v705 G34-005: bỏ dòng tiêu đề */
+    FCard('Hồ sơ', h(F, null, RvKV([['Hồ sơ gốc', h('span', { className: 'tp-num' }, p.goc)], ['Mã hồ sơ mới', 'Cấp sau khi gửi']]), p.noteHs || null), true),
     p.note || null,
     p.yKien ? FCard('Văn bản kết quả', DtDocs([['Dự thảo kết luận nội dung tố cáo', 'Kết quả xử lý đã nhận · 28-10-2026']]), true) : null,
     p.yKien ? FCard('Ý kiến của bạn', h(ChonThe, { label: 'Ý kiến của bạn', v: yk[0], onPick: yk[1], items: [{ id: 'dong', t: 'Đồng ý' }, { id: 'khong', t: 'Không đồng ý' }] }), true) : null,
@@ -4244,11 +4245,13 @@ function KnTiep(p) {
     Bar(Btn('Hủy', 'secondary', { 'data-pt-go': 'back' }), ky[0] ? Btn('Gửi', 'primary', { 'data-pt-go': 'replace:' + p.okId }) : Btn(p.nut, 'primary', { onClick: function () { if (loi) tr[1](true); else sh[1](true); } })));
 }
 
+/* v705 G34-005 (duyệt 01-12, kiểu B1): ghi chú nền xanh nhạt, biểu tượng (i), nằm trong khối Hồ sơ */
+function KnGhi(t) { return h('div', { className: 'kn-ghi-it' }, h(T.Icon, { name: 'info' }), h('p', null, t)); }
 function KnSecond(p) {
   var tt = !!p.tt;
   return h(KnTiep, { okId: tt ? 'knSecondTtOk' : 'knSecondOk',  eyebrow: 'Khiếu nại lần hai', title: 'Khiếu nại lần hai lên Chánh án Tòa án cấp trên', goc: tt ? 'KNTT-2026-0009' : 'KN-2026-0012', ve: tt ? 'complaintTtDone' : 'complaintDetail',
-    note: h(F, null, NvCallS('info', h(F, null, 'Trong thời hạn ', h('b', null, '30 ngày'), ' kể từ ngày nhận Quyết định giải quyết khiếu nại lần đầu (hoặc kể từ ngày hết thời hạn giải quyết lần đầu mà không được giải quyết), bạn có quyền khiếu nại lần hai (Điều 33 Luật Khiếu nại 2011).')),
-      NvCallS('success', h(F, null, h('b', null, 'Hồ sơ sẽ được chuyển tới: Tòa án nhân dân Thành phố Hà Nội. '), 'Chánh án Tòa án cấp trên trực tiếp xem xét giải quyết khiếu nại lần hai — quyết định này là quyết định cuối cùng.'))),
+    boTieuDe: true, noteHs: h('div', { className: 'kn-ghi' }, KnGhi(h(F, null, 'Trong thời hạn ', h('b', null, '30 ngày'), ' kể từ ngày nhận Quyết định giải quyết khiếu nại lần đầu (hoặc kể từ ngày hết thời hạn giải quyết lần đầu mà không được giải quyết), bạn có quyền khiếu nại lần hai (Điều 33 Luật Khiếu nại 2011).')),
+      KnGhi(h(F, null, h('b', null, 'Hồ sơ sẽ được chuyển tới: Tòa án nhân dân Thành phố Hà Nội. '), 'Chánh án Tòa án cấp trên trực tiếp xem xét giải quyết khiếu nại lần hai — quyết định này là quyết định cuối cùng.'))),
     nhanNd: 'Lý do không đồng ý với Quyết định giải quyết lần đầu', phNd: 'Trình bày lý do không đồng ý và chứng cứ mới (nếu có)…', loiNd: 'Nêu rõ lý do không đồng ý với Quyết định giải quyết khiếu nại lần đầu (tối thiểu 15 ký tự).',
     nhanTl: 'Tài liệu, chứng cứ mới', nut: 'Ký số và gửi đơn khiếu nại lần hai', ok: 'Đã gửi đơn khiếu nại lần hai.' });
 }

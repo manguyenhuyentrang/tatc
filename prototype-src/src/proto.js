@@ -114,7 +114,8 @@ var SCR = {
 [['khc', 'Khiếu nại hành chính'], ['ktc', 'Tố cáo'], ['kpa', 'Kiến nghị, phản ánh']].forEach(function (x) {
   var k = x[0], st = knhSteps(k), fs = [Knh1, Knh2, Knh3, Knh4, Knh5];
   fs.forEach(function (f, i) { SCR[k + (i + 1)] = [x[1] + ' – bước ' + (i + 1) + ', ' + st[i], function () { return h(KScr, { f: f, k: k }); }]; });
-  SCR[k + 'Ok'] = [x[1] + ' – đã gửi đơn', function () { return h(KScr, { f: KnhOk, k: k }); }];
+  SCR[k + 'Ok'] = [x[1] + ' – đã gửi đơn', function () { return h(KScr, { f: KnhOk, k: k }); }];  /* v705 (duyệt 01-12): đơn đã ký số – bước 1–4 chỉ xem, bước 5 đã ký */
+  fs.forEach(function (f, i) { SCR[k + (i + 1) + 'Ky'] = [x[1] + ' – bước ' + (i + 1) + ', đơn đã ký số' + (i < 4 ? ' – chỉ xem' : ''), function () { return h(KScr, { f: f, k: k, o: { ky: true } }); }]; });
 });
 [['kqd', 'Quyết định tố tụng'], ['khv', 'Hành vi người tiến hành tố tụng'], ['ktv', 'Tố cáo trong vụ án']].forEach(function (x) {
   var k = x[0], st = knvSteps(k), fs = [Knv1, Knv2, Knv3, Knv4];
@@ -1666,4 +1667,15 @@ Object.keys(SCR).filter(function (k) { return /^(appDetail|appTab|appYc|appSaoLo
 /* v680: đưa màn mới vào nhóm Theo dõi vụ án, vụ việc theo thứ tự demo */
 (function () { var g = GROUPS2.filter(function (x) { return x[0] === 'Theo dõi vụ án, vụ việc'; })[0]; if (!g) return;
   [['appK_khoikien', 'appK_viecdansu', 'appK_phasan', 'appK_khangcao', 'appK_gdt', 'appK_phanto', 'appSaoLoi', 'appLoaiKoRo', 'appKcThieuVb', 'appConfirmMore', 'ptDetailConfirm', 'applicationsLoading', 'applicationsErr'], ['appDetail', 'appDetailLoading', 'appDetailErr', 'appDetailNotFound', 'appDetailAccepted', 'appDetailFee', 'appDetailFeeVo', 'appDetailFeeChuaTb', 'appDetailFeeLate', 'appBsHet', 'appBsDaNop', 'appVcl', 'appVclQua', 'appVclChan', 'appNhacViec', 'appDetailSign', 'appDetailSignToChuc', 'appDetailSignTai', 'appDetailSignLoi', 'appDetailSignReady', 'appDetailSignDong', 'appDetailSignDongLoi', 'psDonDetail', 'psDonDetailTraLai', 'psDonDetailHet', 'appDetailReturned', 'appBenRong', 'appDetailNdNhap', 'appDetailNdFile', 'appDetailNdTai', 'appDetailNdRong', 'appDetailNdLoiDl', 'appDetailNdLoiXem', 'appDetailNdLoiTai', 'appTabTaiDs', 'appTabRongDs', 'appTabErrDs', 'appTaoMo', 'appTaoVuAn', 'appTaoKhoa', 'appDetailDaNop', 'appLaiSd', 'rdAgain', 'appYcFiles', 'appYcHet', 'appYcLoiTai', 'appYcLoiLuu', 'appTabTaiTl', 'appTabRongTl', 'appTabErrTl', 'appTabTaiVb', 'appTabRongVb', 'appTabErrVb', 'appTabTaiLs', 'appTabErrLs', 'appDetailNbv', 'appDetailReturnedNbv']].forEach(function (ds) { var truoc = null; ds.forEach(function (k) { var j = g[1].indexOf(k); if (j >= 0) { truoc = k; return; } var p = truoc ? g[1].indexOf(truoc) + 1 : g[1].length; g[1].splice(p, 0, k); truoc = k; }); });
+})();
+
+/* v705 (duyệt 01-12): đơn khiếu nại, tố cáo, kiến nghị đã ký số – nhóm màn, nền, luồng Quay lại / Tiếp theo giữa các bước chỉ xem */
+(function () {
+  ['khc', 'ktc', 'kpa'].forEach(function (k) {
+    var ids = [1, 2, 3, 4, 5].map(function (n) { return k + n + 'Ky'; });
+    GROUPS2.forEach(function (g) { var j = g[1].indexOf(k + '5'); if (j >= 0) g[1].splice.apply(g[1], [j + 1, 0].concat(ids)); });
+    ids.forEach(function (id) { BASE[id] = BASE[k + '1'] || BASE[k + '5'] || 'home'; });
+    R.unshift([k + '5Ky', '=Quay lại', 'replace:' + k + '4Ky'], [k + '4Ky', '=Quay lại', 'replace:' + k + '3Ky'], [k + '3Ky', '=Quay lại', 'replace:' + k + '2Ky'], [k + '2Ky', '=Quay lại', 'replace:' + k + '1Ky'],
+      [k + '1Ky', '=Tiếp theo', 'replace:' + k + '2Ky'], [k + '2Ky', '=Tiếp theo', 'replace:' + k + '3Ky'], [k + '3Ky', '=Tiếp theo', 'replace:' + k + '4Ky'], [k + '4Ky', '=Tiếp theo', 'replace:' + k + '5Ky']);
+  });
 })();
