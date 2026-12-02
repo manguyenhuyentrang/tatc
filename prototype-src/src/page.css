@@ -433,7 +433,9 @@ body{margin:0;background:#dfe3ea;font-family:var(--font-sans);color:var(--ink);-
 .ph-ca-ok{width:18px;height:18px;color:var(--brand-text)}
 
 /* bước 1: câu hỏi phân định loại việc (Có/Không + cảnh báo lệch) và bảng chọn loại việc (02/11/2026) */
-.ph-pd{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:var(--radius-md);background:var(--surface-sunken);box-shadow:inset 0 0 0 1px var(--border)}
+.ph-pd{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:var(--radius-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border)}
+/* v713: câu hỏi phân định PA H 02-12 – khối nền trắng; Có/Không trải hết bề ngang, nền thanh xám, mục chọn trắng chữ đỏ */
+.ph-pd .ph-seg-gon{display:block}.ph-pd .ph-seg-gon .tp-seg{display:grid;grid-template-columns:1fr 1fr;width:100%;height:auto;padding:3px;background:var(--surface-sunken)}.ph-pd .ph-seg-gon .tp-seg button{height:36px;min-height:36px;padding:0;color:var(--ink-muted)}.ph-pd .ph-seg-gon .tp-seg .tp-seg-on{background:var(--surface);color:var(--brand-800);font-weight:600;box-shadow:0 0 0 1px var(--border),var(--shadow-card)}
 .ph-pd p{margin:0}
 .ph-pd-t{font:700 14px/20px var(--font-sans);color:var(--ink)}
 .ph-pd-d{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
@@ -4205,6 +4207,8 @@ button.tp-upload-add{border:0;cursor:pointer}.va4-ua-dang{background:var(--surfa
 /* s20: UX Bước 1 – nút Đổi cùng hàng tiêu đề, thẻ đã chọn tô nền, loại việc dạng thẻ */
 .ph-s1-hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:24px}
 .ph-s1-doi{flex:none;border:0;background:none;padding:8px 0;margin:-8px 0;min-height:44px;font:500 14px/20px var(--font-sans);color:var(--brand-800);cursor:pointer}
+/* v712: icon bút trước chữ Đổi… */
+.ph-s1-doi{display:inline-flex;align-items:center;gap:4px}.ph-s1-doi .tp-ico,.ph-s1-doi svg{width:16px;height:16px;color:var(--brand-800)}
 .ph-s1-tim{margin:0}
 .ph-proc2-gon .tp-menu2-item{border-color:var(--brand-800);background:var(--brand-tint)}
 
@@ -4215,3 +4219,17 @@ button.tp-upload-add{border:0;cursor:pointer}.va4-ua-dang{background:var(--surfa
 /* s21: thẻ đã chọn thu gọn (thủ tục, lĩnh vực) trở lại nền trắng viền xám như s19 */
 .ph-proc2-gon .tp-menu2-item{border-color:var(--border);background:var(--surface)}
 .ph-s1 .ph-proc2-lv .tp-menu2-item{min-height:0} /* s21: thẻ loại việc không hình – cao theo nội dung */
+
+/* v707: Nộp đơn bước 5 Tài liệu – nút Xóa tệp biểu tượng đỏ */
+.ph-tlr-xoa,.ph-tlr-xoa .tp-ico,.ph-tlr-xoa svg{color:var(--danger)!important}
+
+/* v714: câu hỏi phân định – radio hệ thống cùng hàng; cảnh báo tiêu đề + căn cứ; nút chuyển dưới cảnh báo */
+.ph-pd-rd{display:flex;gap:32px;margin-top:2px}.ph-pd-rd .ph-radio{min-height:44px}.ph-pd .ph-pd-warn{margin-left:0;margin-top:4px}.ph-pd .ph-pd-warn>div{gap:4px}.ph-pd-warn .ph-pd-wt{font-weight:700}.ph-pd-warn .ph-pd-cc{font-size:12px;line-height:16px;color:var(--ink-muted);margin-top:2px}.ph-pd .ph-pd-chuyen{width:100%;height:auto;min-height:44px;padding-block:10px;white-space:normal;text-align:center}
+/* v715: khối câu hỏi phân định nền be st-4 (PA G 02-12), cảnh báo bên trong nền trắng */
+.ph-pd{background:var(--st-4-tint);box-shadow:inset 0 0 0 1px var(--st-4-border)}.ph-pd .ph-pd-warn{background:var(--surface)}
+/* v716: viền khối cảnh báo cùng màu viền khối ngoài (st-4-border) */
+.ph-pd .ph-pd-warn{box-shadow:inset 0 0 0 1px var(--st-4-border)}
+/* v717: Loại việc chi tiết – danh sách radio */
+.ph-lvct{border-radius:var(--radius-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border);overflow:hidden}.ph-lvct-row{padding:0 14px}.ph-lvct-row+.ph-lvct-row{box-shadow:inset 0 1px 0 var(--border)}.ph-lvct-row .ph-radio{display:flex;width:100%;min-height:48px}.ph-lvct-row.on .ph-radio{font-weight:500}
+/* v718: gợi ý chuyển loại việc ly hôn – cùng kiểu khối câu hỏi phân định */
+.ph-goiy2{display:flex;flex-direction:column;gap:12px;margin-top:12px;padding:12px 14px;border-radius:var(--radius-md);background:var(--st-4-tint);box-shadow:inset 0 0 0 1px var(--st-4-border)}.ph-goiy2-in{display:flex;align-items:flex-start;gap:8px;padding:12px;border-radius:var(--radius-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--st-4-border)}.ph-goiy2-in>.tp-ico{flex:none;width:16px;height:16px;margin-top:2px;color:var(--info)}.ph-goiy2-in p{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink)}.ph-goiy2-btn{width:100%;height:auto;min-height:44px;padding-block:10px;white-space:normal;text-align:center}

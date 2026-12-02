@@ -564,15 +564,17 @@ function CaseTypes(p) {
         : h('p', { className: 'ph-lv-empty' }, 'Không có loại việc khớp «' + q[0] + '».')) : null);
 }
 /* câu hỏi phân định (web CauHoiPhanDinh): khung nền xám, câu hỏi đậm + mô tả, Có/Không chưa chọn sẵn; trả lời lệch → cảnh báo vàng + nút chuyển loại việc (chuyển cả lĩnh vực) */
-function PhanDinh(p) {
+function PhanDinh(p) { /* v714 (02-12): bố cục theo mẫu người dùng – radio hệ thống Có/Không cùng hàng; cảnh báo có tiêu đề + căn cứ; nút chuyển tách ra dưới, trải hết bề ngang */
   var r = LV_PHAN_DINH, tl = p.tl, dangCo = p.v === r.co, lech = tl === undefined ? false : (tl ? !dangCo : dangCo);
+  var opt = function (val, lbl) { return h(Radio, { name: 'ph-pd-tl', checked: tl === val, label: lbl, onChange: function () { p.onTl(val); } }); };
   return h('section', { className: 'ph-pd' },
     h('p', { className: 'ph-pd-t' }, r.cauHoi), h('p', { className: 'ph-pd-d' }, r.moTa),
-    h('div', { className: 'ph-seg-gon' }, h(T.SegmentedControl, { label: r.cauHoi, value: tl === undefined ? null : (tl ? 'co' : 'khong'), onChange: function (v) { p.onTl(v === 'co'); }, options: [{ value: 'co', label: 'Có' }, { value: 'khong', label: 'Không' }] })),
-    lech ? h('div', { className: 'ph-pd-warn', role: 'alert' }, h(T.Icon, { name: 'alert' }),
-      h('div', null, h('p', null, tl ? r.cbCo : r.cbKhong),
-        h(T.Button, { size: 'sm', variant: 'secondary', onClick: function () { p.onChuyen(dangCo ? r.khong : r.co); } }, tl ? r.nutCo : r.nutKhong))) : null);
+    h('div', { className: 'ph-pd-rd', role: 'radiogroup', 'aria-label': r.cauHoi }, opt(true, 'Có'), opt(false, 'Không')),
+    lech ? h('div', { className: 'ph-pd-warn', role: 'alert' }, h(T.Icon, { name: 'alert' }), h('div', null,
+      h('p', null, tl ? r.cbCo : r.cbKhong))) : null, /* v716: bỏ tiêu đề và dòng căn cứ – chữ theo web */
+    lech ? h(T.Button, { variant: 'secondary', className: 'ph-pd-chuyen', onClick: function () { p.onChuyen(dangCo ? r.khong : r.co); } }, tl ? r.nutCo : r.nutKhong) : null);
 }
+
 /* Loại việc chi tiết – phương án A (chọn 02/11/2026): ô chọn → bảng từ đáy "Chọn loại việc chi tiết", chọn xong bảng tự đóng; 03/11/2026: bỏ radio, dùng chung danh sách dòng LvRows với bảng loại việc cụ thể */
 function LvChiTiet(p) {
   var o = React.useState(false), anchor = React.useRef(null), host = useHost(anchor);
@@ -618,6 +620,13 @@ function XnDoi(p) {
 var ND_MO_NKK = false; /* SDKK s03: vừa qua Bước 1 → sang Bước 2 mở sẵn bảng nhập người khởi kiện đầu tiên */
 var ND_MO_NBK = false; /* s09: ND_MO_NBK – vừa qua Bước 2 → sang Bước 3 mở sẵn bảng nhập người bị kiện đầu tiên */
 /* s17: nhóm chọn dạng thẻ dọc – mỗi mục kèm ghi chú riêng; chọn xong thu gọn còn thẻ đã chọn + nút Đổi; chọn nhóm trên xong mới hiện nhóm dưới (đã có sẵn) */
+/* v717 (02-12): Loại việc chi tiết – danh sách radio hệ thống trong một khối trắng, ngăn bằng vạch mảnh (PA A) */
+function LvCtRadio(p) {
+  return h(F, null, h('div', { className: 'ph-s1-hrow' }, Hd(p.label, 1)),
+    h('div', { className: 'ph-lvct', role: 'radiogroup', 'aria-label': p.label }, p.items.map(function (t) {
+      return h('div', { key: t.k, className: 'ph-lvct-row' + (p.val === t.k ? ' on' : '') }, h(Radio, { name: 'ph-lvct', checked: p.val === t.k, label: t.ten, onChange: function () { p.onPick(t.k); } }));
+    })));
+}
 function ChonTheGc(p) {
   var mo = React.useState(!p.val), q = React.useState('');
   React.useEffect(function () { if (!p.val && !mo[0]) mo[1](true); }, [p.val]);
@@ -628,7 +637,7 @@ function ChonTheGc(p) {
       h('span', { className: 'tp-menu2-text' }, h('span', null, t.code ? h('span', { className: 'ph-lv-code' }, t.code) : null, x[0]), x[1] ? h('small', null, x[1]) : null, t.luat ? h('small', { className: 'ph-proc2-law' }, t.luat) : null));
   }
   var c = p.items.filter(function (t) { return t.k === p.val; })[0], gon = !p.giu && !mo[0] && c;
-  var hd = h('div', { className: 'ph-s1-hrow' }, Hd(p.label, 1), gon ? h('button', { type: 'button', className: 'ph-s1-doi', onClick: function () { q[1](''); mo[1](true); } }, p.doi || 'Đổi') : null);
+  var hd = h('div', { className: 'ph-s1-hrow' }, Hd(p.label, 1), gon ? h('button', { type: 'button', className: 'ph-s1-doi', onClick: function () { q[1](''); mo[1](true); } }, h(T.Icon, { name: 'pen' }), p.doi || 'Đổi') : null); /* v712: icon bút trước chữ Đổi… (PA B 02-12) */
   if (gon) return h(F, null, hd, h('ul', { className: 'tp-menu2-group tp-menu2-illos ph-proc2 ph-proc2-cards ph-proc2-gon' + (p.cls ? ' ' + p.cls : ''), 'aria-label': p.label },
       h('li', null, h('div', { className: 'tp-menu2-item' }, than(c)))));
   var kq = khongDau(q[0].trim()), loc = p.items.filter(function (t) { return !kq || khongDau((t.ten || '') + ' ' + (t.moTa || '')).indexOf(kq) >= 0; });
@@ -662,13 +671,13 @@ function Step1Body(p) {
       lo.tt && !tt[0] ? LoiDong('Vui lòng chọn loại thủ tục.') : null),
     t && dsLv.length ? h('section', { className: 'ph-s1-sec' }, h(ChonTheGc, { label: 'Lĩnh vực', doi: 'Đổi lĩnh vực', items: dsLv, val: lv[0], onPick: chonLv }),
       lo.lv && !lv[0] ? LoiDong('Vui lòng chọn lĩnh vực.') : null) : null,
-    coViec ? h('section', { className: 'ph-s1-sec' }, h(ChonTheGc, { label: 'Loại việc cụ thể', doi: 'Đổi loại việc', cls: 'ph-proc2-lv', giu: true, val: v[0], onPick: chonV,
+    coViec ? h('section', { className: 'ph-s1-sec' }, h(ChonTheGc, { label: 'Loại việc cụ thể', doi: 'Đổi loại việc', cls: 'ph-proc2-lv', /* v711: chọn xong thu gọn như Lĩnh vực */ val: v[0], onPick: chonV,
         items: (LOAI_VIEC_LV[key] || []).filter(function (x) { var c = ND_CFG[x[0]], lk = laTC() ? 'tc' : 'cn'; return !c || !c.d2 || c.d2.indexOf(lk) >= 0; }).map(function (x) { return { k: x[0], code: x[1], ten: x[2], moTa: x[3] }; }) }), /* s17: ghi chú loại việc đã chọn – mô tả + ký hiệu điều luật như bảng chọn */
       lo.v && !v[0] ? LoiDong('Vui lòng chọn loại việc cụ thể.') : null,
-      gy ? h('div', { className: 'ph-goiy', role: 'note' }, h(T.Icon, { name: 'info' }), h('div', null, h('p', null, gy.nd),
-        h(T.Button, { size: 'sm', variant: 'secondary', className: 'pt-chk', onClick: function () { chuyen(gy.ma); } }, gy.nut))) : null) : null,
+      gy ? h('div', { className: 'ph-goiy2', role: 'note' }, h('div', { className: 'ph-goiy2-in' }, h(T.Icon, { name: 'info' }), h('p', null, gy.nd)), /* v718: kiểu khối phân định – nền be, nội dung ô trắng, nút chuyển tách dưới */
+        h(T.Button, { variant: 'secondary', className: 'ph-goiy2-btn pt-chk', onClick: function () { chuyen(gy.ma); } }, gy.nut)) : null) : null,
     coViec && pd ? h(PhanDinh, { v: v[0], tl: tl[0], onTl: tl[1], onChuyen: chuyen }) : null,
-    coViec && ds ? h('section', { className: 'ph-s1-sec' }, h(ChonTheGc, { label: 'Loại việc chi tiết', doi: 'Đổi loại việc chi tiết', cls: 'ph-proc2-lv', giu: true, val: ct[0], onPick: ct[1],
+    coViec && ds ? h('section', { className: 'ph-s1-sec' }, h(LvCtRadio, { label: 'Loại việc chi tiết', val: ct[0], onPick: ct[1], /* v717: PA A – danh sách radio trong một khối */
         items: ds.filter(function (x) { return laTC() || LVCT_CHAN.indexOf(x) < 0; }).map(function (x) { return { k: x, ten: x }; }) }),
       lo.ct && !ct[0] ? LoiDong('Vui lòng chọn loại việc chi tiết.') : null) : null);
 }
@@ -1395,8 +1404,7 @@ function TLSheet(p) {
   var loiTen = p.ktLoi && e[0] && !r.bat && !(d.ten || '').trim() ? 'Vui lòng nhập tên tài liệu' : undefined, loiLoai = p.ktLoi && e[0] && !d.loai ? 'Vui lòng chọn loại tài liệu' : undefined;
   return h('div', { className: 'tp-dlg-wrap tp-dlg-inline ph-co-sheet ph-tls' }, h('div', { className: 'ph-scrim', onClick: p.onClose }),
     h('div', { className: 'tp-dlg tp-dlg-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': p.title || (r.bat ? 'Tài liệu bắt buộc' : 'Tài liệu bổ sung') },
-      h('div', { className: 'tp-dlg-head' }, h('div', { className: 'ph-tls-head' }, h('h3', null, p.title || (r.bat ? 'Tài liệu bắt buộc' : 'Tài liệu bổ sung')), r.bat ? h('p', null, h('span', null, 'Loại văn bản: '), r.vb) : null),
-        h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Đóng', onClick: p.onClose }, h(T.Icon, { name: 'x' }))),
+      h('div', { className: 'tp-dlg-head' }, h('div', { className: 'ph-tls-head' }, h('h3', null, p.title || (r.bat ? 'Tài liệu bắt buộc' : 'Tài liệu bổ sung')), r.bat ? h('p', null, h('span', null, 'Loại văn bản: '), r.vb) : null)), /* v709: bỏ nút ✕ */
       h('div', { className: 'tp-dlg-body ph-tls-body', ref: bRef },
         h('div', { className: 'ph-tls-tep' }, h('span', { className: 'ph-up3-ic ph-tl-ok', 'aria-hidden': 'true' }, h(T.Icon, { name: 'file' })), h('b', null, d.tep), h(NguonMenu, { label: 'Thay tệp', onDev: p.onDev, onLib: p.onLib }),
           r.tep ? h('button', { type: 'button', className: 'tp-icon-btn ph-tls-xoa', 'aria-label': 'Xóa tài liệu', onClick: function () { p.onSave(null); } }, h(T.Icon, { name: 'trash' })) : null),
@@ -1435,7 +1443,7 @@ function TaiLieuCard(p) {
   function taiBoSung() {
     if (!nd) { moi(KHO[2] ? KHO[2].tep : KHO[1].tep); return; }
     dang[1](true); /* 1.64: chọn nhiều tệp một lần – mỗi tệp một dòng, khai tên và loại sau */
-    setTimeout(function () { dang[1](false); tl[1](''); if (p.tepLoi) { tl[1](p.tepLoi); return; } themNhieu([KHO[2], KHO[5]], 'tb'); }, 700);
+    setTimeout(function () { dang[1](false); tl[1](''); if (p.tepLoi) { tl[1](p.tepLoi); return; } mo({ key: 'moi', bat: false, moi: true }, KHO[2].tep, 'tb'); }, 700); /* v708: chọn tệp xong mở luôn bảng nhập tên, loại tài liệu */
   }
   var daCo = rows.filter(function (r) { return r.tep; }).map(function (r) { return r.tep; });
   return FCard(p.title || 'Tài liệu và chứng cứ', h(F, null, h('span', { ref: anchor, hidden: true }),
@@ -1454,7 +1462,7 @@ function TaiLieuCard(p) {
         h('span', { className: 'ph-tlr-tx' }, h('b', null, ten, r.bat ? h('span', { className: 'tp-field-req' }, ' *') : null), h('small', { className: r.tep && !r.loai ? 'ph-tlr-miss' : '' }, sub),
           loiR.map(function (t) { return h('small', { key: t, className: 'ph-tlr-loi' }, h(T.Icon, { name: 'alert' }), t); })),
         r.tep ? h(F, null,
-            nd ? h(T.Button, { variant: 'secondary', size: 'sm', icon: 'eye', className: 'ph-lib-view', 'aria-label': 'Xem ' + ten, 'data-pt-go': 'attachment', onClickCapture: function () { window.__ibFile = r.tep; } }) : null, /* 1.65 */
+            nd ? h(T.Button, { variant: 'secondary', size: 'sm', icon: 'trash', className: 'ph-lib-view ph-tlr-xoa', 'aria-label': 'Xóa tệp ' + ten, onClick: function () { if (r.bat) { var n = Object.assign({}, bb[0]); delete n[r.id]; bb[1](n); } else bs[1](bs[0].filter(function (y) { return y.k !== r.k; })); } }) : null, /* v707: nút Xóa tệp (biểu tượng đỏ) thay nút Xem */
             h(T.Button, { variant: 'secondary', size: 'sm', icon: 'pen', className: 'ph-lib-view ph-tlr-edit', 'aria-label': 'Sửa ' + ten, onClick: function () { mo(r); } }))
           : h(NguonMenu, { label: 'Tải lên', onDev: function () { mo(r, KHO[0].tep, 'tb'); }, onLib: function () { lib[1](r); } }));
     })) : null,

@@ -1158,7 +1158,8 @@ function XnThoatKo(p) {
     var ph = document.querySelector('.pt-phone .ph'); if (!ph) return;
     var d = document.createElement('div'); d.className = 'xn-thoat'; ph.appendChild(d);
     var r = ReactDOM.createRoot(d), dong = function () { setTimeout(function () { r.unmount(); d.remove(); }, 0); };
-    var thoat = function () { dong(); bo = true; back.click(); bo = false; };
+    /* v710: Thoát, không lưu – lùi qua mọi màn của luồng soạn (có thanh bước, nút Lưu nháp, luồng không lưu, hộp hỏi đơn soạn dở) về màn đã mở luồng */
+    var thoat = function () { dong(); var n = 0; (function lui() { window.__ptGo('back'); setTimeout(function () { var ph = document.querySelector('.pt-phone'), ab = ph && ph.querySelector('.tp-appbar'), con = ph && (ph.querySelector('.ph-stepbar') || (ab && [].some.call(ab.querySelectorAll('button'), function (x) { return x.textContent.trim() === 'Lưu nháp'; })) || KO_LUU.test(manHt()) || /^draft/.test(manHt())); if (con && ++n < 20 && decodeURIComponent(location.hash).indexOf('/') > 0) lui(); }, 80); })(); };
     r.render(luu ? h(XnThoat, { onO: dong, onThoat: thoat, onLuu: function () { dong(); luu.click(); } }) : h(XnThoatKo, { onO: dong, onThoat: thoat }));
   }
   /* v609: luồng soạn nhiều bước không có Lưu nháp – vẫn hỏi, bản không lưu */
