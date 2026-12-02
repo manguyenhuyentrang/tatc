@@ -792,5 +792,8 @@ Nguồn: mã nguồn `tatc.congdichvu.web/src/screens/nop-don-khoi-kien/steps/st
 - v716 (02-12-2026): Soạn đơn bước 1 – câu hỏi phân định: viền khối cảnh báo cùng màu viền khối ngoài (st-4-border); bỏ tiêu đề "Nên chuyển loại việc" và dòng căn cứ, chữ theo web.
 - v717 (02-12-2026): Soạn đơn bước 1 – Loại việc chi tiết đổi từ thẻ rời sang danh sách radio hệ thống trong một khối trắng, ngăn bằng vạch mảnh (PA A).
 - v718 (02-12-2026): Soạn đơn bước 1 – khối gợi ý chuyển loại việc ly hôn (Đ.28.1, Đ.29.2) cùng kiểu khối câu hỏi phân định: nền be st-4, nội dung trong ô trắng, nút chuyển tách dưới trải hết bề ngang.
+- v719 (02-12-2026): Việc cần làm (Chi tiết đơn, Chi tiết vụ án, Chi tiết khoản NVTC) – thẻ việc còn hạn và ô "+n việc khác" đổi nền vàng sang nền be st-4 như khối câu hỏi phân định; thẻ quá hạn/khóa giữ đỏ.
+- v720 (02-12-2026): Chi tiết hồ sơ tố cáo hành chính thêm tab thứ 3 "Đơn tố cáo tiếp" – khối kiểu Danh sách đơn trong vụ việc, mỗi thẻ có trạng thái, Loại đơn, Mã tiếp nhận, Ngày gửi.
+- v721 (02-12-2026): Chi tiết hồ sơ tố cáo hành chính – khối bảo vệ người tố cáo chỉ còn câu "Danh tính của bạn được giữ bí mật với người bị tố cáo." in đậm, chuyển lên đầu màn (dưới Cơ quan tiếp nhận/Thủ tục, trên các nút).
 $L
 $L
