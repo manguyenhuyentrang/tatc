@@ -3,7 +3,7 @@
 Bộ thư mục này chứa đủ thiết kế mới nhất để làm tiếp dự án từ **một tài khoản Claude khác**.
 
 - **Bàn giao 01-12-2026 (tối, đổi tài khoản Claude):**
-  - Prototype mới nhất **v728** (03-12-2026) – `prototype/Prototype-TATC-v728.html` (v706 là bản bàn giao 01-12); mã ở `prototype-src/src`. v723–v728 chưa push git (v722 đã push 03-12-2026).
+  - Prototype mới nhất **v728** (03-12-2026) – `prototype/Prototype-TATC-v728.html` (v706 là bản bàn giao 01-12); mã ở `prototype-src/src`. v723–v728 đã push 03-12-2026 (7feaa0f).
   - Trang claude.ai: v706 đăng ở https://claude.ai/artifact/CKnVgGSByzDJD7vDSWCnDd (Version 597) vì tài khoản lúc đó không ghi được trang PiFm…; 02-12-2026 đã đăng lại v706 lên https://claude.ai/artifact/PiFmwVA8Pbg2X9WMkswd7S (Version 95). Tài khoản mới: tự `read` trang mình sở hữu rồi publish kèm `url`; nếu không trang nào ghi được thì tạo trang mới và ghi địa chỉ vào đây.
   - **02-12-2026: bỏ hẳn bản riêng Soạn đơn khởi kiện – chỉ làm việc với prototype gốc trên máy (`prototype-src`, `prototype/Prototype-TATC-vNNN.html`) và trang https://claude.ai/artifact/PiFmwVA8Pbg2X9WMkswd7S.** Bản riêng Soạn đơn khởi kiện: `prototype-soan-don-kk/` (HUONG-DAN.md, nhật ký s01–s21; s02–s21 đã áp về chính = v706). Trang https://claude.ai/artifact/QATCiyfiyv82vnPJMdf5zL. Thư mục này chưa đưa lên git.
   - Bản sao bộ nhớ Claude mới nhất (101 tệp, 01-12): `tai-lieu/ghi-nho-claude/` (không đưa lên git). Tài khoản mới: chép các tệp này vào thư mục memory của dự án rồi đọc MEMORY.md. Quan trọng: [Demo trước, đồng ý mới áp] – mọi sửa prototype phải demo ảnh + 1 câu hỏi, chỉ sửa src khi người dùng đồng ý.
