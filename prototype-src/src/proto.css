@@ -187,3 +187,6 @@ body{font-family:var(--font-sans);color:var(--ink);-webkit-font-smoothing:antial
 .dq-uq-tep li>div>small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
 /* v700: Chi tiết đơn – khối Việc cần làm căn thẳng lề 16px với tiêu đề đơn và thanh tab (bỏ khung lồng trong dải đầu trang) */
 .dt-head-don+.dt-pre>.va4-acts{padding:0;border-radius:0;background:none;box-shadow:none}
+
+/* demo TL R42: mốc chưa tới – chấm xám viền; mốc đang chờ dùng chấm vàng của tl-sk-next */
+.tl-moc-cho .tl-sk-dot{background:var(--border)}

@@ -4236,3 +4236,51 @@ button.tp-upload-add{border:0;cursor:pointer}.va4-ua-dang{background:var(--surfa
 /* v719: thẻ việc cần làm (còn hạn) và ô "+n việc khác" nền be st-4 như khối câu hỏi phân định; thẻ quá hạn/khóa (kv-danger) giữ đỏ */
 .kv.kv-warning{background:var(--st-4-tint);box-shadow:inset 0 0 0 1px var(--st-4-border)}.dv-them{border-color:var(--st-4-border);background:var(--st-4-tint)}
 .knh-head .kn-bv{margin:12px 0 0} /* v721 */
+
+/* demo TL R84: nút "Thêm" (Yêu cầu Tòa án thu thập chứng cứ) ở đầu khối khi bị khóa */
+.tp-sec-card>.tp-sec-body>.ph-co-add:disabled{background:none;color:var(--ink-subtle);cursor:not-allowed}
+
+/* v723 R111: nhiều lỗi tệp, mỗi lỗi một dòng */
+.tl-loi-ds{display:flex;flex-direction:column;gap:4px}
+.tl-loi-ds .q2-err{margin:0}
+
+/* khối Lập lại đơn từ phần hợp lệ (G06-012, G06-069): rộng 100% như các khối khác trong tab – bỏ lề trái phải và bo góc */
+.dt-body>.ph-blk.dq-laplai{margin-left:0;margin-right:0;border-radius:0}
+
+/* demo TL R18: vòng quay làm mới ở đầu danh sách (kéo xuống để làm mới) */
+.tl-lammoi{display:flex;justify-content:center;align-items:center;min-height:44px;padding:var(--space-2,8px) 0}
+
+/* demo TL R76/R94: ô ký đang chờ xác nhận (Web khoi-ky-so-tep.tsx:161-165) */
+.ph-ky .ky-td-cho{display:flex;align-items:flex-start;gap:4px;margin-top:2px;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.ph-ky .ky-td-cho svg{flex:none;width:14px;height:14px;margin-top:1px;color:var(--warning)}
+/* demo TL R100: Lưu nháp đang lưu – tạm khóa */
+.ph-hd:has(.ph-luu-khoa) .tp-appbar-text{color:var(--ink-subtle);pointer-events:none}
+
+/* Giao nộp tài liệu, chứng cứ (03-12): khối lỗi tạo biên bản */
+.gn-bb-loi{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+
+/* G33-001 PA C (03-12): Mở rộng / Thu gọn tất cả – chữ màu chữ chính kèm mũi tên, không dùng màu đỏ */
+.tl-dem-tx{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:6px 0;font:500 12px/16px var(--font-sans);color:var(--ink);cursor:pointer}
+.tl-dem-tx svg{width:16px;height:16px}
+.tl-dem-up{transform:rotate(180deg)}
+
+/* demo đầu màn Chi tiết yêu cầu kiểu KNTC hành chính */
+.tly-head2 .tly-va2{display:inline-flex;align-items:center;gap:2px;padding:0;min-height:0;font:inherit;font-weight:500}
+.tly-head2 .tly-va2 svg{width:14px;height:14px}
+
+/* G33 tương tự: hộp báo đặt trong khối trắng 100% (như Từ chối cấp) */
+.tl-bao-w{background:var(--surface);padding:12px 16px;margin:0}
+
+/* G33-032 (03-12): lý do rút dàn trải; bỏ gạch trên ô xác nhận */
+.rut-ds{list-style:none;margin:0;padding:0}
+.rut-ds li+li{border-top:1px solid var(--border)}
+.rut-it{display:flex;width:100%;min-height:48px;padding:12px 0;box-sizing:border-box}
+.ph-steps>.ph-commit.rut-xn,.ph-plain>.ph-commit.rut-xn{border-top:0}
+
+/* G33-044 (03-12): khối Kết quả đã cấp – PA B + QR 1 */
+.kqa{display:flex;flex-direction:column;gap:12px}.kqa p{margin:0}.kqa .ph-ky{margin:0}
+.kqa .dt-docs li>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.kqb-dai{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:var(--radius-md);background:var(--success-tint)}
+.kqb-dai>.tp-ico{flex:none;width:18px;height:18px;color:var(--success)}
+.kqb-dai span{display:flex;flex-direction:column}.kqb-dai b{font:700 14px/20px var(--font-sans);color:var(--success)}.kqb-dai small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.kqb-tep li,.kqb-tep li:last-child{border-bottom:0}

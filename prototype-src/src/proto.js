@@ -718,6 +718,9 @@ function cmpThem(nhom, truoc, M, base) {
     tl2Nhap: ['Trích lục – bước 2, đã nạp bản nháp TL-2026-0035', C(Tl2, { nhap: true })],
     caseDetailBa: ['Chi tiết vụ án – tab Bản án/Quyết định', function () { return h(VuAnChiTiet, { tab0: 'judgments' }); }],
     tl2Va: ['Trích lục – bước 2, vào từ quyết định của vụ án', C(Tl2, { va: true })],
+    tl2VaBa: ['Trích lục – bước 2, vào từ bản án của vụ án', C(Tl2, { va: true, chon: { ma: 'DS-2025-0098', l: 'BA', so: '[Số bản án]', loai: 'TRICH_LUC' } })], /* demo TL R49: bản án được phép trích lục → trích lục chọn sẵn (web van-ban-quy-tac.ts:48-51) */
+    tl1VaBa: ['Trích lục – bước 1, quay lại từ bản án của vụ án, thông tin vụ án đã chọn', C(Tl1, { va: true, ba: true })], /* v723 R49 */
+    tl1VaNhap: ['Trích lục – bước 1, bản nháp gắn vụ án, thông tin vụ án đã chọn', C(Tl1, { va: true, nhap: true })], /* demo TL R57 */
     tl1Va: ['Trích lục – bước 1, thông tin vụ án đã chọn', C(Tl1, { va: true })],
     tl1VaChuaBa: ['Trích lục – bước 1, vụ án chưa có bản án, bấm Tiếp theo', C(Tl1, { va: true, chuaBa: true, loi: true })],
     tl1VaKt: ['Trích lục – bước 1, đang kiểm tra điều kiện', C(Tl1, { va: true, kt: true })],
@@ -734,16 +737,37 @@ function cmpThem(nhom, truoc, M, base) {
     copyDetailSuppLate: ['Yêu cầu – bổ sung quá hạn', C(TlyDetail, { k: 'bs', qua: true })],
     copyDetailSuppSent: ['Yêu cầu – đã gửi bổ sung', C(TlyDetail, { k: 'bs', daGui: true })],
     copyDetailMoved: ['Yêu cầu – có chuyển tòa', C(TlyDetail, { k: 'dang', chuyenToa: true })],
+    copyDetailMoc: ['Yêu cầu – chưa có sự kiện, diễn biến dạng mốc', C(TlyDetail, { k: 'dang', moc: true })], /* demo TL R42 */
+    /* demo TL R37: đang mở / đang tải / lỗi tệp ở khối kết quả và khối Hồ sơ bạn đã gửi */
+    copyDetailDoneKqMo: ['Yêu cầu đã cấp – đang mở tệp kết quả', C(TlyDetail, { k: 'cap', kqDang: 'xem' })],
+    copyDetailDoneKqTai: ['Yêu cầu đã cấp – đang tải tệp kết quả', C(TlyDetail, { k: 'cap', kqDang: 'tai' })],
+    copyDetailDoneKqLoiMo: ['Yêu cầu đã cấp – không mở được tệp kết quả', C(TlyDetail, { k: 'cap', kqLoi: 'Không mở được tệp kết quả.' })],
+    copyDetailDoneKqLoiTai: ['Yêu cầu đã cấp – không tải được tệp kết quả', C(TlyDetail, { k: 'cap', kqLoi: 'Không tải được tệp kết quả.' })],
+    copyDetailDoneHsMo: ['Yêu cầu đã cấp – đang mở tài liệu đã gửi', C(TlyDetail, { k: 'cap', hsDang: 'xem' })],
+    copyDetailDoneHsTai: ['Yêu cầu đã cấp – đang tải tài liệu đã gửi', C(TlyDetail, { k: 'cap', hsDang: 'tai' })],
+    copyDetailDoneHsLoiMo: ['Yêu cầu đã cấp – không mở được tài liệu đã gửi', C(TlyDetail, { k: 'cap', hsLoi: 'Không mở được tài liệu.' })],
+    copyDetailDoneHsLoiTai: ['Yêu cầu đã cấp – không tải được tài liệu đã gửi', C(TlyDetail, { k: 'cap', hsLoi: 'Không tải được tài liệu.' })],
+    /* demo TL R45: xóa bản nháp – đang xử lý, lỗi (bấm Xóa bản nháp lần nữa vẫn lỗi) */
+    copyDraftDeleteBusy: ['Yêu cầu – xóa nháp, đang xử lý', C(TlyDetail, { k: 'nhap', xoa: true, xoaDang: true })],
+    copyDraftDeleteErr: ['Yêu cầu – xóa nháp lỗi', C(TlyDetail, { k: 'nhap', xoa: true, xoaLoi: true })],
     /* 1D */
     copyWithdrawKhac: ['Rút yêu cầu – lý do Khác, đã đánh dấu', C(TlyWithdraw, { khac: true })],
     copyWithdrawErrTrang: ['Rút yêu cầu – lỗi khoảng trắng sau khi bấm', C(TlyWithdraw, { khac: true, ct0: '      ', kt: true })],
     copyWithdrawErr30: ['Rút yêu cầu – lỗi dưới 30 ký tự sau khi bấm', C(TlyWithdraw, { khac: true, ct0: 'Nộp nhầm đơn', kt: true })],
     copyWithdrawBusy: ['Rút yêu cầu – đang xử lý', C(TlyWithdraw, { khac: true, ct0: 'Tôi đã nhận được bản sao từ Tòa án qua đường bưu chính.', ban: true })],
+    copyWithdrawDmTai: ['Rút yêu cầu – đang tải danh mục lý do', C(TlyWithdraw, { dmTai: true, xn0: true })], /* demo TL R106 */
+    copyWithdrawLoi: ['Rút yêu cầu – rút lỗi, giữ màn', C(TlyWithdraw, { khac: true, ct0: 'Tôi đã nhận được bản sao từ Tòa án qua đường bưu chính.', loiRut: true })], /* demo TL R107 */
+    copyListLamMoi: ['Theo dõi trích lục – đang làm mới (kéo xuống)', C(TlyList, { lamMoi: true })], /* demo TL R18 */
+    tl1VaVbLoi: ['Trích lục – bước 1, không tải được văn bản đã chọn', C(Tl1, { va: true, loiVb: true })], /* demo TL R55 */
     copyDetailRutOk: ['Yêu cầu – rút xong, ở lại chi tiết', C(TlyDetail, { k: 'rut', bao: 'Đã rút yêu cầu thành công.' })],
     copySuppFiles: ['Nộp bổ sung – 2 tệp, giải trình 35 ký tự', C(TlySupp, { tep0: TL_TEP_MAU, gt0: 'Gửi bổ sung bản có chứng thực chữ ký.' })],
     copySuppErr: ['Nộp bổ sung – lỗi sau khi bấm gửi', C(TlySupp, { tep0: [{ k: 1, tep: KHO[2].tep, ten: '', loai: '' }], gt0: 'Bổ sung tệp', kt: true })],
     copySuppKho: ['Nộp bổ sung – chọn từ kho, chọn nhiều', C(TlySupp, { kho: true })],
+    /* demo TL R111 */
+    copySuppTepLoi: ['Nộp bổ sung – tải lên có tệp quá 10 MB, sai định dạng', C(TlySupp, { thuLoi: true, tep0: [{ k: 1, tep: KHO[2].tep, ten: '', loai: '', nguon: 'tb' }], loiTai: ['Mỗi tệp tối đa 10 MB.', 'Chỉ chấp nhận tệp PDF, JPG, PNG, DOCX.'] })],
+    copySuppKhoOk: ['Nộp bổ sung – vừa thêm 2 tệp từ kho', C(TlySupp, { tep0: [{ k: 1, tep: KHO[2].tep, ten: '', loai: '', nguon: 'kho' }, { k: 2, tep: KHO[3].tep, ten: '', loai: '', nguon: 'kho' }], snack0: 'Đã thêm 2 tệp từ kho dữ liệu cá nhân.' })],
     copySuppSheet: ['Nộp bổ sung – bảng sửa tài liệu', C(TlySupp, { tep0: TL_TEP_MAU, sua0: 0 })],
+    copySuppGuiLoi: ['Nộp bổ sung – gửi lỗi, giữ tệp và nội dung', C(TlySupp, { tep0: TL_TEP_MAU, gt0: 'Gửi bổ sung bản có chứng thực chữ ký.', thuGuiLoi: true, loiGui0: true })], /* demo TL R113 */
     /* 1E */
     tl1All: ['Trích lục – bước 1, mở rộng tất cả', C(Tl1, { all: true })],
     tl1NoMatch: ['Trích lục – bước 1, không tìm thấy văn bản', C(Tl1, { q0: 'xyz' })],
@@ -763,12 +787,20 @@ function cmpThem(nhom, truoc, M, base) {
     tl2Tinh: ['Trích lục – bước 2, bảng chọn tỉnh có ô tìm', C(Tl2, { moTinh: true })],
     tl2kErr: ['Trích lục – bước 2 tự khai, ghi chú và mục đích ngắn', C(Tl2, { tuKhai: true, chon: { loaiVb: 'QUYET_DINH' }, gc0: 'Phần quyết định', md0: 'Thi hành án', ct0: 'Thi hành án', dc0: TL_DC_MAU, loi: true })],
     tl3kErr: ['Trích lục – bước 3 tự khai, chưa tích cam kết', C(Tl3, { tuKhai: true, tcach0: TL_TU_CACH[1], loi: true })],
+    tl3kUq: ['Trích lục – bước 3 tự khai, Đại diện theo ủy quyền – khối Văn bản ủy quyền', C(Tl3, { tuKhai: true, tcach0: 'Đại diện theo ủy quyền', uq0: [] })], /* demo TL R70 */
+    tl3kUqTep: ['Trích lục – bước 3 tự khai, Đại diện theo ủy quyền – đã có tệp', C(Tl3, { tuKhai: true, tcach0: 'Đại diện theo ủy quyền', uq0: [TL_TEP_MAU[0]] })], /* demo TL R70 */
+    tl3kUqErr: ['Trích lục – bước 3 tự khai, chưa đính kèm văn bản ủy quyền', C(Tl3, { tuKhai: true, tcach0: 'Đại diện theo ủy quyền', ck0: true, uq0: [], loi: true })], /* demo TL R71 */
+    tl3kUqTepErr: ['Trích lục – bước 3 tự khai, văn bản ủy quyền thiếu tên và loại', C(Tl3, { tuKhai: true, tcach0: 'Đại diện theo ủy quyền', ck0: true, uq0: [{ k: 1, tep: KHO[2].tep, ten: '', loai: '' }], loi: true })], /* demo TL R71 */
     tl3kTcErr: ['Trích lục – bước 3, tổ chức Cơ quan nhà nước, thiếu giấy giới thiệu', C(Tl3, { tuKhai: true, tc: true, tcach0: 'Cơ quan nhà nước thực hiện công vụ', loi: true })],
     /* 1F */
     tl2Tep: ['Trích lục – bước 2, 2 tài liệu', C(Tl2, { tep0: TL_TEP_MAU })],
     tl2TepErr: ['Trích lục – bước 2, tài liệu thiếu tên và loại', C(Tl2, { tep0: [{ k: 1, tep: KHO[2].tep, ten: '', loai: '' }], dc0: TL_DC_MAU, md0: 'Thi hành án', loi: true })],
     tl2Kho: ['Trích lục – bước 2, chọn từ kho', C(Tl2, { kho: true })],
     tl2TepMax: ['Trích lục – bước 2, 9/9 tệp, vượt giới hạn', C(Tl2, { tep0: tlTepNhieu(9), loiTai: 'Chỉ đính kèm tối đa 9 tệp; các tệp vượt giới hạn đã bị bỏ qua.' })],
+    /* demo TL R64: lỗi máy chủ ở khối tài liệu đính kèm (bấm lại nút tương ứng cũng ra lỗi) */
+    tl2LoiTai: ['Trích lục – bước 2, tải lên tệp lỗi', C(Tl2, { tep0: TL_TEP_MAU, loiMay: 'tai', loiTai: 'Không tải lên được tệp đính kèm.' })],
+    tl2LoiKho: ['Trích lục – bước 2, lấy tài liệu từ kho lỗi', C(Tl2, { tep0: TL_TEP_MAU, loiMay: 'kho', loiTai: 'Không lấy được tài liệu từ kho.' })],
+    tl2LoiXem: ['Trích lục – bước 2, mở tài liệu lỗi', C(Tl2, { tep0: TL_TEP_MAU, loiMay: 'xem', loiTai: 'Không mở được tài liệu.' })],
     tl3kCk: ['Trích lục – bước 3 tự khai, Công dân quan tâm – có cam kết', C(Tl3, { tuKhai: true, tcach0: TL_TU_CACH[1] })],
     /* 1G */
     tl4Ky: ['Trích lục – bước 4, đã ký đơn và tài liệu', C(Tl4, { da: true })],
@@ -780,6 +812,12 @@ function cmpThem(nhom, truoc, M, base) {
     tl4CdChuaKy: ['Trích lục – bước 4, đã tích cam đoan, chưa ký', C(Tl4, { cd: true })],
     tl4Gui: ['Trích lục – bước 4, đang gửi yêu cầu', C(Tl4, { da: true, cd: true, gui: true })],
     tl4ErrGui: ['Trích lục – bước 4, gửi lỗi', C(Tl4, { da: true, cd: true, loiGui: true })],
+    tl4TdTai: ['Trích lục – bước 4, đang tải tiến độ ký', C(Tl4, { tdTai: true })], /* demo TL R76 */
+    tl4TdLoi: ['Trích lục – bước 4, không tải được tiến độ ký', C(Tl4, { tdLoi: true })], /* demo TL R76 */
+    tl4KyCho: ['Trích lục – bước 4, ô ký đang chờ xác nhận', C(Tl4, { dangCho: true })], /* demo TL R76 */
+    tl4KyChoTc: ['Trích lục – bước 4, tổ chức, ô ký người đại diện đang chờ xác nhận', C(Tl4, { dangCho: true, tc: true })], /* demo TL R76 tổ chức */
+    tl4LuuDang: ['Trích lục – bước 4, đang lưu nháp', C(Tl4, { luuDang: true })], /* demo TL R78 */
+    tl4LuuLoi: ['Trích lục – bước 4, lưu nháp lỗi', function () { return h(F, null, h(Tl4, { luuLoi: true }), h(SnackKhiMo, { m: 'Không lưu được nháp.' })); }], /* demo TL R80 */
     tlOkBs: ['Bản sao – đã gửi yêu cầu', C(TlOk, { bs: true })],
     /* 1H */
     caseCopyErr: ['Sao chụp – bấm gửi khi chưa chọn đương sự, chưa nhập lý do', SC({ kt: true })],
@@ -790,28 +828,40 @@ function cmpThem(nhom, truoc, M, base) {
     caseCopyPreviewKy: ['Sao chụp – xem trước đã ký số', SC(Object.assign({ xem: 'xem', ky0: true }, du))],
     caseCopyPreviewLoad: ['Sao chụp – đang chuẩn bị bản xem trước', SC(Object.assign({ xem: 'tao' }, du))],
     caseCopyPreviewErr: ['Sao chụp – không tạo được bản xem trước', SC(Object.assign({ xem: 'loi' }, du))],
+    caseCopyPreviewErrNhap: ['Sao chụp – không lưu được bản nháp trước khi ký', SC(Object.assign({ xem: 'loi', loiNhap: true }, du))], /* demo TL R95 */
     caseCopyChanged: ['Sao chụp – đã sửa sau khi xem trước', SC(Object.assign({ xem: 'doi' }, du))],
     caseCopyBcErr: ['Sao chụp – bưu chính, 6 lỗi', SC(Object.assign({ bc: true, kt: true }, du))],
     caseCopyTc: ['Sao chụp – tổ chức, 2 ô ký', SC(Object.assign({ xem: 'xem', tc: true }, du))],
     caseCopyCdErr: ['Sao chụp – bấm gửi: chưa tích cam đoan, chưa ký', SC(Object.assign({ xem: 'xem', kt: true, nhac: 'Vui lòng ký số trước khi gửi yêu cầu.' }, du))],
-    caseCopyNhacXem: ['Sao chụp – bấm gửi khi chưa xem trước', SC(Object.assign({ kt: true, cd0: true, nhac: 'Vui lòng ký số trước khi gửi yêu cầu.' }, du))]
+    caseCopyNhacXem: ['Sao chụp – bấm gửi khi chưa xem trước', SC(Object.assign({ kt: true, cd0: true, nhac: 'Vui lòng ký số trước khi gửi yêu cầu.' }, du))],
+    caseCopyTdTai: ['Sao chụp – đang tải tiến độ ký', SC(Object.assign({ xem: 'xem', tdTai: true }, du))], /* demo TL R94 */
+    caseCopyTdLoi: ['Sao chụp – không tải được tiến độ ký', SC(Object.assign({ xem: 'xem', tdLoi: true }, du))], /* demo TL R94 */
+    caseCopyKyCho: ['Sao chụp – ô ký đang chờ xác nhận', SC(Object.assign({ xem: 'xem', dangCho: true }, du))], /* demo TL R94 */
+    caseCopyKyChoTc: ['Sao chụp – tổ chức, ô ký người đại diện đang chờ xác nhận', SC(Object.assign({ xem: 'xem', tc: true, dangCho: true }, du))], /* demo TL R94 tổ chức */
+    caseCopyLuuDang: ['Sao chụp – đang lưu nháp', SC(Object.assign({ luuDang: true }, du))], /* demo TL R100 */
+    caseCopyLuuLoi: ['Sao chụp – lưu nháp lỗi', function () { return h(F, null, h(CaseCopy, Object.assign({ nguon: 'duong_su', luuLoi: true }, du)), h(SnackKhiMo, { m: 'Không lưu được nháp.' })); }], /* demo TL R100 */
+    caseCopyGuiLoi: ['Sao chụp – gửi yêu cầu lỗi', SC(Object.assign({ xem: 'xem', ky0: true, cd0: true, guiLoi: true }, du))] /* demo TL R99 */
   };
   var B = {};
   Object.keys(M).forEach(function (k) {
     B[k] = /^copyList/.test(k) ? 'home' : /^copyDetail/.test(k) ? 'copyList' : /^copyWithdraw/.test(k) ? 'copyDetail' : /^copySupp/.test(k) ? 'copyDetailSupp'
-      : /^caseCopy/.test(k) || k === 'caseDetailBa' || /^tl1Va/.test(k) || k === 'tl2Va' ? 'caseDetail' : k === 'tl1Nhap' || k === 'tl2Nhap' ? 'copyList'
+      : /^caseCopy/.test(k) || k === 'caseDetailBa' || /^tl1Va/.test(k) || k === 'tl2Va' || k === 'tl2VaBa' ? 'caseDetail' : k === 'tl1Nhap' || k === 'tl2Nhap' ? 'copyList'
       : /^tl1/.test(k) ? 'copyList' : /^tl2k/.test(k) ? 'tl1k' : /^tl2/.test(k) ? 'tl1' : /^tl3k/.test(k) ? 'tl2k' : /^tl4/.test(k) ? 'tl3' : null;
     if (!B[k]) delete B[k];
   });
-  B.caseDetailBa = 'cases'; B.copySuppLate = 'copyDetailSuppLate';
+  B.caseDetailBa = 'cases'; B.copySuppLate = 'copyDetailSuppLate'; B.tl1VaNhap = 'copyList'; /* demo TL R57 */
+  B.copyDraftDeleteBusy = 'copyDetailDraft'; B.copyDraftDeleteErr = 'copyDetailDraft'; /* demo TL R45 */
   cmpThem('Cấp trích lục, bản sao', null, M, B);
   /* luật bấm */
-  var tlIds = ['tl1', 'tl1k', 'tl2', 'tl2k', 'tl3', 'tl3k', 'tl4'].concat(Object.keys(M).filter(function (k) { return /^tl[1-4]/.test(k); })).join('|');
+  var tlIds = ['tl1', 'tl1k', 'tl2', 'tl2k', 'tl3', 'tl3k', 'tl4'].concat(Object.keys(M).filter(function (k) { return /^tl[1-4]/.test(k) && !/^tl4Luu/.test(k); /* demo TL R78/R80: màn lưu nháp tự xử lý */ })).join('|');
   R.unshift(
-    [tlIds, '=Lưu nháp', 'reset:home,copyListSaved', '.tp-appbar'], /* 1G.3: Lưu nháp → danh sách + dải xanh "Đã lưu nháp [mã yêu cầu]…" (không thanh đáy) */
+    /* v724: bỏ luật bấm Lưu nháp của Trích lục – TlWz tự xử lý (Đang lưu… rồi về danh sách + dải xanh, 1G.3) */
     ['tlOkBs', 'Về danh sách yêu cầu', 'reset:home,copyList'], ['tlOkBs', 'Về trang chủ', 'tab:home'],
-    ['tl2Nhap', '=Quay lại', 'replace:tl1Nhap'], ['tl2Va', '=Quay lại', 'replace:tl1SelQd'],
+    ['tl2Nhap', '=Quay lại', 'replace:tl1VaNhap' /* demo TL R57: web moi-yeu-cau.tsx:883-902 */], ['tl2Va', '=Quay lại', 'replace:tl1SelQd'],
+    ['tl2VaBa', '=Quay lại', 'replace:tl1VaBa'] /* demo TL R49: Quay lại về bước 1, bản án vừa vào đang chọn */,
+    ['tlOk|tlOkBs', 'Xem chi tiết yêu cầu', 'reset:home,copyList,copyDetailWait'] /* demo TL R79 */,
     ['caseDetail|caseDetailBa', '=Yêu cầu cấp trích lục quyết định', 'tl2Va']); /* 1B.2: mở thẳng bước 2 (nút của VuAnChiTiet – phần vuan) */
+  for (var iL = R.length - 1; iL >= 0; iL--) if (R[iL][1] === '=Lưu nháp' && /(^|\|)tl[1-4]/.test(R[iL][0])) R.splice(iL, 1); /* v724 */
   LOCAL += ', .tl-moall, .tl-xoaloc, .tl-vb, .tl-goiy button';
 })();
 /* ===== Đối chiếu web – prototype (demo 21/11/2026), Đợt 3 – Hộp thư tống đạt: màn demo, luật bấm ===== */
@@ -963,6 +1013,7 @@ function cmpThem(nhom, truoc, M, base) {
     caseDetailEviLoad: ['Chi tiết vụ án – Tài liệu, chứng cứ đang tải', va({ tab0: 'evidence', evi: 'loading' })],
     caseDetailEviErr: ['Chi tiết vụ án – Tài liệu, chứng cứ lỗi tải', va({ tab0: 'evidence', evi: 'err' })],
     caseDetailEviEmpty: ['Chi tiết vụ án – Tài liệu, chứng cứ rỗng', va({ tab0: 'evidence', evi: 'empty' })],
+    caseDetailEviKhoa: ['Chi tiết vụ án – Tài liệu, chứng cứ, hồ sơ bị khóa gửi yêu cầu', va({ tab0: 'evidence', eviKhoa: true })], /* demo TL R84 */
     caseDetailJudgKhoa: ['Chi tiết vụ án – Bản án / Quyết định, trích lục bị khóa', va({ ma: 'DS-2025-0098', banAn: 'ba', judg: 'khoa', tab0: 'judgments' })],
     caseDetailDismissedTab: ['Chi tiết vụ án – tab Bản án / Quyết định, đình chỉ', va({ ma: 'DS-2026-0038', banAn: 'dc', judg: 'dc', tab0: 'judgments' })],
     caseDetailHist: ['Chi tiết vụ án – tab Lịch sử vụ án', va({ tab0: 'process' })],
@@ -1495,7 +1546,7 @@ function DonChiTiet(p) {
       if (t === 'tt') return h(F, null,
         (p.nhac || []).map(function (b, i) { return h('div', { key: i, className: 'dq-nv' + (b.con ? '' : ' dq-nv-qua') }, h(T.Icon, { name: 'alert' }), h('div', null, h('b', null, b.nd), h('small', null, (b.con ? 'Hạn xử lý: ' : 'Đã quá hạn: ') + b.han))); }), /* 1.31 */
         p.topTt || null, /* 1.35: chỉ ở tab Thông tin chung */
-        p.kq ? KqGiaiQuyet() : null, p.kn ? h(KnVanBan, { het: p.kn === 'het' }) : null,
+        p.kq ? KqGiaiQuyet(p.kq) : null, p.kn ? h(KnVanBan, { het: p.kn === 'het' }) : null,
         DqCacBen({ rong: p.benRong }), /* 1.36, 1.37 */
         FCard('Nội dung yêu cầu', h(DqNoiDung, { kieu: p.nd || 'nhap' }), true), /* 1.38 */
         FCard('Tòa án xử lý đơn', RvKV([['Tòa án xử lý đơn', COURT1], ['Thẩm phán phụ trách', '—'], ['Số thụ lý', '—'], ['Mã vụ án', '—']]), true),
@@ -1553,10 +1604,10 @@ function DqLapLai(p) {
     P('Phần dưới đây được Cổng giữ lại từ đơn bị trả để bạn dùng làm căn cứ lập đơn mới, không phải khai lại từ đầu. Phần Tòa án nêu là chưa đạt thì phải sửa trước khi gửi.', 'ph-muted'),
     h('ul', { className: 'qd-phan' }, QD_PHAN.map(function (x) { return h('li', { key: x[0], className: x[2] ? 'qd-phan-ok' : 'qd-phan-no' }, h('span', { className: 'qd-phan-ic', 'aria-hidden': 'true' }, h(T.Icon, { name: x[2] ? 'check' : 'x' })), h('div', null, h('b', null, x[0]), h('small', null, x[1]))); })),
     h('div', { className: 'dq-k-b' }, p.nbv ? null : h(T.Button, { size: 'sm', 'data-pt-go': 'goSnack:sub1|Luồng nộp đơn mới chưa tự nạp phần hợp lệ của đơn bị trả — bạn cần khai lại nội dung.' }, 'Lập đơn mới từ đơn này'),
-      h(T.Button, { size: 'sm', variant: 'secondary', 'data-pt-go': 'kr1' }, 'Khiếu nại việc trả lại đơn (Còn 5 ngày)'))));
+      h(T.Button, { size: 'sm', variant: 'secondary', 'data-pt-go': 'kr1' }, 'Khiếu nại việc trả lại đơn (Còn 5 ngày)'))), { cls: 'dq-laplai' });
 }
 function AppDetailReturned(nbv) {
-  return h(DonChiTiet, { nd: 'file', kq: 1, meta: h(F, null, h('span', { className: 'tp-num' }, 'TN-20260920-0001'), ' · Ngày tạo 20-09-2026'), name: 'Đơn khởi kiện – Ly hôn, tranh chấp nuôi con',
+  return h(DonChiTiet, { nd: 'file', kq: 'TRA_LAI_DON', meta: h(F, null, h('span', { className: 'tp-num' }, 'TN-20260920-0001'), ' · Ngày tạo 20-09-2026'), name: 'Đơn khởi kiện – Ly hôn, tranh chấp nuôi con',
     badges: qdBadges(['Đã xử lý', 'success'], ['Đã trả lại đơn', 'neutral']), tao: { khoaHet: 1 }, preEl: null, topTt: h(DqLapLai, { nbv: nbv === true }) });
 }
 /* 1.28, 1.29 */
@@ -1679,4 +1730,38 @@ Object.keys(SCR).filter(function (k) { return /^(appDetail|appTab|appYc|appSaoLo
     R.unshift([k + '5Ky', '=Quay lại', 'replace:' + k + '4Ky'], [k + '4Ky', '=Quay lại', 'replace:' + k + '3Ky'], [k + '3Ky', '=Quay lại', 'replace:' + k + '2Ky'], [k + '2Ky', '=Quay lại', 'replace:' + k + '1Ky'],
       [k + '1Ky', '=Tiếp theo', 'replace:' + k + '2Ky'], [k + '2Ky', '=Tiếp theo', 'replace:' + k + '3Ky'], [k + '3Ky', '=Tiếp theo', 'replace:' + k + '4Ky'], [k + '4Ky', '=Tiếp theo', 'replace:' + k + '5Ky']);
   });
+})();
+
+/* ===== Giao nộp tài liệu, chứng cứ – màn trạng thái theo case F duyệt 03-12-2026 ===== */
+function EviChan(p) {
+  return h(Phone, { cls: 'ph-ok' }, h(Body, { cls: 'ph-ok-b' }, h('div', { className: 'ph-success' }, h('span', { className: 'ph-success-ico q2-chan-ico' }, h(T.Icon, { name: 'shield' })), h('h2', null, '[Tiêu đề màn chặn]')),
+    h('div', { className: 'q2-chan', role: 'alert' }, h('p', null, p.t))),
+    h('div', { className: 'ph-col ph-ok-foot' }, Btn('Chọn vụ án khác', 'primary', { 'data-pt-go': 'replace:evidence1' })));
+}
+(function () {
+  var M = {
+    evidence1Chon: ['Giao nộp – bước 1, đã chọn hồ sơ (thu gọn)', function () { return h(EviChon, { v0: 'a' }); }],
+    evidence1Loi: ['Giao nộp – bước 1, bấm Tiếp theo khi chưa chọn hồ sơ', function () { return h(EviChon, { loi0: true }); }],
+    evidence1Tim: ['Giao nộp – bước 1, tìm không có kết quả', function () { return h(EviChon, { q0: 'zzzz' }); }],
+    evidence1Tim2: ['Giao nộp – bước 1, tìm theo mã', function () { return h(EviChon, { q0: '0018' }); }],
+    evidence1Tai: ['Giao nộp – bước 1, đang tải danh sách vụ án', function () { return h(EviChon, { tt: 'tai' }); }],
+    evidence1LoiTai: ['Giao nộp – bước 1, lỗi tải danh sách vụ án', function () { return h(EviChon, { tt: 'loi' }); }],
+    evidence1Rong: ['Giao nộp – bước 1, chưa có vụ án được giao nộp', function () { return h(EviChon, { tt: 'rong' }); }],
+    evidence2Tai: ['Giao nộp – bước 2, đang tải thông tin vụ án', function () { return h(EviTL, { tai: true }); }],
+    evidence2Nhap: ['Giao nộp – bước 2, nạp lại bản nháp', function () { return h(EviTL, { nhap: true }); }],
+    evidence2errDong: ['Giao nộp – bước 2, lỗi thiếu tên, loại tài liệu', function () { return h(EviTL, { err: 'dong' }); }],
+    evidence2TepLoi: ['Giao nộp – bước 2, tệp sai định dạng', function () { return h(EviTL, { tepLoi: 'Định dạng không được hỗ trợ. Chỉ chấp nhận PDF, JPG, PNG, DOCX.' }); }],
+    evidence3Tao: ['Giao nộp – bước 3, đang tạo biên bản', function () { return h(EviKy, { bb: 'tao' }); }],
+    evidence3LoiTao: ['Giao nộp – bước 3, lỗi tạo biên bản', function () { return h(EviKy, { bb: 'loi' }); }],
+    evidence3Qua: ['Giao nộp – bước 3, quá 19 tài liệu', function () { return h(EviKy, { bb: 'qua' }); }],
+    evidence3DaKy: ['Giao nộp – bước 3, đã ký, chưa tích cam đoan', function () { return h(EviKy, { daKy: true }); }],
+    evidence3Gui: ['Giao nộp – bước 3, đang gửi', function () { return h(EviKy, { daKy: true, cd0: true, gui: 'dang' }); }],
+    evidence3GuiLoi: ['Giao nộp – bước 3, gửi lỗi', function () { return h(EviKy, { daKy: true, cd0: true, gui: 'loi' }); }],
+    evidenceChan1: ['Giao nộp – chặn vụ án không thuộc người dùng', function () { return h(EviChan, { t: 'Vui lòng chọn đơn/vụ án thuộc danh sách của bạn.' }); }],
+    evidenceChan2: ['Giao nộp – chặn vụ án không còn giai đoạn giải quyết', function () { return h(EviChan, { t: 'Vụ án DS-2026-0018 không ở trong giai đoạn giải quyết — không thể giao nộp tài liệu, chứng cứ.' }); }]
+  };
+  Object.keys(M).forEach(function (k) { SCR[k] = M[k]; BASE[k] = BASE[k] || (k.indexOf('evidence1') === 0 ? 'records' : 'evidence1'); });
+  GROUPS2.forEach(function (g) { var j = g[1].indexOf('evidence2err'); if (j >= 0) g[1].splice.apply(g[1], [j + 1, 0].concat(Object.keys(M))); });
+  SCR.evidence2err = ['Giao nộp – bước 2, Tiếp theo khi chưa có tài liệu', function () { return Evidence2(true); }];
+  R.unshift(['evidence2|evidence2Nhap|evidence2err|evidence2errDong|evidence2TepLoi|evidence3|evidence3DaKy', '=Lưu nháp', 'goSnack:caseDetailDon|Đã lưu nháp yêu cầu giao nộp.', '.tp-appbar']);
 })();

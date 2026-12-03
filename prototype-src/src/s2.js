@@ -61,21 +61,41 @@ function MediationDetail() {
 var EVI_STEPS = ['Hồ sơ', 'Tài liệu', 'Xem lại và ký số']; /* v362: tên bước theo web giao-nop-chung-cu/index.tsx:23-25 */
 /* Giao nộp tài liệu, chứng cứ (03/11/2026): khung Soạn đơn (header + thanh tiến trình, khối 100%); chọn hồ sơ bằng danh sách dòng; tài liệu dùng chung thẻ Tài liệu của bước 5 */
 var EVI_HS = [{ id: 'a', code: 'DS-2026-0012', name: 'Tranh chấp hợp đồng vay tài sản', desc: 'Sơ thẩm · ' + COURT1 + ' · Thụ lý 15-10-2026' }, { id: 'b', code: 'DS-2026-0018', name: 'Tranh chấp hợp đồng mua bán tài sản', desc: 'Sơ thẩm · Tạm đình chỉ · ' + COURT1 + ' · Thụ lý 12-10-2026' }];
-function EviChon() {
-  var v = React.useState('a');
-  return Wz({ title: 'Giao nộp tài liệu, chứng cứ', steps: EVI_STEPS, n: 1, save: false, go: 'evidence2', body: FCard('Hồ sơ, vụ án nhận tài liệu', h(F, null,
-    P('Chỉ hiện hồ sơ còn trong giai đoạn được giao nộp chứng cứ.', 'ph-muted'),
-    h('div', { className: 'fx-search' }, Tf('Tìm hồ sơ', { icon: 'search', placeholder: 'Tìm theo mã hồ sơ, tên vụ án, Tòa án' })), h('p', { className: 'dm-meta' }, EVI_HS.length + ' hồ sơ'),
-    h('div', { className: 'ph-boxlist' }, h(LvRows, { label: 'Hồ sơ, vụ án nhận tài liệu', cur: v[0], items: EVI_HS, onPick: v[1] }))), true) });
+var EVI = { ky: false }; /* GN 1.25 (03-12): giữ trạng thái đã ký khi quay lại không sửa */
+/* GN 1.5, 1.6, 1.7 (03-12): chọn hồ sơ kiểu Bước 1 Soạn đơn khởi kiện (thẻ chọn, chọn xong thu gọn + "Đổi hồ sơ"); chưa chọn sẵn; Tiếp theo khi chưa chọn báo lỗi;
+   ô tìm lọc theo mã, tên, Tòa án; trạng thái đang tải, lỗi tải, chưa có vụ án */
+function EviChon(p) {
+  p = p || {};
+  var v = React.useState(p.v0 || ''), q = React.useState(p.q0 || ''), loi = React.useState(!!p.loi0);
+  var kq = khongDau(q[0].trim()), loc = EVI_HS.filter(function (x) { return !kq || khongDau(x.code + ' ' + x.name + ' ' + x.desc).indexOf(kq) >= 0; });
+  var ds = p.tt === 'tai' ? VaTai('Đang tải danh sách vụ án…')
+    : p.tt === 'loi' ? h(T.EmptyState, { variant: 'center', icon: 'alert', title: 'Không tải được danh sách vụ án.', actionLabel: 'Thử lại', actionIcon: 'swap', onAction: noop, className: 'nv-err' })
+    : p.tt === 'rong' ? h(IbEmpty1, { icon: 'folder', title: 'Bạn chưa có vụ án nào đang trong giai đoạn giải quyết để giao nộp tài liệu, chứng cứ.' }) : null;
+  var tim = h(F, null, h('div', { className: 'fx-search' }, Tf('Tìm hồ sơ', { icon: 'search', placeholder: 'Tìm theo mã hồ sơ, tên vụ án, Tòa án', value: q[0], onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } })),
+    loc.length ? h('p', { className: 'dm-meta' }, loc.length + ' hồ sơ') : null);
+  var nx = Btn(h(F, null, 'Tiếp theo', h(T.Icon, { name: 'chevronRight' })), 'primary', v[0] ? { 'data-pt-go': 'evidence2' } : { className: 'gn-tiep', onClick: function () { loi[1](true); } });
+  var loiEl = loi[0] && !v[0] ? h('p', { className: 'q2-err', role: 'alert' }, h(T.Icon, { name: 'alert' }), 'Vui lòng chọn hồ sơ, vụ án cần giao nộp.') : null;
+  var moTa = P('Chỉ hiện hồ sơ còn trong giai đoạn được giao nộp chứng cứ.', 'ph-muted');
+  var sec = p.tt ? h('section', { className: 'ph-s1-sec' }, Hd('Hồ sơ, vụ án nhận tài liệu', 1), moTa, ds)
+    : h('section', { className: 'ph-s1-sec' }, h(ChonTheGc, { label: 'Hồ sơ, vụ án nhận tài liệu', doi: 'Đổi hồ sơ', cls: 'ph-proc2-lv', val: v[0] || null,
+        moTa: moTa, tim: tim, rong: loc.length ? null : KhoiRong(),
+        onPick: function (id) { if (id !== v[0]) EVI.ky = false; v[1](id); loi[1](false); },
+        items: loc.map(function (x) { return { k: x.id, code: x.code, ten: x.name, moTa: x.desc }; }) }), loiEl);
+  return Wz({ title: 'Giao nộp tài liệu, chứng cứ', steps: EVI_STEPS, n: 1, save: false, last: nx, cls: 'ph-s1', body: sec });
 }
 function Evidence1() { return h(EviChon); }
+/* GN 03-12: 1.11 đang tải; 1.12–1.16 tài liệu như Nộp đơn khởi kiện; 1.15 lỗi khi Tiếp theo; 1.28 Lưu nháp ở header; 1.29 nạp lại bản nháp */
+var EVI_NHAP = [{ k: 1, tep: 'sao-ke-chuyen-khoan.pdf', ten: 'Sao kê chuyển khoản', loai: 'Bản sao có chứng thực' }, { k: 2, tep: 'hop-dong-uy-quyen-23.pdf', ten: 'Hợp đồng ủy quyền', loai: 'Bản chính' }];
 function EviTL(p) {
-  return Wz({ title: 'Giao nộp tài liệu, chứng cứ', steps: EVI_STEPS, n: 2, save: false, go: 'evidence3', body: h(F, null,
+  var bs0 = p.nhap ? EVI_NHAP : p.err === 'dong' ? [{ k: 1, tep: 'sao-ke-chuyen-khoan.pdf', ten: '', loai: '' }] : [];
+  return Wz({ title: 'Giao nộp tài liệu, chứng cứ', steps: EVI_STEPS, n: 2, go: 'evidence3', body: h(F, null,
     FCard('Hồ sơ đã chọn', RvKV([['Mã vụ án', h('span', { className: 'tp-num' }, 'DS-2026-0012')], ['Tên vụ án', 'Tranh chấp hợp đồng vay tài sản']]), true),
-    p.err ? h('div', { className: 'ph-err-box', role: 'alert' }, h(T.Icon, { name: 'alert' }), h('p', null, 'Vui lòng đính kèm tài liệu và cung cấp đầy đủ tên tài liệu, ngày giao nộp.')) : null,
-    h(TaiLieuCard, { title: 'Tài liệu, chứng cứ', desc: 'Định dạng PDF, JPG, PNG, DOCX · tối đa 10MB/tệp.', bat: [], bb0: {}, bs0: [] })) });
+    p.tai ? FCard('Tài liệu, chứng cứ', VaTai('Đang tải thông tin vụ án…'), true)
+      : h(TaiLieuCard, { gn: true, kt: p.err === 'dong', tepLoi: p.tepLoi, title: 'Tài liệu, chứng cứ', desc: 'Định dạng PDF, JPG, PNG, DOCX · tối đa 10MB/tệp.', bat: [], bb0: {}, bs0: bs0, onDoi: function () { EVI.ky = false; },
+        cuoi: p.err === 'rong' ? h('div', { className: 'q5s-loi-in' }, h('p', { className: 'q2-err', role: 'alert' }, h(T.Icon, { name: 'alert' }), 'Vui lòng chọn ít nhất một tài liệu để giao nộp.')) : null }),
+    p.nhap ? h(DqSnack, { t: 'Đã tải lại bản nháp giao nộp đã lưu.' }) : null) });
 }
-function Evidence2(err) { return h(EviTL, { err: !!err }); }
+function Evidence2(err) { return h(EviTL, { err: err ? (err === true ? 'rong' : err) : null }); }
 var CASES = [
   { kind: 'Dân sự', caseNo: 'DS-2026-0012', codeLabel: 'Mã vụ án', status: 'Đang giải quyết', statusTone: 'info', title: 'Tranh chấp hợp đồng vay tài sản', meta: ['Nguyên đơn · Sơ thẩm'], note: ['calendar', 'Phiên tòa: 28-10-2026 14:00', 'info'], date: 'Thụ lý: 15-10-2026', cur: 2, starred: true },
   { kind: 'Dân sự', caseNo: 'DS-2026-0018', codeLabel: 'Mã vụ án', status: 'Tạm đình chỉ', statusTone: 'warning', title: 'Tranh chấp hợp đồng mua bán tài sản', meta: ['Bị đơn · Sơ thẩm'], date: 'Thụ lý: 12-10-2026', cur: 1 }];
@@ -747,7 +767,7 @@ function DonChiTiet(p) {
     top: p.top !== undefined ? p.top : null,
     render: function (t, setT) {
       if (t === 'tt') return h(F, null,
-        p.kq ? KqGiaiQuyet() : null, p.kn ? h(KnVanBan, { het: p.kn === 'het' }) : null, p.vuAn ? VuAnKhoi() : null, /* v350 (QLD1-W06, W07, W08) */
+        p.kq ? KqGiaiQuyet(p.kq) : null, p.kn ? h(KnVanBan, { het: p.kn === 'het' }) : null, p.vuAn ? VuAnKhoi() : null, /* v350 (QLD1-W06, W07, W08) */
         FCard('Các bên trong đơn', h(F, null,
           h(DtParty, { tat: 'NK', ten: 'Hoàng Dương', ban: true, vt: 'Người khởi kiện · Cá nhân', rows: [['Số CCCD', h('span', { className: 'tp-num' }, '001090012345')], ['Điện thoại', '0912345678'], ['Địa chỉ', 'Số 8 Phạm Hùng, Phường Từ Liêm, Thành phố Hà Nội']] }),
           h(DtParty, { tat: 'BK', ten: 'Trần Văn Bình', vt: 'Người bị kiện · Cá nhân', rows: [['Địa chỉ', 'Số 12 Trần Thái Tông, Phường Cầu Giấy, Thành phố Hà Nội']] }),
@@ -786,7 +806,7 @@ var VA_TABS = [{ key: 'info', label: 'Thông tin chung' }, { key: 'don', label: 
    tab Bản án / Quyết định chỉ hiện khi có văn bản (1.21), bảng Chọn loại đơn cần tạo có nhãn giai đoạn và loại bị khóa (1.27) */
 function VuAnChiTiet(p) {
   p = p || {};
-  var va = vaChon(p.ma), tb = React.useState(p.tab0 || 'info');
+  var va = vaChon(p.ma), tb = React.useState(function () { var t = p.tab0 || window.__vaTabVe || 'info'; window.__vaTabVe = null; return t; }); /* demo TL R97 */
   if (p.tai) return h(Phone, { cls: 'ph-hd' }, h(T.AppBar, { variant: 'plain', title: 'Chi tiết vụ án', onBack: noop }), h(Body, { cls: 'ph-plain dt-body' },
     p.tai === 'loading' ? VaTai('Đang tải chi tiết vụ án…') : VaLoi('Không tải được chi tiết vụ án.', null)));
   var moTab = function (t) { tb[1](t); setTimeout(function () { var b = document.querySelector('.pt-phone .ph-body'), x = b && b.querySelector('.dt-tabs'); if (b && x) b.scrollTop += x.getBoundingClientRect().top - b.getBoundingClientRect().top; }, 30); };
@@ -804,21 +824,34 @@ function VuAnChiTiet(p) {
 }
 
 /* ---------- Giao nộp tài liệu, chứng cứ: bước 3 Xem lại và ký số + kết quả (theo web) ---------- */
-function EviKy() {
-  var ky = React.useState(false), sh = React.useState(false), anchor = React.useRef(null), host = useHost(anchor), da = ky[0];
-  return Wz({ title: 'Giao nộp tài liệu, chứng cứ', steps: EVI_STEPS, n: 3, save: false, body: h(F, null, h('span', { ref: anchor, hidden: true }),
-    FCard('Phiếu giao nộp', RvKV([['Hồ sơ, vụ án', h(F, null, h('span', { className: 'tp-num' }, 'DS-2026-0012'), ' · Tranh chấp hợp đồng vay tài sản')], ['Tòa án nhận', COURT1], ['Giai đoạn', 'Sơ thẩm'], ['Người giao nộp', 'Nguyên đơn'], ['Hình thức', (laTC() ? 'Ký số tổ chức' : 'Ký số cá nhân') + ' · nộp trực tuyến'] /* v333 */]), true),
-    FCard('Tài liệu giao nộp · 2', h('ol', { className: 'dt-num' }, h('li', null, h('b', null, 'Sao kê chuyển khoản'), h('small', null, 'sao-ke-chuyen-khoan.pdf')), h('li', null, h('b', null, 'Tin nhắn trao đổi'), h('small', null, 'tin-nhan.png'))), true),
-    FCard('Biên bản giao nhận', h(F, null, Lead('Hệ thống tự lập, cần ký số trước khi giao nộp.'),
-      h('ul', { className: 'ph-ky' },
-        h('li', null, h('div', null, h('b', null, 'Biên bản giao nhận tài liệu, chứng cứ')), IcoBtn('eye', 'Xem biên bản')),
-        laTC() ? h(KyTcRows, { tep: ['bien-ban-giao-nhan.pdf', 'sao-ke-chuyen-khoan.pdf', 'tin-nhan.png'], onXong: function () { ky[1](true); } }) /* v334 */ : h('li', null, h('span', { className: 'ph-ky-no' }, '1'), h('div', null, h('b', null, 'Hoàng Dương'), h('small', null, 'Người giao nộp'), da ? h('small', { className: 'ph-ky-da' }, KY_LUC) : null),
-          da ? h(T.StatusBadge, { tone: 'success', icon: 'checkCircle' }, 'Đã ký') : h(T.Button, { size: 'sm', icon: 'pen', className: 'ph-ky-btn', onClick: function () { sh[1](true); } }, 'Ký số'))),
-      da ? null : P('Cần ký số một lần cho biên bản và 2 tài liệu đính kèm trước khi giao nộp.', 'ph-muted dt-small'),
-      Tf('Ghi chú gửi Tòa án', { multiline: true, placeholder: 'Không bắt buộc — VD: Văn bản xác nhận thường trú đang chờ UBND phường cấp, sẽ bổ sung trước 05-10-2026.' })), true, da ? 'signed' : 'unsigned'),
-    h('div', { className: 'ph-commit' }, h(T.Checkbox, { label: 'Tôi cam đoan tài liệu, chứng cứ giao nộp là trung thực, bản điện tử đúng với bản gốc và chịu trách nhiệm trước pháp luật về tính hợp pháp của tài liệu.' })),
-    sh[0] && host ? ReactDOM.createPortal(h(KySheet, { tep: ['bien-ban-giao-nhan.pdf', 'sao-ke-chuyen-khoan.pdf', 'tin-nhan.png'], onClose: function () { sh[1](false); }, onKy: function () { sh[1](false); ky[1](true); } }), host) : null),
-    last: Btn('Ký số và giao nộp', 'primary', da ? { 'data-pt-go': 'replace:evidenceOk' } : { disabled: true, title: 'Cần ký số biên bản trước khi giao nộp' }) });
+/* GN 03-12: 1.21 đang tạo / lỗi tạo biên bản; 1.24 quá 19 tài liệu; 1.25 giữ đã ký; 1.26 bỏ Ghi chú; 1.27 cần tích cam đoan; 1.31 đang gửi / lỗi gửi */
+function EviKy(p) {
+  p = p || {};
+  var ky = React.useState(!!p.daKy || EVI.ky), sh = React.useState(false), cd = React.useState(!!p.cd0), anchor = React.useRef(null), host = useHost(anchor), da = ky[0];
+  function daKy() { EVI.ky = true; ky[1](true); }
+  var soTl = p.bb === 'qua' ? 20 : 2, du = da && cd[0] && !p.bb;
+  var tlMau = [['Sao kê chuyển khoản', 'sao-ke-chuyen-khoan.pdf'], ['Tin nhắn trao đổi', 'tin-nhan.png']];
+  for (var i = 3; i <= soTl; i++) tlMau.push(['[Tài liệu ' + i + ']', 'tai-lieu-' + i + '.pdf']); /* 1.24: liệt kê đủ 20 tài liệu */
+  var tlDs = h('ol', { className: 'dt-num' }, tlMau.map(function (x, j) { return h('li', { key: j }, h('b', null, x[0]), h('small', null, x[1])); }));
+  var kyRows = laTC() ? h(KyTcRows, { tep: ['bien-ban-giao-nhan.pdf', 'sao-ke-chuyen-khoan.pdf', 'tin-nhan.png'], onXong: daKy })
+    : h('li', null, h('span', { className: 'ph-ky-no' }, '1'), h('div', null, h('b', null, 'Hoàng Dương'), h('small', null, 'Người giao nộp'), da ? h('small', { className: 'ph-ky-da' }, KY_LUC) : null),
+      da ? h(T.StatusBadge, { tone: 'success', icon: 'checkCircle' }, 'Đã ký') : h(T.Button, { size: 'sm', icon: 'pen', className: 'ph-ky-btn', onClick: function () { sh[1](true); } }, 'Ký số'));
+  var bbBody = p.bb === 'tao' ? VaTai('Đang tạo biên bản…')
+    : p.bb === 'loi' ? h('div', { className: 'gn-bb-loi' }, h('p', { className: 'kytc-loi', role: 'alert' }, h(T.Icon, { name: 'alert' }), 'Không tạo được biên bản.'), h(T.Button, { size: 'sm', variant: 'secondary', icon: 'swap' }, 'Thử lại'))
+    : h(F, null, h('ul', { className: 'ph-ky' },
+        h('li', null, h('div', null, h('b', null, 'Biên bản giao nhận tài liệu, chứng cứ')), IcoBtn('eye', 'Xem biên bản')), p.bb === 'qua' ? null : kyRows),
+      p.bb === 'qua' ? h('p', { className: 'kytc-ban', role: 'status' }, h(T.Icon, { name: 'alert' }), h('span', null, 'Mỗi lần giao nộp chỉ ký số được tối đa 19 tài liệu — vui lòng bớt tài liệu ở bước trước.'))
+        : da ? null : P('Cần ký số một lần cho biên bản và ' + soTl + ' tài liệu đính kèm trước khi giao nộp.', 'ph-muted dt-small'));
+  var last = p.gui === 'dang' ? h(T.Button, { variant: 'primary', loading: true, disabled: true }, 'Đang gửi…')
+    : Btn('Ký số và giao nộp', 'primary', du ? (p.gui === 'loi' ? { onClick: function () { if (window.__ptSnackLoi) window.__ptSnackLoi('Giao nộp tài liệu, chứng cứ thất bại.'); } } : { 'data-pt-go': 'replace:evidenceOk' })
+      : { disabled: true, title: 'Cần có tài liệu, tích cam đoan và ký số đủ trước khi giao nộp' });
+  return Wz({ title: 'Giao nộp tài liệu, chứng cứ', steps: EVI_STEPS, n: 3, body: h(F, null, h('span', { ref: anchor, hidden: true }),
+    FCard('Phiếu giao nộp', RvKV([['Hồ sơ, vụ án', h(F, null, h('span', { className: 'tp-num' }, 'DS-2026-0012'), ' · Tranh chấp hợp đồng vay tài sản')], ['Tòa án nhận', COURT1], ['Giai đoạn', 'Sơ thẩm'], ['Người giao nộp', 'Nguyên đơn'], ['Hình thức', (laTC() ? 'Ký số tổ chức' : 'Ký số cá nhân') + ' · nộp trực tuyến']]), true),
+    FCard('Tài liệu giao nộp · ' + soTl, tlDs, true),
+    FCard('Biên bản giao nhận', h(F, null, Lead('Hệ thống tự lập, cần ký số trước khi giao nộp.'), bbBody), true, da ? 'signed' : 'unsigned'),
+    h('div', { className: 'ph-commit' }, h(T.Checkbox, { label: 'Tôi cam đoan tài liệu, chứng cứ giao nộp là trung thực, bản điện tử đúng với bản gốc và chịu trách nhiệm trước pháp luật về tính hợp pháp của tài liệu.', checked: cd[0], onChange: function (e) { cd[1](e.target.checked); } })),
+    sh[0] && host ? ReactDOM.createPortal(h(KySheet, { tep: ['bien-ban-giao-nhan.pdf', 'sao-ke-chuyen-khoan.pdf', 'tin-nhan.png'], onClose: function () { sh[1](false); }, onKy: function () { sh[1](false); daKy(); } }), host) : null),
+    last: last });
 }
 function Evidence3() { return h(EviKy); }
 function EvidenceOk() {
@@ -828,7 +861,7 @@ function EvidenceOk() {
         P(h(F, null, 'Biên nhận điện tử số ', h('b', null, 'BN-2026-0105'), ' cho hồ sơ DS-2026-0012 đã gửi vào Hộp thư tống đạt. Thư ký Tòa án sẽ kiểm tra và xác nhận trong thời hạn [số ngày] ngày làm việc.'), 'ph-muted')),
       h('div', { className: 'ph-pd-warn dt-todo' }, h(T.Icon, { name: 'alert' }), h('div', null, h('p', null, h('b', null, 'Còn nghĩa vụ sao gửi cho đương sự khác')),
         h('p', { className: 'dt-todo-d' }, 'Theo Khoản 5 Điều 96 Bộ luật Tố tụng dân sự, người giao nộp tài liệu, chứng cứ phải sao gửi bản sao cho các đương sự khác. Nghĩa vụ chỉ hoàn tất khi đủ mọi đương sự phải nhận — Cổng theo dõi thủ tục người nhận.')))),
-    h('div', { className: 'ph-col ph-ok-foot' }, Btn('Sao gửi cho đương sự khác', 'primary', { 'data-pt-go': 'sg1' }), Btn('Về chi tiết vụ án', 'secondary', { 'data-pt-go': 'reset:records,cases,caseDetail' }), Btn('Giao nộp tiếp', 'secondary', { 'data-pt-go': 'replace:evidence2' })));
+    h('div', { className: 'ph-col ph-ok-foot' }, Btn('Sao gửi cho đương sự khác', 'primary', { 'data-pt-go': 'sg1' }), Btn('Về chi tiết vụ án', 'secondary', { 'data-pt-go': 'reset:records,cases,caseDetail' }), Btn('Giao nộp tiếp', 'secondary', { 'data-pt-go': 'replace:evidence2', onClick: function () { EVI.ky = false; } })));
 }
 /* v238 (04/11/2026): khối "Nội dung yêu cầu" ở chi tiết đơn theo 2 cách nhập ở bước 4 Soạn đơn – nhap: Cách nhập + nội dung đã nhập (thu gọn ~5 dòng, Xem đầy đủ / Thu gọn) + bản in đơn hệ thống tạo (đã ký số); file: Cách nhập + thẻ tệp đơn có sẵn (tên tài liệu, tệp · dung lượng, loại tài liệu, Đã ký số, Xem / Tải về) + ghi chú */
 var DT_ND = ['Ngày 05-01-2026, tôi cho ông Trần Văn Bình vay 500.000.000 đồng, có hợp đồng vay tài sản và giấy nhận tiền do ông Bình ký. Hạn trả nợ là ngày 05-07-2026, lãi suất 0,8%/tháng.', 'Đến hạn, ông Bình chỉ trả 100.000.000 đồng tiền gốc. Tôi đã nhiều lần yêu cầu nhưng ông Bình không trả phần còn lại và tiền lãi.', 'Yêu cầu Tòa án giải quyết:', '1. Buộc ông Trần Văn Bình trả 400.000.000 đồng tiền gốc còn nợ;', '2. Buộc ông Trần Văn Bình trả tiền lãi chậm trả tính từ ngày 06-07-2026 đến ngày xét xử sơ thẩm.'];
