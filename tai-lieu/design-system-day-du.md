@@ -1862,5 +1862,6 @@ Mọi luồng nhiều bước dùng chung: header `AppBar plain` + "Lưu nháp" 
 - v719 (02-12-2026): Việc cần làm (Chi tiết đơn, Chi tiết vụ án, Chi tiết khoản NVTC) – thẻ việc còn hạn và ô "+n việc khác" đổi nền vàng sang nền be st-4 như khối câu hỏi phân định; thẻ quá hạn/khóa giữ đỏ.
 - v720 (02-12-2026): Chi tiết hồ sơ tố cáo hành chính thêm tab thứ 3 "Đơn tố cáo tiếp" – khối kiểu Danh sách đơn trong vụ việc, mỗi thẻ có trạng thái, Loại đơn, Mã tiếp nhận, Ngày gửi.
 - v721 (02-12-2026): Chi tiết hồ sơ tố cáo hành chính – khối bảo vệ người tố cáo chỉ còn câu "Danh tính của bạn được giữ bí mật với người bị tố cáo." in đậm, chuyển lên đầu màn (dưới Cơ quan tiếp nhận/Thủ tục, trên các nút).
+- v722 (03-12-2026): Soạn đơn khiếu nại hành chính / tố cáo / kiến nghị, phản ánh – Bước 1 người cùng đứng đơn nhập trong bảng từ đáy (kiểu Soạn đơn khởi kiện): tích "Có người khác cùng …" mở luôn bảng; Họ tên, Số định danh, Số điện thoại mỗi ô một dòng; thẻ tóm tắt "Họ tên · Số định danh · Số điện thoại", chạm thẻ mở lại bảng
 $L
 $L

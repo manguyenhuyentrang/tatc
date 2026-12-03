@@ -1188,7 +1188,7 @@ function PartyList(p) {
       var i = st[0].indexOf(x), stt = st[0].length > 1 ? ' ' + (i + 1) : '', nhan = x.v.ten || p.goi + stt; /* v386 */
       var xoa = p.giuMot && st[0].length < 2 ? null : function () { cf[1]({ k: x.k, ten: nhan }); };
       var kk = p.tag ? p.tag(loai[0][x.k] || x.v.loai) : null;
-      return h(Sum, { key: x.k, open: p.bs ? false : x.isNew || !!x.v.mo, cuon: p.bs ? false : !!x.isNew, onTap: p.bs ? function () { bsk[1](x.k); } : undefined, tgIcon: p.bs ? 'chevronDown' : undefined, ver: ver[0], mo: !gon[0], lbl: p.goi + stt, ten: nhan, tag: kk, onDel: xoa, the: function () { var tn = ten.current[x.k] != null ? ten.current[x.k] : x.v.ten || ''; return { lbl: p.goi + stt, no: st[0].length > 1 ? i + 1 : null, ten: tn.trim(), so: x.v.gt || '', dc: x.v.dc ? [x.v.dc[2], x.v.dc[1], x.v.dc[0]].filter(Boolean).join(', ') : '' }; } },
+      return h(Sum, { key: x.k, open: p.bs ? false : x.isNew || !!x.v.mo, cuon: p.bs ? false : !!x.isNew, onTap: p.bs ? function () { bsk[1](x.k); } : undefined, tgIcon: p.bs ? 'chevronDown' : undefined, ver: ver[0], mo: !gon[0], lbl: p.goi + stt, ten: nhan, tag: kk, onDel: xoa, the: function () { var tn = ten.current[x.k] != null ? ten.current[x.k] : x.v.ten || ''; return { lbl: p.goi + stt, no: st[0].length > 1 ? i + 1 : null, ten: tn.trim(), so: [x.v.gt, p.sdt ? x.v.sdt : ''].filter(Boolean).join(' · '), dc: x.v.dc ? [x.v.dc[2], x.v.dc[1], x.v.dc[0]].filter(Boolean).join(', ') : '' }; } },
         p.form(x.v, { onDc: dcCb(x), onTen: function (t) { ten.current[x.k] = t; }, onKind: function (k) { if (loai[0][x.k] !== k) { var o = Object.assign({}, loai[0]); o[x.k] = k; loai[1](o); } } }));
     }),
     st[0].length && !hien.length ? DsRong('Không có ' + p.rong + ' khớp «' + q[0] + '».') : null,
@@ -2054,13 +2054,14 @@ function knhSteps(k) { return ['Người gửi đơn', KNH[k].b2, 'Nội dung v�
 /* v705 (duyệt 01-12): đơn đã ký số, quay lại bước 1–4 → chỉ xem: dải thông báo trong khối trắng riêng ở đầu bước, ô nhập khóa, ẩn Lưu nháp */
 function KnhKyBan() { return h('div', { className: 'knh-ky-blk' }, h('p', { className: 'kytc-ban ph-ro-ban', role: 'status' }, h(T.Icon, { name: 'info' }), h('span', null, 'Đơn đã được ký số, không thể chỉnh sửa thông tin. Vui lòng chuyển sang bước Xem lại và ký gửi để tiếp tục.'))); }
 function KnhWz(k, n, body, last) { return Wz({ title: 'Soạn đơn', steps: knhSteps(k), n: n, go: k + (n + 1), body: h(F, null, KnTT(KNH[k].loai, KNH[k].ten), body), last: last }); }
-function CungForm() { return h(F, null, Tf('Họ tên', { required: true, placeholder: 'Họ tên' }), TwoE(Tf('Số định danh', { required: true, inputMode: 'numeric', maxLength: 12, placeholder: 'Số định danh' }), Tf('Số điện thoại', { type: 'tel', placeholder: 'Số điện thoại' }))); }
+/* v722 (duyệt 03-12): người cùng đứng đơn nhập trong bảng từ đáy (kiểu Soạn đơn khởi kiện) – 3 ô mỗi ô một dòng; thẻ tóm tắt "Họ tên · Số định danh · Số điện thoại" */
+function CungForm(v, cb) { v = v || {}; cb = cb || {}; return h(F, null, Tf('Họ tên', { required: true, placeholder: 'Nhập họ tên', defaultValue: v.ten, onChange: function (e) { v.ten = e.target.value; if (cb.onTen) cb.onTen(e.target.value); } }), Tf('Số định danh', { required: true, inputMode: 'numeric', maxLength: 12, placeholder: 'Nhập số định danh', defaultValue: v.gt, onChange: function (e) { v.gt = e.target.value; } }), Tf('Số điện thoại', { type: 'tel', placeholder: 'Nhập số điện thoại', defaultValue: v.sdt, onChange: function (e) { v.sdt = e.target.value; } })); }
 function Knh1(k) {
   return KnhWz(k, 1, FCard('Người gửi đơn', h(F, null, RvKV(laTC() ? knhTcRows() : NGUOI_ME), /* v333 */
     Tf('Số điện thoại liên hệ', { required: true, type: 'tel', defaultValue: '0912345678', placeholder: 'Số điện thoại liên hệ' }),
     AddrG('Địa chỉ liên hệ', true, 'short'),
     h(YesBox, { label: KNH[k].cung, an: laTC() }, h('div', { className: 'ph-cung' }, Lead('Bạn là người đại diện và là người duy nhất ký số đơn.'),
-      h(PartyList, { init: [{ moi: true }], dem: 'người cùng đứng đơn', goi: 'Người cùng đứng đơn', tu: 'người cùng đứng đơn', them: 'Thêm người cùng đứng đơn', form: function () { return CungForm(); } })))), true));
+      h(PartyList, { bs: true, moNgay: true, sdt: true, init: [{ moi: true }], dem: 'người', goi: 'Người cùng đứng đơn', tu: 'người cùng đứng đơn', them: 'Thêm người cùng đứng đơn', ph: 'Tìm theo họ tên hoặc số định danh…', rong: 'người cùng đứng đơn', form: function (v, cb) { return CungForm(v, cb); } })))), true));
 }
 function Knh2(k) {
   var loai = React.useState('cn'), cn = loai[0] === 'cn';
