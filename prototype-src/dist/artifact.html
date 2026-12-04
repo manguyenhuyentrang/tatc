@@ -5668,6 +5668,17 @@ button.tp-upload-add{border:0;cursor:pointer}.va4-ua-dang{background:var(--surfa
 .gd-qd-tag{flex:none;padding:2px 8px;border-radius:999px;background:var(--success-tint);color:var(--success);font:700 12px/16px var(--font-sans);white-space:nowrap}
 .gd-ls-tg{color:var(--ink-muted)}
 
+/* 04-12 G40-001: khối Cam kết lại theo màn Cam kết lần đầu – nút trong khối trắng */
+.gd-lai-nut{background:var(--surface);border-radius:var(--radius-lg,12px);padding:16px}
+
+/* 04-12 G40: trang Giao dịch điện tử – khối 100% chiều ngang */
+.ph-steps>.gd-card,.ph-steps>.gd-lai-nut{margin-inline:0;border-radius:0;box-shadow:none;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ph-steps>.gd-card{padding:16px}
+
+/* 04-12 G33-043: nghĩa vụ tài chính trong khối trắng */
+.dt-pre>.tly-band{margin-top:0}
+.tly-nv{display:flex;flex-direction:column;gap:12px}
+
 /* Bố cục: bảng điều khiển trái + sân khấu điện thoại; một giao diện sáng cố định (app chỉ có chế độ sáng) */
 :root{color-scheme:light;--pt-bg:#e3e7ee;--pt-panel:#ffffff;--pt-line:#d5dbe4;--pt-hot:#1d6fd8;--pt-hot-tint:#e8f0fc;--pt-shell:#1b2230}
 html,body{background:var(--pt-bg)}
@@ -12836,7 +12847,7 @@ function TlyDetail(p) {
       h('p', { className: 'knh-toa' }, 'Dự kiến trả kết quả: ' + du),
       !nhap && coRut ? h('div', { className: 'knh-nut' }, h(T.Button, { size: 'sm', block: true, variant: 'secondary', 'data-pt-go': 'copyWithdraw' }, 'Rút yêu cầu')) : null),
     k === 'bs' ? h('section', { className: 'dt-pre' }, TlBsKhoi({ qua: p.qua, daGui: p.daGui, han: hanBs })) : null, /* 1C.2 (người dùng 21/11: rối mắt → đề xuất lại): xem TlBsKhoi */
-    k === 'nv' ? h('div', { className: 'tly-band tly-band-l' }, h('p', null, h(T.Icon, { name: 'alert' }), h('span', null, h('b', null, 'Thực hiện nghĩa vụ tài chính (lệ phí, án phí).'), ' Hạn thanh toán đến 07-11-2026.')), Btn('Thanh toán', 'primary', { size: 'sm', 'data-pt-go': 'snack:Mở Cổng Dịch vụ công quốc gia để thanh toán' })) : null,
+    k === 'nv' ? h('section', { className: 'dt-pre' }, h('div', { className: 'tly-band tly-band-l' }, h('p', null, h(T.Icon, { name: 'alert' }), h('span', null, h('b', null, 'Thực hiện nghĩa vụ tài chính (lệ phí, án phí).'), ' Hạn thanh toán đến 07-11-2026.')), Btn('Thanh toán', 'primary', { size: 'sm', 'data-pt-go': 'snack:Mở Cổng Dịch vụ công quốc gia để thanh toán' }))) : null, /* 04-12 G33-043: hộp trong khối trắng */
     /* demo PA B: giữ hộp báo đỏ, đặt trong khối trắng liền phần đầu (như khối Yêu cầu bổ sung hồ sơ) */
     k === 'tc' ? h('section', { className: 'dt-pre' }, NvCallS('danger', h(F, null, h('b', null, 'Từ chối cấp. '), 'Tài liệu yêu cầu thuộc diện không được cung cấp bản sao theo quy định.'))) : null,
     k === 'cap' ? TlKqKhoi({ dang: p.kqDang, loi: p.kqLoi }) : null, /* demo TL R37 */ /* 1C.3 (người dùng 21/11: khối kết quả lộn xộn → đề xuất lại): xem TlKqKhoi */
@@ -13120,7 +13131,7 @@ function GdScr(p) {
   var ls = React.useState(p.none ? [] : GD_LS0), qd = React.useState(p.qd ? GD_LS0[0] : null), anchor = React.useRef(null), host = useHost(anchor);
   var canKy = !p.ok, xong = React.useState(false), hienLai = p.lai && !xong[0];
   function daXacNhan(ds) { xong[1](true); ls[1]([{ ma: 'CK-2026-[mới]', dk: GD_DK, ngayDk: '02-10-2026', vt: ds, tg: '04-12-2026', gio: '09:15:00' }].concat(ls[0])); }
-  return Sub('Giao dịch điện tử', h(F, null, h('span', { ref: anchor, hidden: true }),
+  return SubS('Giao dịch điện tử', h(F, null, h('span', { ref: anchor, hidden: true }), /* 04-12: khối 100% chiều ngang như màn Cam kết lần đầu */
     hienLai ? h(CkForm, { inline: true, vt: GD_VT_LAI, onXong: daXacNhan }) : null, /* 04-12 (web develop): khối Cam kết lại hiện thẳng trong trang */
     /* v299: bỏ khối nhắc 'Bạn chưa hoàn thiện cam kết giao dịch điện tử' (CkBanner) */
     h('section', { className: 'gd-card' }, h('div', { className: 'gd-card-h' }, h('div', null, h('h2', null, 'Lịch sử giao dịch điện tử'), h('p', null, 'Toàn bộ lần xác nhận cam kết giao dịch điện tử theo vai trò — kèm dấu thời gian (Điều 10 NQ 01/2026).'))),
@@ -13143,16 +13154,17 @@ function CkForm(p) {
     } else { var con = chon[0].filter(function (x) { return x !== r.id; }); chon[1](con); var n = Object.assign({}, doc[0]); delete n[r.id]; doc[1](n); xem[1](con.length ? con[con.length - 1] : null); }
   };
   var vtXem = cho.filter(function (r) { return r.id === dangXem; })[0], du = dy[0] && tatCaDoc;
-  if (p.inline) { /* 04-12: khối Cam kết lại trong trang Giao dịch điện tử (thứ tự như web: điều khoản → vai trò → xác nhận) */
+  if (p.inline) { /* 04-12: khối Cam kết lại trong trang – dựng theo màn Cam kết lần đầu (commitFormNew) */
     var ten = cho.filter(function (r) { return chon[0].indexOf(r.id) >= 0; }).map(function (r) { return r.t; });
-    return h('section', { className: 'gd-card gd-lai' }, h('div', { className: 'gd-card-h' }, h('div', null, h('h2', null, 'Cam kết lại giao dịch điện tử'), h('p', null, 'Điều khoản hoặc quan hệ điều khoản-vai trò dưới đây đã hết hiệu lực — vui lòng xác nhận lại để tiếp tục sử dụng đầy đủ quyền giao dịch điện tử với (các) vai trò này.')), h('span', { className: 'gd-qd-tag' }, 'Quy định áp dụng')),
-      !chon[0].length || !vtXem ? h('p', { className: 'gd-hd' }, 'Vui lòng chọn (các) vai trò bên dưới để xem nội dung cam kết.')
+    return h(F, null,
+      h('section', { className: 'gd-card' }, h('div', { className: 'gd-card-h' }, h('div', null, h('h2', null, 'Cam kết lại giao dịch điện tử'), h('p', null, 'Điều khoản hoặc quan hệ điều khoản-vai trò dưới đây đã hết hiệu lực — vui lòng xác nhận lại để tiếp tục sử dụng đầy đủ quyền giao dịch điện tử với (các) vai trò tương ứng.')))),
+      FCard('Giao dịch điện tử với vai trò *', h('div', { className: 'gd-vt' }, h('p', { className: 'gd-vt-d' }, 'Mỗi vai trò có thể đang gắn với điều khoản khác nhau — bấm chọn 1 vai trò để xem đúng nội dung điều khoản của vai trò đó bên dưới.'),
+        h('div', { className: 'gd-vt-l gd-vt-cb' }, cho.map(function (r) { var on = chon[0].indexOf(r.id) >= 0; return h(T.Checkbox, { key: r.id, checked: on, disabled: !!r.k1, onChange: function () { bam(r); }, label: h('span', { className: 'gd-vt-lb' }, r.t, r.k1 ? h('small', null, 'Chưa có cam kết giao dịch điện tử áp dụng, vui lòng liên hệ Tòa án') : null) }); }))), true),
+      FCard('Điều khoản cam kết', !chon[0].length || !vtXem ? h('p', { className: 'gd-hd' }, 'Vui lòng chọn (các) vai trò ở trên để xem nội dung cam kết.')
         : h('div', { className: 'gd-dk' }, h('div', { key: dangXem, className: 'gd-dk-sc', ref: docXong, onScroll: function (e) { docXong(e.currentTarget); }, tabIndex: 0, 'aria-label': 'Nội dung điều khoản cam kết' },
-          h('span', { className: 'vk-tag' }, vtXem.t), h('h3', null, 'Quy chế giao dịch điện tử'), GD_QC.map(function (d) { return h('div', { key: d[0] }, h('b', null, d[0]), h('p', null, d[1])); }))),
-      h('div', { className: 'gd-vt' }, h('p', { className: 'gd-vt-h' }, 'Giao dịch điện tử với vai trò ', h('span', { className: 'tp-req' }, '*')), h('p', { className: 'gd-vt-d' }, 'Mỗi vai trò có thể đang gắn với điều khoản khác nhau — bấm chọn 1 vai trò để xem đúng nội dung điều khoản của vai trò đó ở trên.'),
-        h('div', { className: 'gd-vt-l gd-vt-cb' }, cho.map(function (r) { var on = chon[0].indexOf(r.id) >= 0; return h(T.Checkbox, { key: r.id, checked: on, disabled: !!r.k1, onChange: function () { bam(r); }, label: h('span', { className: 'gd-vt-lb' }, r.t, r.k1 ? h('small', null, 'Chưa có cam kết giao dịch điện tử áp dụng, vui lòng liên hệ Tòa án') : null) }); }))),
-      h('div', { className: 'gd-agree' + (daDoc ? '' : ' gd-agree-off') }, h(T.Checkbox, { checked: dy[0], disabled: !daDoc, onChange: function (e) { dy[1](e.target.checked); }, label: h('span', null, 'Tôi đã đọc, hiểu và cam kết tuân thủ ', h('b', null, 'Quy chế giao dịch điện tử'), '. Tôi chịu trách nhiệm về tính chính xác của thông tin và việc bảo mật phương tiện xác thực.', daDoc ? null : h('small', { className: 'gd-agree-g' }, 'Cuộn hết nội dung điều khoản ở trên để tick xác nhận.')) })),
-      Btn('Xác nhận lại', 'primary', du ? { block: true, icon: 'swap', onClick: function () { ptSnack('Đã xác nhận lại cam kết giao dịch điện tử.'); if (p.onXong) p.onXong(ten); } } : { block: true, icon: 'swap', disabled: true }));
+          h('span', { className: 'vk-tag' }, vtXem.t), h('h3', null, 'Quy chế giao dịch điện tử'), GD_QC.map(function (d) { return h('div', { key: d[0] }, h('b', null, d[0]), h('p', null, d[1])); }))), true),
+      h('div', { className: 'ph-commit gd-agree' + (daDoc ? '' : ' gd-agree-off') }, h(T.Checkbox, { checked: dy[0], disabled: !daDoc, onChange: function (e) { dy[1](e.target.checked); }, label: h('span', null, 'Tôi đã đọc, hiểu và cam kết tuân thủ ', h('b', null, 'Quy chế giao dịch điện tử'), '. Tôi chịu trách nhiệm về tính chính xác của thông tin và việc bảo mật phương tiện xác thực.', daDoc ? null : h('small', { className: 'gd-agree-g' }, 'Vui lòng đọc hết nội dung điều khoản trước khi xác nhận.')) })),
+      h('div', { className: 'gd-lai-nut' }, Btn('Xác nhận lại', 'primary', du ? { block: true, onClick: function () { ptSnack('Đã xác nhận lại cam kết giao dịch điện tử.'); if (p.onXong) p.onXong(ten); } } : { block: true, disabled: true })));
   }
   return SubS('Cam kết giao dịch điện tử', h(F, null,
     lai ? h('p', { className: 'gd-lead' }, 'Điều khoản hoặc quan hệ điều khoản-vai trò dưới đây đã hết hiệu lực — vui lòng xác nhận lại để tiếp tục sử dụng đầy đủ quyền giao dịch điện tử với (các) vai trò tương ứng.')
@@ -19425,7 +19437,7 @@ function DkCk(p) {
           h('span', { className: 'vk-tag' }, vtXem.t), h('h3', null, 'Quy chế giao dịch điện tử'), GD_QC.map(function (d) { return h('div', { key: d[0] }, h('b', null, d[0]), h('p', null, d[1])); }))), { cls: 'bx-blk' }),
       Blk('Giao dịch điện tử với vai trò *', h('div', { className: 'gd-vt-l gd-vt-cb' }, DK_VT.map(function (r) { return h(T.Checkbox, { key: r.id, checked: chon[0].indexOf(r.id) >= 0, onChange: function () { bam(r); }, label: r.t }); })), { cls: 'bx-blk' }),
       h('div', { className: 'ph-commit gd-agree' + (daDoc ? '' : ' gd-agree-off') }, h(T.Checkbox, { checked: dy[0], disabled: !daDoc, onChange: function (ev) { dy[1](ev.target.checked); },
-        label: h('span', null, 'Tôi đã đọc, hiểu và cam kết tuân thủ ', h('b', null, 'Quy chế giao dịch điện tử'), '. Tôi chịu trách nhiệm về tính chính xác của thông tin và việc bảo mật phương tiện xác thực.', daDoc ? null : h('small', { className: 'gd-agree-g' }, 'Cuộn hết nội dung điều khoản ở trên để tick xác nhận.')) }))),
+        label: h('span', null, 'Tôi đã đọc, hiểu và cam kết tuân thủ ', h('b', null, 'Quy chế giao dịch điện tử'), '. Tôi chịu trách nhiệm về tính chính xác của thông tin và việc bảo mật phương tiện xác thực.') }))),
     last: Btn('Cam kết và tạo tài khoản', 'primary', du ? { 'data-pt-go': 'replace:dkOk' } : { disabled: true }) });
 }
 /* Kết quả (index.tsx + ket-qua-ky-cam-ket.tsx): Đăng ký thành công, số hiệu bản cam kết theo vai trò, nút Về trang chủ */

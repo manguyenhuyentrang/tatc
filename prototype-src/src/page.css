@@ -4305,3 +4305,14 @@ button.tp-upload-add{border:0;cursor:pointer}.va4-ua-dang{background:var(--surfa
 .gd-lai .gd-agree{margin:0;padding:12px;width:100%;box-sizing:border-box}
 .gd-qd-tag{flex:none;padding:2px 8px;border-radius:999px;background:var(--success-tint);color:var(--success);font:700 12px/16px var(--font-sans);white-space:nowrap}
 .gd-ls-tg{color:var(--ink-muted)}
+
+/* 04-12 G40-001: khối Cam kết lại theo màn Cam kết lần đầu – nút trong khối trắng */
+.gd-lai-nut{background:var(--surface);border-radius:var(--radius-lg,12px);padding:16px}
+
+/* 04-12 G40: trang Giao dịch điện tử – khối 100% chiều ngang */
+.ph-steps>.gd-card,.ph-steps>.gd-lai-nut{margin-inline:0;border-radius:0;box-shadow:none;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ph-steps>.gd-card{padding:16px}
+
+/* 04-12 G33-043: nghĩa vụ tài chính trong khối trắng */
+.dt-pre>.tly-band{margin-top:0}
+.tly-nv{display:flex;flex-direction:column;gap:12px}
