@@ -75,7 +75,7 @@ function EviChon(p) {
     loc.length ? h('p', { className: 'dm-meta' }, loc.length + ' hồ sơ') : null);
   var nx = Btn(h(F, null, 'Tiếp theo', h(T.Icon, { name: 'chevronRight' })), 'primary', v[0] ? { 'data-pt-go': 'evidence2' } : { className: 'gn-tiep', onClick: function () { loi[1](true); } });
   var loiEl = loi[0] && !v[0] ? h('p', { className: 'q2-err', role: 'alert' }, h(T.Icon, { name: 'alert' }), 'Vui lòng chọn hồ sơ, vụ án cần giao nộp.') : null;
-  var moTa = P('Chỉ hiện hồ sơ còn trong giai đoạn được giao nộp chứng cứ.', 'ph-muted');
+  var moTa = P('Chỉ hiển thị hồ sơ còn trong giai đoạn được giao nộp chứng cứ.', 'ph-muted');
   var sec = p.tt ? h('section', { className: 'ph-s1-sec' }, Hd('Hồ sơ, vụ án nhận tài liệu', 1), moTa, ds)
     : h('section', { className: 'ph-s1-sec' }, h(ChonTheGc, { label: 'Hồ sơ, vụ án nhận tài liệu', doi: 'Đổi hồ sơ', cls: 'ph-proc2-lv', val: v[0] || null,
         moTa: moTa, tim: tim, rong: loc.length ? null : KhoiRong(),

@@ -4284,3 +4284,24 @@ button.tp-upload-add{border:0;cursor:pointer}.va4-ua-dang{background:var(--surfa
 .kqb-dai>.tp-ico{flex:none;width:18px;height:18px;color:var(--success)}
 .kqb-dai span{display:flex;flex-direction:column}.kqb-dai b{font:700 14px/20px var(--font-sans);color:var(--success)}.kqb-dai small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
 .kqb-tep li,.kqb-tep li:last-child{border-bottom:0}
+
+/* 03-12 G33-021/023: khối chọn nằm trong FCard thì không thêm lề trong */
+.ph-s1-sec.ph-fsec.tl-lv-in{padding:0;background:none}
+.tl-tc-ds{display:flex;flex-direction:column;gap:4px}
+
+/* 03-12 G18-006: hộp báo trong màn thành công không nhận lề đoạn chữ */
+.ph-ok-b .dt-todo p{margin:0}
+
+/* 03-12: Vụ án theo web develop – ghi chú lần thụ lý (D2), danh sách tài liệu (D4) */
+.va-ghi-lan .va5-khoa{margin:0}
+.vtl li>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.vtl-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.vtl-ng{display:inline-block;padding:2px 8px;border-radius:var(--radius-sm);background:var(--info-tint);font:500 12px/16px var(--font-sans);color:var(--info, var(--ink))}
+.vtl-ng.vtl-toa{background:var(--warning-tint);color:var(--warning-ink)}
+
+/* 04-12 G40: trang Giao dịch điện tử theo web – khối Cam kết lại, dải nhắc, thời gian xác nhận */
+.gd-lai .gd-dk-sc{max-height:280px}
+.gd-lai .gd-vt-h{margin:0}
+.gd-lai .gd-agree{margin:0;padding:12px;width:100%;box-sizing:border-box}
+.gd-qd-tag{flex:none;padding:2px 8px;border-radius:999px;background:var(--success-tint);color:var(--success);font:700 12px/16px var(--font-sans);white-space:nowrap}
+.gd-ls-tg{color:var(--ink-muted)}

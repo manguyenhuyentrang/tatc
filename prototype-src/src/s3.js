@@ -1894,7 +1894,7 @@ function TlTuVuAn(p) {
 function TlTuKhai(p) {
   var v = p.v, set = function (k, x) { var n = Object.assign({}, v); n[k] = x; p.set(n); };
   return h(F, null,
-    h('section', { className: 'ph-s1-sec ph-fsec' }, Lbl('Loại văn bản', 1), h(OptCards, { label: 'Loại văn bản', cur: v.lv, onPick: function (x) { set('lv', x); }, items: [{ id: 'BAN_AN', t: 'Bản án', d: 'Bản án sơ thẩm, phúc thẩm của Tòa án.' }, { id: 'QUYET_DINH', t: 'Quyết định', d: 'Quyết định giải quyết vụ việc, quyết định công nhận…' }] })),
+    h('section', { className: 'ph-s1-sec ph-fsec tl-lv-in' }, Lbl('Loại văn bản', 1), h(OptCards, { label: 'Loại văn bản', cur: v.lv, onPick: function (x) { set('lv', x); }, items: [{ id: 'BAN_AN', t: 'Bản án', d: 'Bản án sơ thẩm, phúc thẩm của Tòa án.' }, { id: 'QUYET_DINH', t: 'Quyết định', d: 'Quyết định giải quyết vụ việc, quyết định công nhận…' }] })),
     Tf('Số bản án / quyết định', { required: true, placeholder: 'VD: 45/2026/DS-ST', value: v.so, onChange: function (e) { set('so', e.target.value); }, error: p.err && !v.so.trim() ? 'Vui lòng nhập số bản án / quyết định.' : undefined }),
     h(TlSel, { label: 'Năm ban hành', opts: TL_NAM, ph: '— Chọn năm —', v: v.nam, onChange: function (x) { set('nam', x); } }),
     h(TlSel, { label: 'Loại án', opts: TL_LOAI_AN, ph: '— Chọn loại án —', v: v.loaiAn, onChange: function (x) { set('loaiAn', x); } }),
@@ -1956,7 +1956,10 @@ function Tl3(p) {
   function tiep() { kt[1](true); if (eCk || eUq || tlCoLoi(eGg)) return; TL_CHON.tcach = tk ? tcach[0] : ''; window.__ptGo('tl4'); }
   return TlWz({ title: TL_TITLE, sub: tlSub(c, null, p.pa), nguonB: tlWzNguon(c, p.pa), steps: TL_STEPS, n: 3, last: TlNext(tiep), body: h(F, null,
     FCard('Tư cách người yêu cầu', h(F, null, /* G33 tương tự: bỏ câu mô tả */
-      tk ? h(TlSel, { label: 'Bạn yêu cầu với tư cách', req: true, opts: TL_TU_CACH, v: tcach[0], onChange: function (x) { tcach[1](x); ck[1](false); } })
+      tk ? h('div', { className: 'ph-selsh rut-ld tl-tc-ds' }, Lbl('Bạn yêu cầu với tư cách', 1), /* 03-12: hiện thẳng, nút tròn */
+        h('ul', { className: 'rut-ds', role: 'radiogroup', 'aria-label': 'Bạn yêu cầu với tư cách' }, TL_TU_CACH.map(function (x) {
+          return h('li', { key: x }, h('label', { className: 'ph-radio rut-it' }, h('input', { type: 'radio', name: 'tl-tc', checked: tcach[0] === x, onChange: function () { tcach[1](x); ck[1](false); } }), h('span', { className: 'ph-radio-dot', 'aria-hidden': 'true' }), h('span', null, x)));
+        })))
         : h('div', { className: 'ph-tlv' }, h('span', { className: 'ph-up3-ic' }, h(T.Icon, { name: 'shield' })), h('div', null, h('b', null, tlTuCachVa(c.vt || 'Nguyên đơn', c.ma || 'DS-2026-0012')), h('small', null, 'Tư cách được hệ thống xác minh tự động qua liên kết vụ án — không cần khai lại.')))), true),
     canCk ? h('div', { className: 'ph-commit' }, h(T.Checkbox, { checked: ck[0], onChange: function (e) { ck[1](e.target.checked); }, label: 'Tôi cam kết sử dụng bản sao bản án đúng mục đích đã khai báo và chịu trách nhiệm trước pháp luật.' }),
       kt[0] && eCk ? TlLoi('Vui lòng xác nhận cam kết trước khi tiếp tục.') : null) : null,

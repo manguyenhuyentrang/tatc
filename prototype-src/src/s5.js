@@ -1909,6 +1909,7 @@ function GdLichSu(p) {
   return h('ul', { className: 'gd-ls' }, p.ds.map(function (x, i) {
     return h('li', { key: x.ma }, /* v167: bỏ dòng Phiên ký + Mới nhất */
       h('b', null, x.dk), h('small', null, 'Mã giao dịch ', h('span', { className: 'tp-num' }, x.ma), ' · Điều khoản ngày ' + x.ngayDk),
+      h('small', { className: 'gd-ls-tg' }, 'Thời gian xác nhận: ', h('span', { className: 'tp-num' }, x.tg + ' ' + x.gio.slice(0, 5))), /* 04-12: theo cột Thời gian xác nhận của web */
       h('div', { className: 'dg-tags' }, x.vt.map(function (v) { return h('span', { key: v, className: 'vk-tag' }, v); }))); /* v272: bỏ nút "Tải quyết định/nghị quyết (n)" */
   }));
 }
@@ -1917,8 +1918,10 @@ var GD_VT_MOI = [{ id: 1, t: 'Công dân' }, { id: 2, t: 'Luật sư' }];
 var GD_VT_LAI = [{ id: 2, t: 'Luật sư' }, { id: 3, t: 'Người đại diện theo ủy quyền', k1: true }];
 function GdScr(p) {
   var ls = React.useState(p.none ? [] : GD_LS0), qd = React.useState(p.qd ? GD_LS0[0] : null), anchor = React.useRef(null), host = useHost(anchor);
-  var canKy = !p.ok;
+  var canKy = !p.ok, xong = React.useState(false), hienLai = p.lai && !xong[0];
+  function daXacNhan(ds) { xong[1](true); ls[1]([{ ma: 'CK-2026-[mới]', dk: GD_DK, ngayDk: '02-10-2026', vt: ds, tg: '04-12-2026', gio: '09:15:00' }].concat(ls[0])); }
   return Sub('Giao dịch điện tử', h(F, null, h('span', { ref: anchor, hidden: true }),
+    hienLai ? h(CkForm, { inline: true, vt: GD_VT_LAI, onXong: daXacNhan }) : null, /* 04-12 (web develop): khối Cam kết lại hiện thẳng trong trang */
     /* v299: bỏ khối nhắc 'Bạn chưa hoàn thiện cam kết giao dịch điện tử' (CkBanner) */
     h('section', { className: 'gd-card' }, h('div', { className: 'gd-card-h' }, h('div', null, h('h2', null, 'Lịch sử giao dịch điện tử'), h('p', null, 'Toàn bộ lần xác nhận cam kết giao dịch điện tử theo vai trò — kèm dấu thời gian (Điều 10 NQ 01/2026).'))),
       h(GdLichSu, { ds: ls[0], onQd: qd[1] })),
@@ -1927,7 +1930,7 @@ function GdScr(p) {
 }
 /* màn riêng Cam kết giao dịch điện tử: chọn vai trò → điều khoản (cuộn hết) → ô xác nhận → nút */
 function CkForm(p) {
-  var lai = !p.moi, cho = lai ? GD_VT_LAI : GD_VT_MOI;
+  var lai = !p.moi, cho = p.vt || (lai ? GD_VT_LAI : GD_VT_MOI);
   var qs = React.useState(false), qa = React.useRef(null), qh = useHost(qa), chon = React.useState([]), xem = React.useState(null), doc = React.useState({}), dy = React.useState(false);
   var dangXem = xem[0], daDoc = dangXem != null && doc[0][dangXem], tatCaDoc = chon[0].length && chon[0].every(function (id) { return doc[0][id]; });
   var docXong = function (el) { if (el && dangXem != null && el.scrollHeight - el.scrollTop - el.clientHeight < 16 && !doc[0][dangXem]) { var n = Object.assign({}, doc[0]); n[dangXem] = true; doc[1](n); } };
@@ -1940,6 +1943,17 @@ function CkForm(p) {
     } else { var con = chon[0].filter(function (x) { return x !== r.id; }); chon[1](con); var n = Object.assign({}, doc[0]); delete n[r.id]; doc[1](n); xem[1](con.length ? con[con.length - 1] : null); }
   };
   var vtXem = cho.filter(function (r) { return r.id === dangXem; })[0], du = dy[0] && tatCaDoc;
+  if (p.inline) { /* 04-12: khối Cam kết lại trong trang Giao dịch điện tử (thứ tự như web: điều khoản → vai trò → xác nhận) */
+    var ten = cho.filter(function (r) { return chon[0].indexOf(r.id) >= 0; }).map(function (r) { return r.t; });
+    return h('section', { className: 'gd-card gd-lai' }, h('div', { className: 'gd-card-h' }, h('div', null, h('h2', null, 'Cam kết lại giao dịch điện tử'), h('p', null, 'Điều khoản hoặc quan hệ điều khoản-vai trò dưới đây đã hết hiệu lực — vui lòng xác nhận lại để tiếp tục sử dụng đầy đủ quyền giao dịch điện tử với (các) vai trò này.')), h('span', { className: 'gd-qd-tag' }, 'Quy định áp dụng')),
+      !chon[0].length || !vtXem ? h('p', { className: 'gd-hd' }, 'Vui lòng chọn (các) vai trò bên dưới để xem nội dung cam kết.')
+        : h('div', { className: 'gd-dk' }, h('div', { key: dangXem, className: 'gd-dk-sc', ref: docXong, onScroll: function (e) { docXong(e.currentTarget); }, tabIndex: 0, 'aria-label': 'Nội dung điều khoản cam kết' },
+          h('span', { className: 'vk-tag' }, vtXem.t), h('h3', null, 'Quy chế giao dịch điện tử'), GD_QC.map(function (d) { return h('div', { key: d[0] }, h('b', null, d[0]), h('p', null, d[1])); }))),
+      h('div', { className: 'gd-vt' }, h('p', { className: 'gd-vt-h' }, 'Giao dịch điện tử với vai trò ', h('span', { className: 'tp-req' }, '*')), h('p', { className: 'gd-vt-d' }, 'Mỗi vai trò có thể đang gắn với điều khoản khác nhau — bấm chọn 1 vai trò để xem đúng nội dung điều khoản của vai trò đó ở trên.'),
+        h('div', { className: 'gd-vt-l gd-vt-cb' }, cho.map(function (r) { var on = chon[0].indexOf(r.id) >= 0; return h(T.Checkbox, { key: r.id, checked: on, disabled: !!r.k1, onChange: function () { bam(r); }, label: h('span', { className: 'gd-vt-lb' }, r.t, r.k1 ? h('small', null, 'Chưa có cam kết giao dịch điện tử áp dụng, vui lòng liên hệ Tòa án') : null) }); }))),
+      h('div', { className: 'gd-agree' + (daDoc ? '' : ' gd-agree-off') }, h(T.Checkbox, { checked: dy[0], disabled: !daDoc, onChange: function (e) { dy[1](e.target.checked); }, label: h('span', null, 'Tôi đã đọc, hiểu và cam kết tuân thủ ', h('b', null, 'Quy chế giao dịch điện tử'), '. Tôi chịu trách nhiệm về tính chính xác của thông tin và việc bảo mật phương tiện xác thực.', daDoc ? null : h('small', { className: 'gd-agree-g' }, 'Cuộn hết nội dung điều khoản ở trên để tick xác nhận.')) })),
+      Btn('Xác nhận lại', 'primary', du ? { block: true, icon: 'swap', onClick: function () { ptSnack('Đã xác nhận lại cam kết giao dịch điện tử.'); if (p.onXong) p.onXong(ten); } } : { block: true, icon: 'swap', disabled: true }));
+  }
   return SubS('Cam kết giao dịch điện tử', h(F, null,
     lai ? h('p', { className: 'gd-lead' }, 'Điều khoản hoặc quan hệ điều khoản-vai trò dưới đây đã hết hiệu lực — vui lòng xác nhận lại để tiếp tục sử dụng đầy đủ quyền giao dịch điện tử với (các) vai trò tương ứng.')
       : h('p', { className: 'gd-lead' }, 'Xác nhận cam kết theo (các) vai trò tham gia tố tụng để nộp đơn và nhận tống đạt văn bản điện tử.'),
@@ -1952,7 +1966,7 @@ function CkForm(p) {
     h('span', { ref: qa, hidden: true }), qs[0] && qh ? h(LvSheet, { host: qh, title: 'Quy định đính kèm', onClose: function () { qs[1](false); } }, h('div', { className: 'gd-sh' }, h('ul', { className: 'gd-qdk-l' }, GD_QDK.map(function (q) { return h('li', { key: q[0] }, h('span', { className: 'tp-file-type' }, q[2]), h('span', { className: 'gd-qdk-tx' }, h('b', null, q[0]), h('small', null, 'Áp dụng từ ' + q[1] + ' · ' + q[3])), h('button', { type: 'button', className: 'tp-iconbtn gd-qdk-dl', 'aria-label': 'Tải ' + q[0], 'data-pt-go': 'snack:Đang tải file' }, h(T.Icon, { name: 'download' }))); })), Btn('Tải tất cả (' + GD_QDK.length + ')', 'secondary', { block: true, icon: 'download', 'data-pt-go': 'snack:Đang tải tất cả quy định' }))) : null, h('div', { className: 'ph-commit gd-agree' + (daDoc ? '' : ' gd-agree-off') }, h(T.Checkbox, { checked: dy[0], disabled: !daDoc, onChange: function (e) { dy[1](e.target.checked); }, label: h('span', null, 'Tôi đã đọc, hiểu và cam kết tuân thủ ', h('b', null, 'Quy chế giao dịch điện tử'), '. Tôi chịu trách nhiệm về tính chính xác của thông tin và việc bảo mật phương tiện xác thực.', daDoc ? null : h('small', { className: 'gd-agree-g' }, 'Vui lòng đọc hết nội dung điều khoản trước khi xác nhận.')) }))),
     Bar(Btn(lai ? 'Xác nhận lại' : 'Xác nhận cam kết', 'primary', du ? { 'data-pt-go': 'replace:commitOk', 'data-pt-snack': lai ? 'Đã xác nhận lại cam kết giao dịch điện tử.' : 'Đã xác nhận cam kết giao dịch điện tử.' } : { disabled: true })));
 }
-function Commit() { return h(GdScr); }
+function Commit() { return h(GdScr, { lai: true }); } /* 04-12: có vai trò cần xác nhận lại */
 
 /* ===== 10. Quản lý chữ ký số (web /quan-ly-chu-ky-so) – v178; v235: mobile chỉ ký số từ xa – còn 2 tab Chứng thư số · Lịch sử ký ===== */
 /* tài khoản cá nhân: 1 tư cách (Cá nhân) → thẻ mặc định "Chữ ký của bạn"; dữ liệu chứng thư/lịch sử là mẫu */
@@ -7720,31 +7734,24 @@ function vaTlRows(rows) {
     return h('li', { key: d[0] + d[1] }, h('div', null, h('b', null, d[0]), h('small', null, d[1])), d[2] ? null : XemTep(tepTen(d)), d[2] ? null : IcoBtn('download', 'Tải về ' + d[0], 'snack:Đã tải về ' + d[0]));
   }));
 }
-function VaTabEvi5(p) {
+function VaTabEvi5(p) { /* 03-12 D4: một danh sách theo web tab-tai-lieu-ho-so.tsx (27/11, 30/11) */
   var mo = React.useState(!!p.eviInfo), anchor = React.useRef(null), host = useHost(anchor), k = p.evi;
-  /* demo TL R84: hồ sơ bị khóa gửi yêu cầu – khóa 3 nút, lý do theo Web tab-tai-lieu-ho-so.tsx:184-185 (Mobile không có rê chuột nên hiện bằng dòng chữ) */
-  var khoa = !!p.eviKhoa, lyDoKhoa = p.lyDoKhoa || 'Hồ sơ đang bị khóa gửi yêu cầu';
-  /* demo TL R83: đã tải xong mà chưa có tài liệu do đương sự khác xuất trình – khóa nút sao chụp nguồn đương sự (Web :153-155, 244, 251-253) */
-  var khoaDs = k === 'empty';
-  var nhom = function (t, rows) { return h(F, { key: t }, h('p', { className: 'dt-grp-t' }, t), vaTlRows(rows)); };
+  var khoa = !!p.eviKhoa, lyDoKhoa = p.lyDoKhoa || 'Hồ sơ đang bị khóa gửi yêu cầu', khoaDs = k === 'empty';
   var iBtn = h('span', { role: 'button', tabIndex: 0, className: 'va5-i', 'aria-label': 'Quyền tiếp cận tài liệu, chứng cứ', onClick: function (e) { e.stopPropagation(); mo[1](true); } }, h(T.Icon, { name: 'info' }));
+  var ds = h('ul', { className: 'ph-ky dt-docs vtl' }, VA_TL_DS.map(function (x) {
+    return h('li', { key: x[0] + x[1] }, h('div', null, h('b', null, x[0]),
+      h('span', { className: 'vtl-r' }, h('span', { className: 'vtl-ng' + (x[4] ? ' vtl-toa' : '') }, x[1]), h('small', { className: 'tp-num' }, x[2])),
+      x[3] ? h('small', null, x[3]) : null),
+      x[5] ? null : XemTep(x[0]), x[5] ? null : IcoBtn('download', 'Tải về ' + x[0], 'snack:Đã tải về ' + x[0]));
+  }));
   return h(F, null, h('span', { ref: anchor, hidden: true }),
-    FCard(h('span', { className: 'va5-ti' }, 'Tài liệu, chứng cứ đã nộp' + (k ? '' : ' · 8 tài liệu'), iBtn),
-      k === 'loading' ? VaTai('Đang tải danh sách tài liệu…') : k === 'err' ? VaLoi('Không tải được danh sách tài liệu.', false) : k === 'empty' ? P('Chưa có tài liệu, chứng cứ nào được giao nộp cho vụ án này.', 'ph-muted') : h(F, null,
-        nhom('Nộp kèm đơn khởi kiện · 20-10-2026', [['Hợp đồng vay tài sản', 'Bản sao có chứng thực · Đã nộp lúc 20-10-2026 16:05'], ['Giấy nhận tiền', 'Bản chính · Đã nộp lúc 20-10-2026 16:05']]),
-        nhom('Giao nộp bổ sung · 24-10-2026', [['Sao kê chuyển khoản', 'Biên nhận BN-2026-0105'], ['Tin nhắn trao đổi', 'Biên nhận BN-2026-0105']]),
-        nhom('Cung cấp theo yêu cầu của Tòa án · [Ngày gửi]', [['[Tên tài liệu]', 'Biên nhận [Số biên nhận]']]),
-        nhom('Được sao gửi từ đương sự khác', [['[Tên tệp]', 'Trần Văn Bình · Nhận lúc [Ngày giờ nhận]']]),
-        /* v616 (1.38): tài liệu kèm đơn phản tố / yêu cầu độc lập / BPKCTT của chính người dùng, nhóm theo loại đơn (web chi-tiet.tsx nhomPhaiSinh) */
-        nhom('Đơn yêu cầu áp dụng biện pháp khẩn cấp tạm thời', [['[Tên tài liệu]', 'Đã nộp lúc [Ngày giờ nộp]'], ['[Tên tài liệu] ', 'Đã nộp lúc [Ngày giờ nộp]']])), true),
-    FCard('Tài liệu, chứng cứ của tòa' + (k ? '' : ' · 2 tài liệu'), h(F, null,
-      k === 'loading' ? VaTai('Đang tải tài liệu của tòa…') : k === 'err' ? VaLoi('Không tải được tài liệu của tòa.', false) : k === 'empty' ? P('Chưa có tài liệu, chứng cứ do Tòa án cung cấp.', 'ph-muted')
-        : nhom('Thông báo thụ lý vụ án · [Số thông báo]', [['[Tên tệp đính kèm]', 'Số [Số văn bản]'], ['[Tên tệp đính kèm] ', 'Tệp chưa sẵn sàng để xem', true]]),
-      h(T.Button, { variant: 'tint', icon: 'plus', className: 'ph-co-add', disabled: khoa, 'data-pt-go': khoa ? undefined : 'dyc1_tt' }, 'Yêu cầu Tòa án thu thập chứng cứ'),
-      khoa ? P(lyDoKhoa, 'ph-muted') : null /* demo TL R84 */), true),
-    FCard('Sao chụp tài liệu, chứng cứ', h(F, null, P('Đương sự và người bảo vệ quyền, lợi ích hợp pháp của đương sự có quyền yêu cầu sao chụp tài liệu, chứng cứ trong hồ sơ vụ án, trừ những tài liệu, chứng cứ không được phép sao chụp theo quy định pháp luật.', 'ph-muted'),
-      /* demo TL R83/R84: khóa nút theo Web; dòng chữ giữa 2 nút như Web :251-253 */
-      h('div', { className: 'dt-acts dt-acts-col' }, h(T.Button, { variant: 'secondary', icon: 'copy', disabled: khoa || khoaDs, 'data-pt-go': khoa || khoaDs ? undefined : 'caseCopy' }, 'Sao chụp tài liệu do đương sự khác xuất trình'),
+    FCard(h('span', { className: 'va5-ti' }, 'Tài liệu, chứng cứ' + (k ? '' : ' · ' + VA_TL_DS.length + ' tài liệu'), iBtn),
+      k === 'loading' ? VaTai('Đang tải…') : k === 'err' ? VaLoi('Không tải được dữ liệu.', false) : k === 'empty' ? P('Chưa có tài liệu, chứng cứ.', 'ph-muted') : ds, true),
+    FCard('Quyền yêu cầu về tài liệu, chứng cứ', h(F, null,
+      P('Đương sự và người bảo vệ quyền, lợi ích hợp pháp của đương sự có quyền yêu cầu sao chụp tài liệu, chứng cứ trong hồ sơ vụ án (trừ tài liệu không được phép sao chụp theo quy định pháp luật), hoặc yêu cầu Tòa án thu thập chứng cứ.', 'ph-muted'),
+      h('div', { className: 'dt-acts dt-acts-col' },
+        h(T.Button, { variant: 'secondary', icon: 'plus', disabled: khoa, 'data-pt-go': khoa ? undefined : 'dyc1_tt' }, 'Yêu cầu Tòa án thu thập chứng cứ'),
+        h(T.Button, { variant: 'secondary', icon: 'copy', disabled: khoa || khoaDs, 'data-pt-go': khoa || khoaDs ? undefined : 'caseCopy' }, 'Sao chụp tài liệu do đương sự khác xuất trình'),
         khoaDs && !khoa ? P('Chưa có tài liệu do đương sự khác xuất trình trong hồ sơ vụ án.', 'ph-muted') : null,
         h(T.Button, { variant: 'secondary', icon: 'copy', disabled: khoa, 'data-pt-go': khoa ? undefined : 'caseCopyCourt' }, 'Sao chụp tài liệu do Tòa án thu thập')),
       khoa ? P(lyDoKhoa, 'ph-muted') : null), true),
@@ -7790,17 +7797,17 @@ function VaTab5(p, va, t) {
   if (t === 'don') return h(VaTabDon5, d.gop ? Object.assign({}, p, { donThem: [VA_DON_GOP] }) : p);
   if (p.tabTai && VA_TT5[t]) return vaTabTt(t, p.tabTai);
   if (t === 'stages') return VaTabStages5(p, va);
-  if (t === 'hearings') return h(VaLanTab, { key: t, d: d, el: VaTabHear5(p) });
-  if (t === 'docs') return h(VaLanTab, { key: t, d: d, el: VaTabDocs5(p) });
-  if (t === 'evidence') return h(VaLanTab, { key: t, d: d, el: h(VaTabEvi5, p) });
-  if (t === 'judgments') return h(VaLanTab, { key: t, d: d, el: VaTabJudg5(p) }); /* v637 câu 1: tab Bản án, quyết định cũng có bộ lọc lần thụ lý */
-  return h(VaLanTab, { key: t, d: d, el: VaTabHist5(p, va) });
+  if (t === 'hearings') return h(VaLanTab, { key: t, t: t, d: d, el: VaTabHear5(p) });
+  if (t === 'docs') return h(VaLanTab, { key: t, t: t, d: d, el: VaTabDocs5(p) });
+  if (t === 'evidence') return h(VaLanTab, { key: t, t: t, d: d, el: h(VaTabEvi5, p) });
+  if (t === 'judgments') return h(VaLanTab, { key: t, t: t, d: d, el: VaTabJudg5(p) }); /* v637 câu 1: tab Bản án, quyết định cũng có bộ lọc lần thụ lý */
+  return h(VaLanTab, { key: t, t: t, d: d, el: VaTabHist5(p, va) });
 }
 /* v632 (27/11/2026): 4 tab Lịch phiên tòa, Văn bản tống đạt, Tài liệu chứng cứ, Lịch sử vụ án có bộ lọc lần thụ lý (mặc định lần hiện tại), không nhãn trên từng mục */
 /* v637 (câu 1 PA A): mục lọc "mã · cấp", lần hiện tại thêm "(hiện tại)", không hiện lần thụ lý bạn không tham gia (vaTh) */
 function VaLanTab(o) {
   var lan = o.d.lan, l = React.useState(lan[0] ? lan[0].id : '');
-  return h(F, null, h('div', { className: 'va5-locs va5-lan-locs' }, h('div', { className: 'va5-lan-nhan' }, 'Lần thụ lý') /* v687 (G20-130, PA C): nhãn + ô chọn rộng hết, trong khối trắng 100% */, h(VaDonLoc, { title: 'Lần thụ lý', v: l[0], onPick: l[1], items: [{ id: '', name: 'Tất cả lần thụ lý' }].concat(lan) })), o.el);
+  return h(F, null, h('div', { className: 'va5-locs va5-lan-locs' }, h('div', { className: 'va5-lan-nhan' }, 'Lần thụ lý') /* v687 (G20-130, PA C): nhãn + ô chọn rộng hết, trong khối trắng 100% */, h(VaDonLoc, { title: 'Lần thụ lý', v: l[0], onPick: l[1], items: [{ id: '', name: 'Tất cả lần thụ lý' }].concat(lan) })), VaLanChuaBa(o, l[0]), o.el, VaLanGhi(o.d)); /* 03-12 D2, D3 */
 }
 /* 1.27: bảng "Chọn loại đơn cần tạo" – thêm miễn, giảm tạm ứng án phí (khi có thông báo nộp tiền), nhãn giai đoạn (GIAI_DOAN_MUC web), loại bị khóa mờ + lý do */
 var VA_TAO_GD = { rd1: 'Trước và sau thụ lý', bp1: 'Trước và sau thụ lý' };
@@ -7827,18 +7834,14 @@ function vaGoiYs(ks) { return ks.map(function (k) { return VaGoiY(VA_GY[k]); });
 function VaCard(p) {
   /* v632 (27/11/2026): dòng Thụ lý theo web "ngày · Số thụ lý: số" (chưa có số thì [Số thụ lý]); thẻ khóa khi bạn không tham gia lần thụ lý hiện tại: chỉ tên, tòa, thụ lý */
   var v = p.v, tl = h('span', { className: 'tp-num' }, v.thuLy + ' · Số thụ lý: ' + (v.soTl || '[Số thụ lý]')), rows = [['Mã định danh', h('span', { className: 'tp-num' }, vaMaDd(v))], ['Thụ lý', tl], ['Tư cách', v.vt], ['Cấp xét xử', vaCapCur(v)], ['Tòa án', v.toa]];
-  if (v.khoaLanHt) return h('li', { className: 'qd-c qc va5-c va5-c-khoa', 'data-ma': v.ma },
-    h('button', { type: 'button', className: 'ph-mail2-hit', 'aria-label': 'Xem chi tiết vụ án ' + v.ma, 'data-pt-go': v.go, onClickCapture: function () { window.__vaSel = { ma: v.ma, ten: v.t }; } }),
-    h('div', { className: 'qc-th' }, h('b', { className: 'qc-t' }, v.t)),
-    h('dl', { className: 'qc-ben' }, [['Tòa án', v.toa], ['Thụ lý', tl]].map(function (r) { return h('div', { key: r[0] }, h('dt', null, r[0]), h('dd', null, r[1])); })),
-    h('p', { className: 'va5-khoa va5-khoa-the' }, h(T.Icon, { name: 'lock' }), 'Bạn không tham gia lần thụ lý này: chỉ xem được tòa, số và ngày thụ lý'));
+  /* 03-12 D1: bỏ thẻ khóa rút gọn – thẻ không tham gia lần thụ lý mới nhất dùng thẻ thường + dòng khóa cuối thẻ (web vu-an/index.tsx 01-12) */
   return h('li', { className: 'qd-c qc va5-c', 'data-ma': v.ma },
     h('button', { type: 'button', className: 'ph-mail2-hit', 'aria-label': 'Xem chi tiết vụ án ' + v.ma, 'data-pt-go': v.go, onClickCapture: function () { window.__vaSel = { ma: v.ma, ten: v.t }; } }),
     h('div', { className: 'qc-top va-mau-top' }, VaNhanTT(v), v.tinh ? VaNhanTinh(v) : null, h('span', { className: 'qc-sp' }), /* v596: đủ trạng thái + tình trạng, bộ màu */
       h('button', { type: 'button', className: 'ph-mail2-btn qd-star' + (v.ghim ? ' ph-mail2-on' : ''), 'aria-pressed': !!v.ghim, 'aria-label': v.ghim ? 'Bỏ đánh dấu' : 'Đánh dấu theo dõi', onClick: function () { v.ghim = !v.ghim; p.onDoi(); } }, h(T.Icon, { name: 'star' }))),
     h('div', { className: 'qc-th' }, h('b', { className: 'qc-t' }, v.t)),
     h('dl', { className: 'qc-ben' }, rows.map(function (r) { return h('div', { key: r[0] }, h('dt', null, r[0]), h('dd', null, r[1])); })), /* v586: bỏ thanh tiến trình tố tụng trên thẻ */
-    VaNhapDong(v, false, true)); /* v607: dòng Đã nhập vào ở cuối thẻ */
+    VaNhapDong(v, false, true), v.khoaLanHt ? h('p', { className: 'va5-khoa va5-khoa-the' }, h(T.Icon, { name: 'lock' }), 'Bạn không tham gia lần thụ lý này: chỉ xem được tòa, số và ngày thụ lý') : null); /* v607: dòng Đã nhập vào ở cuối thẻ; 03-12 D1: dòng khóa */
 }
 
 /* v589 (25/11/2026): mã định danh vụ án theo cấu trúc HSVA{yy}-{yyyyMMddHHmmss} (ví dụ HSVA26-20261124113536) – dữ liệu mẫu suy từ ngày thụ lý + số thứ tự mã */
@@ -8241,4 +8244,28 @@ function RutLyDo(v, doi, khoa) {
     h('ul', { className: 'rut-ds', role: 'radiogroup', 'aria-label': 'Lý do rút yêu cầu' }, TLY_LD_RUT2.map(function (x) {
       return h('li', { key: x }, h('label', { className: 'ph-radio rut-it' }, h('input', { type: 'radio', name: 'rut-ld', checked: v === x, disabled: khoa, onChange: function () { doi(x); } }), h('span', { className: 'ph-radio-dot', 'aria-hidden': 'true' }), h('span', null, x)));
     })));
+}
+
+/* 03-12 D4: dữ liệu mẫu tab Tài liệu, chứng cứ – [tên, nguồn, ngày, mô tả phụ, nguồn Tòa án, tệp chưa sẵn sàng], mới nhất trước */
+var VA_TL_DS = [
+  ['Sao kê chuyển khoản', 'Giao nộp bổ sung', '24-10-2026', 'Biên nhận BN-2026-0105'],
+  ['Tin nhắn trao đổi', 'Giao nộp bổ sung', '24-10-2026', 'Biên nhận BN-2026-0105'],
+  ['[Tên tệp đính kèm]', 'Tòa án cung cấp', '[Ngày ban hành]', 'Thông báo thụ lý vụ án · Số [Số văn bản]', 1],
+  ['[Tên tệp đính kèm] ', 'Tòa án cung cấp', '[Ngày ban hành]', 'Tệp chưa sẵn sàng để xem', 1, 1],
+  ['[Tên tài liệu]', 'Cung cấp theo yêu cầu của Tòa án', '[Ngày gửi]', 'Biên nhận [Số biên nhận]'],
+  ['[Tên tệp]', 'Sao gửi bởi Trần Văn Bình', '[Ngày gửi]', ''],
+  ['[Tên tài liệu] ', 'Đơn yêu cầu áp dụng biện pháp khẩn cấp tạm thời', '[Ngày nộp]', ''],
+  ['Hợp đồng vay tài sản', 'Đơn khởi kiện', '20-10-2026', 'Bản sao có chứng thực'],
+  ['Giấy nhận tiền', 'Đơn khởi kiện', '20-10-2026', 'Bản chính']];
+/* 03-12 D3: "Tất cả lần thụ lý" ở tab Bản án, quyết định – lần thụ lý chưa có bản án, quyết định (web tab-ban-an-ho-so.tsx) */
+function VaLanChuaBa(o, chon) {
+  if (o.t !== 'judgments' || chon !== '') return null;
+  var c = o.d.caps.filter(function (x) { return !x.khoa && !x.kq; });
+  return c.length ? c.map(function (x) { return h(F, { key: x.ma }, FCard(x.ten + ' · ' + x.ma, P('Chưa có bản án, quyết định giải quyết.', 'ph-muted'), true)); }) : null;
+}
+/* 03-12 D2: ghi chú dưới các tab theo lần thụ lý khi hồ sơ có lần bạn không tham gia (web theo-lan-thu-ly.tsx) */
+function VaLanGhi(d) {
+  if (!d.caps.some(function (x) { return x.khoa; })) return null;
+  return h('section', { className: 'tp-sec-card tp-sec-open va-ghi-lan' }, h('div', { className: 'tp-sec-body' }, h('p', { className: 'va5-khoa' }, h(T.Icon, { name: 'lock' }),
+    'Chỉ hiện dữ liệu của lần thụ lý bạn tham gia (' + d.lan.map(function (x) { return x.id; }).join(', ') + '). Lần thụ lý bạn không tham gia không có trong bộ lọc.')));
 }

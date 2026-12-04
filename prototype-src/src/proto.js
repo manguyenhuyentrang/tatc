@@ -283,7 +283,7 @@ var R = [
   ['cases', 'Xem vụ án', 'caseDetail'], 
   ['proceedings', 'Xem chi tiết', 'proceedingDetail'], ['finance', 'Xem chi tiết', 'financeDetail'],
   ['inbox', '', 'mailDetail', '.ph-mail2-hit'], ['mailDetail', 'Van-ban-07.pdf', 'attachment'], ['mailDetail', 'Sửa đổi, bổ sung đơn khởi kiện', 'sub1'],
-  ['personal', 'Thông tin tài khoản', 'account'], ['personal', '=Hồ sơ cá nhân', 'account'], ['personal', '=Hồ sơ tổ chức', 'account'] /* v337 */, ['personal', 'Cam kết giao dịch điện tử', 'commitOk'], /* v166: đồng nhất với Trang chủ – bản lần đầu; v310: mở thẳng màn có Lịch sử giao dịch điện tử (đã xác nhận) */ ['personal', 'Quản lý chữ ký số', 'sign'], ['personal', 'Phương thức giao dịch điện tử', 'method'],
+  ['personal', 'Thông tin tài khoản', 'account'], ['personal', '=Hồ sơ cá nhân', 'account'], ['personal', '=Hồ sơ tổ chức', 'account'] /* v337 */, ['personal', 'Cam kết giao dịch điện tử', 'commit'] /* 04-12: luôn demo trường hợp cam kết lại */, /* v166: đồng nhất với Trang chủ – bản lần đầu; v310: mở thẳng màn có Lịch sử giao dịch điện tử (đã xác nhận) */ ['personal', 'Quản lý chữ ký số', 'sign'], ['personal', 'Phương thức giao dịch điện tử', 'method'],
   ['personal', 'Đổi mật khẩu', 'password'], ['personal', 'Câu hỏi thường gặp', 'faq'], ['personal', 'Đánh giá mức độ hài lòng', 'ratings'], ['personal', 'Đăng xuất', 'reset:login'],
   /* v290: Chỉnh sửa liên hệ sửa tại chỗ trong màn account (theo web) – bỏ luồng contact → verify → review */
   ['sign', 'Khai báo chứng thư số', 'cert'], ['sign', 'Thử ký tệp', 'signFile'], ['sign|signNone', 'Khai báo chứng thư', 'cert'],
