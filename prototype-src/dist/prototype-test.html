@@ -5681,6 +5681,13 @@ button.tp-upload-add{border:0;cursor:pointer}.va4-ua-dang{background:var(--surfa
 .dt-pre>.tly-band{margin-top:0}
 .tly-nv{display:flex;flex-direction:column;gap:12px}
 
+/* 04-12 G04-027: hồ sơ tài khoản thiếu thông tin */
+.ph-steps>.ph-thieu-w{margin-inline:0}
+.dm-sum.dm-sum-loi{border-color:var(--danger)}
+.dm-sum-lm{margin:-4px 0 0;padding:0 12px 10px}
+
+.ph-thieu-nhap{margin-bottom:4px}
+
 /* Bố cục: bảng điều khiển trái + sân khấu điện thoại; một giao diện sáng cố định (app chỉ có chế độ sáng) */
 :root{color-scheme:light;--pt-bg:#e3e7ee;--pt-panel:#ffffff;--pt-line:#d5dbe4;--pt-hot:#1d6fd8;--pt-hot-tint:#e8f0fc;--pt-shell:#1b2230}
 html,body{background:var(--pt-bg)}
@@ -9065,7 +9072,7 @@ function Sum(p) {
       h('div', { className: 'dm-sum-hit' }, h('span', { className: 'dm-sum-tx' }, h('b', null, p.ten), h('small', null, p.sub), p.sub2 ? h('small', null, p.sub2) : null)),
       h('button', { type: 'button', className: 'dm-del', 'aria-label': 'Xóa ' + p.ten, onClick: p.onDel }, h(T.Icon, { name: 'trash' }))));
   var the = p.the ? p.the() : null;
-  return h('div', { ref: me, className: 'dm-sum' + (op[0] ? ' dm-sum-open' : '') },
+  return h('div', { ref: me, className: 'dm-sum' + (op[0] ? ' dm-sum-open' : '') + (p.loi ? ' dm-sum-loi' : '') },
     h('div', { className: 'dm-sum-head' },
       h('button', { type: 'button', className: 'dm-sum-hit', 'aria-expanded': p.onTap ? undefined : op[0], onClick: p.onTap || function () { op[1](!op[0]); } },
         p.lbl || the ? null : h('span', { className: 'dm-sum-no' }, p.no),
@@ -9079,7 +9086,8 @@ function Sum(p) {
       /* 1.22 (người dùng 20/11): mũi tên thu gọn/mở ở ngoài cùng bên phải, sau nút sửa, xóa (như web: nhãn loại → sửa → xóa → mũi tên) */
       p.onTap ? h('button', { type: 'button', className: 'dm-sum-tg', 'aria-label': 'Mở ' + (p.lbl || p.ten), onClick: p.onTap }, h(T.Icon, { name: p.tgIcon || 'chevronRight', className: p.tgIcon ? 'dm-sum-chev' : undefined }))
         : h('button', { type: 'button', className: 'dm-sum-tg', 'aria-label': op[0] ? 'Thu gọn' : 'Mở rộng', 'aria-expanded': op[0], onClick: function () { op[1](!op[0]); } }, h(T.Icon, { name: 'chevronDown', className: 'dm-sum-chev' }))),
-    op[0] && !p.onTap ? h('div', { className: 'dm-sum-body' }, p.children) : null); /* SDKK s02: p.onTap – chạm thẻ mở bảng từ đáy */
+    op[0] && !p.onTap ? h('div', { className: 'dm-sum-body' }, p.children) : null,
+    p.loi ? h('div', { className: 'tp-field-help ph-loi-msg dm-sum-lm' }, h('span', { dangerouslySetInnerHTML: { __html: LOI_ICO } }), p.loi) : null); /* SDKK s02: p.onTap – chạm thẻ mở bảng từ đáy; 04-12: p.loi – thẻ còn thiếu thông tin bắt buộc */
 }
 /* popup xác nhận xóa (chọn 02/11/2026): icon thùng rác, "Xóa người …?", "<Tên> sẽ bị xóa khỏi danh sách …", Hủy / Xóa */
 function ConfirmDel(p) {
@@ -9441,13 +9449,18 @@ function BsNhap(p) {
     h('div', { className: 'tp-dlg tp-dlg-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': p.t },
       h('div', { className: 'tp-dlg-head' }, h('h3', null, p.t), h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Đóng', onClick: p.onClose }, h(T.Icon, { name: 'x' }))),
       h('div', { className: 'tp-dlg-body' }, p.children),
-      h('div', { className: 'tp-dlg-foot' }, h(T.Button, { block: true, onClick: p.onClose }, 'Xác nhận')))); /* s04: nút xác nhận ở đáy bảng */
+      h('div', { className: 'tp-dlg-foot' }, h(T.Button, { block: true, className: 'pt-chk', onClick: function (e) { /* 04-12: còn ô bắt buộc trống thì báo lỗi, không đóng bảng */
+        var bd = e.currentTarget.closest('.tp-dlg').querySelector('.tp-dlg-body'), loi = ktDom(null, 0, bd);
+        if (p.onKt) p.onKt(!loi.length);
+        if (loi.length) { setTimeout(function () { var x = bd.querySelector('.ph-loi'); if (x) bd.scrollTop += x.getBoundingClientRect().top - bd.getBoundingClientRect().top - 24; }, 30); return; }
+        p.onClose(); } }, 'Xác nhận'))));
 }
 function dcThe(d) { return d ? [d.ct, d.xa, d.tinh].filter(Boolean).join(', ') : ''; } /* s10 */
 function CoList(p) {
   p = p || {};
   var nhan = p.nhan || 'người khởi kiện';
   var st = React.useState(p.init || []), seq = React.useRef(p.init ? p.init.length : 0), open = React.useState(!!p.mo), cf = React.useState(null), q = React.useState(''), gon = React.useState(false), ver = React.useState(0), anchor = React.useRef(null), host = useHost(anchor);
+  var loiThe = React.useRef({}); /* 04-12: thẻ còn thiếu thông tin bắt buộc (theo lần Xác nhận gần nhất của bảng nhập) */
   var bs = React.useState(function () { var m = p.chinh && ND_MO_NKK; if (p.chinh) ND_MO_NKK = false; return m ? { k: 'chinh' } : null; }); /* SDKK s02: { k } – thẻ đang mở bảng nhập từ đáy; s03: từ Bước 1 sang thì mở sẵn thẻ đầu */
   function add(v) { seq.current += 1; st[1](st[0].concat([{ k: seq.current, v: v, isNew: true }])); open[1](false); q[1](''); bs[1]({ k: seq.current }); }
   var chinhTc = !!(p.tc || laTC()), chinh = chinhTc ? ORG_MAU : ME_MAU;
@@ -9459,19 +9472,19 @@ function CoList(p) {
     tong ? h(DsCongCu, { ph: 'Tìm theo tên, CCCD hoặc mã số thuế…', q: q[0], onQ: q[1], dem: tong + ' người', /* v704: chỉ số lượng + người */ gon: gon[0], onGon: function () { gon[1](!gon[0]); ver[1](ver[0] + 1); }, them: nutThem }) : null,
     DsThem(tong, nutThem),
     /* 03/11/2026 (chinh): thẻ "Người khởi kiện 1" là người đăng nhập, mở sẵn, không xóa; người thêm qua bảng tra CCCD/MST là "Người khởi kiện 2, 3…" */
-    hienChinh ? h(Sum, { key: 'chinh', open: false, cuon: false, tgIcon: 'chevronDown' /* s11 */, onTap: function () { bs[1]({ k: 'chinh' }); }, lbl: hoaDau(nhan) + (rows.length ? ' 1' : ''), ten: hoaDau(nhan), tag: chinhTc ? 'Tổ chức' : 'Cá nhân', the: function () { return { lbl: hoaDau(nhan) + (rows.length ? ' 1' : ''), no: rows.length ? 1 : null, ten: chinh.ten, so: chinh.so, dc: dcThe(chinh) }; } }, PersonForm(true, chinhTc ? { loai: 'tc' } : null, null, p.o)) : null,
+    hienChinh ? h(Sum, { key: 'chinh', open: false, cuon: false, tgIcon: 'chevronDown' /* s11 */, onTap: function () { bs[1]({ k: 'chinh' }); }, loi: loiThe.current.chinh ? 'Còn thiếu thông tin bắt buộc' : null, lbl: hoaDau(nhan) + (rows.length ? ' 1' : ''), ten: hoaDau(nhan), tag: chinhTc ? 'Tổ chức' : 'Cá nhân', the: function () { return { lbl: hoaDau(nhan) + (rows.length ? ' 1' : ''), no: rows.length ? 1 : null, ten: chinh.ten, so: chinh.so, dc: dcThe(chinh) }; } }, PersonForm(true, chinhTc ? { loai: 'tc' } : null, null, p.o)) : null,
     hien.map(function (r) {
       var x = r.x, kk = x.v.loai === 'tc' ? 'Tổ chức' : 'Cá nhân';
-      if (p.chinh) { var lb = hoaDau(nhan) + ' ' + (r.i + 2); return h(Sum, { key: x.k, open: false, cuon: false, tgIcon: 'chevronDown' /* s11 */, onTap: function () { bs[1]({ k: x.k }); }, lbl: lb, ten: lb, tag: kk, the: function () { return { lbl: lb, no: r.i + 2, ten: r.d.ten, so: r.d.so, dc: dcThe(r.d) }; }, onDel: function () { cf[1]({ k: x.k, ten: lb }); } }, PersonForm(true, x.v, r.d)); }
-      return h(Sum, { key: x.k, open: false, cuon: false, tgIcon: 'chevronDown' /* s11 */, onTap: function () { bs[1]({ k: x.k }); }, no: rows.length > 1 ? r.i + 1 : null, the: function () { return { lbl: hoaDau(nhan) + (rows.length > 1 ? ' ' + (r.i + 1) : ''), no: rows.length > 1 ? r.i + 1 : null, ten: r.d.ten, so: r.d.so, dc: dcThe(r.d) }; }, ten: r.d.ten, sub: (x.v.loai === 'tc' ? 'Mã số thuế: ' : 'Số CCCD: ') + r.d.so, tag: kk, onDel: function () { cf[1]({ k: x.k, ten: r.d.ten }); } }, PersonForm(true, x.v, r.d));
+      if (p.chinh) { var lb = hoaDau(nhan) + ' ' + (r.i + 2); return h(Sum, { key: x.k, open: false, cuon: false, tgIcon: 'chevronDown' /* s11 */, onTap: function () { bs[1]({ k: x.k }); }, loi: loiThe.current[x.k] ? 'Còn thiếu thông tin bắt buộc' : null, lbl: lb, ten: lb, tag: kk, the: function () { return { lbl: lb, no: r.i + 2, ten: r.d.ten, so: r.d.so, dc: dcThe(r.d) }; }, onDel: function () { cf[1]({ k: x.k, ten: lb }); } }, PersonForm(true, x.v, r.d)); }
+      return h(Sum, { key: x.k, open: false, cuon: false, tgIcon: 'chevronDown' /* s11 */, onTap: function () { bs[1]({ k: x.k }); }, loi: loiThe.current[x.k] ? 'Còn thiếu thông tin bắt buộc' : null, no: rows.length > 1 ? r.i + 1 : null, the: function () { return { lbl: hoaDau(nhan) + (rows.length > 1 ? ' ' + (r.i + 1) : ''), no: rows.length > 1 ? r.i + 1 : null, ten: r.d.ten, so: r.d.so, dc: dcThe(r.d) }; }, ten: r.d.ten, sub: (x.v.loai === 'tc' ? 'Mã số thuế: ' : 'Số CCCD: ') + r.d.so, tag: kk, onDel: function () { cf[1]({ k: x.k, ten: r.d.ten }); } }, PersonForm(true, x.v, r.d));
     }),
     tong && !hienChinh && !hien.length ? DsRong('Không có ' + nhan + ' khớp «' + q[0] + '».') : null,
     bs[0] && host ? ReactDOM.createPortal((function () {
-      var k = bs[0].k, dong = function () { bs[1](null); };
-      if (k === 'chinh') return h(BsNhap, { t: hoaDau(nhan) + (rows.length ? ' 1' : ''), onClose: dong }, PersonForm(true, chinhTc ? { loai: 'tc' } : null, null, p.o));
+      var k = bs[0].k, dong = function () { bs[1](null); }, kt = function (ok) { if (ok) delete loiThe.current[k]; else loiThe.current[k] = true; ver[1](ver[0] + 1); };
+      if (k === 'chinh') return h(BsNhap, { t: hoaDau(nhan) + (rows.length ? ' 1' : ''), onClose: dong, onKt: kt }, p.o && p.o.thieu ? h(ThieuNhap, { go: chinhTc ? 'accountOrg' : 'account' }) : null, PersonForm(true, chinhTc ? { loai: 'tc' } : null, null, p.o)); /* 04-12: báo thiếu dữ liệu tài khoản ngay khi mở */
       var r = rows.filter(function (y) { return y.x.k === k; })[0]; if (!r) return null;
       var t = p.chinh ? hoaDau(nhan) + ' ' + (r.i + 2) : hoaDau(nhan) + (rows.length > 1 ? ' ' + (r.i + 1) : '');
-      return h(BsNhap, { t: t, onClose: dong }, PersonForm(true, r.x.v, r.d));
+      return h(BsNhap, { t: t, onClose: dong, onKt: kt }, PersonForm(true, r.x.v, r.d));
     })(), host) : null,
     open[0] && host ? ReactDOM.createPortal(h(CoSheet, { san: p.coSan, tieuDe: p.tieuDeThem || 'Thêm ' + nhan, kinds: p.kinds, daCo: daCo, tuNhan: p.tuNhan || nhan, onClose: function () { open[1](false); }, onOk: add }), host) : null,
     cf[0] && host ? ReactDOM.createPortal(h(ConfirmDel, { title: 'Xóa ' + nhan + '?', desc: cf[0].ten + ' sẽ bị xóa khỏi danh sách ' + nhan,
@@ -9487,7 +9500,7 @@ function Sub2(p) {
   var fo = { tc: tc, thieu: p.thieu, ndpl: p.ndpl, ghiChu: p.ghiChu, dd: p.dd, psMau: p.psMau };
   ND_MO_NBK = true;
   return Submit(2, h(F, null,
-    h(BannerThieu, { tc: tc }), p.thieu ? h(TuKt, { b: 2 }) : null,
+    h(BannerThieu, { tc: tc }), p.thieu ? h(ThieuB2, { the: true }) : null, /* 04-12: màn hồ sơ tài khoản thiếu thông tin */
     nhieu ? FCard('Danh sách ' + nhan, h(CoList, { chinh: true, tc: tc, nhan: nhan, tuNhan: nhan, kinds: k2, o: fo, init: p.chinhInit }), true)
       : FCard('Thông tin ' + nhan, PersonForm(true, tc ? { loai: 'tc' } : null, null, fo), true),
     dong ? FCard('Danh sách ' + cumDong(ten[0]), h(CoList, { nhan: 'người ' + cumDong(ten[0]), tuNhan: nhan, kinds: cfg ? cfg.dd : ['cn', 'tc'], tieuDeThem: 'Thêm ' + cumDong(ten[0]), nutThem: 'Thêm ' + cumDong(ten[0]), init: p.dongInit, mo: p.dongMo, coSan: p.dongSan }), true) : null), null, null, o);
@@ -11214,7 +11227,7 @@ function datLoiMsg(el, m) {
   if (r && r.classList.contains('fx-2')) { if (!el.dataset.loiK) el.dataset.loiK = 'l' + (++LOI_SEQ); m.classList.add('ph-loi-dong'); m.dataset.loiK = el.dataset.loiK; var sau = r; while (sau.nextElementSibling && sau.nextElementSibling.classList.contains('ph-loi-dong')) sau = sau.nextElementSibling; sau.after(m); }
   else el.appendChild(m);
 }
-function ktBo(el) { if (!el) return; el.classList.remove('ph-loi'); var m = el.querySelector(':scope > .ph-loi-msg'); if (m) m.remove(); if (el.dataset.loiK) { var r = el.parentElement, n = r && r.parentElement && r.parentElement.querySelector('.ph-loi-dong[data-loi-k="' + el.dataset.loiK + '"]'); if (n) n.remove(); } }
+function ktBo(el) { if (!el) return; el.classList.remove('ph-loi'); var m = el.querySelector(':scope > .ph-loi-msg:not(.dm-sum-lm)'); if (m) m.remove(); if (el.dataset.loiK) { var r = el.parentElement, n = r && r.parentElement && r.parentElement.querySelector('.ph-loi-dong[data-loi-k="' + el.dataset.loiK + '"]'); if (n) n.remove(); } }
 /* v551 (người dùng 23/11, áp chung mọi trường bắt buộc): lỗi dưới ô chỉ ẩn khi NSD đã thao tác ô đó VÀ ô đã có giá trị
    (ô nhập có chữ, ô chọn hết chữ gợi ý, nhóm radio đã chọn). Theo dõi cả thay đổi DOM vì ô chọn nhận giá trị từ bảng chọn ngoài ô
    và React vẽ lại có thể làm mất lớp ph-loi nhưng còn dòng lỗi. */
@@ -11248,7 +11261,7 @@ function ktNghe(ph) {
 }
 function ktCuon(ph) {
   setTimeout(function () {
-    var x = ph && ph.querySelector('.ph-body .ph-loi, .ph-body .tp-field-error, .ph-body .tp-select-error, .ph-body .ph-s1-loi, .ph-body .q2-err'); if (!x) return;
+    var x = ph && ph.querySelector('.ph-body .ph-loi, .ph-body .dm-sum-loi, .ph-body .tp-field-error, .ph-body .tp-select-error, .ph-body .ph-s1-loi, .ph-body .q2-err'); if (!x) return;
     var c = x.parentElement; while (c && !/(auto|scroll)/.test(getComputedStyle(c).overflowY)) c = c.parentElement;
     if (c) c.scrollTo({ top: c.scrollTop + x.getBoundingClientRect().top - c.getBoundingClientRect().top - 96, behavior: 'smooth' });
   }, 60);
@@ -11258,12 +11271,14 @@ function ktTenNhan(lb) { return lb ? (lb.childNodes[0] ? lb.childNodes[0].textCo
 var ND_MAX = { 'họ và tên': 500, 'nơi cấp': 500, 'nghề nghiệp': 500, 'nơi làm việc': 500, 'cơ quan làm việc': 500, 'chức vụ': 500, 'địa chỉ thư điện tử': 100, 'email': 100,
   'tên tổ chức': 500, 'tên tổ chức / doanh nghiệp': 500, 'tên tổ chức/doanh nghiệp/cơ quan': 500, 'tên cơ quan': 500, 'tên cơ quan đề nghị': 500, 'người đại diện cơ quan': 500, 'họ và tên người đại diện': 500, 'mối quan hệ / lý do liên quan': 500 };
 function ndMax(ten) { return ND_MAX[String(ten || '').replace(/\*/g, '').replace(/\s*\(.*\)\s*$/, '').trim().toLowerCase()] || 0; }
-function ktDom(ph, b) {
-  var body = ph.querySelector('.ph-body'), ds = [];
+function ktDom(ph, b, vung) { /* 04-12: vung – kiểm tra trong bảng nhập (bảng từ đáy) */
+  var body = vung || ph.querySelector('.ph-body'), ds = [];
   body.querySelectorAll('.ph-loi').forEach(ktBo);
-  ktNghe(ph);
+  if (ph) ktNghe(ph);
   function gan(el, msg) { ds.push([el, msg]); }
-  function trongDlg(el) { return !!el.closest('.tp-dlg-wrap'); }
+  function trongDlg(el) { return !vung && !!el.closest('.tp-dlg-wrap'); }
+  /* 04-12: thẻ đương sự còn thiếu dữ liệu tài khoản – không cho chuyển bước */
+  if (!vung) body.querySelectorAll('.dm-sum.dm-sum-loi').forEach(function (s) { s.classList.add('ph-loi'); var m = s.querySelector('.dm-sum-lm'); ds.push([s, m ? m.textContent : 'Thông tin đương sự còn thiếu']); });
   /* nhóm địa chỉ */
   body.querySelectorAll('.ph-addr').forEach(function (g) {
     if (trongDlg(g) || !g.querySelector(':scope > .tp-field-label .tp-field-req')) return;
@@ -11433,15 +11448,39 @@ function PlTaySheet(p) {
 function quyenBk(k) { if (ndHanhChinh()) return k === 'cq' ? { pl: true, uq: false } : { pl: false, uq: false }; return k === 'tc' ? { pl: true, uq: true } : { pl: false, uq: true }; }
 
 /* 1.20: banner hồ sơ tài khoản còn thiếu thông tin bắt buộc (web step-2.tsx BannerThieuDuLieuTaiKhoan) – người dùng 20/11 chọn PA-A: câu đầu đậm, nút "Cập nhật hồ sơ tài khoản", nút đóng */
+function ThieuB2(p) { /* 04-12 G04-027: bật thông báo thiếu dữ liệu tài khoản và đánh dấu thẻ Người khởi kiện */
+  var me = React.useRef(null);
+  React.useEffect(function () { var t = setTimeout(function () {
+    if (!p.the) return; var ph = me.current && me.current.closest('.ph'), s = ph && ph.querySelector('.dm-sum'); if (!s || s.classList.contains('dm-sum-loi')) return;
+    s.classList.add('dm-sum-loi'); var dc = s.querySelector('.dm-sum-dc'); if (dc) dc.textContent = dc.textContent.replace(/^Số 8 Phạm Hùng, /, '');
+    var m = document.createElement('div'); m.className = 'tp-field-help ph-loi-msg dm-sum-lm'; m.innerHTML = LOI_ICO; m.appendChild(document.createTextNode('Tài khoản chưa có thông tin số nhà, đường')); s.appendChild(m); }, 300);
+    return function () { clearTimeout(t); }; }, []);
+  return h('span', { ref: me, hidden: true });
+}
+function ThieuHop(p) {
+  var an = React.useState(false); if (an[0]) return null;
+  return h('div', { className: 'ph-thieu ph-thieu-a' + (p.cls ? ' ' + p.cls : ''), role: 'alert' }, h(T.Icon, { name: 'alert' }),
+    h('div', null, h('p', null, h('b', null, 'Hồ sơ tài khoản của bạn còn thiếu thông tin bắt buộc.'), ' Các ô này lấy từ tài khoản nên không sửa trực tiếp trên đơn — cập nhật hồ sơ tài khoản rồi quay lại.'),
+      h(T.Button, { size: 'sm', variant: 'secondary', icon: 'user', 'data-pt-go': p.go || 'account' }, 'Cập nhật hồ sơ tài khoản')),
+    h('button', { type: 'button', className: 'tp-icon-btn ph-thieu-x', 'aria-label': 'Đóng', onClick: function () { an[1](true); } }, h(T.Icon, { name: 'x' })));
+}
+function ThieuNhap(p) { /* 04-12 G04-027: bảng nhập người khởi kiện – báo ngay khi mở */
+  var me = React.useRef(null);
+  React.useEffect(function () { var t = setTimeout(function () { var b = me.current && me.current.parentElement; if (!b) return;
+    b.querySelectorAll('.ph-addr').forEach(function (g) { if (!g.querySelector(':scope > .tp-field-label .tp-field-req')) return; var ip = g.querySelector('input, textarea'); if (!ip || ip.value.trim() || !(ip.readOnly || ip.disabled)) return;
+      var el = ip.closest('.tp-field'); if (!el || el.classList.contains('ph-loi')) return; el.classList.add('ph-loi'); var m = document.createElement('div'); m.className = 'tp-field-help ph-loi-msg'; m.innerHTML = LOI_ICO;
+      m.appendChild(document.createTextNode('Tài khoản chưa có thông tin số nhà, đường của ' + ktNhan(g.getAttribute('aria-label') || ''))); datLoiMsg(el, m); }); }, 250); return function () { clearTimeout(t); }; }, []);
+  return h('div', { ref: me, className: 'ph-thieu-nhap' }, h(ThieuHop, { go: p.go }));
+}
 function BannerThieu(p) {
   var b = ndNghe();
   React.useEffect(function () { if (NDB.thieu2) ndbDat('thieu2', false); }, []);
   if (!b.thieu2) return null;
   var go = laTC() || p.tc ? 'accountOrg' : 'account';
-  return h('div', { className: 'ph-thieu ph-thieu-a', role: 'alert' }, h(T.Icon, { name: 'alert' }),
+  return h('section', { className: 'tl-bao-w ph-thieu-w' }, h('div', { className: 'ph-thieu ph-thieu-a', role: 'alert' }, h(T.Icon, { name: 'alert' }),
     h('div', null, h('p', null, h('b', null, 'Hồ sơ tài khoản của bạn còn thiếu thông tin bắt buộc.'), ' Các ô này lấy từ tài khoản nên không sửa trực tiếp trên đơn — cập nhật hồ sơ tài khoản rồi quay lại.'),
       h(T.Button, { size: 'sm', variant: 'secondary', icon: 'user', 'data-pt-go': go }, 'Cập nhật hồ sơ tài khoản')),
-    h('button', { type: 'button', className: 'tp-icon-btn ph-thieu-x', 'aria-label': 'Đóng', onClick: function () { ndbDat('thieu2', false); } }, h(T.Icon, { name: 'x' })));
+    h('button', { type: 'button', className: 'tp-icon-btn ph-thieu-x', 'aria-label': 'Đóng', onClick: function () { ndbDat('thieu2', false); } }, h(T.Icon, { name: 'x' }))));
 }
 /* 1.19: thẻ chặn Bước 2 khi loại tài khoản không được nộp loại việc (web step-2.tsx BannerKhongPhuHopLoaiTaiKhoan) – không có nút đóng */
 function ChanB2() {

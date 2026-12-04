@@ -4316,3 +4316,10 @@ button.tp-upload-add{border:0;cursor:pointer}.va4-ua-dang{background:var(--surfa
 /* 04-12 G33-043: nghĩa vụ tài chính trong khối trắng */
 .dt-pre>.tly-band{margin-top:0}
 .tly-nv{display:flex;flex-direction:column;gap:12px}
+
+/* 04-12 G04-027: hồ sơ tài khoản thiếu thông tin */
+.ph-steps>.ph-thieu-w{margin-inline:0}
+.dm-sum.dm-sum-loi{border-color:var(--danger)}
+.dm-sum-lm{margin:-4px 0 0;padding:0 12px 10px}
+
+.ph-thieu-nhap{margin-bottom:4px}
