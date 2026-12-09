@@ -830,12 +830,12 @@ function DaiDienRow(p) {
   var ten = r.chuaXm ? (r.ten || 'Người đại diện') + ' (chưa xác minh danh tính)' : (r.ten || 'Người đại diện ' + (p.i + 1));
   /* 1.35 (người dùng 21/11: "nhập như thế nào thì sửa hiển thị như thế – logic chung"): chạm dòng mở bảng Sửa người đại diện (cùng bảng lúc nhập, phần định danh khóa); không nút bút, không mở chi tiết tại chỗ */
   if (!r.chuaXm) return h('div', { className: 'dm-sum nd-dd3', 'data-so': r.so || undefined, 'data-ten': ten }, h('div', { className: 'dm-sum-head' },
-    h('button', { type: 'button', className: 'dm-sum-hit', 'aria-label': 'Sửa ' + ten, onClick: p.onSua }, h('span', { className: 'dm-sum-no' }, p.i + 1),
+    h('button', { type: 'button', className: 'dm-sum-hit', 'aria-label': 'Sửa ' + ten, onClick: p.onSua }, /* 04-12: bỏ số tròn đầu thẻ */
       h('span', { className: 'dm-sum-tx' }, h('b', null, ten), h('small', null, [r.so, r.qh].filter(Boolean).join(' · ') || ' '), h('small', null, 'Thời hạn: ' + han))),
     h('button', { type: 'button', className: 'dm-del', 'aria-label': 'Xóa ' + ten, onClick: p.onDel }, h(T.Icon, { name: 'trash' })),
     h('span', { className: 'nd-dd3-mt', 'aria-hidden': 'true' }, h(T.Icon, { name: 'chevronRight' }))));
   /* 1.37: dữ liệu khai theo cách cũ, chưa xác minh – không có Sửa, giữ nguyên câu web */
-  return h(Sum, { no: p.i + 1, ten: ten, sub: [r.so, r.qh].filter(Boolean).join(' · ') || ' ', open: !!r.moi, cuon: false, onDel: p.onDel },
+  return h(Sum, { ten: ten, sub: [r.so, r.qh].filter(Boolean).join(' · ') || ' ', open: !!r.moi, cuon: false, onDel: p.onDel },
     h('p', { className: 'nd-cu' }, 'Dữ liệu khai theo cách cũ, chưa qua xác minh danh tính — xoá dòng này rồi bấm "Thêm người đại diện" để nhập lại đầy đủ thông tin.'));
 }
 /* bảng Thêm người đại diện: bước 1 nhập và xác minh (Cá nhân: Số định danh/Số CCCD, Họ và tên, Ngày sinh; Tổ chức: Tên tổ chức/doanh nghiệp, Mã số thuế/MSDN) → Xác minh → thẻ thông tin đã xác minh + báo thành công → bước 2 bổ sung thông tin đại diện → Lưu */
@@ -986,15 +986,15 @@ function RepSheet(p) {
         cn ? h(F, null, h('p', null, 'Số định danh/Số CCCD: ' + o.so), h('p', null, 'Ngày sinh: ' + o.ns)) : h('p', null, 'Mã số thuế/MSDN: ' + o.so))
     : h(F, null, cn ? h(F, null,
         h(T.TextField, { label: 'Số định danh/Số CCCD', required: true, inputMode: 'numeric', placeholder: '12 số', value: o.so || '', onChange: set('so') }),
-        TwoE(Tf('Họ và tên', { required: true, placeholder: 'Nguyễn Văn A', value: o.ten || '', onChange: set('ten') }), Tf('Ngày sinh', Dt({ required: true, value: o.ns || '', onChange: set('ns') }))))
-      : TwoE(Tf('Tên tổ chức/doanh nghiệp', { required: true, placeholder: 'Nhập tên tổ chức/doanh nghiệp', value: o.ten || '', onChange: set('ten') }), h(T.TextField, { label: 'Mã số thuế/MSDN', required: true, inputMode: 'text', placeholder: '10 số, 13 số, hoặc 10 số-3 số', value: o.so || '', onChange: set('so') })),
+        h(F, null, /* 04-12: tách 2 dòng */ Tf('Họ và tên', { required: true, placeholder: 'Nguyễn Văn A', value: o.ten || '', onChange: set('ten') }), Tf('Ngày sinh', Dt({ required: true, value: o.ns || '', onChange: set('ns') }))))
+      : h(F, null, /* 04-12: tách 2 dòng */ Tf('Tên tổ chức/doanh nghiệp', { required: true, placeholder: 'Nhập tên tổ chức/doanh nghiệp', value: o.ten || '', onChange: set('ten') }), h(T.TextField, { label: 'Mã số thuế/MSDN', required: true, inputMode: 'text', placeholder: '10 số, 13 số, hoặc 10 số-3 số', value: o.so || '', onChange: set('so') })),
       loi1[0] ? h('p', { className: 'q2-err ph-rep-loi', role: 'alert' }, h(T.Icon, { name: 'alert' }), loi1[0]) : null);
   var step2 = !ok[0] ? null : cn
     ? h(F, null, h('h4', { className: 'ph-rep-h' }, '2. Bổ sung thông tin đại diện'),
         h('div', { className: 'ph-gender-f' }, Lbl('Giới tính', 1), h(Gender, { v: gt[0] || null, onChange: function (g) { gt[1](g); loi2[1](''); } })), Thoi)
     : h(F, null, h('h4', { className: 'ph-rep-h' }, '2. Bổ sung thông tin đại diện'),
         AddrG('Địa chỉ trụ sở', true, 'short', dc[0], false, { chon: true, onDoi: function (a) { dc[1](a); } }),
-        TwoE(Tf('Số điện thoại tổ chức', { required: true, type: 'tel', placeholder: 'Nhập số điện thoại', value: sdt[0], onChange: function (e) { sdt[1](e.target.value); } }), Tf('Địa chỉ thư điện tử', { type: 'email', placeholder: 'email@vidu.vn', value: mail[0], onChange: function (e) { mail[1](e.target.value); } })),
+        h(F, null, /* 04-12: mỗi ô một dòng */ Tf('Số điện thoại tổ chức', { required: true, type: 'tel', placeholder: 'Nhập số điện thoại', value: sdt[0], onChange: function (e) { sdt[1](e.target.value); } }), Tf('Địa chỉ thư điện tử', { type: 'email', placeholder: 'email@vidu.vn', value: mail[0], onChange: function (e) { mail[1](e.target.value); } })),
         Thoi);
   return h('div', { className: 'tp-dlg-wrap tp-dlg-inline ph-co-sheet ph-rep-sheet' }, h('div', { className: 'ph-scrim', onClick: p.onClose }),
     h('div', { className: 'tp-dlg tp-dlg-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ph-rep-t' },
@@ -1045,9 +1045,9 @@ function PhapLuatPick(p) {
       foot: h(F, null, h(T.Button, { variant: 'secondary', onClick: function () { o[1](false); } }, 'Hủy'), h(T.Button, { disabled: !tmp[0].length, onClick: function () { sel[1](sel[0].concat(tmp[0])); o[1](false); } }, 'Thêm' + (tmp[0].length ? ' (' + tmp[0].length + ')' : ''))) },
       h('p', { className: 'dm-meta nd-hint' }, 'Chọn một hoặc nhiều người trong danh sách người đại diện còn hiệu lực của tổ chức.'),
       loc.length ? h('ul', { className: 'ph-lvr', role: 'listbox', 'aria-multiselectable': 'true', 'aria-label': 'Người đại diện theo pháp luật' }, loc.map(function (x) { var on = tmp[0].indexOf(x.id) >= 0;
-        return h('li', { key: x.id }, h('button', { type: 'button', role: 'option', 'aria-selected': on, className: 'ph-lvr-it' + (on ? ' ph-lvr-on' : ''), onClick: function () { tg(x.id); } },
-          h('span', { className: 'ph-lvr-tx' }, h('span', { className: 'ph-lvr-t' }, x.ten), h('span', { className: 'ph-lvr-d' }, 'CCCD ' + x.so + ' · ' + x.cv)),
-          h('span', { className: 'ph-lvr-ck', 'aria-hidden': 'true' }, on ? h(T.Icon, { name: 'check' }) : null))); }))
+        return h('li', { key: x.id }, h('button', { type: 'button', role: 'option', 'aria-selected': on, className: 'ph-lvr-it nd-pl-it' + (on ? ' ph-lvr-on' : ''), onClick: function () { tg(x.id); } },
+          h('span', { className: 'tp-check-box nd-pl-ck' + (on ? ' nd-pl-ck-on' : ''), 'aria-hidden': 'true' }, h(T.Icon, { name: 'check' })), /* 04-12: ô chọn nhiều */
+          h('span', { className: 'ph-lvr-tx' }, h('span', { className: 'ph-lvr-t' }, x.ten), h('span', { className: 'ph-lvr-d' }, 'CCCD ' + x.so + ' · ' + x.cv)))); }))
         : h('p', { className: 'ph-lv-empty' }, 'Không có mục khớp «' + q[0] + '».')) : null);
 }
 function PersonBody(pp) {
@@ -1241,12 +1241,13 @@ function SoGiayTo(p) {
   var loi = p.b3 ? gt3Loi(nm.current) : null;
   var g = LOAI_GT.filter(function (x) { return x.v === l[0]; })[0];
   function doi(v) { if (v !== l[0]) { l[1](v); so[1](''); } sh[1](false); }
-  return h('div', { className: 'tp-field ph-gt' + (loi ? ' ph-gt-err' : '') }, h('span', { ref: anchor, hidden: true }), Lbl(p.label || 'Số giấy tờ', p.required),
+  /* 04-12: tách 2 ô cùng 1 dòng – Loại giấy tờ (ô chọn) + Số giấy tờ (ô nhập) */
+  return h('div', { className: 'fx-2 ph-gt-hang' }, h('span', { ref: anchor, hidden: true }), Sf('Loại giấy tờ', { required: p.required, value: g.t, className: 'ph-gt-loai', onClick: function () { sh[1](true); } }),
+    h('div', { className: 'tp-field ph-gt ph-gt-tach' + (loi ? ' ph-gt-err' : '') }, Lbl(p.label || 'Số giấy tờ', p.required),
     h('div', { className: 'ph-gt-box' },
-      h('button', { type: 'button', className: 'ph-gt-pre', 'aria-haspopup': 'dialog', 'aria-label': 'Loại giấy tờ: ' + g.t, onClick: function () { sh[1](true); } }, g.t, h(T.Icon, { name: 'chevronDown' })),
       h('input', { className: 'ph-gt-in', value: so[0], placeholder: p.ph || g.ph, maxLength: g.max, inputMode: l[0] === 'HOCHIEU' ? 'text' : 'numeric', 'aria-label': 'Số ' + g.t,
         onChange: function (e) { var r = e.target.value; so[1](l[0] === 'HOCHIEU' ? r.replace(/[^A-Za-z0-9]/g, '').toUpperCase() : r.replace(/\D/g, '')); } })),
-    loi ? h('p', { className: 'ph-gt-msg', role: 'alert' }, h(T.Icon, { name: 'alert' }), loi) : null,
+    loi ? h('p', { className: 'ph-gt-msg', role: 'alert' }, h(T.Icon, { name: 'alert' }), loi) : null),
     sh[0] && host ? h(LvSheet, { host: host, title: 'Chọn loại giấy tờ', onClose: function () { sh[1](false); } }, /* s12b: bảng chọn theo style chung (LvSheet + LvRows, như Chọn quốc tịch) */
       h(LvRows, { label: 'Loại giấy tờ', cur: l[0], items: LOAI_GT.map(function (x) { return { id: x.v, name: x.t }; }), onPick: doi })) :
     sh[0] && host ? ReactDOM.createPortal(h('div', { className: 'tp-dlg-wrap tp-dlg-inline ph-co-sheet ph-gt-sheet' }, h('div', { className: 'ph-scrim', onClick: function () { sh[1](false); } }),
@@ -1275,7 +1276,7 @@ function BiKienForm(p) {
       : h(F, { key: 'cn' },
         Tf('Họ và tên', { required: true, defaultValue: v.ten, onChange: tenCb }), Tf('Số điện thoại', { type: 'tel' }), /* v459: tách 2 dòng */
         Tf('Địa chỉ thư điện tử', { type: 'email' }),
-        h(SoGiayTo, { b3: true, init: v.gt }), TwoE(Tf('Ngày cấp', Dt()), Tf('Nơi cấp')),
+        h(SoGiayTo, { b3: true, init: v.gt }), Tf('Ngày cấp', Dt()), Tf('Nơi cấp'), /* 04-12: tách 2 dòng */
         TwoE(Tf('Ngày sinh', Dt()), Sf('Quốc tịch')),
         h('div', { className: 'ph-gender-f' }, Lbl('Giới tính'), h(Gender, {})),
         AddrG('Địa chỉ thường trú', true, 'short', v.dc || null, false, { chon: true, onDoi: cb.onDc }), AddrG('Địa chỉ hiện tại', false, 'short', null, false, { chon: true }), AddrG('Địa chỉ tạm trú', false, 'short', null, false, { chon: true }),

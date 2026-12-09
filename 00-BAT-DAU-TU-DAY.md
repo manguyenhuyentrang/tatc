@@ -2,13 +2,14 @@
 
 Bộ thư mục này chứa đủ thiết kế mới nhất để làm tiếp dự án từ **một tài khoản Claude khác**.
 
+- **Lưu toàn bộ 09-12-2026 (v787):** prototype `prototype/Prototype-TATC.html` (một tệp duy nhất) + trang https://claude.ai/artifact/CKnVgGSByzDJD7vDSWCnDd; file tổng hợp màn `de-xuat/tong-hop-man/TATC_Mobile_TongHop_ManHinh.html` khớp v787 (1842 màn; G29 Lịch tố tụng 77 màn G29-001…G29-078, bỏ G29-002 Tuần), bản tách đăng https://claude.ai/artifact/HLAXRYwXCypfgyPQWp941m; design system `design-system/` đồng bộ với `prototype-src/ds` (biểu tượng `settings`, CalendarCard onTitle/foot/modeList); skill `skills/gen-ui-mobile/` gộp quy tắc một tệp prototype + đóng gói lại `skills/gen-ui-mobile.zip`; bộ nhớ chép vào `tai-lieu/ghi-nho-claude/` (không push).
 - **Bàn giao 01-12-2026 (tối, đổi tài khoản Claude):**
-  - Prototype mới nhất **v736** (04-12-2026) – `prototype/Prototype-TATC-v736.html` (v706 là bản bàn giao 01-12); mã ở `prototype-src/src`. v723–v728 đã push 03-12-2026 (7feaa0f), v729–v731 đã push 04-12-2026 (2606f2e), v732–v734 đã push 04-12-2026 (cf78f03), v735–v736 chưa push.
+  - Prototype mới nhất **v787** (09-12-2026) – `prototype/Prototype-TATC.html` (từ 09-12 chỉ một tệp prototype duy nhất, ghi đè mỗi lần chốt; số phiên bản chỉ ghi ở nhật ký); mã ở `prototype-src/src`. v723–v728 đã push 03-12-2026 (7feaa0f), v729–v731 đã push 04-12-2026 (2606f2e), v732–v734 đã push 04-12-2026 (cf78f03), v735–v736 đã push 04-12-2026 (fb5a0e1), v737–v787 chưa push.
   - Trang claude.ai: v706 đăng ở https://claude.ai/artifact/CKnVgGSByzDJD7vDSWCnDd (Version 597) vì tài khoản lúc đó không ghi được trang PiFm…; 02-12-2026 đã đăng lại v706 lên https://claude.ai/artifact/PiFmwVA8Pbg2X9WMkswd7S (Version 95). Tài khoản mới: tự `read` trang mình sở hữu rồi publish kèm `url`; nếu không trang nào ghi được thì tạo trang mới và ghi địa chỉ vào đây.
   - **02-12-2026: bỏ hẳn bản riêng Soạn đơn khởi kiện – chỉ làm việc với prototype gốc trên máy (`prototype-src`, `prototype/Prototype-TATC-vNNN.html`) và trang https://claude.ai/artifact/PiFmwVA8Pbg2X9WMkswd7S.** Bản riêng Soạn đơn khởi kiện: `prototype-soan-don-kk/` (HUONG-DAN.md, nhật ký s01–s21; s02–s21 đã áp về chính = v706). Trang https://claude.ai/artifact/QATCiyfiyv82vnPJMdf5zL. Thư mục này chưa đưa lên git.
   - Bản sao bộ nhớ Claude mới nhất (101 tệp, 01-12): `tai-lieu/ghi-nho-claude/` (không đưa lên git). Tài khoản mới: chép các tệp này vào thư mục memory của dự án rồi đọc MEMORY.md. Quan trọng: [Demo trước, đồng ý mới áp] – mọi sửa prototype phải demo ảnh + 1 câu hỏi, chỉ sửa src khi người dùng đồng ý.
   - Việc để sau: Chọn thủ tục khiếu nại, tố cáo kiểu Bước 1 Soạn đơn KK – đã demo 01-12, người dùng "để sau", không tự đề xuất lại.
-- Bản prototype mới nhất: **v736** (04-12-2026) – xem mục bàn giao ngay trên. (Số liệu v337 ở các mục sau là của lần xuất 12/11/2026.)
+- Bản prototype mới nhất: **v787** (09-12-2026) – xem mục bàn giao ngay trên. (Số liệu v337 ở các mục sau là của lần xuất 12/11/2026.)
 - Ngày xuất: 11/11/2026 (bản đầu v307, v310); cập nhật lại ngày 12/11/2026 lên v337.
 - Từ v333 prototype có **2 luồng theo loại tài khoản**: chọn Cá nhân | Tổ chức ở màn Đăng nhập (mặc định Cá nhân; tải lại trang về Cá nhân). Tổ chức mẫu: "Công ty ABC", MST 0101234567, trụ sở Số 25 Láng Hạ, Phường Láng, Thành phố Hà Nội.
 - Vị trí trên máy: `E:\TATC\Mobile\Design_System`

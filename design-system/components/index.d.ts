@@ -1,6 +1,6 @@
 import type * as React from 'react';
 
-export type IconName = 'home' | 'file' | 'filePlus' | 'scale' | 'route' | 'send' | 'copy' | 'message' | 'calendar' | 'bell' | 'user' | 'search' | 'chevronRight' | 'arrowLeft' | 'check' | 'clock' | 'alert' | 'x' | 'info' | 'grid' | 'building' | 'upload' | 'arrowRight' | 'lock' | 'checkCircle' | 'mail' | 'phone' | 'shield' | 'idCard' | 'mapPin' | 'swap' | 'plus' | 'folder' | 'chevronLeft' | 'menu' | 'chevronDown' | 'eye' | 'eyeOff' | 'trash' | 'star' | 'archive' | 'filter' | 'sort' | 'briefcase' | 'wallet' | 'pen' | 'logout' | 'funnel' | 'sortDesc' | 'download';
+export type IconName = 'home' | 'file' | 'filePlus' | 'scale' | 'route' | 'send' | 'copy' | 'message' | 'calendar' | 'bell' | 'settings' | 'user' | 'search' | 'chevronRight' | 'arrowLeft' | 'check' | 'clock' | 'alert' | 'x' | 'info' | 'grid' | 'building' | 'upload' | 'arrowRight' | 'lock' | 'checkCircle' | 'mail' | 'phone' | 'shield' | 'idCard' | 'mapPin' | 'swap' | 'plus' | 'folder' | 'chevronLeft' | 'menu' | 'chevronDown' | 'eye' | 'eyeOff' | 'trash' | 'star' | 'archive' | 'filter' | 'sort' | 'briefcase' | 'wallet' | 'pen' | 'logout' | 'funnel' | 'sortDesc' | 'download';
 
 export interface IconProps { name: IconName; label?: string; className?: string }
 export declare function Icon(props: IconProps): React.ReactElement;
@@ -147,7 +147,7 @@ export interface MailItemData { from: string; time: string; title: string; deadl
 export declare function MailList(props: { items: MailItemData[] }): React.ReactElement;
 export interface NotificationData { icon?: IconName; group: string; time: string; title: string; description?: string; code?: string; unread?: boolean; onClick?: () => void }
 export declare function NotificationList(props: { items: NotificationData[] }): React.ReactElement;
-export interface CalendarCardProps { monthLabel: string; mode?: 'month' | 'week' | 'list'; modes?: boolean; onModeChange?: (m: string) => void; offset?: number; days?: number; week?: number[]; selected?: number; today?: number; eventDays?: number[]; legend?: string; onSelect?: (d: number) => void; onPrev?: () => void; onNext?: () => void; onToday?: () => void }
+export interface CalendarCardProps { monthLabel: string; mode?: 'month' | 'week' | 'list'; modes?: boolean; modeList?: Array<'month' | 'week' | 'list'>; onModeChange?: (m: string) => void; offset?: number; days?: number; week?: number[]; selected?: number; today?: number; eventDays?: number[]; legend?: string; onSelect?: (d: number) => void; onPrev?: () => void; onNext?: () => void; onToday?: () => void }
 export declare function CalendarCard(props: CalendarCardProps): React.ReactElement;
 export interface EventCardProps { day: string; month: string; kind?: string; title: string; lines?: { icon: IconName; text: string }[]; status?: string; statusTone?: Tone; actions?: { label: string; primary?: boolean; icon?: IconName; onClick?: () => void }[] }
 export declare function EventCard(props: EventCardProps): React.ReactElement;

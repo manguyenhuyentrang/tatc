@@ -790,8 +790,12 @@ textarea.tp-field-input { padding: var(--space-3) var(--space-4); min-height: 10
 
 /* CalendarCard — B (Tháng) + C (Tuần) */
 .tp-cal { display: flex; flex-direction: column; gap: 10px; padding: 14px var(--space-3); background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-card), 0 0 0 1px var(--border); }
-.tp-cal-head { display: flex; align-items: center; gap: 2px; }
-.tp-cal-head h3 { flex: 1; margin: 0; font: 700 16px/24px var(--font-sans); color: var(--ink); }
+.tp-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tp-cal-head h3 { flex: 1; margin: 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; font: 700 16px/24px var(--font-sans); color: var(--ink); }
+.tp-cal-nav { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--ink-muted); cursor: pointer; }
+.tp-cal-nav .tp-ico, .tp-cal-nav svg { width: 18px; height: 18px; }
+.tp-cal-nav:active { background: var(--surface-sunken); }
+.tp-cal-nav:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .tp-cal-wd, .tp-cal-grid, .tp-cal-week { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
 .tp-cal-wd span { font: 500 12px/16px var(--font-sans); color: var(--ink-subtle); }
 .tp-cal-grid button, .tp-cal-week button { position: relative; height: 42px; padding: 0; border: 0; background: transparent; font: 400 14px/20px var(--font-sans); color: var(--ink); font-variant-numeric: tabular-nums; cursor: pointer; }
@@ -1201,3 +1205,10 @@ textarea.tp-field-input { padding: var(--space-3) var(--space-4); min-height: 10
 .tp-cert-btns > .tp-cert-btn-danger { color: var(--danger); border-color: var(--border-strong); }
 
 .tp-cert-btns > .tp-cert-btn-danger:active { background: var(--surface-sunken); }
+
+/* v780: tên tháng chạm được để chọn tháng/năm */
+.tp-cal-title { flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 36px; padding: 0 8px; border: 0; border-radius: var(--radius-md); background: none; color: var(--ink); cursor: pointer; }
+.tp-cal-title h3 { flex: 0 1 auto; }
+.tp-cal-title .tp-ico, .tp-cal-title svg { flex: none; width: 18px; height: 18px; color: var(--ink-muted); }
+.tp-cal-title:active { background: var(--surface-sunken); }
+.tp-cal-title:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }

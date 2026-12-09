@@ -1,6 +1,6 @@
 ---
 name: "gen-ui-mobile"
-description: "Dùng khi cần thiết kế lại hoặc cập nhật màn hình app mobile TATC theo một URL web: pull nhánh develop, áp design system Cổng Dịch vụ Tư pháp, cập nhật prototype trên Desktop. Dùng cả khi người dùng nhờ rà soát UX prototype TATC (vùng chạm, tương phản, cỡ chữ, nhãn đọc màn hình, xác nhận thao tác xóa/hủy/đăng xuất, hộp thoại có lối thoát) – skill có bộ luật lọc từ ui-ux-pro-max và hai script rà soát tự động."
+description: "Dùng khi cần thiết kế lại hoặc cập nhật màn hình app mobile TATC theo một URL web: pull nhánh develop, áp design system Cổng Dịch vụ Tư pháp, cập nhật prototype TATC (một tệp duy nhất Prototype-TATC.html). Dùng cả khi người dùng nhờ rà soát UX prototype TATC (vùng chạm, tương phản, cỡ chữ, nhãn đọc màn hình, xác nhận thao tác xóa/hủy/đăng xuất, hộp thoại có lối thoát) – skill có bộ luật lọc từ ui-ux-pro-max và hai script rà soát tự động."
 ---
 
 # Gen_UI_Mobile – thiết kế màn mobile TATC từ URL web
@@ -10,7 +10,8 @@ description: "Dùng khi cần thiết kế lại hoặc cập nhật màn hình 
 - **Không chắc chắn thì hỏi lại người dùng** (dùng AskUserQuestion) trước khi quyết định: màn nào cần làm, trường nào hiển thị, nhãn chữ, vị trí trong luồng, có thêm component mới hay không, xung đột git, ghi đè file.
 - Chỉ vẽ nội dung có thật trong mã nguồn hoặc trang web. Câu chữ còn thiếu thì để trong ngoặc vuông, ví dụ `[Câu lỗi khi chưa chọn Tòa án]`.
 - Không bao giờ nhập tài khoản, mật khẩu. Nếu URL cần đăng nhập, đọc giao diện từ mã nguồn; nếu vẫn thiếu, nhờ người dùng tự đăng nhập hoặc gửi ảnh chụp màn hình.
-- Không xóa file của người dùng. Trước khi sửa prototype phải tạo bản sao lưu.
+- Không xóa file của người dùng. Trước khi sửa prototype phải tạo bản sao lưu src. Chỉ có một bản prototype duy nhất (Prototype-TATC.html), không tạo tệp prototype mới.
+- Sửa giao diện không đổi câu chữ (tiêu đề, nhãn, câu thông báo) trừ khi người dùng yêu cầu; chỉ đổi bố cục, kiểu hiển thị.
 - **UX trước, hình thức sau.** Người dùng đánh giá thiết kế theo trải nghiệm: dễ quét, rõ nhóm, rõ chỗ bấm, màu có nghĩa, không mất thông tin. Một thay đổi chỉ lạ mắt mà không giải quyết vấn đề nào thường bị loại. Bộ luật UX của dự án nằm trong `references/ux-checklist.md`; đọc mục 1–2 của tệp đó trước khi thiết kế.
 - **Thứ tự ưu tiên khi luật xung đột:** yêu cầu của người dùng → quyết định đã chốt (`design-system-chot-2026-10-30.md`) → token và component TuPhap → luật UX lấy từ ui-ux-pro-max. Ví dụ: thang chữ 14/12px của design system thắng khuyến nghị 16px; nút nhỏ 36px giữ hình nhưng nới vùng chạm vô hình lên 44px.
 
@@ -46,8 +47,8 @@ Làm trước khi vẽ, để thiết kế bám vào vấn đề thật chứ kh
 ## Bước 3. Thiết kế theo design system
 
 Nguồn design system (đọc trước khi vẽ):
-- Trang design system: https://claude.ai/artifact/1GbaHfiE2GAprpV1qBCwQ7 (đọc bằng Artifact action `read`: `project/README.md`, `project/tokens.json`, README từng component, `project/components/index.d.ts`).
-- Tài liệu dự án "Mobile TATC": `claude/design-system-day-du.md` (bản đầy đủ) và `claude/design-system-chot-2026-10-30.md` (quyết định đã chốt).
+- Thư mục design system: `E:\TATC\Mobile\Design_System\design-system\` (`README.md`, `tokens.json`, `components/<Tên>/README.md`, `components/index.d.ts`, `components/bundle.js`). Bản prototype dùng khi dựng là `prototype-src/ds/` – thêm/sửa component thì sửa ở đó rồi đồng bộ sang `design-system/`.
+- Tài liệu: `tai-lieu/design-system-day-du.md` (bản đầy đủ) và `tai-lieu/design-system-chot-2026-10-30.md` (quyết định đã chốt, nhật ký vNNN).
 
 Quy tắc đã chốt (bắt buộc):
 - Chỉ dùng component của namespace `TuPhap` (React 18.3.1). Màu, chữ, khoảng cách lấy từ token, không viết mã màu trực tiếp.
@@ -70,21 +71,23 @@ Khi cần đưa nhiều phương án cho người dùng chọn:
 - Mỗi phương án ghi một câu "giải quyết vấn đề UX nào", kèm mã luật ở Bước 2.5. Phương án nào không nói được điều này thì bỏ, vì người dùng đã nhiều lần loại các phương án chỉ đổi lưới, đổi màu thẻ hay xếp chồng thẻ.
 - Làm gọn không được lược bớt thông tin: chỉ sắp xếp lại, căn lề, phân tầng chữ.
 - Màu chỉ dùng token design system và phải mang nghĩa (trạng thái, mức hạn).
-- Demo trước (ảnh so sánh cạnh bản hiện tại), hỏi người dùng chọn rồi mới sửa prototype.
+- Demo trước trên bản sao tạm: chỉ gửi ảnh bản demo và một câu hỏi (không gửi ảnh hiện tại, không liệt kê điểm khác); người dùng chốt rồi mới sửa prototype.
 
-## Bước 4. Cập nhật prototype
+## Bước 4. Cập nhật prototype (MỘT bản duy nhất)
 
-File: `C:\Users\trangmnh\Desktop\prototype-app-tatc.html` (một file HTML độc lập, chạy không cần mạng). Nếu đường dẫn khác hoặc không thấy file: hỏi người dùng.
+Chỉ làm việc và cập nhật trên **một bản prototype duy nhất** (chốt 09-12-2026). Không tạo thêm tệp `Prototype-TATC-vNNN.html` hay bản prototype riêng nào khác.
 
-1. Xin quyền thư mục Desktop nếu chưa có. Tạo bản sao lưu cạnh file: `prototype-app-tatc.bak-YYYYMMDD-HHmm.html`.
-2. Cấu trúc file (các thẻ `<script>` nội tuyến theo thứ tự): `window.__LOGO/__VNEID` → React → ReactDOM → design system (`/* @ds-bundle ... */`, tạo `window.TuPhap`) → mã app (bắt đầu bằng `/* TATC mobile – màn hình vẽ lại bằng design system`). Mã app gồm:
-   - Khung và hàm hỗ trợ: `Phone`, `Body`, `Nav`, `Main(active, title, children, actions)`, `Sub(title, children, footer, actions)`, `Bar`, `Btn`, `Card`, `Blk`, `Filt`, `Steps`, `Add`, `Rows`, `Head`, `Sec`, `SheetOver`, `HomeBg`, `MenuSheet`, `Note`, `Cards`, `Search`.
-   - Dữ liệu và màn: `TASKS`, `SHEETS`, `NOTI_*`, `APPS`, `CASES`, `MAIL`… và các hàm màn (`Home`, `Records`, `Applications`, `CaseDetail`, `Sub1`…`Sub7`, …).
-   - Phần prototype (bắt đầu bằng `/* File 2: prototype bấm được`): `SCR` (id → [tên, hàm vẽ]), `GROUPS2` (danh sách "Đi tới màn bất kỳ" theo nhóm), `BASE` (màn nền khi nhảy thẳng), `R` (luật bấm `[màn, nhãn, đích, vùng]`; nhãn bắt đầu bằng `=` là khớp đúng; đích: id, `back`, `tab:x`, `replace:x`, `reset:a,b`, `backTo:x`, `sheet:x`), `LOCAL`, `Proto`.
-3. Thêm/sửa màn: viết hàm màn mới cạnh nhóm tương ứng, đăng ký vào `SCR` và `GROUPS2`, thêm `BASE` nếu cần, thêm luật vào `R` để nối luồng (từ màn gọi tới màn mới và từ màn mới đi tiếp). Sửa bằng script đọc-sửa-ghi trên file, không gõ lại toàn bộ file.
-4. Kiểm tra trước khi ghi đè: mở file bằng trình duyệt không giao diện (Playwright) và xác nhận: không có lỗi JavaScript, nhảy được tới mọi màn trong danh sách, luồng mới bấm được từ đầu tới cuối. Chụp màn mới để tự xem lại một lần.
-5. **Không ghi đè file prototype cũ.** Chỉ ghi khi người dùng đã cho phép, và ghi ra một file prototype mới cạnh file cũ, tên kèm ngày giờ (ví dụ `prototype-app-tatc-YYYYMMDD-HHmm.html`); file cũ giữ nguyên. Nếu file cũ trên máy đã bị sửa sau lúc đọc, báo người dùng trước khi tạo file mới.
-6. Hỏi người dùng có muốn cập nhật cả trang prototype trên claude.ai (https://claude.ai/artifact/RsNHijiJbodLQbodMuAVsH) và bản duyệt (https://claude.ai/artifact/QyVS6ngwmdVEyPyvtfpEwU) hay không; chỉ cập nhật khi được đồng ý.
+- Mã nguồn: `E:\TATC\Mobile\Design_System\prototype-src\src` (s1–s5.js, proto.js, page.css…), dựng bằng `python tools/build.py` → `dist/prototype-test.html`, `dist/app-index.html`, `dist/artifact.html`.
+- Tệp prototype duy nhất: `E:\TATC\Mobile\Design_System\prototype\Prototype-TATC.html` – ghi đè bằng `dist/prototype-test.html` mỗi lần chốt; `prototype-app/index.html` ghi đè bằng `dist/app-index.html`.
+- Trang claude.ai duy nhất: "Prototype TATC Gen UI" (https://claude.ai/artifact/CKnVgGSByzDJD7vDSWCnDd) – đăng `dist/artifact.html` làm index.html sau mỗi lần chốt.
+- Số phiên bản (vNNN) chỉ ghi trong nhật ký (tai-lieu/design-system-*.md, 00-BAT-DAU-TU-DAY.md), không dùng làm tên tệp.
+
+1. Demo trước trên bản sao tạm (thư mục tạm, không sửa src gốc); gửi ảnh demo + một câu hỏi. Chỉ sửa src gốc khi người dùng chốt.
+2. Khi chốt: sao lưu `src` vào `prototype-src/backups/src-bak-YYYYMMDD-HHMMSS` (giữ 5 bản gần nhất), chạy script vá (lưu ở `de-xuat/ban-va/`), dựng, kiểm tra lỗi toàn bộ màn (tools/kiem-tra: cdpeval.js + chk_all.js, nerr không tăng so với mức nền).
+3. Ghi đè tệp prototype duy nhất và prototype-app, ghi nhật ký, đăng trang claude.ai.
+4. Thêm/sửa màn: viết hàm màn cạnh nhóm tương ứng, đăng ký vào `SCR` và `GROUPS2` (proto.js), thêm `BASE` nếu cần, thêm luật `R` để nối luồng. Sửa bằng script đọc-sửa-ghi, không gõ lại cả tệp.
+5. File tổng hợp màn (`de-xuat/tong-hop-man/TATC_Mobile_TongHop_ManHinh.html`, mã màn Gxx-nnn ở `ma-man.json`) chỉ cập nhật khi người dùng yêu cầu: chụp lại màn đổi/thêm, thay ảnh, dựng lại bản tách `prototype-src/dist/tong-hop/` rồi đăng trang "Tổng hợp màn hình TATC Mobile".
+6. Push git chỉ phần đã chốt (src, dist, ds, prototype, prototype-app, tài liệu design system, skills, design-system); không đưa `de-xuat/`, `ra-soat-ux/`, `backups/`, `shots/`, `tai-lieu/ghi-nho-claude/`.
 
 ## Bước 4.5. Rà soát UX trước khi giao
 
@@ -104,7 +107,7 @@ Chạy sau bước kiểm tra 4.4 và trước khi báo kết quả.
 2. **Xử lý kết quả – rà soát chỉ báo cáo, không tự sửa** (người dùng yêu cầu: không cập nhật prototype cũ, chỉ sửa khi được cho phép):
    - Liệt kê các mục "Bắt buộc" trước, kèm mã luật, phần tử, màn và đề xuất cách sửa theo `references/ux-checklist.md`. Mục trái quyết định đã chốt (ví dụ nút 36px) thì đề xuất theo cách xử lý ở mục 1 của tệp đó, không đổi hình.
    - Tách rõ mục phát sinh ở phần vừa làm với mục có từ trước ở phần không đụng tới.
-   - Hỏi người dùng có cho sửa không. Chỉ khi được cho phép mới sửa, và ghi ra file prototype mới (không sửa đè file đã có), rồi chạy lại script trên file mới. Khi người dùng cho phép sửa thẳng vào file cũ thì làm theo lời họ, vẫn sao lưu trước.
+   - Hỏi người dùng có cho sửa không. Chỉ khi được cho phép mới sửa: demo, người dùng chốt, rồi sửa src và ghi đè tệp prototype duy nhất theo Bước 4 (sao lưu src trước), chạy lại script.
    - Mục nào có nhiều cách sửa (ví dụ đổi cỡ chữ 13px về 12 hay 14, xóa dòng thì hỏi lại hay cho Hoàn tác): dựng demo trên bản thử, chụp ảnh cạnh bản hiện tại, để người dùng chọn rồi mới áp vào prototype. Áp đúng những mục người dùng chọn, mục không chọn thì giữ nguyên.
    - Số liệu "trước / sau" chỉ so được khi hai lần chạy dùng cùng một phiên bản script. Sửa script giữa chừng thì chạy lại bản cũ bằng script mới trước khi báo số.
 3. **Kiểm bằng mắt** những luật script không tự kiểm được, áp cho màn vừa làm: nút gửi chống bấm hai lần (UX-32); có trạng thái đang tải, trống, lỗi có nút thử lại (UX-78, UX-79, UX-80); quay lại không mất dữ liệu (APP-9); xem ảnh các mục "Xem lại" của `ux-probe.js`.
@@ -129,6 +132,6 @@ Skill ui-ux-pro-max cài ở `E:\TATC\.claude\skills\ui-ux-pro-max`. Dùng khi d
 
 - Commit đã pull, URL và route tương ứng.
 - Danh sách màn đã thêm/sửa, luồng bấm mới.
-- Đường dẫn file prototype đã cập nhật và file sao lưu.
+- Đường dẫn tệp prototype duy nhất đã cập nhật (Prototype-TATC.html), bản sao lưu src và số phiên bản ghi trong nhật ký.
 - Vấn đề UX đã xử lý (kèm mã luật) và kết quả rà soát: số mục bắt buộc đã sửa, các mục còn lại cần người dùng quyết định.
 - Câu chữ còn thiếu (trong ngoặc vuông) và các điểm cần người dùng quyết định.

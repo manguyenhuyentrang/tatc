@@ -190,3 +190,6 @@ body{font-family:var(--font-sans);color:var(--ink);-webkit-font-smoothing:antial
 
 /* demo TL R42: mốc chưa tới – chấm xám viền; mốc đang chờ dùng chấm vàng của tl-sk-next */
 .tl-moc-cho .tl-sk-dot{background:var(--border)}
+
+/* 07-12: dòng mô tả thẻ đơn kháng cáo (web moTaPhu) */
+.dq-mo-ta{margin:2px 0 4px}

@@ -4323,3 +4323,319 @@ button.tp-upload-add{border:0;cursor:pointer}.va4-ua-dang{background:var(--surfa
 .dm-sum-lm{margin:-4px 0 0;padding:0 12px 10px}
 
 .ph-thieu-nhap{margin-bottom:4px}
+
+/* 04-12: bảng Thêm người đại diện theo pháp luật – ô chọn nhiều đầu dòng */
+.nd-pl-it{gap:var(--space-3);align-items:flex-start}
+.nd-pl-ck{margin-top:2px}
+.nd-pl-ck.nd-pl-ck-on{background:var(--brand-800);border-color:var(--brand-800);color:var(--on-primary)}
+.nd-pl-it.ph-lvr-on .ph-lvr-t{color:var(--ink)}
+
+/* 04-12: Loại giấy tờ + Số giấy tờ cùng 1 dòng */
+.ph-gt-hang{align-items:flex-start}
+.ph-gt-hang>[hidden]{display:none}
+
+/* 05-12: thẻ KNTC hành chính – hạn xử lý màu theo mức hạn (còn hạn xanh, sắp đến hạn vàng, quá hạn đỏ) */
+.knc-han{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;border:1px solid;font:500 12px/16px var(--font-sans);white-space:nowrap}
+.knc-han .tp-ico,.knc-han-bar .tp-ico{width:14px;height:14px;flex:none}
+.knc-han-top{margin-left:auto}
+.knc-han-bar{display:flex;align-items:center;gap:6px;align-self:stretch;margin-top:12px;padding:8px 12px;border-radius:8px;border:1px solid;font:400 12px/16px var(--font-sans)}
+.knc-han-an{color:var(--success);background:var(--success-tint);border-color:var(--success-border)}
+.knc-han-sap{color:var(--warning);background:var(--warning-tint);border-color:var(--warning-border)}
+.knc-han-qua{color:var(--danger);background:var(--danger-tint);border-color:var(--danger-border)}
+
+/* 08-12: Câu hỏi thường gặp nhóm theo chủ đề */
+button.faqk-hb{width:100%;border:0;text-align:left;cursor:pointer;padding:12px 16px}
+.faqk-hb>svg{flex:none;width:20px;height:20px;color:var(--ink-muted);transition:transform .2s}
+.faqk-hb[aria-expanded=true]>svg{transform:rotate(180deg)}
+.faqk-dong .faqk-h{border-bottom:0}
+.faqn{margin:0 -16px;padding:0;list-style:none;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.faqn li+li{border-top:1px solid var(--border)}
+.faqn-r{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 16px;border:0;background:none;text-align:left;cursor:pointer}
+.faqn-tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.faqn-tx b{font:600 16px/24px var(--font-sans);color:var(--ink)}
+.faqn-tx small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.faqn-r>svg{flex:none;width:20px;height:20px;color:var(--ink-muted)}
+.faqn-dem{margin:0 0 8px;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+
+/* 08-12: số thứ tự chủ đề Câu hỏi thường gặp */
+.faqn-r{align-items:center}
+.faqso{flex:none;font-family:var(--font-sans)}
+.faqso-A{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--surface-sunken);color:var(--ink-muted);font-weight:600;font-size:14px;line-height:20px}
+.faqk-h .faqso-A{width:24px;height:24px;font-size:12px;line-height:16px}
+.faqso-B{width:24px;align-self:flex-start;font-weight:700;font-size:16px;line-height:24px;color:var(--ink-subtle)}
+.faqk-h .faqso-B{align-self:center}
+
+/* 08-12: thẻ Góp ý của tôi không nhãn */
+.gyc{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.gyc-meta{display:flex;justify-content:space-between;gap:8px;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.gyc-meta .tp-num{color:var(--ink)}
+.gyc-cuoi{margin-top:2px}
+.gyc-cuoi .tp-num{color:var(--ink-muted)}
+.gyc-q{font:600 14px/20px var(--font-sans);color:var(--ink)}
+.gyc-nd{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink-muted);white-space:pre-line;overflow-wrap:anywhere}
+.gyc-dau{display:flex;align-items:flex-start;gap:12px}
+.gyc-dau .gyc-q{flex:1}
+.gyc-ng{flex:none;font:400 12px/20px var(--font-sans);color:var(--ink-muted)}
+
+/* 08-12: nội dung góp ý trong khối nền xám nhạt */
+.gyc-nd{margin-top:2px;padding:8px 12px;border-radius:8px;background:var(--surface-sunken)}
+
+/* 08-12: Đánh giá – mã + tên một dòng */
+.dgmt-b{margin:0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 16px/24px var(--font-sans);color:var(--ink)}
+.dgmt-b .dgmt-ma,.dgmt-b .dgmt-ch{color:var(--ink-muted)}
+.dgmt-b b{font-weight:700}
+
+/* 08-12: Đánh giá – dòng mã + tên 14/20 */
+.qc-t.dgmt-a{font-size:14px;line-height:20px}
+
+/* 08-12: Đánh giá đã gửi – thẻ gọn, chạm mở bảng Chi tiết đánh giá */
+.dgc-tap{cursor:pointer}
+.qc-th .dgc-chev{flex:none;width:20px;height:20px;margin-top:0;color:var(--ink-muted)}
+.dgct{display:flex;flex-direction:column;gap:8px}
+.dgct-k{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding-top:12px;border-top:1px solid var(--border)}
+.dgct-h{margin:0;font:600 14px/20px var(--font-sans);color:var(--ink)}
+
+/* 08-12: Đánh giá Cổng – tiêu chí nằm thẳng trong khối trắng, không tiêu đề, không viền */
+.dg-tc-k{padding:0}
+
+/* 08-12: Đánh giá Cổng – khối đánh giá rộng 100% chiều ngang */
+.ph-body>.dg-cong,.ph-body>.dg-phieu{margin-inline:-16px;border-radius:0;box-shadow:none;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ph-body>.dg-cong{padding:16px}
+
+/* 08-12: Kết quả công khai – phần đầu kỳ công bố */
+.dgky{padding:12px 16px;border-radius:var(--radius-lg);background:var(--surface);box-shadow:0 0 0 1px var(--border)}
+.dgky-a{display:flex;flex-direction:column;gap:6px}
+.dgky-phu{margin:0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.dgky-b{display:flex;align-items:center;gap:12px}
+.dgky-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}
+.dgky-tx b{font:700 16px/24px var(--font-sans);color:var(--ink)}
+.dgky-tx small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.dgky-tx .dgky-nh{color:var(--ink-subtle)}
+.dgky-doi{flex:none;gap:4px}
+.dgky-doi .tp-ico,.dgky-doi svg{width:16px;height:16px}
+.dgky-c{padding:0}
+.dgky-r{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;background:none;cursor:pointer}
+.dgky-r>svg{flex:none;width:20px;height:20px;color:var(--ink-muted)}
+
+/* 08-12: Đánh giá Cổng – nút Gửi đánh giá, PA C */
+.dg-cong-a>:only-child{grid-column:1/-1}
+.ph-body>.dg-cong-ft{margin:-4px -16px 0;padding:12px 16px;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+/* 08-12: Đánh giá Cổng – "Đánh giá chung" nhãn trái, sao phải một dòng, thẳng cột với tiêu chí */
+.dg-chung-1d{padding-bottom:6px;border-bottom:1px solid var(--border)}
+.dg-chung-1d .tp-stars-field{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+.dg-chung-1d .tp-field-label{font:700 14px/20px var(--font-sans);color:var(--ink)}
+.dg-chung-1d .tp-stars{gap:0}.dg-chung-1d .tp-stars button{width:32px;height:40px}.dg-chung-1d .tp-stars .tp-ico{width:22px;height:22px}
+.dg-chung-1d+.dg-tc-k{margin-top:-14px}
+.dg-cong .dg-fld .tp-field:not(.tp-field-error) .tp-field-help{justify-content:flex-end}
+
+/* 08-12: Đánh giá Cổng – 5 tiêu chí gọn, PA A */
+.dg-tc-k .dg-crit li{padding:0}.dg-tc-k .dg-crit li+li{border-top:0}
+
+/* 08-12: Kết quả công khai – các khối rộng 100% chiều ngang */
+.ph-body:has(>.dgky){gap:8px}
+.ph-body>.dgky,.ph-body>.dgky~.dg-the,.ph-body>.dgky~.dg-bang{margin-inline:-16px;border-radius:0;box-shadow:none;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ph-body>.dgky~.dg-the{padding:12px 16px;background:var(--surface)}
+.ph-body>.dgky~.dg-the>div{box-shadow:none;border:1px solid var(--border)}
+
+/* 08-12: Kết quả công khai – dòng tóm tắt cùng tiêu đề "Đánh giá chung về Cổng dịch vụ" */
+.dg-bang-hd{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-bottom:1px solid var(--border)}
+.dg-bang-hd h3{padding:0;border-bottom:0}
+.dg-bang-hd .dg-bang-s{padding:0}
+
+/* 08-12: Lịch tố tụng – thiết kế lại theo design system hiện tại (khối 100%, ô tìm + Bộ lọc, không chữ trên nền xám) */
+.ph-body:has(>.lc-tabs){gap:8px}
+.ph-body>.lc-bar{top:-12px;padding:8px 16px;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.lc-bar .lc-dem{margin:0}
+.ph-body>.lc-tabs~.tp-cal,.ph-body>.lc-tabs~.lc-sec,.ph-body>.lc-tabs~.lc-nhac,.ph-body>.lc-khoi{margin-inline:-16px;border-radius:0;box-shadow:none;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ph-body>.lc-tabs~.lc-sec,.ph-body>.lc-khoi{padding:12px 16px}
+.ph-body>.lc-tabs~.lc-nhac{padding:14px 16px}
+.lc-nhac>.tp-btn{margin-top:8px}
+.tp-dlg-foot>.ph-2btn.lc-ft{flex:1}
+.ph-foot:has(>.va4-room-f .va4-han){background:var(--surface);border-top:1px solid var(--border)} /* Phòng chờ: dòng giờ mở phòng không nằm trên nền xám */
+.lc-loai-l{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.lc-loai-l li{padding:10px 0}.lc-loai-l li+li{border-top:1px solid var(--border)}
+.ph-body.ph-steps>.lc-hd,.ph-body.ph-steps>.lc-ls,.ph-body.ph-steps>.lc-khoi{width:auto;margin-inline:0;border-radius:0;box-shadow:none;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ph-body.ph-steps>.lc-hd,.ph-body.ph-steps>.lc-ls{padding:14px 16px}
+.ph-body.ph-steps>.lc-khoi{padding:12px 16px;background:var(--surface)}
+
+/* 08-12: Lịch tố tụng – header, tab như màn Đánh giá */
+.ph-body>.dg-tabs.lc-tabs{margin:-12px -16px 0;border-bottom:1px solid var(--border)}
+.ph-body>.dg-tabs.lc-tabs~.lc-bar{top:calc(var(--lc-tabh,49px) - 12px)}
+
+/* 08-12 (v770): Nhắc lịch – mỗi nhóm văn bản một khối (PA B1) */
+.ph-body>.lc-tabs~.lc-nhac.ln-blk{gap:6px;padding:12px 16px}
+.ln-t{display:flex;align-items:center;gap:10px}.ln-t>b{font:500 16px/24px var(--font-sans);color:var(--ink)}
+.ln-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--tag)}.ln-dot.ln-dot-xam{background:var(--ink-subtle)}
+.ln-blk>.ln-mt{margin:0;padding-left:20px;font:400 14px/20px var(--font-sans);color:var(--ink-muted)}
+.ln-blk>.ln-vd{margin:0;padding-left:20px;font:400 14px/20px var(--font-sans);color:var(--ink-muted)} /* như demo PA B1 */.ln-vd>span{font-weight:500;color:var(--ink-muted)}
+.ln-chon{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding-top:12px;border-top:1px solid var(--border)}.ln-chon>b{font:500 14px/20px var(--font-sans);color:var(--ink)}
+.ln-seg button{min-height:40px;font-size:14px}.ln-seg .tp-seg-on{background:var(--brand-tint);color:var(--brand-text);box-shadow:0 0 0 1px var(--brand-800)}
+.ph-body>.lc-tabs~.lc-nhac.ln-luu{padding:12px 16px}.lc-nhac.ln-luu>.tp-btn{margin-top:0}
+
+/* 08-12: Lịch – nhãn loại sự kiện trên tiêu đề thẻ */
+.lc-row-tx>.lc-tag{align-self:flex-start;margin-bottom:4px}
+
+/* 09-12 demo Lịch: bổ sung phần web có mà prototype còn thiếu (cảnh báo khẩn / trùng lịch, thẻ Buổi phải dự, trạng thái tải, chi tiết phiên) */
+.lc9-cbk{display:flex;flex-direction:column;gap:8px}
+.lc9-cb{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px;border-radius:var(--radius-md);background:var(--danger-tint);box-shadow:inset 0 0 0 1px var(--danger-border)}
+.lc9-cb-h{display:flex;align-items:flex-start;gap:8px;align-self:stretch}
+.lc9-cb-h>.tp-ico,.lc9-cb-h>svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--danger)}
+.lc9-cb-h>b{flex:1;min-width:0;font:700 14px/20px var(--font-sans);color:var(--danger)}
+.lc9-cb-trung .lc9-cb-h>b{font-weight:500}
+.lc9-x.tp-icon-btn{flex:none;width:28px;height:28px;min-width:28px;min-height:28px;margin:-4px -4px 0 0;color:var(--danger)}
+.lc9-x .tp-ico,.lc9-x svg{width:16px;height:16px}
+.lc9-lk{margin-left:26px;padding:0;border:0;background:none;font:700 14px/20px var(--font-sans);color:var(--brand-text);cursor:pointer}
+.lc9-cbl,.lc9-gap{display:flex;flex-direction:column;gap:8px;align-self:stretch;margin:0;padding:0;list-style:none}
+.lc9-cbl>li,.lc9-gap>li{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border-radius:var(--radius-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--danger-border)}
+.lc9-cbl .lc-li,.lc9-gap .lc-li,.lc9-cap-t .lc-li{align-self:stretch}
+.lc9-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lc9-loai{font:500 12px/16px var(--font-sans);color:var(--ink-muted)}
+.lc9-cut{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:700 14px/20px var(--font-sans);color:var(--ink)}
+.lc9-cut2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 14px/20px var(--font-sans);color:var(--ink)}
+.lc9-ld{margin:0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.lc9-moi{font-weight:500;color:var(--ink)}
+.lc9-dlg .tp-dlg-head h3{color:var(--danger)}
+.lc9-gap-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;align-self:stretch;margin-top:4px}
+.lc9-gap-f small{font:400 12px/16px var(--font-sans);color:var(--ink-subtle)}
+.lc9-cap{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:var(--radius-md);background:var(--warning-tint);box-shadow:inset 0 0 0 1px var(--warning-border)}
+.lc9-cap-t{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border-radius:var(--radius-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border)}
+.lc9-cap-a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;align-self:stretch;margin-top:6px;padding-top:8px;border-top:1px solid var(--border)}
+.lc9-va,.vk-link.lc9-va{display:block;align-self:flex-start;min-height:0;margin-top:0;padding:0;border:0;background:none;text-align:left;font:500 14px/20px var(--font-sans);color:var(--brand-text);cursor:pointer}
+.lc9-hr .vk-link.va4-ls-vb{display:inline;min-height:0;margin:0;padding:0;border:0;align-self:auto}
+.lc9-va .tp-num{font-weight:700}
+.lc9-trung{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border:0;border-radius:var(--radius-pill);background:var(--danger-tint);font:700 12px/16px var(--font-sans);color:var(--danger);cursor:pointer}
+.lc9-trung .tp-ico,.lc9-trung svg{width:12px;height:12px}
+.lc9-t{font:700 16px/24px var(--font-sans);color:var(--ink)}
+.lc9-sub{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink-muted)}
+.lc9-hr .ph-rvkv{margin:0}
+.lc9-atl{margin:0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.lc9-atl b{color:var(--ink)}
+.lc9-kq{display:flex;flex-direction:column;gap:2px;align-self:stretch;padding:10px 12px;border-radius:var(--radius-md);background:var(--success-tint);box-shadow:inset 0 0 0 1px var(--success-border)}
+.lc9-kq b{font:500 12px/16px var(--font-sans);color:var(--success)}.lc9-kq p{margin:0;font:400 12px/16px var(--font-sans);color:var(--success)}
+.lc9-more{justify-content:center;padding:12px;border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-card),0 0 0 1px var(--border)}
+.lc9-gt{display:flex;flex-direction:column;gap:4px}
+.lc9-gt b{font:700 16px/24px var(--font-sans);color:var(--ink)}.lc9-gt p{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink-muted)}
+.lc9-ky{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.lc9-ky b{font:700 14px/20px var(--font-sans);color:var(--ink)}.lc9-ky p{margin:0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.lc9-cth{margin:4px 0 0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.lc9-es.tp-empty,.lc9-es{padding-top:12px;padding-bottom:12px}
+.lc9-do{color:var(--danger)}
+.lc9-self{align-self:flex-start}
+.lc9-sk-a{display:flex;gap:8px;flex:1}
+.lc9-sk{flex:1;height:44px;border-radius:var(--radius-md);background:linear-gradient(90deg,var(--surface-sunken) 0%,var(--border) 50%,var(--surface-sunken) 100%);background-size:200% 100%;animation:lc9sk 1.2s linear infinite}
+@keyframes lc9sk{from{background-position:200% 0}to{background-position:-200% 0}}
+.lc9-hthuong{border-color:var(--warning-border);background:var(--warning-tint)}
+.lc9-hthuong>.tp-ico,.lc9-hthuong>svg{color:var(--warning)}.lc9-hthuong b{color:var(--ink)}
+.lc-khan .lc9-moi{display:block}
+.lc9-vb{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.lc9-vb>b{font:500 14px/20px var(--font-sans);color:var(--ink)}.lc9-vb>p{margin:0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.lc9-vb>.tp-btn,.lc9-vb>.lc9-va{margin-top:8px}
+.lc9-nghieng{margin:8px 0 0;font:italic 400 14px/20px var(--font-sans);color:var(--ink-subtle)}
+.lc9-dc{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink)}
+.lc9-xanh{font-weight:500;color:var(--success)}
+.lc9-col{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.lc9-ph-vang{background:var(--warning-tint);color:var(--warning)}
+.lc9-xn{margin:8px 0 0;font:500 12px/16px var(--font-sans);color:var(--success)}
+.lc9-tdk{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.lc9-tdk>b{font:500 12px/16px var(--font-sans);color:var(--ink)}
+.lc9-ls{display:flex;flex-direction:column;gap:12px}
+.lc9-ls .lc-tl b{font:700 14px/20px var(--font-sans)}
+.lc9-ls .lc-tl{margin-left:8px}
+.lc9-qd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.lc9-qd small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.lc9-loi{margin:0 0 8px}
+
+/* 09-12: Lịch – Loại sự kiện dạng tag, ô tìm trong mục Danh sách */
+.lc-bar-tag>.lc-tags{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;width:100%;margin:0;padding:0}
+.lc-tagc{flex:none}.lc-tagc>i{width:8px;height:8px;border-radius:50%;background:var(--tag);flex:none}
+.lc-tagc:not(.ib-chip2-on)>i{background:var(--ink-subtle)}
+.lc-tagc.ib-chip2-on{border-color:var(--tag);background:var(--tag-bg);color:var(--tag-text)}
+.ph-body>.lc-bar.lc-bar-tag{display:block;padding:10px 16px}
+.lc-sec>.lc-tim{margin-bottom:12px}
+
+/* v777: cảnh báo đầu Lịch – kiểu dải QdBand */
+.lc9-cbl>li{box-shadow:inset 0 0 0 1px var(--border)}
+
+/* v778: nhãn Loại sự kiện trong chế độ Tháng / Danh sách */
+.lc-tags.lc-tagin{justify-content:flex-start;gap:8px}
+.lc-tagin-a{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}
+.lc-tagin-a::-webkit-scrollbar{display:none}
+.lc-tagin-a .lc-tagc{flex:none}
+.lc-tagin-b{flex-wrap:wrap}
+.ph-body>.lc-tagin-c{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px}
+.lc-tagin-c::-webkit-scrollbar{display:none}
+.lc-tagin-c .lc-tagc{flex:none;height:36px;padding:0 14px;gap:8px;border-color:var(--border);background:var(--surface);font:500 14px/20px var(--font-sans);color:var(--ink-subtle)}
+.lc-tagin-c .lc-tagc.ib-chip2-on{border-color:var(--border);background:var(--surface);color:var(--ink)}
+.lc-tagin-c .lc-tagc>i{width:10px;height:10px}
+.lc-tagin-c .lc-tagc:not(.ib-chip2-on)>i{background:none;box-shadow:inset 0 0 0 1.5px var(--ink-subtle)}
+
+/* v780: bảng chọn tháng / năm */
+.lc-thsh{display:flex;flex-direction:column;gap:16px}
+.lc-thsh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lc-thsh-m{height:46px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);font:500 14px/20px var(--font-sans);color:var(--ink);cursor:pointer}
+.lc-thsh-m:active{background:var(--surface-sunken)}
+.lc-thsh-m.lc-thsh-nay{border-color:var(--brand-800);color:var(--brand-text)}
+.lc-thsh-m.lc-thsh-on{border-color:var(--brand-800);background:var(--brand-800);color:var(--white);font-weight:700}
+.lc-thsh-m:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+
+/* v781: thẻ sự kiện – giờ cùng hàng nhãn loại */
+.lc-row-h{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-width:0}
+.lc-row-h .lc-dc-gio{display:inline-flex;align-items:center;gap:4px;margin-left:0;font:500 12px/16px var(--font-sans);color:var(--ink-muted)}
+.lc-row-h .lc-dc-gio .tp-ico,.lc-row-h .lc-dc-gio svg{width:14px;height:14px}
+/* v781: kiểu giờ A */
+.lc-row-h .lc-dc-gio{padding:2px 8px;border-radius:999px;background:var(--surface-sunken);color:var(--ink);font:600 12px/16px var(--font-sans)}
+.lc-row-h .lc-dc-gio .tp-ico,.lc-row-h .lc-dc-gio svg{display:none}
+
+/* v784: hộp đổi lịch sát giờ */
+.lc84-dlg .tp-dlg-head h3{color:var(--ink)}
+.lc84-ds{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.lc84-the{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:var(--radius-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--border)}
+.lc84-ten{font:700 14px/20px var(--font-sans);color:var(--ink)}
+.lc84-kv{display:grid;grid-template-columns:72px 1fr;gap:8px;font:400 14px/20px var(--font-sans);color:var(--ink)}
+.lc84-kv>span:first-child{color:var(--ink-muted)}
+.lc84-cu s{color:var(--ink-subtle)}
+.lc84-luc{font:400 12px/16px var(--font-sans);color:var(--ink-subtle)}
+.lc84-ban{display:flex;gap:8px;margin-bottom:12px;padding:12px;border-radius:var(--radius-md);background:var(--danger-tint);color:var(--ink);font:400 14px/20px var(--font-sans)}
+.lc84-ban>.tp-ico,.lc84-ban>svg{flex:none;width:20px;height:20px;color:var(--danger)}
+.lc84-ban p{margin:0}.lc84-ban b{color:var(--danger)}
+.lc84-ban-b{padding:10px 12px;border-left:3px solid var(--danger);border-radius:0 var(--radius-md) var(--radius-md) 0}
+.lc84-ban-b{flex-direction:column;gap:4px}
+.lc84-ban-b small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.lc84-ss{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--radius-md);background:var(--surface-sunken)}
+.lc84-ss>.tp-ico,.lc84-ss>svg{flex:none;width:18px;height:18px;color:var(--ink-subtle)}
+.lc84-ss-o{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.lc84-ss-o small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.lc84-ss-o s,.lc84-ss-o b{font-size:14px;line-height:20px}
+.lc84-tl{position:relative;display:flex;flex-direction:column;gap:10px;padding:2px 0 2px 2px}
+.lc84-tl::before{content:'';position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:var(--border)}
+.lc84-tl-r{position:relative;display:grid;grid-template-columns:12px 64px 1fr;align-items:baseline;gap:8px;font:400 14px/20px var(--font-sans)}
+.lc84-tl-r>i{align-self:center;width:10px;height:10px;border-radius:50%;background:var(--ink-subtle);box-shadow:0 0 0 2px var(--surface)}
+.lc84-tl-moi>i{background:var(--danger)}
+.lc84-tl-r small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.lc84-li{margin:0}.lc84-li li{font-size:14px;line-height:20px}
+.lc84-ss2{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:var(--radius-md);background:var(--surface-sunken)}
+.lc84-ss2 .lc84-kv+.lc84-kv{padding-top:6px;border-top:1px solid var(--border)}
+.lc84-do{color:var(--danger)}
+.lc84-li-moi b{color:var(--ink)}
+.lc84-ld{display:flex;flex-direction:column;gap:2px;margin:0;padding:8px 12px;border-left:3px solid var(--border);background:var(--surface-sunken);border-radius:0 var(--radius-md) var(--radius-md) 0;font:400 14px/20px var(--font-sans);color:var(--ink)}
+.lc84-ld small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+
+/* v786: bảng Phiên tòa hoãn sát giờ đồng nhất với hộp đổi lịch sát giờ */
+.lc86-sh .lc84-ban{margin-bottom:0}
+.lc86-sh .lc84-tl::before{display:none}
+.lc86-nut{align-self:flex-start}
+
+/* v787: Nhắc lịch – Nhắc trước dạng tag nhỏ, cùng hàng với nhãn */
+.ln-chon{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.ln-chon>b{flex:none}
+.ln-tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+
+/* v787: nút cài đặt nhắc lịch ở header Lịch tố tụng; màn Cài đặt nhắc lịch giữ kiểu khối như tab cũ */
+.qh-cd{flex:none;width:40px;height:40px;display:grid;place-items:center;margin-right:-8px;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.qh-cd .tp-ico,.qh-cd svg{width:22px;height:22px}
+.qh-cd:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.ph-body>.lc-nhs~.lc-nhac{margin-inline:-16px;border-radius:0;box-shadow:none;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 16px}
+.ph-body>.lc-nhs~.lc-nhac.ln-blk{gap:6px;padding:12px 16px}
+.ph-body>.lc-nhs~.lc-nhac.ln-luu{padding:12px 16px}
+.ph-body>.lc-nhs+.lc-nhac{margin-top:-16px}

@@ -1216,16 +1216,12 @@ function PtOk(p) {
     btns: Btn('Đóng', 'primary', { 'data-pt-go': 'backTo:method' }) });
 }
 /* ===== 5. Câu hỏi thường gặp (web /faq: tra-cuu, the-cau-hoi, phan-hoi-huu-ich, gop-y-cua-toi) ===== */
-var FAQ_NHOM = [
-  { id: 'tk', ten: 'Tài khoản', ds: [
-    { id: 1, q: 'Thay đổi thông tin liên hệ ở đâu?', a: 'Mở Thông tin tài khoản và chọn Chỉnh sửa tại Thông tin liên hệ. Thông tin định danh là thông tin chỉ đọc.', d: '20-10-2026' },
-    { id: 2, q: 'Đổi mật khẩu đăng nhập như thế nào?', a: 'Mở Cá nhân và chọn Đổi mật khẩu.', d: '20-10-2026' }] },
-  { id: 'td', ten: 'Tống đạt văn bản', ds: [{ id: 3, q: 'Xem văn bản Tòa án gửi ở đâu?', a: 'Mở Hộp thư để xem văn bản Tòa án đã tống đạt cho bạn.', d: '18-10-2026' }] },
-  { id: 'ks', ten: 'Ký số', ds: [{ id: 4, q: 'Khai báo phương thức ký số ở đâu?', a: 'Mở Cá nhân, chọn Quản lý chữ ký số, sau đó chọn Khai báo chứng thư số.', d: '15-10-2026' }] },
-  { id: 'gd', ten: 'Giao dịch điện tử', ds: [{ id: 5, q: 'Đổi phương thức giao dịch điện tử của một hồ sơ như thế nào?', a: PT_SUB + ' Mở Cá nhân, chọn Phương thức giao dịch điện tử.', d: '12-10-2026' }] }];
-var FAQ_GOPY = [
-  { ma: '[Mã góp ý 1]', q: 'Xem văn bản Tòa án gửi ở đâu?', nd: 'Câu trả lời nên nói rõ cách xem văn bản đã lưu trữ.', d: '01-11-2026' },
-  { ma: '[Mã góp ý 2]', q: null, nd: 'Cần thêm hướng dẫn khi quên mật khẩu.', d: '25-10-2026' }];
+var FAQ_NHOM = [{"id": "n188", "ten": "Điều kiện nộp đơn trực tuyến", "ds": [{"id": 1, "q": "Tôi cần đáp ứng điều kiện gì để nộp đơn trực tuyến?", "a": "Bạn cần đăng nhập Cổng bằng tài khoản định danh điện tử mức độ 2 hoặc tài khoản do Cổng cấp, đã đăng ký giao dịch điện tử với Tòa án và được phép nộp loại việc đã chọn bằng tài khoản đang dùng. Tài khoản tổ chức phải có người đại diện theo pháp luật đang có hiệu lực, thông tin doanh nghiệp phải khớp với dữ liệu đã đăng ký. Trước khi lập đơn, bạn nên chuẩn bị đầy đủ thông tin của người khởi kiện, người bị kiện, người có quyền lợi, nghĩa vụ liên quan, nội dung yêu cầu Tòa án giải quyết và các tài liệu, chứng cứ kèm theo ở định dạng được hỗ trợ. Mỗi tệp đính kèm không vượt quá dung lượng cho phép, và tên tài liệu cần thể hiện rõ nội dung để Tòa án dễ đối chiếu. Để gửi đơn, những người ký phải hoàn tất ký số bằng phương thức ký từ xa đã đăng ký; nếu có nhiều người cùng khởi kiện thì mỗi người đều phải ký trước khi đơn được gửi. Sau khi gửi thành công, hệ thống cấp mã tiếp nhận để bạn theo dõi tiến trình xử lý đơn tại mục Quản lý đơn và nhận thông báo, văn bản tống đạt tại Hộp thư tống đạt.", "d": "08-12-2026"}, {"id": 2, "q": "Chưa đăng ký giao dịch điện tử thì có lập và nộp đơn được không?", "a": "Đăng ký giao dịch điện tử là điều kiện để sử dụng chức năng nộp đơn. Bạn cần hoàn tất đăng ký bằng tài khoản của mình trước khi tiếp tục quy trình nộp đơn trên Cổng.", "d": "08-12-2026"}, {"id": 3, "q": "Tài khoản tổ chức cần chuẩn bị thêm điều kiện nào?", "a": "Tài khoản tổ chức phải có người đại diện theo pháp luật đang có hiệu lực. Bạn cần kiểm tra thông tin người đại diện và bảo đảm loại tài khoản tổ chức được phép nộp loại việc đã chọn.", "d": "08-12-2026"}, {"id": 4, "q": "Vì sao tôi không thấy loại việc muốn nộp trong danh sách?", "a": "Danh sách loại việc phụ thuộc thủ tục, lĩnh vực và loại tài khoản đang đăng nhập. Bạn hãy kiểm tra lại các lựa chọn ở bước Loại đơn. Chỉ những loại việc được cấu hình cho phép đối với tài khoản của bạn mới xuất hiện để lựa chọn.", "d": "08-12-2026"}, {"id": 5, "q": "Tôi có cần chữ ký số ngay khi bắt đầu soạn đơn không?", "a": "Chữ ký số được sử dụng ở bước Ký số trước khi gửi đơn. Bạn có thể chuẩn bị nội dung và lưu nháp trước; khi nộp, người khởi kiện hoặc người yêu cầu cùng những người đồng khởi kiện, đồng yêu cầu thuộc danh sách phải ký cần hoàn tất chữ ký số.", "d": "08-12-2026"}, {"id": 6, "q": "Hồ sơ tài khoản thiếu thông tin bắt buộc thì xử lý thế nào?", "a": "Một số thông tin như họ tên, số giấy tờ, ngày sinh và địa chỉ thường trú được lấy từ hồ sơ tài khoản và khóa trên đơn. Nếu hệ thống báo thiếu các thông tin này, bạn cần bổ sung hồ sơ tài khoản qua chức năng hoặc nguồn cập nhật được Cổng hỗ trợ, rồi quay lại lập đơn.", "d": "08-12-2026"}]}, {"id": "n189", "ten": "Lựa chọn loại đơn và Tòa án nhận đơn", "ds": [{"id": 7, "q": "Tôi chọn thủ tục và loại việc ở đâu khi bắt đầu lập đơn?", "a": "Tại bước Loại đơn, bạn chọn loại thủ tục, chọn lĩnh vực nếu màn hình yêu cầu, rồi chọn loại việc cụ thể phù hợp. Nếu loại việc có danh sách chi tiết, bạn phải chọn thêm một loại việc chi tiết trước khi tiếp tục.", "d": "08-12-2026"}, {"id": 8, "q": "Đổi thủ tục hoặc loại việc có làm mất nội dung đã nhập không?", "a": "Đổi loại thủ tục sẽ xóa lĩnh vực, loại việc và nội dung đơn đã nhập. Đổi lĩnh vực sẽ xóa loại việc và nội dung đơn. Khi đổi loại việc đã có nội dung, hệ thống yêu cầu xác nhận việc xóa thông tin riêng của loại việc; thông tin các bên vẫn được giữ theo thông báo trên màn hình.", "d": "08-12-2026"}, {"id": 9, "q": "Tôi chọn Tòa án nhận đơn tại bước nào?", "a": "Bạn chọn Tòa án nhận đơn ở bước Xem lại, trong khối Gợi ý tòa án có thẩm quyền. Đây là thông tin bắt buộc trước khi xác nhận đơn. Danh sách hỗ trợ tìm kiếm; bạn cần chọn theo thẩm quyền phù hợp với vụ việc. Nếu chọn không đúng, Tòa án có thể chuyển đơn.", "d": "08-12-2026"}]}, {"id": "n190", "ten": "Thông tin đương sự và người đại diện", "ds": [{"id": 10, "q": "Tôi có thể sửa trực tiếp thông tin tự điền của người đứng đơn không?", "a": "Các thông tin định danh lấy từ tài khoản như họ tên, số CCCD, ngày sinh, quốc tịch và địa chỉ thường trú được khóa trên đơn. Các trường được phép bổ sung hoặc chỉnh sửa vẫn mở theo biểu mẫu. Nếu thông tin bị khóa chưa đúng hoặc còn thiếu, bạn cần cập nhật hồ sơ tài khoản trước.", "d": "08-12-2026"}, {"id": 11, "q": "Làm thế nào để thêm người đồng khởi kiện hoặc đồng yêu cầu?", "a": "Nếu loại việc có khối Danh sách đồng khởi kiện hoặc Danh sách đồng yêu cầu, bạn nhấn nút Thêm tương ứng, chọn cá nhân hoặc tổ chức theo các lựa chọn được hỗ trợ và nhập CCCD hoặc mã số thuế của tài khoản trên Cổng. Hệ thống lấy thông tin để thêm vào đơn. Một số loại việc không có khối đồng khởi kiện hoặc đồng yêu cầu.", "d": "08-12-2026"}, {"id": 12, "q": "Một người có thể được khai nhiều lần trong cùng đơn không?", "a": "Hệ thống kiểm tra trùng số giấy tờ. Mỗi người chỉ được xuất hiện một lần trong đơn theo kiểm tra này. Nếu có thông báo số giấy tờ đã được dùng cho đương sự khác, bạn cần kiểm tra các bên đã khai và sửa lại vai trò hoặc thông tin phù hợp.", "d": "08-12-2026"}, {"id": 13, "q": "Tôi khai người đại diện theo ủy quyền như thế nào?", "a": "Tại thông tin đương sự, bạn chọn Có người đại diện theo ủy quyền và nhấn Thêm người đại diện. Bạn thực hiện xác minh thông tin, bổ sung các trường đại diện và tài liệu minh chứng theo hộp thoại rồi lưu. Nếu đã chọn có người đại diện nhưng chưa thêm thông tin, hệ thống sẽ yêu cầu hoàn thiện hoặc bỏ lựa chọn này.", "d": "08-12-2026"}, {"id": 14, "q": "Tôi nên rà soát thông tin các bên và người đại diện trong hồ sơ như thế nào?", "a": "Bạn nên kiểm tra từng bên theo vai trò xuất hiện trên biểu mẫu của loại việc đang chọn. Người đứng đơn, người cùng khởi kiện hoặc cùng yêu cầu, người bị kiện hoặc bị yêu cầu và người có quyền lợi, nghĩa vụ liên quan cần được khai đúng vị trí. Không nên chỉ dựa vào tên hiển thị; hãy đối chiếu thêm thông tin định danh và dữ liệu liên hệ được trình bày trên màn hình.", "d": "08-12-2026"}]}, {"id": "n191", "ten": "Soạn đơn, lưu nháp và xác nhận đơn", "ds": [{"id": 15, "q": "Tôi có thể soạn đơn, lưu nháp và xác nhận đơn theo cách nào?", "a": "Ở bước Nội dung, bạn chọn nhập biểu mẫu điện tử hoặc tải tệp đơn đã soạn sẵn. Một đơn chỉ dùng một trong hai cách; đổi cách nhập sẽ xóa nội dung của cách đang dùng sau khi bạn xác nhận. Ở bước Xem lại, bạn có thể Lưu nháp để tiếp tục sau hoặc hoàn thiện các bước, chọn Tòa án, chọn ô cam kết và nhấn Xác nhận. Sau xác nhận, thông tin đơn không còn chỉnh sửa được, bạn tiếp tục ký số và nộp đơn.", "d": "08-12-2026"}, {"id": 16, "q": "Tôi cần kiểm tra những gì trước khi xác nhận đơn trực tuyến?", "a": "Bạn nên kiểm tra hồ sơ theo đúng trình tự các bước trên màn hình: Loại đơn, Người khởi kiện hoặc người yêu cầu, Người bị kiện hoặc người bị yêu cầu, Nội dung, Tài liệu, Xem lại và Ký số. Việc kiểm tra trước khi xác nhận giúp phát hiện thông tin còn thiếu, lựa chọn chưa phù hợp hoặc tài liệu đính kèm nhầm trong lúc hồ sơ vẫn còn có thể chỉnh sửa.", "d": "08-12-2026"}]}, {"id": "n192", "ten": "Tài liệu và chứng cứ đính kèm", "ds": [{"id": 17, "q": "Tệp đơn đã soạn sẵn được tải lên ở định dạng nào?", "a": "Tại bước Nội dung, khi chọn Tải đơn có sẵn, bạn được chọn một tệp PDF hoặc DOCX, dung lượng tối đa 10 MB. Hệ thống kiểm tra tệp và chuyển đổi sang PDF để xử lý hồ sơ.", "d": "08-12-2026"}, {"id": 18, "q": "Tài liệu, chứng cứ hỗ trợ những định dạng nào?", "a": "Bước Tài liệu hỗ trợ các tệp PDF, JPG, PNG và DOCX. Mỗi tệp phải đáp ứng giới hạn dung lượng tối đa 10 MB theo mô tả chức năng trong tài liệu.", "d": "08-12-2026"}, {"id": 19, "q": "Giới hạn dung lượng được tính cho mỗi tệp hay cả hồ sơ?", "a": "Giới hạn 10 MB được mô tả cho từng tệp tải lên. Bạn cần kiểm tra dung lượng riêng của mỗi tệp đơn, tài liệu hoặc chứng cứ trước khi đính kèm.", "d": "08-12-2026"}, {"id": 20, "q": "Tôi có thể dùng tài liệu đã có trong kho dữ liệu cá nhân không?", "a": "Có. Ở bước Tài liệu, bạn chọn Lấy từ kho dữ liệu cá nhân, tìm và chọn các tệp phù hợp, rồi xác nhận để đưa vào hồ sơ. Hệ thống hiển thị thông tin tệp và lý do nếu tệp không thể chọn.", "d": "08-12-2026"}, {"id": 21, "q": "Vì sao một tệp trong kho dữ liệu cá nhân bị làm mờ?", "a": "Tệp có thể không chọn được vì định dạng không hỗ trợ, dung lượng vượt quá 10 MB hoặc đã được đính kèm vào hồ sơ. Bạn xem lý do cạnh tệp để chọn tài liệu khác hoặc chuẩn bị lại tệp phù hợp.", "d": "08-12-2026"}, {"id": 22, "q": "Sau khi tải tệp, tôi có cần nhập tên tài liệu không?", "a": "Với các dòng tài liệu yêu cầu khai thông tin, bạn phải nhập Tên tài liệu. Trường này tối đa 1.000 ký tự. Tên tài liệu nên mô tả rõ nội dung giấy tờ để người tiếp nhận có thể nhận biết.", "d": "08-12-2026"}, {"id": 23, "q": "Loại tài liệu có bắt buộc chọn khi đính kèm không?", "a": "Bạn cần chọn Loại tài liệu đối với các dòng tài liệu có trường bắt buộc này, đồng thời nhập đủ tên tài liệu. Khi xác nhận đơn, hệ thống kiểm tra tên và loại của từng tài liệu; thông tin chưa hợp lệ sẽ được báo để bổ sung.", "d": "08-12-2026"}, {"id": 24, "q": "Tôi có thể thay tệp chứng cứ đã tải lên không?", "a": "Trước khi xác nhận đơn, tại dòng tài liệu đã có tệp, bạn có thể sử dụng Thay tệp để chọn tệp khác. Sau khi thay, hãy kiểm tra lại tên, loại tài liệu và bản xem trước của tệp được đính kèm.", "d": "08-12-2026"}, {"id": 25, "q": "Có thể tải nhiều tài liệu bổ sung trong một lần không?", "a": "Có. Chức năng Tải lên tài liệu bổ sung cho phép chọn nhiều tệp. Mỗi tệp tạo thành một dòng tài liệu riêng và cần hoàn thiện tên, loại tài liệu cùng các thông tin bắt buộc được hiển thị.", "d": "08-12-2026"}, {"id": 26, "q": "Tôi phải đính kèm những giấy tờ nào cho loại việc đã chọn?", "a": "Bước Tài liệu hiển thị các dòng giấy tờ theo loại việc, chẳng hạn hợp đồng, giấy tờ giao dịch, giấy đăng ký kết hôn hoặc tài liệu chứng minh quan hệ liên quan. Bạn chuẩn bị tài liệu đúng với vụ việc và kiểm tra dấu bắt buộc cùng thông báo trên màn hình; không suy ra rằng mọi dòng gợi ý đều bắt buộc tải tệp.", "d": "08-12-2026"}, {"id": 27, "q": "Tải tệp DOCX nhưng hệ thống báo không chuyển đổi được thì làm gì?", "a": "Hệ thống cần chuyển tệp đơn sang PDF. Nếu chuyển đổi không thành công, bạn kiểm tra lại tệp DOCX hoặc chuẩn bị một bản PDF hợp lệ trong giới hạn dung lượng, sau đó tải lại ở bước Nội dung.", "d": "08-12-2026"}, {"id": 28, "q": "Tôi có thể chọn lại một tệp đã đính kèm từ kho cá nhân không?", "a": "Trong hộp chọn kho dữ liệu, tệp đã có trong hồ sơ được đánh dấu Đã đính kèm và không cho chọn lại. Bạn kiểm tra danh sách hiện tại, dùng Xem hoặc Thay tệp nếu cần điều chỉnh.", "d": "08-12-2026"}, {"id": 29, "q": "Tôi xem tài liệu đã tải lên trước khi gửi bằng cách nào?", "a": "Ở dòng tài liệu đã có tệp, bạn sử dụng nút Xem để kiểm tra. Trước khi xác nhận đơn, hãy đối chiếu nội dung, tên tài liệu, loại tài liệu và bảo đảm đã chọn đúng tệp cần gửi.", "d": "08-12-2026"}, {"id": 30, "q": "Ai cần ký số các tài liệu đính kèm?", "a": "Người tạo đơn ký bản đơn và các tài liệu đính kèm cần ký. Người đồng khởi kiện chỉ ký bản đơn theo mô tả chức năng. Hệ thống chỉ cho nộp khi bản đơn và các tài liệu đã đáp ứng đủ yêu cầu chữ ký.", "d": "08-12-2026"}]}, {"id": "n193", "ten": "Ký số và đồng ký hồ sơ", "ds": [{"id": 31, "q": "Cổng hỗ trợ những phương thức ký số nào?", "a": "Chức năng Ký số hỗ trợ Ký từ xa và USB ký số. USB ký số chỉ được sử dụng khi trình duyệt và thiết bị hỗ trợ; nếu không hỗ trợ, bạn vẫn có thể chọn ký từ xa.", "d": "08-12-2026"}, {"id": 32, "q": "Tôi thực hiện ký số từ xa như thế nào?", "a": "Tại bước Ký số, bạn nhấn Ký số, chọn Ký từ xa, chọn nhà cung cấp đang sử dụng rồi nhấn Ký. Khi hệ thống yêu cầu xác thực, bạn mở ứng dụng chữ ký số tương ứng trên điện thoại và xác nhận yêu cầu ký.", "d": "08-12-2026"}, {"id": 33, "q": "Đồng khởi kiện ký đơn bằng tài khoản nào?", "a": "Từng người đồng khởi kiện đăng nhập tài khoản của chính mình, vào Quản lý đơn và mở đơn cần ký để ký phần của mình. Chữ ký của người tạo đơn không thay thế chữ ký của các đồng khởi kiện thuộc danh sách phải ký.", "d": "08-12-2026"}, {"id": 34, "q": "Làm thế nào để biết phần chữ ký của tôi đã hoàn tất?", "a": "Sau khi ký thành công, hộp thoại ký đóng và dòng của người ký hiển thị Đã ký kèm thời điểm ký. Bạn kiểm tra thông tin này tại bước Ký số trước khi thực hiện nộp đơn.", "d": "08-12-2026"}, {"id": 35, "q": "Ký từ xa hết thời gian hoặc bị từ chối thì xử lý ra sao?", "a": "Nếu yêu cầu bị từ chối, nhà cung cấp báo lỗi hoặc hết thời gian chờ, hệ thống hiển thị thông báo và cho phép Ký lại. Bạn kiểm tra yêu cầu trên ứng dụng chữ ký số, rồi thực hiện lại theo hướng dẫn trên màn hình.", "d": "08-12-2026"}, {"id": 36, "q": "Nếu mới ký được một phần các tệp thì hồ sơ đã nộp được chưa?", "a": "Chưa. Khi chỉ ký được một phần tệp, hệ thống thông báo số tệp đã ký và đưa bạn về phần lựa chọn nhà cung cấp để ký các tệp còn thiếu. Bạn cần hoàn tất toàn bộ yêu cầu chữ ký trước khi nộp.", "d": "08-12-2026"}, {"id": 37, "q": "Dùng USB ký số cần chuẩn bị gì trên máy tính?", "a": "Bạn cần trình duyệt hỗ trợ, tiện ích ký số và ứng dụng ký số trên máy tính. Hệ thống kiểm tra các thành phần này, đọc chứng thư trên thiết bị và hướng dẫn cài đặt nếu còn thiếu. Khi ký, bạn nhập PIN và xác nhận tại cửa sổ ứng dụng ký số.", "d": "08-12-2026"}, {"id": 38, "q": "Hồ sơ đang có phiên ký của người khác thì tôi có ký tiếp được không?", "a": "Khi hồ sơ có phiên ký của người khác đang xử lý, hệ thống báo và hiển thị thời gian cần chờ. Bạn đợi phiên hiện tại kết thúc rồi thực hiện ký phần của mình theo hướng dẫn.", "d": "08-12-2026"}, {"id": 39, "q": "Tôi theo dõi và hoàn tất ký số khi hồ sơ có nhiều người cùng ký bằng cách nào?", "a": "Hồ sơ có nhiều người cùng ký cần được theo dõi theo cả người ký và tài liệu phải ký. Sau khi nội dung được xác nhận, hồ sơ chuyển sang trạng thái chờ ký số. Người tạo đơn thực hiện chữ ký trên đơn và các tài liệu thuộc trách nhiệm ký; người đồng khởi kiện hoặc đồng yêu cầu ký trên đơn bằng tài khoản của mình theo yêu cầu của hồ sơ.", "d": "08-12-2026"}]}, {"id": "n194", "ten": "Gửi đơn và mã tiếp nhận", "ds": [{"id": 40, "q": "Mã tiếp nhận xuất hiện ở đâu sau khi gửi đơn?", "a": "Khi gửi thành công, Cổng hiển thị màn hình Đã gửi đơn thành công, gồm Mã tiếp nhận, thời điểm gửi và trạng thái Đã gửi đơn. Bạn lưu lại mã này để đối chiếu hồ sơ.", "d": "08-12-2026"}, {"id": 41, "q": "Vì sao nút Nộp đơn vẫn bị khóa dù tôi đã ký?", "a": "Nút Nộp đơn chỉ mở khi đã đủ các chữ ký được yêu cầu. Bạn kiểm tra người đồng khởi kiện, đồng yêu cầu và các tài liệu cần ký; phần nào chưa hoàn tất phải được ký tiếp trước khi gửi.", "d": "08-12-2026"}, {"id": 42, "q": "Ai được nhấn Nộp đơn sau khi hồ sơ đủ chữ ký?", "a": "Hệ thống kiểm tra người nhấn nộp thuộc danh sách người phải ký và đã ký phần của mình. Đồng thời, bản đơn và mọi tài liệu đính kèm phải đủ chữ ký, đơn chưa được gửi thành công trước đó.", "d": "08-12-2026"}, {"id": 43, "q": "Tôi đã ký bản đơn nhưng tài liệu còn thiếu chữ ký thì có gửi được không?", "a": "Không. Hệ thống kiểm tra chữ ký trên cả bản đơn và tài liệu đính kèm. Bạn cần mở phần Ký số, hoàn tất các tệp còn thiếu rồi mới nộp.", "d": "08-12-2026"}, {"id": 44, "q": "Khi gửi đơn thành công, trạng thái nào được ghi nhận?", "a": "Sau khi hệ thống tiếp nhận trả kết quả thành công, Cổng lưu thông tin tiếp nhận và chuyển đơn sang trạng thái Đã gửi đơn. Màn hình kết quả hiển thị mã tiếp nhận và thời điểm gửi để bạn kiểm tra.", "d": "08-12-2026"}, {"id": 45, "q": "Gửi đơn thất bại thì hồ sơ trở về trạng thái nào?", "a": "Nếu hệ thống tiếp nhận trả lỗi hoặc không phản hồi trong thời gian chờ, Cổng báo lỗi và đưa đơn về trạng thái Chờ ký số để nộp lại. Bạn kiểm tra thông báo và trạng thái hồ sơ trước khi thao tác tiếp.", "d": "08-12-2026"}, {"id": 46, "q": "Nếu gửi đơn quá thời gian chờ thì tôi nên làm gì?", "a": "Bạn chờ hệ thống thông báo kết quả. Nếu Cổng báo hết thời gian chờ và đưa đơn về Chờ ký số, hãy kiểm tra lại hồ sơ rồi nộp lại theo nút đang được cho phép. Không coi việc nhấn Nộp đơn là bằng chứng đã tiếp nhận thành công.", "d": "08-12-2026"}, {"id": 47, "q": "Tôi có thể gửi lại một đơn đã gửi thành công không?", "a": "Hệ thống có kiểm tra chống gửi trùng và không gửi lại cùng đơn đã được ghi nhận gửi thành công. Bạn nên đối chiếu mã tiếp nhận, thời điểm gửi và trạng thái trước khi quyết định thao tác với hồ sơ.", "d": "08-12-2026"}, {"id": 48, "q": "Màn hình kết quả không có mã tiếp nhận thì hiểu thế nào?", "a": "Mã tiếp nhận là mã do hệ thống tiếp nhận trả về; nếu không có mã, màn hình có thể hiển thị dấu gạch ngang. Bạn cần kiểm tra đồng thời thông báo kết quả và trạng thái đơn, không tự tạo hoặc suy đoán mã tiếp nhận.", "d": "08-12-2026"}, {"id": 49, "q": "Sau khi gửi xong, tôi mở lại danh sách đơn bằng cách nào?", "a": "Tại màn hình kết quả, bạn có thể chọn Xem tại Quản lý đơn để mở danh sách đơn hoặc chọn Về trang chủ. Hãy ghi lại mã tiếp nhận trước khi rời màn hình kết quả.", "d": "08-12-2026"}, {"id": 50, "q": "Nhấn Xác nhận ở bước Xem lại đã phải là gửi đơn chưa?", "a": "Chưa. Xác nhận giúp lưu thông tin, tạo bản in và chuyển đơn sang Chờ ký số. Bạn còn phải hoàn tất chữ ký theo yêu cầu rồi nhấn Nộp đơn. Chỉ khi có kết quả gửi thành công, trạng thái mới chuyển sang Đã gửi đơn.", "d": "08-12-2026"}, {"id": 51, "q": "Đã gửi đơn thành công có đồng nghĩa Tòa án đã thụ lý không?", "a": "Màn hình thành công xác nhận đơn đã được tiếp nhận trên Cổng. Tòa án còn xem xét điều kiện thụ lý và phản hồi theo quy trình. Bạn cần phân biệt trạng thái Đã gửi đơn với kết quả xử lý, thụ lý của Tòa án.", "d": "08-12-2026"}, {"id": 52, "q": "Sau khi hoàn tất chữ ký, tôi gửi đơn và kiểm tra kết quả tiếp nhận như thế nào?", "a": "Trước khi gửi, mở hồ sơ đã xác nhận và kiểm tra các chữ ký bắt buộc. Người thực hiện nộp phải thuộc danh sách người cần ký và đã hoàn tất chữ ký của mình. Đồng thời, đơn và các tài liệu cần ký phải có đủ chữ ký theo yêu cầu; hồ sơ nhiều người cùng đứng đơn cần hoàn tất phần ký của các bên liên quan trước khi có thể nộp.", "d": "08-12-2026"}]}, {"id": "n195", "ten": "Nộp đơn về dân sự", "ds": [{"id": 53, "q": "Cổng hỗ trợ những nhóm tranh chấp dân sự nào?", "a": "Trong thủ tục Khởi kiện vụ án, lĩnh vực Dân sự có các loại việc như quốc tịch, quyền sở hữu và đòi lại tài sản, hợp đồng, sở hữu trí tuệ, thừa kế, bồi thường, tài nguyên nước, đất đai và các tranh chấp dân sự khác. Bạn chọn đúng loại việc cụ thể theo nội dung cần giải quyết.", "d": "08-12-2026"}, {"id": 54, "q": "Tôi nộp đơn tranh chấp hợp đồng dân sự theo đường dẫn lựa chọn nào?", "a": "Tại bước Loại đơn, bạn chọn Khởi kiện vụ án, chọn lĩnh vực Dân sự rồi chọn Giao dịch, hợp đồng dân sự. Sau đó khai thông tin các bên, nội dung yêu cầu, tài liệu và hoàn tất các bước xem lại, ký số, nộp đơn.", "d": "08-12-2026"}, {"id": 55, "q": "Tôi cần khai gì trong nội dung đơn dân sự dùng biểu mẫu chung?", "a": "Bạn nhập tóm tắt quá trình sự việc và các dòng yêu cầu theo biểu mẫu. Với biểu mẫu chung được mô tả, phần tóm tắt tối thiểu 100 ký tự; mỗi dòng yêu cầu có nội dung, giá trị kê khai và mô tả chi tiết. Các biểu mẫu riêng cần được điền theo trường hiển thị của loại việc.", "d": "08-12-2026"}, {"id": 56, "q": "Yêu cầu tìm kiếm người vắng mặt hoặc tuyên bố mất tích được chọn ở đâu?", "a": "Bạn chọn thủ tục Yêu cầu giải quyết việc dân sự, lĩnh vực Dân sự, rồi chọn loại việc tương ứng như Thông báo tìm kiếm người vắng mặt, Tuyên bố một người mất tích hoặc Tuyên bố một người là đã chết. Các lựa chọn này là những loại việc riêng trong danh mục.", "d": "08-12-2026"}, {"id": 57, "q": "Tranh chấp sở hữu trí tuệ dân sự có cần lựa chọn thêm thông tin không?", "a": "Có. Màn hình có câu hỏi về việc các bên có đăng ký kinh doanh và cùng nhằm mục đích lợi nhuận, đồng thời có loại việc chi tiết về quyền sở hữu trí tuệ. Bạn trả lời theo thực tế vụ việc và chọn đầy đủ loại việc chi tiết mà hệ thống yêu cầu.", "d": "08-12-2026"}, {"id": 58, "q": "Tài liệu gợi ý của các đơn dân sự có giống nhau không?", "a": "Không hoàn toàn giống nhau. Danh mục tài liệu được hiển thị theo loại việc, ví dụ giấy tờ giao dịch cho tranh chấp hợp đồng, di chúc hoặc giấy chứng tử cho thừa kế, giấy tờ nhà đất cho tranh chấp đất đai. Bạn kiểm tra các dòng tài liệu của loại việc đang lập.", "d": "08-12-2026"}]}, {"id": "n196", "ten": "Nộp đơn về hôn nhân và gia đình", "ds": [{"id": 59, "q": "Tôi chọn đơn ly hôn và đơn thuận tình ly hôn như thế nào trên Cổng?", "a": "Danh mục có loại việc Ly hôn, nuôi con, chia tài sản khi ly hôn trong thủ tục Khởi kiện vụ án và loại việc Công nhận thuận tình ly hôn trong thủ tục Yêu cầu giải quyết việc dân sự. Bạn chọn loại việc phù hợp với yêu cầu và tình trạng thỏa thuận của các bên; màn hình có gợi ý chuyển sang yêu cầu công nhận thuận tình ly hôn khi phù hợp.", "d": "08-12-2026"}, {"id": 60, "q": "Đơn ly hôn cần khai những phần nội dung nào?", "a": "Biểu mẫu ly hôn gồm yêu cầu và lý do ly hôn, tình trạng con chung, tài sản chung, nợ chung và yêu cầu khác nếu có. Bạn lựa chọn theo thực tế và điền các thông tin bổ sung tương ứng mà biểu mẫu yêu cầu.", "d": "08-12-2026"}, {"id": 61, "q": "Không có con chung hoặc tài sản chung thì khai ra sao?", "a": "Bạn chọn tình trạng tương ứng trên biểu mẫu, như Không có con chung hoặc Không có tài sản chung. Nếu có tài sản nhưng tự thỏa thuận và không yêu cầu giải quyết, bạn chọn đúng lựa chọn đó thay vì khai không có tài sản.", "d": "08-12-2026"}, {"id": 62, "q": "Tôi muốn thay đổi người trực tiếp nuôi con sau ly hôn thì chọn loại việc nào?", "a": "Danh mục có Tranh chấp về thay đổi người trực tiếp nuôi con sau ly hôn trong thủ tục Khởi kiện vụ án và Công nhận thỏa thuận thay đổi người trực tiếp nuôi con trong thủ tục Yêu cầu giải quyết việc dân sự. Bạn đối chiếu việc các bên có tranh chấp hay đã thỏa thuận để chọn đúng loại việc.", "d": "08-12-2026"}, {"id": 63, "q": "Nhóm hôn nhân và gia đình có những yêu cầu nào ngoài ly hôn?", "a": "Danh mục yêu cầu gồm hủy việc kết hôn trái pháp luật, hạn chế quyền cha mẹ với con chưa thành niên, chấm dứt nuôi con nuôi, yêu cầu về mang thai hộ, tài sản vợ chồng, xác định cha mẹ con và một số yêu cầu khác. Bạn tìm loại việc cụ thể ở bước Loại đơn.", "d": "08-12-2026"}, {"id": 64, "q": "Khi nộp đơn về hôn nhân và gia đình, tôi xem danh mục giấy tờ ở đâu?", "a": "Sau khi chọn đúng loại việc, bạn mở bước Tài liệu để xem các giấy tờ gợi ý, ví dụ giấy đăng ký kết hôn đối với những loại việc liên quan. Bạn đính kèm giấy tờ phù hợp với nội dung yêu cầu và kiểm tra các trường bắt buộc trên màn hình trước khi xác nhận.", "d": "08-12-2026"}]}, {"id": "n197", "ten": "Nộp đơn về lao động", "ds": [{"id": 65, "q": "Những tranh chấp lao động nào có trong danh mục nộp đơn?", "a": "Danh mục có tranh chấp cá nhân đã qua hòa giải; sa thải hoặc đơn phương chấm dứt hợp đồng; bồi thường, trợ cấp; giúp việc gia đình; bảo hiểm; đưa người lao động đi nước ngoài; tranh chấp tập thể; tranh chấp liên quan lao động; bồi thường do đình công và tranh chấp lao động khác.", "d": "08-12-2026"}, {"id": 66, "q": "Tôi khai tranh chấp lao động cá nhân đã qua hòa giải như thế nào?", "a": "Bạn chọn Khởi kiện vụ án, lĩnh vực Lao động, rồi chọn Tranh chấp lao động cá nhân đã qua hòa giải. Khai quá trình sự việc, yêu cầu giải quyết và chuẩn bị tài liệu liên quan. Bước Tài liệu có thể gợi ý biên bản hòa giải lao động và hợp đồng lao động để bạn đính kèm theo hồ sơ thực tế.", "d": "08-12-2026"}, {"id": 67, "q": "Khi chọn Tranh chấp liên quan đến lao động, vì sao phải chọn thêm loại việc chi tiết?", "a": "Loại việc này có các lựa chọn chi tiết như học nghề, tập nghề; cho thuê lại lao động; quyền công đoàn, kinh phí công đoàn; an toàn lao động, vệ sinh lao động. Bạn chọn một mục phù hợp trước khi chuyển sang các bước tiếp theo.", "d": "08-12-2026"}, {"id": 68, "q": "Yêu cầu tuyên bố hợp đồng lao động vô hiệu được nộp ở đâu?", "a": "Bạn chọn thủ tục Yêu cầu giải quyết việc dân sự, lĩnh vực Lao động, rồi chọn Tuyên bố hợp đồng lao động, thỏa ước lao động tập thể vô hiệu. Đây là lựa chọn riêng với nhóm đơn khởi kiện tranh chấp lao động.", "d": "08-12-2026"}, {"id": 69, "q": "Tôi muốn yêu cầu xét tính hợp pháp của cuộc đình công thì chọn gì?", "a": "Ở bước Loại đơn, bạn chọn Yêu cầu giải quyết việc dân sự, lĩnh vực Lao động, rồi chọn Xét tính hợp pháp của cuộc đình công. Sau đó khai các bên, nội dung và tài liệu theo biểu mẫu của loại việc này.", "d": "08-12-2026"}, {"id": 70, "q": "Bên sử dụng lao động là cá nhân hay tổ chức có khai được không?", "a": "Trong các loại việc lao động được mô tả, phần người bị kiện hoặc người bị khởi kiện hỗ trợ đối tượng Cá nhân và Tổ chức. Bạn chọn đúng đối tượng để hệ thống hiển thị bộ trường thông tin tương ứng và điền đầy đủ địa chỉ, định danh theo yêu cầu.", "d": "08-12-2026"}]}, {"id": "n198", "ten": "Nộp đơn về kinh doanh, thương mại", "ds": [{"id": 71, "q": "Cổng có những loại đơn khởi kiện kinh doanh, thương mại nào?", "a": "Lĩnh vực này có tranh chấp trong hoạt động kinh doanh, thương mại; sở hữu trí tuệ giữa các bên có mục đích lợi nhuận; chuyển nhượng vốn góp với người chưa là thành viên; tranh chấp nội bộ công ty và tranh chấp kinh doanh, thương mại khác. Bạn chọn loại việc phù hợp ở bước Loại đơn.", "d": "08-12-2026"}, {"id": 72, "q": "Tranh chấp mua bán hàng hóa trong hoạt động kinh doanh được chọn ở đâu?", "a": "Bạn chọn Khởi kiện vụ án, lĩnh vực Kinh doanh, thương mại, rồi đối chiếu loại việc Tranh chấp trong hoạt động kinh doanh, thương mại. Mô tả của loại việc nêu quan hệ giữa các bên có đăng ký kinh doanh và đều có mục đích lợi nhuận; bạn khai hồ sơ đúng với thực tế vụ việc.", "d": "08-12-2026"}, {"id": 73, "q": "Tranh chấp sở hữu trí tuệ được phân biệt giữa dân sự và kinh doanh ra sao trên màn hình?", "a": "Màn hình có câu hỏi về việc các bên có đăng ký kinh doanh và đều nhằm mục đích lợi nhuận. Câu trả lời được dùng để phân biệt nhánh dân sự với kinh doanh, thương mại. Bạn cần trả lời theo tình trạng thực tế và kiểm tra lại lĩnh vực, loại việc trước khi tiếp tục.", "d": "08-12-2026"}, {"id": 74, "q": "Tranh chấp sở hữu trí tuệ có những lựa chọn chi tiết nào?", "a": "Danh sách chi tiết gồm các nhóm quyền như nhãn hiệu, sáng chế và giải pháp hữu ích, kiểu dáng công nghiệp, quyền tác giả và quyền liên quan, tên thương mại và chỉ dẫn địa lý, bí mật kinh doanh. Bạn chọn một mục phù hợp khi hệ thống hiển thị trường Loại việc chi tiết.", "d": "08-12-2026"}, {"id": 75, "q": "Chưa là thành viên công ty nhưng có giao dịch nhận chuyển nhượng vốn thì chọn đơn nào?", "a": "Danh mục Khởi kiện vụ án trong lĩnh vực Kinh doanh, thương mại có loại việc Chuyển nhượng phần vốn góp với người chưa là thành viên. Bạn đối chiếu nội dung tranh chấp với mô tả loại việc, sau đó khai các bên, giao dịch và yêu cầu cụ thể theo hồ sơ thực tế.", "d": "08-12-2026"}, {"id": 76, "q": "Tranh chấp giữa thành viên với công ty có loại việc riêng không?", "a": "Có. Danh mục có Tranh chấp nội bộ công ty, liên quan các quan hệ được mô tả giữa công ty, thành viên và người quản lý. Bạn xem kỹ mô tả để chọn đúng loại việc, khai các bên theo vai trò thực tế và kiểm tra phần Xem lại trước khi xác nhận.", "d": "08-12-2026"}, {"id": 77, "q": "Tôi muốn yêu cầu hủy nghị quyết Đại hội đồng cổ đông thì chọn ở đâu?", "a": "Bạn chọn thủ tục Yêu cầu giải quyết việc dân sự, lĩnh vực Kinh doanh, thương mại, rồi chọn Hủy bỏ nghị quyết Đại hội đồng cổ đông, Hội đồng thành viên. Khai nội dung yêu cầu và tài liệu liên quan theo biểu mẫu của loại việc.", "d": "08-12-2026"}, {"id": 78, "q": "Yêu cầu liên quan Trọng tài thương mại Việt Nam được lập bằng loại việc nào?", "a": "Trong thủ tục Yêu cầu giải quyết việc dân sự, lĩnh vực Kinh doanh, thương mại có loại việc Yêu cầu liên quan đến Trọng tài thương mại Việt Nam. Bạn chọn mục này và hoàn thiện biểu mẫu phù hợp với yêu cầu của mình.", "d": "08-12-2026"}, {"id": 79, "q": "Yêu cầu bắt giữ tàu bay, tàu biển có trong danh mục không?", "a": "Có. Bạn chọn Yêu cầu giải quyết việc dân sự, lĩnh vực Kinh doanh, thương mại, rồi chọn Bắt giữ tàu bay, tàu biển. Nội dung và tài liệu cần khai được hiển thị theo loại việc sau khi lựa chọn.", "d": "08-12-2026"}, {"id": 80, "q": "Tôi chọn yêu cầu công nhận bản án kinh doanh của Tòa án nước ngoài ở đâu?", "a": "Bạn chọn Yêu cầu giải quyết việc dân sự, lĩnh vực Kinh doanh, thương mại, rồi chọn Công nhận bản án kinh doanh, thương mại của Tòa án nước ngoài. Bạn điền thông tin và tài liệu theo biểu mẫu của loại việc này.", "d": "08-12-2026"}, {"id": 81, "q": "Công nhận phán quyết Trọng tài nước ngoài có cùng lựa chọn với bản án nước ngoài không?", "a": "Danh mục có loại việc riêng là Công nhận phán quyết của Trọng tài nước ngoài trong thủ tục Yêu cầu giải quyết việc dân sự, lĩnh vực Kinh doanh, thương mại. Bạn chọn đúng mục tương ứng với tài liệu và yêu cầu của mình, không dùng thay cho loại việc công nhận bản án của Tòa án nước ngoài.", "d": "08-12-2026"}]}, {"id": "n199", "ten": "Nộp đơn khởi kiện hành chính", "ds": [{"id": 82, "q": "Tôi cần chọn và khai gì khi nộp đơn khởi kiện hành chính?", "a": "Bạn chọn Khởi kiện vụ án hành chính rồi chọn một trong ba loại việc: khởi kiện quyết định hành chính, khởi kiện hành vi hành chính, hoặc đồng thời quyết định và hành vi hành chính. Ở bước Người bị khởi kiện, chọn Cá nhân có thẩm quyền hoặc Cơ quan và khai thông tin, địa chỉ trụ sở tương ứng. Phần Nội dung yêu cầu thông tin quyết định, hành vi, yêu cầu giải quyết và cam đoan theo biểu mẫu. Bạn kiểm tra đúng đối tượng bị kiện, tài liệu và Tòa án nhận đơn trước khi xác nhận, ký số và nộp.", "d": "08-12-2026"}, {"id": 83, "q": "Tôi chuẩn bị và lập đơn khởi kiện hành chính trực tuyến theo trình tự nào?", "a": "Bạn bắt đầu bằng việc đăng nhập tài khoản đủ điều kiện giao dịch điện tử và chọn thủ tục khởi kiện cùng lĩnh vực hành chính. Sau đó, chọn đúng loại việc trong danh mục đang hiển thị cho tài khoản. Các trường nội dung và thông tin các bên có thể thay đổi theo loại việc, vì vậy nên xác định lựa chọn này trước khi dành thời gian khai chi tiết hồ sơ.", "d": "08-12-2026"}]}, {"id": "n200", "ten": "Nộp đơn yêu cầu phục hồi, phá sản", "ds": [{"id": 84, "q": "Tôi bắt đầu lập đơn yêu cầu phục hồi hoặc phá sản ở đâu?", "a": "Tại bước Loại đơn, bạn chọn Yêu cầu mở thủ tục phục hồi, phá sản rồi chọn Yêu cầu mở thủ tục phá sản hoặc Yêu cầu mở thủ tục phục hồi theo mục đích hồ sơ. Hai lựa chọn có biểu mẫu nội dung riêng.", "d": "08-12-2026"}, {"id": 85, "q": "Quy trình nộp đơn phục hồi, phá sản gồm những bước nào?", "a": "Quy trình gồm Loại đơn, Người yêu cầu, Tổ chức/Doanh nghiệp bị yêu cầu, Nội dung, Tài liệu, Xem lại và Ký số. Bạn hoàn thiện thông tin bắt buộc ở từng bước, xác nhận, ký đủ và nhấn Nộp đơn để nhận kết quả.", "d": "08-12-2026"}, {"id": 86, "q": "Trường Đặc điểm của người yêu cầu có bắt buộc không?", "a": "Có. Ở bước Người yêu cầu của hai loại việc phục hồi và phá sản, bạn phải chọn Đặc điểm của người yêu cầu. Danh sách có 12 lựa chọn và ô tìm kiếm; bạn chọn giá trị đúng với tư cách thực tế của mình.", "d": "08-12-2026"}, {"id": 87, "q": "Thông tin doanh nghiệp bị yêu cầu cần khai những gì?", "a": "Bạn khai tên tổ chức hoặc doanh nghiệp và địa chỉ trụ sở, gồm tỉnh/thành phố, phường/xã và địa chỉ chi tiết. Bước này nhập thông tin tổ chức bị yêu cầu theo một khối riêng, không chuyển giữa cá nhân, tổ chức và cơ quan như một số loại đơn khác.", "d": "08-12-2026"}, {"id": 88, "q": "Mã số thuế của doanh nghiệp bị yêu cầu có bắt buộc nhập không?", "a": "Theo biểu mẫu phục hồi, phá sản được mô tả trong SRS, mã số thuế của doanh nghiệp bị yêu cầu không phải trường bắt buộc. Bạn vẫn cần khai đúng tên và đầy đủ địa chỉ trụ sở, đồng thời bổ sung mã số thuế khi có thông tin phù hợp.", "d": "08-12-2026"}, {"id": 89, "q": "Các trường phân loại doanh nghiệp bị yêu cầu có bắt buộc không?", "a": "Nhóm thông tin phân loại tổ chức, doanh nghiệp bị yêu cầu được mô tả gồm một ô chọn và năm danh sách chọn, không bắt buộc. Bạn bổ sung các thông tin phù hợp với hồ sơ và vẫn phải hoàn thiện những trường được đánh dấu bắt buộc khác.", "d": "08-12-2026"}, {"id": 90, "q": "Có thể thêm người đồng yêu cầu trong đơn phục hồi, phá sản không?", "a": "Có. Bước Người yêu cầu có khối Danh sách đồng yêu cầu. Bạn sử dụng nút Thêm người yêu cầu, khai thông tin tài khoản tương ứng và kiểm tra danh sách người phải ký. Người cùng nộp thuộc danh sách ký cần hoàn tất chữ ký số trước khi gửi đơn.", "d": "08-12-2026"}, {"id": 91, "q": "Doanh nghiệp bị yêu cầu có người đại diện thì khai tại đâu?", "a": "Ở phần thông tin doanh nghiệp bị yêu cầu, bạn chọn Có người đại diện hợp pháp để mở các khối người đại diện theo pháp luật và người đại diện theo ủy quyền. Bạn bổ sung người đại diện, thời hạn và tài liệu theo các trường được yêu cầu.", "d": "08-12-2026"}, {"id": 92, "q": "Lập xong đơn phục hồi, phá sản thì làm gì để nhận mã tiếp nhận?", "a": "Bạn hoàn thiện nội dung và tài liệu theo loại việc, chọn Tòa án ở bước Xem lại, kiểm tra thông tin và xác nhận đơn. Tiếp đó, những người thuộc danh sách phải ký hoàn tất ký số, rồi người được phép nộp nhấn Nộp đơn. Khi tiếp nhận thành công, Cổng hiển thị trạng thái Đã gửi đơn cùng mã tiếp nhận.", "d": "08-12-2026"}]}]; /* 08-12: dữ liệu thật CSDL FAQ_NHOM/FAQ_CAUHOI (13 chủ đề, 92 câu hỏi) */
+var FAQ_GOPY = [ /* 08-12: dữ liệu như web */
+  { ma: 'GY-2026-0252', q: 'Tôi chọn đơn ly hôn và đơn thuận tình ly hôn như thế nào trên Cổng?', nd: "Đề nghị trình bày đường dẫn lựa chọn hai loại đơn theo từng bước để người dùng dễ phân biệt trên giao diện. Hiện tại câu trả lời chỉ nêu tên thủ tục mà chưa nói rõ đơn khởi kiện ly hôn thuộc thủ tục khởi kiện vụ án dân sự, còn đơn yêu cầu công nhận thuận tình ly hôn thuộc thủ tục yêu cầu giải quyết việc dân sự, nên người dùng lần đầu rất dễ chọn nhầm. Mong bổ sung bảng so sánh ngắn gồm điều kiện áp dụng, người ký đơn, tài liệu bắt buộc phải đính kèm như giấy chứng nhận kết hôn, giấy khai sinh của con chung, tài liệu về tài sản chung và thời hạn giải quyết dự kiến của từng loại đơn. Ngoài ra, nên có hình minh họa vị trí ô Thủ tục và ô Loại việc ở bước đầu tiên, kèm lưu ý nếu đổi loại việc sau khi đã nhập thông tin thì nội dung đã nhập có bị mất hay không. Cuối câu trả lời nên có liên kết tới bài hướng dẫn thủ tục tương ứng để người dùng đọc thêm trước khi lập đơn. Ngoài ra, câu trả lời hiện còn thiếu ví dụ cụ thể khi vợ chồng sống ở hai tỉnh khác nhau, cần nói rõ Tòa án nào sẽ nhận đơn.", d: '08-12-2026' }, /* 08-12: nội dung 1000 ký tự */
+  { ma: 'GY-2026-0251', q: 'Làm thế nào để biết phần chữ ký của tôi đã hoàn tất?', nd: 'Mong bổ sung hình ảnh trạng thái đã ký và hướng dẫn kiểm tra từng tài liệu cần ký trước khi nộp.', d: '08-12-2026' },
+  { ma: 'GY-2026-0250', q: 'Cổng hỗ trợ những phương thức ký số nào?', nd: 'Nên so sánh ngắn gọn điều kiện sử dụng ký từ xa và thiết bị ký số để người dùng lựa chọn thuận tiện.', d: '08-12-2026' },
+  { ma: 'GY-2026-0249', q: 'Tôi có thể thay tệp chứng cứ đã tải lên không?', nd: 'Đề nghị minh họa vị trí nút thay tệp và nhắc người dùng kiểm tra lại nội dung bản xem trước sau khi thay.', d: '08-12-2026' }];
 function faqCat(s) { return s.length <= 180 ? s : s.slice(0, 180).replace(/\s+\S*$/, '') + '…'; }
 /* phản hồi mức độ hữu ích: hoi · nhap · login · huuIch · gopY */
 function FaqFb(p) {
@@ -1266,13 +1262,13 @@ function DgForm(p) {
   var api = { ok: function () { if (!c[0]) { loi[1](true); return false; } return true; } };
   if (p.reg) p.reg(api);
   return h(F, null,
-    h('div', { className: 'dg-chung' + (loi[0] ? ' dg-chung-loi' : '') }, h(T.RatingStars, { label: p.nhanChung, required: true, value: c[0], onChange: function (v) { c[1](v); loi[1](false); } }),
-      c[0] ? h('span', { className: 'dg-muc' }, DG_MUC[c[0] - 1]) : null, loi[0] ? h('p', { className: 'dg-loi', role: 'alert' }, 'Vui lòng chọn mức độ hài lòng chung trước khi gửi') : null),
-    FCard(p.nhanTc || 'Đánh giá theo tiêu chí', h('ul', { className: 'dg-crit' }, p.tieuChi.map(function (t, i) {
+    h('div', { className: 'dg-chung' + (p.motDong ? ' dg-chung-1d' : '') + (loi[0] ? ' dg-chung-loi' : '') }, h(T.RatingStars, { label: p.nhanChung, required: true, value: c[0], onChange: function (v) { c[1](v); loi[1](false); } }),
+      c[0] && !p.boMuc ? h('span', { className: 'dg-muc' }, DG_MUC[c[0] - 1]) : null /* 08-12: Cổng bỏ chữ mức */, loi[0] ? h('p', { className: 'dg-loi', role: 'alert' }, 'Vui lòng chọn mức độ hài lòng chung trước khi gửi') : null),
+    (function (ds) { return p.boTieuDeTc ? h('div', { className: 'dg-tc-k' }, ds) : FCard(p.nhanTc || 'Đánh giá theo tiêu chí', ds, true); })(h('ul', { className: 'dg-crit' }, p.tieuChi.map(function (t, i) {
       return h('li', { key: t }, h(T.RatingStars, { label: t, value: tc[0][i], onChange: function (v) { var n = tc[0].slice(); n[i] = v; tc[1](n); } }));
-    })), true),
-    h('div', { className: 'dg-fld' }, Tf(p.nhanGy, { multiline: true, maxLength: 500, value: gy[0], onChange: function (e) { gy[1](e.target.value); }, placeholder: p.phGy, help: '(không bắt buộc) · ' + gy[0].length + '/500' }), p.ghiChu || null),
-    h('div', { className: 'ph-commit' }, h(T.Checkbox, { checked: an[0], onChange: function (e) { an[1](e.target.checked); }, label: 'Gửi đánh giá ẩn danh — không hiển thị họ tên của tôi trong báo cáo chất lượng phục vụ.' })));
+    }))), /* 08-12: Cổng – bỏ khối gập "Tiêu chí về Cổng" */
+    h('div', { className: 'dg-fld' }, Tf(p.nhanGy, { multiline: true, maxLength: 500, value: gy[0], onChange: function (e) { gy[1](e.target.value); }, placeholder: p.phGy, help: (p.chiDem ? '' : '(không bắt buộc) · ') + gy[0].length + '/500' }), p.ghiChu || null),
+    h('div', { className: 'ph-commit' }, h(T.Checkbox, { checked: an[0], onChange: function (e) { an[1](e.target.checked); }, label: 'Gửi đánh giá ẩn danh' /* 08-12: bỏ phần giải thích */ })));
 }
 /* đánh giá 1 hồ sơ (hộp thoại web → màn riêng trên app) */
 function ptSnack(m) { if (window.__ptSnack) window.__ptSnack(m); }
@@ -1299,13 +1295,14 @@ function DgCong(p) {
   var kyTruoc = h('aside', { className: 'dg-kytruoc' }, h('p', { className: 'dg-kytruoc-h' }, h(T.Icon, { name: 'grid' }), 'Kết quả các kỳ'),
     h('p', null, 'Cổng dịch vụ · Quý III/2026: ', h('b', null, '4,3/5'), ' · 12.480 lượt · Tỷ lệ hài lòng 86,2%.'),
     h('p', null, 'Kết quả kỳ này được công bố sau khi kết thúc kỳ, tại tab ', h('button', { type: 'button', className: 'vk-link dg-inl', onClick: p.onCongKhai }, 'Kết quả công khai'), '.'));
+  kyTruoc = null; /* 08-12: bỏ khối Kết quả các kỳ */
   if (st[0] === 'da') return h(F, null, h(DgPhieuCong, { sua: p.sua, onSua: function () { st[1]('sua'); } }), kyTruoc);
   return h(F, null, h('section', { className: 'dg-cong' }, h('h2', null, 'Bạn đánh giá thế nào về Cổng dịch vụ tư pháp?'),
-    h('p', null, 'Đánh giá chung về trải nghiệm sử dụng Cổng trong ' + DG_KY + ', không gắn với một hồ sơ cụ thể. Mỗi kỳ bạn đánh giá một lần và được sửa trong kỳ.'),
-    h(DgForm, { reg: function (a) { api.current = a; }, nhanChung: 'Mức độ hài lòng chung về Cổng', nhanTc: 'Tiêu chí về Cổng', tieuChi: DG_TC_CONG, chung: sua ? 4 : 0, tc: sua ? [5, 4, 4, 3, 4] : null, gy: sua ? 'Nên có thông báo khi Tòa án cập nhật lịch phiên tòa.' : '',
+    h('p', null, 'Đánh giá chung về trải nghiệm sử dụng Cổng trong ' + DG_KY + '.' /* 08-12: bỏ phần sau */),
+    h(DgForm, { reg: function (a) { api.current = a; }, nhanChung: 'Mức độ hài lòng chung về Cổng', boMuc: true /* 08-12: trả lại nhãn + sao lớn, vẫn bỏ chữ mức */, nhanTc: 'Tiêu chí về Cổng', boTieuDeTc: true, chiDem: true, tieuChi: DG_TC_CONG, chung: sua ? 4 : 0, tc: sua ? [5, 4, 4, 3, 4] : null, gy: sua ? 'Nên có thông báo khi Tòa án cập nhật lịch phiên tòa.' : '',
       nhanGy: 'Góp ý để Cổng tốt hơn', phGy: 'Điều bạn muốn Cổng cải thiện…',
-      ghiChu: h('p', { className: 'dg-note' }, h(T.Icon, { name: 'info' }), h('span', null, 'Góp ý không được xử lý như phản ánh, kiến nghị. Muốn phản ánh, kiến nghị, bạn gửi đơn tại mục ', h('button', { type: 'button', className: 'vk-link dg-inl', 'data-pt-go': 'complaints' }, 'Khiếu nại — Tố cáo'), '.')) }),
-    h('div', { className: 'ph-2btn dg-cong-a' }, sua ? Btn('Hủy', 'secondary', { onClick: function () { st[1]('da'); } }) : null,
+      ghiChu: null /* 08-12: bỏ ghi chú Góp ý không được xử lý như phản ánh, kiến nghị */ }),
+    h('div', { className: 'ph-2btn dg-cong-a' } /* 08-12: hàng nút về chung khối */, sua ? Btn('Hủy', 'secondary', { onClick: function () { st[1]('da'); } }) : null,
       Btn(sua ? 'Lưu thay đổi' : 'Gửi đánh giá', 'primary', { onClick: function () { if (api.current.ok()) { ptSnack(p.loi === 'daCo' && !sua ? DG_LOI.daCo : p.loi === 'dong' && sua ? DG_LOI.dong : (sua ? 'Đã cập nhật' : 'Đã ghi nhận') + ' đánh giá Cổng dịch vụ ' + DG_KY); st[1]('da'); /* v338: lỗi theo web */ } } }))), kyTruoc);
 }
 var DG_TOA = [['Tòa án nhân dân khu vực 1 - Hà Nội', 3210, 4.4, 88.1], ['Tòa án nhân dân khu vực 2 - Hà Nội', 2875, 4.1, 81.6], ['Tòa án nhân dân Thành phố Hà Nội', 1940, 3.9, 76.3]];
@@ -1318,13 +1315,24 @@ function DgBang(tieuDe, dong) {
       h('div', { className: 'dg-bar-r' }, h('span', { className: 'dg-bar' }, h('i', { className: dgMau(d[3]), style: { width: d[3] + '%' } })), h('span', { className: 'tp-num' }, dgSo(d[3], 1) + '%')));
   })) : h('p', { className: 'dg-khoi-e' }, 'Chưa có đánh giá.'));
 }
+/* 08-12: phần đầu tab Kết quả công khai, PA B */
+var DG_KY_PA = 'B', DG_KY_DS = [{ id: 'q3', name: 'Quý III/2026', ng: '01-07-2026 – 30-09-2026', cn: '05-10-2026' }, { id: 'q2', name: 'Quý II/2026', ng: '01-04-2026 – 30-06-2026', cn: '05-07-2026' }, { id: 'q1', name: 'Quý I/2026', ng: '01-01-2026 – 31-03-2026', cn: '05-04-2026' }];
+function DgKy() {
+  var v = React.useState('q3'), o = React.useState(false), anchor = React.useRef(null), host = useHost(anchor);
+  var k = DG_KY_DS.filter(function (x) { return x.id === v[0]; })[0], phu = k.ng + ' · Cập nhật ' + k.cn;
+  var sheet = o[0] && host ? h(LvSheet, { host: host, title: 'Kỳ công bố', onClose: function () { o[1](false); } }, h(LvRows, { label: 'Kỳ công bố', cur: v[0], items: DG_KY_DS, onPick: function (id) { v[1](id); o[1](false); } })) : null;
+  if (DG_KY_PA === 'A') return h('div', { className: 'dgky dgky-a' }, h(SelSheet, { label: 'Kỳ công bố', v: v[0], opts: DG_KY_DS, onChange: v[1] }), h('p', { className: 'dgky-phu' }, phu));
+  if (DG_KY_PA === 'B') return h('div', { className: 'dgky dgky-b' }, h('span', { ref: anchor, hidden: true }), h('div', { className: 'dgky-tx' }, h('b', null, k.name), h('small', null, phu)),
+    h('button', { type: 'button', className: 'sf-pill dgky-doi', onClick: function () { o[1](true); } }, 'Đổi kỳ', h(T.Icon, { name: 'chevronDown' })), sheet);
+  return h('div', { className: 'dgky dgky-c' }, h('span', { ref: anchor, hidden: true }), h('button', { type: 'button', className: 'dgky-r pt-chk', 'aria-haspopup': 'dialog', onClick: function () { o[1](true); } },
+    h('span', { className: 'dgky-tx' }, h('small', { className: 'dgky-nh' }, 'Kỳ công bố'), h('b', null, k.name), h('small', null, phu)), h(T.Icon, { name: 'chevronDown' })), sheet);
+}
 function DgCongKhai(p) {
   if (p.none) return h(T.EmptyState, { variant: 'center', icon: 'grid', title: 'Chưa có kết quả đánh giá được công bố', text: 'Kết quả mỗi kỳ (quý) được công bố sau khi kỳ đó kết thúc.', className: 'nv-err' });
   var the = [['Lượt đánh giá', '12.480', '+8% so với kỳ trước'], ['Điểm trung bình', '4,3/5', 'Mức hài lòng chung'], ['Tỷ lệ hài lòng', '86,2%', 'Đánh giá từ 4 sao trở lên'], ['Tỷ lệ hồ sơ có đánh giá', '41,5%', '']];
-  return h(F, null, h('div', { className: 'dg-ck-h' }, h('h2', null, 'Kết quả đánh giá của người dân, doanh nghiệp'), h('p', null, 'Quý III/2026 (01-07-2026 – 30-09-2026) · Cập nhật 05-10-2026')),
-    h(SelSheet, { label: 'Kỳ công bố', v: 'q3', opts: [{ id: 'q3', name: 'Quý III/2026' }, { id: 'q2', name: 'Quý II/2026' }, { id: 'q1', name: 'Quý I/2026' }] }),
+  return h(F, null, h(DgKy), /* 08-12: phần đầu gọn – kỳ công bố */
     h('div', { className: 'dg-the' }, the.map(function (t) { return h('div', { key: t[0] }, h('p', null, t[0]), h('b', null, t[1]), t[2] ? h('small', null, t[2]) : null); })),
-    h('section', { className: 'dg-bang' }, h('h3', null, 'Đánh giá chung về Cổng dịch vụ'), p.low ? null : h('p', { className: 'dg-bang-s' }, '5.130 lượt · điểm TB ', h('b', null, '4,2'), ' · hài lòng ', h('b', null, '84,0%')),
+    h('section', { className: 'dg-bang' }, h('div', { className: 'dg-bang-hd' } /* 08-12: tóm tắt cùng tiêu đề */, h('h3', null, 'Đánh giá chung về Cổng dịch vụ'), p.low ? null : h('p', { className: 'dg-bang-s' }, '5.130 lượt · điểm TB ', h('b', null, '4,2'), ' · hài lòng ', h('b', null, '84,0%'))),
       p.low ? null : h('ul', null, DG_TC_CONG.map(function (t, i) { var d = [4.4, 4.2, 3.9, 4.0, 4.3][i]; return h('li', { key: t }, h('div', { className: 'dg-bar-l' }, h('span', null, t), h('b', { className: 'tp-num' }, dgSo(d, 1))), h('span', { className: 'dg-bar' }, h('i', { className: d >= 4.2 ? 'dg-bar-ok' : d >= 4 ? 'dg-bar-info' : 'dg-bar-warn', style: { width: d / 5 * 100 + '%' } }))); }))),
     DgBang('Theo Tòa án', DG_TOA), DgBang('Theo loại hồ sơ', DG_LOAIHS));
 }
@@ -2600,7 +2608,7 @@ var LC_EV = [
   { id: 'e6', d: 18, gio: '08:00', loai: 'TCD', ten: 'Lịch tiếp công dân', va: null, ht: 'Trực tiếp', dd: 'Phòng tiếp công dân', toa: COURT1, act: ['Xem phiếu hẹn'] },
   { id: 'e7', d: 26, gio: '08:30', loai: 'PT', ten: 'Phiên tòa sơ thẩm – Tranh chấp hợp đồng mua bán tài sản', va: 'DS-2026-0018', ht: 'Trực tiếp', dd: 'Phòng xử án số 2', toa: COURT1, act: ['Xem giấy triệu tập'] }];
 var LC_WEEK = [2, 3, 4, 5, 6, 7, 8];
-function lcNgay(d) { return (d < 10 ? '0' : '') + d + '/11/2026'; }
+function lcNgay(d) { return (d < 10 ? '0' : '') + d + '-11-2026'; } /* 08-12: DD-MM-YYYY */
 function lcInfo(e, gio) { return [gio ? e.gio : null, e.ht, e.dd, e.toa].filter(Boolean).join(' · '); }
 function LcTag(loai) { return h('span', { className: 'lc-tag tp-tag-' + LC_LOAI[loai][1] }, LC_LOAI[loai][0]); }
 function lcGo(a) { return a === 'Vào phòng chờ' ? 'waitingRoom' : a === 'Xem phiếu hẹn' ? 'snack:Đang mở phiếu hẹn (PDF).' : 'snack:Đang mở giấy triệu tập (PDF).'; }
@@ -2617,41 +2625,172 @@ function LcDayCard(e, onMo) {
 function LcRow(e, onMo) {
   return h('li', { key: e.id }, h('button', { type: 'button', className: 'lc-row tp-tag-' + LC_LOAI[e.loai][1], onClick: function () { onMo(e); } },
     h('span', { className: 'lc-row-d' }, h('b', { className: 'tp-num' }, (e.d < 10 ? '0' : '') + e.d), h('small', null, 'TH11')), h('i', { className: 'lc-row-bar', 'aria-hidden': 'true' }),
-    h('span', { className: 'lc-row-tx' }, h('b', null, e.ten), h('small', null, lcInfo(e, true))), LcTag(e.loai)));
+    h('span', { className: 'lc-row-tx' }, h('span', { className: 'lc-dc-h lc-row-h' }, e.gio ? h('span', { className: 'lc-dc-gio tp-num' }, h(T.Icon, { name: 'clock' }), e.gio) : null, LcTag(e.loai)) /* v781: giờ (nhãn xám) trước nhãn loại, cùng hàng */,
+      h('b', null, e.ten), h('small', null, lcInfo(e, false)))));
 }
-/* "Chi tiết sự kiện lịch" (modal-chi-tiet-su-kien) */
+/* ===== 09-12 demo Lịch: bổ sung phần web có mà prototype còn thiếu (lich-thieu.md) ===== */
+/* phiên đã hoãn hiện trên lịch – chỉ màn Lịch (Trang chủ vẫn dùng LC_EV) */
+var LC_EVH = { id: 'e0', d: 4, gio: '08:00', loai: 'PT', ten: 'Phiên tòa sơ thẩm – Tranh chấp quyền sử dụng đất', va: 'DS-2026-0021', ht: 'Trực tiếp', dd: 'Phòng xử án số 2', toa: KV2, tt: 'Đã hoãn', lyDo: 'Thẩm phán được phân công giải quyết vắng mặt vì lý do bất khả kháng.', act: [] };
+var LC_EV9 = [LC_EVH].concat(LC_EV);
+/* "Chi tiết sự kiện lịch" (modal-chi-tiet-su-kien): nhãn Trực tuyến / Đã hoãn, dòng gộp Hình thức / Địa điểm, Lý do hoãn, Trạng thái phiên đỏ khi hoãn,
+   nút Xem nội quy (phiên trực tuyến) trong thân bảng – chân bảng tối đa 2 nút; đang tải thông tin phòng: khung chờ thay cụm nút */
 function LcEvSheet(p) {
-  var e = p.e;
-  return h(LvSheet, { host: p.host, title: 'Chi tiết sự kiện lịch', onClose: p.onClose, foot: h('div', { className: 'ph-2btn' }, e.act.map(function (a) { return Btn(a, a === 'Vào phòng chờ' ? 'primary' : 'secondary', { key: a, 'data-pt-go': lcGo(a) }); })) },
-    h('div', { className: 'lc-ev' }, h('div', { className: 'lc-dc-h' }, LcTag(e.loai), h('span', { className: 'lc-dc-gio tp-num' }, h(T.Icon, { name: 'clock' }), e.gio + ' · ' + lcNgay(e.d))), h('b', { className: 'lc-ev-t' }, e.ten),
-      RvKV([['Hình thức', e.ht === 'Trực tiếp' ? 'Tại trụ sở Tòa án' : 'Trực tuyến qua hệ thống xét xử điện tử của Tòa án'], ['Địa điểm', e.dd], ['Tòa án', e.toa]].concat(e.va ? [['Vụ án', e.va], ['Văn bản ấn định', 'Quyết định đưa vụ án ra xét xử · số [Số quyết định]']] : [], [['Trạng thái phiên', 'Sắp diễn ra']]))));
+  var e = p.e, on = e.ht !== 'Trực tiếp', hoan = /hoãn/i.test(e.tt || ''), nq = React.useState(false);
+  if (nq[0]) return h(LcNoiQuy, { host: p.host, onClose: function () { nq[1](false); } });
+  var foot = p.phongTai ? h('div', { className: 'lc9-sk-a', role: 'status', 'aria-label': 'Đang tải thông tin phòng' }, h('span', { className: 'lc9-sk' }), h('span', { className: 'lc9-sk' }))
+    : e.act.length ? h('div', { className: 'ph-2btn lc-ft' }, e.act.map(function (a) { return Btn(a, a === 'Vào phòng chờ' ? 'primary' : 'secondary', { key: a, 'data-pt-go': lcGo(a) }); }))
+    : Btn('Đóng', 'secondary', { block: true, className: 'lc9-loc', onClick: p.onClose });
+  var rows = [['Hình thức / Địa điểm', on ? 'Trực tuyến qua hệ thống xét xử điện tử của Tòa án' : e.dd || 'Tại trụ sở Tòa án'], e.toa ? ['Tòa án', e.toa] : null, e.va ? ['Vụ án', e.va] : null,
+    e.va ? ['Văn bản ấn định', 'Quyết định đưa vụ án ra xét xử · số [Số quyết định]'] : null, ['Trạng thái phiên', hoan ? h('b', { className: 'lc9-do' }, e.tt) : e.tt || 'Sắp diễn ra'], e.lyDo ? ['Lý do hoãn', e.lyDo] : null].filter(Boolean);
+  return h(LvSheet, { host: p.host, title: 'Chi tiết sự kiện lịch', onClose: p.onClose, foot: foot },
+    h('div', { className: 'lc-ev' }, h('div', { className: 'lc-dc-h lc9-wrap' }, LcTag(e.loai), on ? h(T.StatusBadge, { tone: 'info', icon: false }, 'Trực tuyến') : null, hoan ? h(T.StatusBadge, { tone: 'danger', icon: false }, 'Đã hoãn') : null,
+      h('span', { className: 'lc-dc-gio tp-num' }, h(T.Icon, { name: 'clock' }), e.gio + ' · ' + lcNgay(e.d))), h('b', { className: 'lc-ev-t' }, e.ten),
+      RvKV(rows), on ? h(T.Button, { variant: 'secondary', size: 'sm', className: 'lc9-self lc9-loc', onClick: function () { nq[1](true); } }, 'Xem nội quy') : null));
 }
-var LC_TABS = [{ key: 'lich', label: 'Lịch tố tụng' }, { key: 'du', label: 'Buổi phải dự', count: 4 }, { key: 'qua', label: 'Phiên đã diễn ra', count: 3 }, { key: 'nhac', label: 'Nhắc lịch' }];
+var LC_TABS = [{ key: 'lich', label: 'Lịch, phiên tòa' /* 08-12: theo web */ }, { key: 'du', label: 'Buổi phải dự', count: 7 }, { key: 'qua', label: 'Phiên đã diễn ra', count: 6 }]; /* v787: Nhắc lịch chuyển vào nút cài đặt ở header */
+/* cảnh báo khẩn hoãn sát giờ – mọi tab (canh-bao-hoan-khan-cap.tsx) */
+var LC_HOAN9 = [{ loai: 'Phiên tòa sơ thẩm', ten: 'Tranh chấp quyền sử dụng đất', cu: '08:00 · 04-11-2026', toa: KV2, dd: 'Phòng xử án số 2', lyDo: 'Thẩm phán được phân công giải quyết vắng mặt vì lý do bất khả kháng.' },
+  { loai: 'Phiên họp kiểm tra việc giao nộp, tiếp cận, công khai chứng cứ', ten: 'Tranh chấp hợp đồng tín dụng', cu: '09:30 · 04-11-2026', toa: COURT1, dd: 'Phòng họp số 3', lyDo: '[Lý do hoãn]' }];
+function LcKhan(p) {
+  var mo = React.useState(!!p.mo), ds = LC_HOAN9.slice(0, p.n || 1);
+  return h('div', { className: 'lc9-cb', role: 'alert' }, h('div', { className: 'lc9-cb-h' }, h(T.Icon, { name: 'alert' }),
+      h('b', null, 'CẢNH BÁO KHẨN: ' + (ds.length === 1 ? 'Phiên tòa hôm nay đã bị hoãn' : ds.length + ' phiên tòa đã bị hoãn') + ' sát giờ (dưới 24 giờ) — Quý vị KHÔNG cần di chuyển đến trụ sở Tòa án theo lịch cũ.'),
+      h('button', { type: 'button', className: 'tp-icon-btn lc9-x', 'aria-label': 'Đã hiểu, đóng cảnh báo', onClick: p.onDong }, h(T.Icon, { name: 'x' }))),
+    h('button', { type: 'button', className: 'lc9-lk', 'aria-expanded': mo[0] ? 'true' : 'false', onClick: function () { mo[1](!mo[0]); } }, mo[0] ? 'Ẩn chi tiết' : 'Xem chi tiết →'),
+    mo[0] ? h('ul', { className: 'lc9-cbl' }, ds.map(function (x, i) {
+      return h('li', { key: i }, h('div', { className: 'lc9-wrap' }, h(T.StatusBadge, { tone: 'danger', icon: false }, 'Đã hoãn'), h('span', { className: 'lc9-loai' }, x.loai)), h('b', { className: 'lc9-cut' }, x.ten),
+        h('ul', { className: 'lc-li' }, h('li', null, h(T.Icon, { name: 'clock' }), 'Lịch cũ: ' + (x.cu || 'Chưa xác định thời gian')), h('li', null, h(T.Icon, { name: 'mapPin' }), x.toa + ' – ' + x.dd)),
+        h('p', { className: 'lc9-ld' }, 'Lý do: ' + x.lyDo), Btn('Xem quyết định hoãn', 'secondary', { size: 'sm', 'data-pt-go': 'hearingDetailPost' }));
+    })) : null);
+}
+/* v777: cảnh báo đầu Lịch – chép kiểu dải "n đơn cần bạn xử lý" của Danh sách đơn (QdBand); chi tiết mở bảng từ đáy */
+function LcBan(tieuDe, moTa, onXem, onDong) {
+  return h('section', { className: 'ckb qbx-b lc9-ban', role: 'status' }, h('span', { className: 'qbx-ic', 'aria-hidden': 'true' }, h(T.Illustration, { name: 'nhacViec' })),
+    h('div', { className: 'ckb-tx' }, h('p', { className: 'qbx-p' }, h('b', null, tieuDe), ' — ' + moTa + '. ', h('button', { type: 'button', className: 'qd-band-link', onClick: onXem }, 'Xem chi tiết →'))),
+    onDong ? h('button', { type: 'button', className: 'ckb-x', 'aria-label': 'Đã hiểu, đóng cảnh báo', onClick: onDong }, h(T.Icon, { name: 'x' })) : null);
+}
+function LcCanhBao(p) {
+  var n = Math.min(p.n || 1, LC_HOAN9.length);
+  return h(F, null,
+    p.an ? null : LcBan(n === 1 ? 'Phiên tòa hôm nay đã hoãn sát giờ' : n + ' phiên tòa đã hoãn sát giờ', 'Quý vị không cần đến trụ sở Tòa án theo lịch cũ', p.onKhan, p.onDong),
+    LcBan(LC_TRUNG9.length + ' cặp phiên trùng lịch', 'Các phiên trùng giờ hoặc sát giờ nhau', p.onTrung));
+}
+function LcKhanSheet(p) {
+  var ds = LC_HOAN9.slice(0, p.n || 1);
+  return h(LvSheet, { host: p.host, title: 'Phiên tòa hoãn sát giờ', onClose: p.onClose,
+      foot: h('div', { className: 'ph-2btn lc-ft' }, Btn('Đóng', 'secondary', { className: 'lc9-loc', onClick: p.onClose }), Btn('Đã hiểu', 'primary', { className: 'lc9-loc', onClick: p.onHieu })) },
+    h('div', { className: 'lc-trung lc86-sh' }, h('div', { className: 'lc84-ban lc84-ban-b', role: 'alert' }, h('p', null, 'Phiên tòa bị hoãn dưới 24 giờ trước giờ mở. Quý vị ', h('b', null, 'không cần di chuyển'), ' đến trụ sở Tòa án theo lịch cũ.')),
+      h('ul', { className: 'lc84-ds' }, ds.map(function (x, i) { /* v786: đồng nhất với hộp đổi lịch sát giờ */
+        return h('li', { key: i, className: 'lc84-the' }, h('div', { className: 'lc9-wrap' }, h(T.StatusBadge, { tone: 'danger', icon: false }, 'Đã hoãn'), h('span', { className: 'lc9-loai' }, x.loai)), h('b', { className: 'lc84-ten' }, x.ten),
+          h('div', { className: 'lc84-tl' }, h('div', { className: 'lc84-tl-r lc84-cu' }, h('i', { 'aria-hidden': 'true' }), h('small', null, 'Lịch cũ'), h('s', { className: 'tp-num' }, x.cu || 'Chưa xác định thời gian'))),
+          h('ul', { className: 'lc-li lc84-li' }, h('li', null, h(T.Icon, { name: 'mapPin' }), x.toa + ' – ' + x.dd), h('li', null, h(T.Icon, { name: 'info' }), 'Lý do: ' + x.lyDo)),
+          Btn('Xem quyết định hoãn', 'secondary', { size: 'sm', className: 'lc86-nut', 'data-pt-go': 'hearingDetailPost' }));
+      }))));
+}
+/* cảnh báo trùng lịch (canh-bao-trung-lich.tsx): banner mọi tab + bảng cặp phiên trùng */
+var LC_TRUNG9 = [[{ tt: ['Sắp diễn ra', 'info'], loai: 'Phiên đối thoại', ma: 'HC-2026-0004', ten: 'Khiếu kiện quyết định hành chính về đất đai', tg: '14:00 · 12-11-2026', toa: COURT1, dd: 'Phòng đối thoại số 1' },
+  { tt: ['Sắp diễn ra', 'info'], loai: 'Phiên họp công khai chứng cứ và hòa giải', ma: 'DS-2026-0021', ten: 'Tranh chấp quyền sử dụng đất', tg: '15:30 · 12-11-2026', toa: KV2, dd: 'Phòng họp số 3' }]];
+function LcTrungBan(p) {
+  return h('div', { className: 'lc9-cb lc9-cb-trung' }, h('div', { className: 'lc9-cb-h' }, h(T.Icon, { name: 'alert' }), h('b', null, 'Phát hiện ' + LC_TRUNG9.length + ' cặp phiên trùng lịch hoặc sát giờ nhau')),
+    h('button', { type: 'button', className: 'lc9-lk', onClick: p.onMo }, p.nhan || 'Xem chi tiết →'));
+}
+function LcTrungSheet(p) {
+  return h(LvSheet, { host: p.host, title: 'Cảnh báo trùng lịch', onClose: p.onClose, foot: Btn('Đóng', 'secondary', { block: true, className: 'lc9-loc', onClick: p.onClose }) },
+    h('div', { className: 'lc-trung' }, NoteBox(h('p', null, 'Hệ thống phát hiện các phiên dưới đây ', h('b', null, 'trùng giờ'), ' hoặc ', h('b', null, 'cách nhau dưới 120 phút khác tòa án'), ' (kể cả hai phiên của cùng một vụ án). Theo Điều 233, 235 Bộ luật Tố tụng Dân sự, vui lòng chọn hướng giải quyết:')),
+      p.cap.map(function (c, i) {
+        return h('div', { key: i, className: 'lc9-cap' }, c.map(function (x) {
+          var chon = function () { window.__vaSel = { ma: x.ma, ten: x.ten }; };
+          return h('div', { key: x.ma + x.tg, className: 'lc9-cap-t' }, h('div', { className: 'lc9-wrap' }, h(T.StatusBadge, { tone: x.tt[1], icon: false }, x.tt[0]), h('span', { className: 'lc9-loai' }, x.loai)), h('b', { className: 'lc9-cut2' }, x.ten || x.ma),
+            h('ul', { className: 'lc-li' }, h('li', null, h(T.Icon, { name: 'clock' }), x.tg || 'Chưa xác định thời gian'), h('li', null, h(T.Icon, { name: 'mapPin' }), x.toa + ' – ' + x.dd)),
+            h('div', { className: 'lc9-cap-a' }, h('button', { type: 'button', className: 'vk-link lc9-va', 'data-pt-go': 'caseDetail', onClickCapture: chon }, 'Chi tiết vụ án →'),
+              h(T.Button, { size: 'sm', variant: 'secondary', icon: 'pen', 'data-pt-go': 'caseDetailHoan', onClickCapture: chon }, 'Làm đơn xin hoãn phiên này')));
+        }));
+      })));
+}
+/* hộp "KHẨN CẤP: đổi lịch sát giờ" (modal-doi-lich-gap.tsx) – tự mở 1 lần khi vào tab Buổi phải dự, trước bảng trùng lịch */
+var LC_GAP9 = [{ nhan: 'Hoãn', loai: 'Phiên tòa sơ thẩm', ten: 'Tranh chấp quyền sử dụng đất', cu: '08:00 · 04-11-2026', moi: null, toa: KV2, dd: 'Phòng xử án số 2', lyDo: 'Thẩm phán được phân công giải quyết vắng mặt vì lý do bất khả kháng.', luc: '07:15 · 04-11-2026', go: 'hearingDetailPost' }];
+function LcGapDlg(p) { /* v784: đề xuất lại hộp đổi lịch sát giờ (PA B1) */
+  var ds = LC_GAP9, x = ds[0], PA = 'B1';
+  var kv = function (k, v, c) { return h('div', { className: 'lc84-kv' + (c ? ' ' + c : '') }, h('span', null, k), h('span', null, v)); };
+  var the = ds.map(function (x, i) {
+    return h('li', { key: i, className: 'lc84-the' },
+      h('div', { className: 'lc9-wrap' }, h(T.StatusBadge, { tone: 'danger', icon: false }, x.nhan || 'Đổi lịch'), h('span', { className: 'lc9-loai' }, x.loai)),
+      h('b', { className: 'lc84-ten' }, x.ten),
+      PA === 'B1' ? h(F, null, h('div', { className: 'lc84-tl' }, /* B1: dòng thời gian cũ → mới */
+          h('div', { className: 'lc84-tl-r lc84-cu' }, h('i', { 'aria-hidden': 'true' }), h('small', null, 'Lịch cũ'), h('s', { className: 'tp-num' }, x.cu || 'Chưa xác định')),
+          h('div', { className: 'lc84-tl-r lc84-tl-moi' }, h('i', { 'aria-hidden': 'true' }), h('small', null, 'Lịch mới'), h('b', null, x.moi || 'Tòa án sẽ thông báo sau'))),
+          h('ul', { className: 'lc-li lc84-li' }, h('li', null, h(T.Icon, { name: 'mapPin' }), x.toa + ' – ' + x.dd), h('li', null, h(T.Icon, { name: 'info' }), 'Lý do: ' + x.lyDo)))
+      : PA === 'B2' ? h(F, null, h('div', { className: 'lc84-ss2' }, /* B2: khối so sánh xếp dọc */
+          kv('Lịch cũ', h('s', { className: 'tp-num' }, x.cu || 'Chưa xác định'), 'lc84-cu'), kv('Lịch mới', h('b', { className: 'lc84-do' }, x.moi || 'Tòa án sẽ thông báo sau'))),
+          kv('Địa điểm', x.toa + ' – ' + x.dd), kv('Lý do', x.lyDo))
+      : PA === 'B3' ? h(F, null, h('ul', { className: 'lc-li lc84-li' }, /* B3: dòng biểu tượng, lý do thành khối trích */
+          h('li', { className: 'lc84-cu' }, h(T.Icon, { name: 'clock' }), h('s', { className: 'tp-num' }, x.cu || 'Chưa xác định')),
+          h('li', { className: 'lc84-li-moi' }, h(T.Icon, { name: 'calendar' }), h('b', null, x.moi || 'Tòa án sẽ thông báo sau')),
+          h('li', null, h(T.Icon, { name: 'mapPin' }), x.toa + ' – ' + x.dd)),
+          h('p', { className: 'lc84-ld' }, h('small', null, 'Lý do'), x.lyDo))
+      : h(F, null, PA === 'B' ? h('div', { className: 'lc84-ss' },
+          h('div', { className: 'lc84-ss-o lc84-cu' }, h('small', null, 'Lịch cũ'), h('s', { className: 'tp-num' }, x.cu || 'Chưa xác định')),
+          h(T.Icon, { name: 'arrowRight' }),
+          h('div', { className: 'lc84-ss-o lc84-moi' }, h('small', null, 'Lịch mới'), h('b', null, x.moi || 'Tòa án sẽ thông báo sau')))
+        : h(F, null, kv('Lịch cũ', h('s', { className: 'tp-num' }, x.cu || 'Chưa xác định'), 'lc84-cu'), kv('Lịch mới', h('b', null, x.moi || 'Tòa án sẽ thông báo sau'))),
+        kv('Địa điểm', x.toa + ' – ' + x.dd), kv('Lý do', x.lyDo)),
+      null);
+  });
+  return ReactDOM.createPortal(h(T.Dialog, { variant: 'center', inline: true, open: true, className: 'qd-dlg lc84-dlg lc84-' + PA.toLowerCase(),
+      title: ds.length === 1 ? 'Phiên bị đổi lịch sát giờ' : ds.length + ' phiên bị đổi lịch sát giờ',
+      description: PA.charAt(0) === 'B' ? undefined : 'Tòa án quyết định dưới 24 giờ trước giờ mở phiên. Quý vị không cần đến theo lịch cũ.', onClose: p.onClose,
+      footer: h('div', { className: 'ph-2btn lc-ft' }, Btn('Xem chi tiết', 'secondary', { className: 'lc9-loc', 'data-pt-go': x.go }), Btn('Đã hiểu', 'primary', { className: 'lc9-loc', onClick: p.onClose })) },
+    PA.charAt(0) === 'B' ? h('div', { className: 'lc84-ban lc84-ban-b', role: 'alert' }, h('p', null, 'Tòa án quyết định dưới 24 giờ trước giờ mở phiên. ', h('b', null, 'Quý vị không cần đến theo lịch cũ.')), h('small', null, 'Quyết định nhận lúc ' + x.luc)) : null,
+    h('ul', { className: 'lc84-ds' }, the)), p.host);
+}
 function LcScr(p) {
-  var tab = React.useState(p.tab || 'lich');
-  return Sub('Lịch tố tụng', h(F, null,
-    h('div', { className: 'lc-tabs' }, h(T.Tabs, { label: 'Lịch tố tụng', value: tab[0], onChange: tab[1], items: LC_TABS })),
-    tab[0] === 'lich' ? h(LcLich, p) : tab[0] === 'du' ? h(LcDu, p) : tab[0] === 'qua' ? h(LcQua, p) : h(LcNhac, p)));
+  var tab = React.useState(p.tab || 'lich'), anchor = React.useRef(null), host = useHost(anchor);
+  var trung = React.useState(!!p.trung), gap = React.useState(!!p.khanDlg), anKhan = React.useState(false); var khanSh = React.useState(!!p.khanMo); /* v777 */
+  function doiTab(k) { tab[1](k); if (k === 'du' && !window.__lcGapXem) { window.__lcGapXem = 1; gap[1](true); } } /* web: hộp khẩn 1 lần/phiên, đóng xong mới mở bảng trùng lịch */
+  function dongGap() { gap[1](false); if (!window.__lcTrungXem) { window.__lcTrungXem = 1; trung[1](true); } }
+  var moTrung = function () { trung[1](true); };
+  return DsShell('Lịch tố tụng', h(F, null, h('span', { ref: anchor, hidden: true }), /* 08-12: header, tab như Đánh giá */
+    h('div', { className: 'dg-tabs lc-tabs' }, h(T.Tabs, { label: 'Lịch tố tụng', value: tab[0], onChange: doiTab, items: LC_TABS })),
+    h(LcCanhBao, { an: anKhan[0], n: p.khanN, onDong: function () { anKhan[1](true); }, onKhan: function () { khanSh[1](true); }, onTrung: moTrung }),
+    tab[0] === 'lich' ? h(LcLich, p) : tab[0] === 'du' ? h(LcDu, Object.assign({}, p, { onTrung: moTrung })) : h(LcQua, p),
+    gap[0] && host ? h(LcGapDlg, { host: host, onClose: dongGap }) : null,
+    trung[0] && host ? h(LcTrungSheet, { host: host, cap: LC_TRUNG9, onClose: function () { trung[1](false); } }) : null,
+    khanSh[0] && host ? h(LcKhanSheet, { host: host, n: p.khanN, onClose: function () { khanSh[1](false); }, onHieu: function () { khanSh[1](false); anKhan[1](true); } }) : null), h('button', { type: 'button', className: 'qh-cd', 'aria-label': 'Cài đặt nhắc lịch', title: 'Cài đặt nhắc lịch', 'data-pt-go': 'calRemind' }, h(T.Icon, { name: 'settings' })));
 }
 function LcLich(p) {
-  var mode = React.useState(p.mode || 'month'), sel = React.useState(p.rong ? 4 : p.sel || 5), tat = React.useState({}), q = React.useState(''), ev = React.useState(p.ev ? LC_EV[0] : null), anchor = React.useRef(null), host = useHost(anchor);
-  var k = khongDau(q[0].trim());
-  var ds = p.rong ? [] : LC_EV.filter(function (e) { return !tat[0][e.loai] && (!k || khongDau([e.ten, e.va, e.dd, e.toa].join(' ')).indexOf(k) >= 0); });
-  if (mode[0] === 'week') ds = ds.filter(function (e) { return LC_WEEK.indexOf(e.d) >= 0; });
+  var ev0 = p.evHoan ? LC_EVH : p.ev ? LC_EV[0] : null;
+  var mode = React.useState(p.mode || 'month'), sel = React.useState(p.selD || (ev0 ? ev0.d : p.rong ? 4 : 5)), tat = React.useState({}), q = React.useState(''), ev = React.useState(ev0), anchor = React.useRef(null), host = useHost(anchor), loc = React.useState(false), tmp = React.useState({});
+  var k = khongDau(q[0].trim()), locOn = LC_ORDER.some(function (l) { return tat[0][l]; }); /* 08-12: chip loại sự kiện vào Bộ lọc */
+  var thg = React.useState(p.thang || [11, 2026]); /* v780: tháng đang xem [tháng, năm] */
+  var tt = thg[0][0], nn = thg[0][1], laT11 = tt === 11 && nn === 2026;
+  function doiThang(d) { var m = tt + d, y = nn; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } thg[1]([m, y]); }
+  var nguon = p.rong || !laT11 ? [] : LC_EV9;
+  var ky = nguon.filter(function (e) { return !tat[0][e.loai] && (mode[0] !== 'week' || LC_WEEK.indexOf(e.d) >= 0); });
+  var ds = ky.filter(function (e) { return !k || khongDau([e.ten, e.va, e.dd, e.toa].join(' ')).indexOf(k) >= 0; });
   var ngay = ds.filter(function (e) { return e.d === sel[0]; }), mo = function (e) { ev[1](e); };
-  return h(F, null, h('span', { ref: anchor, hidden: true }),
-    h('div', { className: 'fx-search' }, Tf('Tìm sự kiện', { icon: 'search', placeholder: 'Tìm sự kiện, vụ án, địa điểm...', value: q[0], onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } })),
-    h('div', { className: 'lc-leg', role: 'group', 'aria-label': 'Loại sự kiện hiển thị' }, LC_ORDER.map(function (l) {
-      var off = !!tat[0][l];
-      return h('button', { key: l, type: 'button', className: 'lc-leg-it tp-tag-' + LC_LOAI[l][1] + (off ? ' lc-off' : ''), 'aria-pressed': !off, title: (off ? 'Bấm để bật lại ' : 'Bấm để tắt hiển thị ') + LC_LOAI[l][0], onClick: function () { var n = Object.assign({}, tat[0]); n[l] = !off; tat[1](n); } }, h('i', { 'aria-hidden': 'true' }), LC_LOAI[l][0]);
-    })),
-    h(T.CalendarCard, { monthLabel: mode[0] === 'week' ? '02/11 – 08-11-2026' : 'Tháng 11, 2026', mode: mode[0], onModeChange: mode[1], offset: 6, days: 30, week: LC_WEEK, today: 4, selected: sel[0],
-      eventDays: ds.map(function (e) { return e.d; }), onSelect: sel[1], onToday: function () { sel[1](4); }, onPrev: noop, onNext: noop, legend: 'Có buổi phải dự hoặc lịch hẹn' }),
-    mode[0] === 'list' ? h('section', { className: 'lc-sec' }, h('p', { className: 'lc-sec-h' }, 'Danh sách sự kiện trong kỳ: ', h('b', null, ds.length)),
-      ds.length ? h('ul', { className: 'lc-rows' }, ds.map(function (e) { return LcRow(e, mo); })) : LcRong())
-      : h('section', { className: 'lc-sec' }, h('div', { className: 'lc-sec-hd' }, h('p', { className: 'lc-sec-h' }, 'Ngày ' + lcNgay(sel[0])), h('small', null, ngay.length + ' việc trong ngày')),
-        ngay.length ? ngay.map(function (e) { return LcDayCard(e, mo); }) : LcRong()),
-    ev[0] && host ? h(LcEvSheet, { host: host, e: ev[0], onClose: function () { ev[1](null); } }) : null);
+  /* 09-12: Loại sự kiện thành tag trên màn (bỏ Bộ lọc); ô tìm chỉ ở chế độ Danh sách */
+  var tags = null, bar = h(LcLoaiTags, { v: tat[0], set: tat[1], cls: 'lc-tagin lc-tagin-c' }); /* v778: nhãn là bộ lọc cho cả lịch – đặt trên thẻ lịch */ /* v778: nhãn loại vào trong chế độ Tháng / Danh sách */
+  var tim = h('div', { className: 'fx-search lc-tim' }, Tf('Tìm sự kiện', { icon: 'search', placeholder: 'Tìm sự kiện, vụ án, địa điểm...', value: q[0], onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } }));
+  if (mode[0] !== 'list') { ds = ky; ngay = ds.filter(function (e) { return e.d === sel[0]; }); }
+  /* mục 4: đang tải / lỗi tải lịch */
+  if (p.tai) return h(F, null, bar, h('div', { className: 'lc-khoi' }, p.tai === 'err' ? VaLoi('Không tải được lịch cá nhân.', false) : VaTai('Đang tải lịch…')));
+  var chuThich = null; /* v781: bỏ đoạn chú thích nguồn lịch cuối danh sách */
+  return h(F, null, h('span', { ref: anchor, hidden: true }), bar,
+    /* mục 5: kỳ không có sự kiện – dòng báo phía trên, lịch vẫn hiện đủ */
+    !ky.length ? h('div', { className: 'lc-khoi lc9-ky' }, h('b', null, 'Không có sự kiện nào trong ' + (mode[0] === 'week' ? 'tuần này' : 'tháng ' + tt + ' năm ' + nn)), h('p', null, 'Sự kiện tự xuất hiện khi có văn bản tống đạt mang mốc thời gian.'),
+      h('button', { type: 'button', className: 'vk-link lc9-va', 'data-pt-go': 'tab:inbox' }, 'Mở Hộp thư tống đạt →')) : null,
+    h(T.CalendarCard, { monthLabel: 'Tháng ' + tt + ' Năm ' + nn, onTitle: noop /* v782: bộ chọn tháng theo hệ điều hành – prototype báo snack (luật R) */, modeList: ['month', 'list'] /* 09-12: bỏ chế độ Tuần */, mode: mode[0], onModeChange: mode[1], offset: (new Date(nn, tt - 1, 1).getDay() + 6) % 7, days: new Date(nn, tt, 0).getDate(), week: LC_WEEK, today: laT11 ? 4 : null, selected: laT11 ? sel[0] : null,
+      eventDays: ds.map(function (e) { return e.d; }), onSelect: sel[1], onToday: function () { thg[1]([11, 2026]); sel[1](4); }, onPrev: function () { doiThang(-1); }, onNext: function () { doiThang(1); }, legend: 'Có buổi phải dự hoặc lịch hẹn' , foot: false /* v783: bỏ hàng chân */ }),
+    mode[0] === 'list' ? h('section', { className: 'lc-sec' }, tim, h('p', { className: 'lc-sec-h' }, 'Danh sách sự kiện trong kỳ: ', h('b', null, ds.length + ' sự kiện')), /* mục 9 */
+      ds.length ? h('ul', { className: 'lc-rows' }, ds.map(function (e) { return LcRow(e, mo); })) : LcRong(), chuThich)
+      : h('section', { className: 'lc-sec' }, /* 08-12: bỏ dòng Ngày … · n việc trong ngày */
+        ngay.length ? h('ul', { className: 'lc-rows' }, ngay.map(function (e) { return LcRow(e, mo); })) /* 08-12: thẻ ngày đồng nhất thẻ Danh sách */
+          : !ky.length ? null : h(T.EmptyState, { variant: 'center', icon: 'calendar', title: 'Không có buổi phải dự hay lịch hẹn trong ngày này.', className: 'lc9-es' }), chuThich), /* mục 6 */
+    ev[0] && host ? h(LcEvSheet, { host: host, e: ev[0], phongTai: p.phongTai, onClose: function () { ev[1](null); } }) : null);
+}
+function LcLoaiTags(p) { /* 09-12: Loại sự kiện dạng tag, chọn nhiều; tag sáng = đang hiện */
+  return h('div', { className: 'lc-tags' + (p.cls ? ' ' + p.cls : ''), role: 'group', 'aria-label': 'Loại sự kiện' }, LC_ORDER.map(function (l) { var on = !p.v[l];
+    return h('button', { key: l, type: 'button', 'aria-pressed': on, className: 'ib-chip2 lc-tagc tp-tag-' + LC_LOAI[l][1] + (on ? ' ib-chip2-on' : ''), onClick: function () { var n = Object.assign({}, p.v); n[l] = on; p.set(n); } }, h('i', { 'aria-hidden': 'true' }), LC_LOAI[l][0]); }));
 }
 function LcRong() { return h('div', { className: 'lc-rong' }, h(T.Icon, { name: 'calendar' }), h('b', null, 'Không có sự kiện'), h('p', null, 'Sự kiện tự xuất hiện khi có văn bản tống đạt mang mốc thời gian.')); }
 
@@ -2668,10 +2807,10 @@ var LC_QUA = [
 function LcLoc(p) {
   var sh = React.useState(false), anchor = React.useRef(null), host = useHost(anchor), q = React.useState('');
   return h(F, null, h('span', { ref: anchor, hidden: true }),
-    h('div', { className: 'ph-ibar' }, h('div', { className: 'fx-search' }, Tf('Tìm phiên', { icon: 'search', placeholder: 'Tìm mã vụ án, tên vụ án, đương sự…', value: q[0], onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } })),
-      h('button', { type: 'button', className: 'ph-ibar-btn', 'aria-label': 'Bộ lọc', onClick: function () { sh[1](true); } }, h(T.Icon, { name: 'funnel' }))),
-    h('p', { className: 'lc-dem' }, p.dem),
-    sh[0] && host ? h(LvSheet, { host: host, title: 'Bộ lọc', onClose: function () { sh[1](false); }, foot: h('div', { className: 'ph-2btn' }, Btn('Đặt lại', 'secondary', { onClick: function () { sh[1](false); } }), Btn('Áp dụng', 'primary', { onClick: function () { sh[1](false); } })) },
+    h('div', { className: 'nv-stick qd-stick lc-bar' }, h('div', { className: 'ph-ibar' }, h('div', { className: 'fx-search' }, Tf('Tìm phiên', { icon: 'search', placeholder: 'Tìm mã vụ án, tên vụ án, đương sự…', value: q[0], onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } })),
+      h('button', { type: 'button', className: 'sf-pill kn-loc-pill', 'aria-label': 'Bộ lọc', onClick: function () { sh[1](true); } }, h(T.Icon, { name: 'filter' }), 'Bộ lọc')),
+    p.dem != null ? h('p', { className: 'lc-dem' }, p.dem) : null), /* 08-12: thanh tìm + Bộ lọc + dòng đếm trong khối trắng */
+    sh[0] && host ? h(LvSheet, { host: host, title: 'Bộ lọc', onClose: function () { sh[1](false); }, foot: h('div', { className: 'ph-2btn lc-ft' }, Btn('Nhập lại', 'secondary', { onClick: function () { sh[1](false); } }), Btn('Áp dụng', 'primary', { onClick: function () { sh[1](false); } })) },
       h('div', { className: 'kn-loc' }, h(SelSheet, { label: 'Tòa án', v: 'Tất cả', opts: ['Tất cả', COURT1, KV2] }), h(SelSheet, { label: 'Hình thức', v: 'Tất cả', opts: ['Tất cả', 'Trực tiếp', 'Trực tuyến', 'Kết hợp'] }),
         h(SelSheet, { label: 'Thời gian', v: 'Tất cả', opts: p.qua ? ['Tất cả', 'Tháng này', 'Tháng trước'] : ['Tất cả', 'Tháng này', 'Tháng tới'] }))) : null);
 }
@@ -2695,71 +2834,252 @@ function LcDuCard(r) {
         Btn(r.va5 ? 'Xem văn bản gốc' : 'Xem giấy triệu tập', 'secondary', { size: 'sm', icon: 'file', 'data-pt-go': 'snack:Đang mở ' + r.giay[0].toLowerCase() + ' (PDF).' }),
         r.va5 ? Btn('Chi tiết phiên', 'secondary', { size: 'sm', 'data-pt-go': r.go }) : null)); /* v613 (1.30b, c) */
 }
-function LcDu(p) {
-  var an = React.useState(false), anchor = React.useRef(null), host = useHost(anchor), trung = React.useState(!!p.trung);
-  return h(F, null, h('span', { ref: anchor, hidden: true }),
-    !an[0] ? h('div', { className: 'lc-khan lc-khan-top', role: 'alert' }, h(T.Icon, { name: 'alert' }), h('div', null, h('b', null, 'Phiên tòa hôm nay đã bị hoãn'), h('p', null, 'Phiên tòa sơ thẩm DS-2026-0021 lúc 08:00 · 04-11-2026 · Đã hoãn.'),
-      h('button', { type: 'button', className: 'ph-link', onClick: function () { an[1](true); } }, 'Đã hiểu, đóng cảnh báo'))) : null,
-    h(LcLoc, { dem: LC_DU.length + ' buổi phải dự' }), h('ul', { className: 'qd-list' }, LC_DU.map(LcDuCard)),
-    trung[0] && host ? h(LvSheet, { host: host, title: 'Cảnh báo trùng lịch', onClose: function () { trung[1](false); }, foot: Btn('Đóng', 'secondary', { block: true, onClick: function () { trung[1](false); } }) },
-      h('div', { className: 'lc-trung' }, P('Bạn có 2 buổi phải dự trùng giờ hoặc cách nhau dưới 120 phút khác tòa án:', 'ph-muted'),
-        h('ul', { className: 'lc-li' }, h('li', null, h(T.Icon, { name: 'clock' }), '14:00 · 12-11-2026 – Phiên đối thoại HC-2026-0004 · ' + COURT1), h('li', null, h(T.Icon, { name: 'clock' }), '15:30 · 12-11-2026 – Phiên họp DS-2026-0021 · ' + KV2)),
-        NoteBox(h('p', null, 'Bạn có thể làm đơn đề nghị hoãn phiên hoặc liên hệ Tòa án để được hướng dẫn.')))) : null);
+/* 09-12 demo: tab Buổi phải dự theo thẻ TheBuoiPhaiDuCard của web (phien-vu-an-section.tsx) – dựng như thẻ VaHear */
+var LC_DU9 = [
+  { id: 'b3', loai: 'PT', tieu: 'Phiên tòa sơ thẩm', va: 'DS-2026-0021', vaTen: 'Tranh chấp quyền sử dụng đất', vt: 'Người có quyền lợi, nghĩa vụ liên quan', tg: '08:00 · 04-11-2026', toa: KV2, dd: 'Phòng xử án số 2', ht: 'Có mặt trực tiếp tại Tòa án', giay: ['Giấy triệu tập', '[Số giấy triệu tập] · Đã tống đạt ngày 20-10-2026'], ph: 'chua', go: 'hearingDetailPost',
+    thayDoi: { khan: true, loai: 'Hoãn', lyDo: 'Thẩm phán được phân công giải quyết vắng mặt vì lý do bất khả kháng.' }, ls: [{ nhan: 'Hoãn', cu: '04-11-2026 08:00', ghi: '04-11-2026 07:15', vb: '[Số quyết định]', lyDo: 'Thẩm phán được phân công giải quyết vắng mặt vì lý do bất khả kháng.' }] },
+  { id: 'b2', loai: 'PH', tieu: 'Phiên họp kiểm tra việc giao nộp, tiếp cận, công khai chứng cứ', va: 'DS-2026-0018', vaTen: 'Tranh chấp hợp đồng mua bán tài sản', vt: 'Bị đơn', tg: '08:30 · 05-11-2026', con: 'Còn 20 giờ 15 phút', toa: COURT1, dd: 'Phòng họp trực tuyến số 2', ht: 'Tham dự trực tuyến tại điểm cầu tự chọn', online: true, dc: 'Điểm cầu cá nhân', giay: ['Giấy triệu tập', '[Số giấy triệu tập] · Đã tống đạt ngày 26-10-2026'], ph: 'xn', go: 'hearingDetailDone' },
+  { id: 'b1', loai: 'PT', tieu: 'Phiên tòa sơ thẩm', va: 'DS-2026-0012', vaTen: 'Tranh chấp hợp đồng vay tài sản', vt: 'Nguyên đơn', tg: '14:00 · 06-11-2026', con: 'Còn 2 ngày 3 giờ', toa: COURT1, dd: 'Phòng xử án số 1', ht: 'Có mặt trực tiếp tại Tòa án', giay: ['Giấy triệu tập', '[Số giấy triệu tập] · Đã tống đạt ngày 28-10-2026'], ph: 'chua', go: 'hearingDetail' },
+  { id: 'b6', loai: 'HG', tieu: 'Phiên hòa giải', va: 'HG-2026-0018', vaTen: 'Hòa giải tranh chấp hợp đồng thuê nhà', vt: 'Người khởi kiện', tg: '09:00 · 10-11-2026', con: 'Còn 5 ngày', toa: KV2, dd: 'Phòng hòa giải số 2', hgv: '[Họ tên hòa giải viên]', giay: ['Thông báo hòa giải', '[Số thông báo] · Đã tống đạt ngày 30-10-2026'], ph: 'het', go: 'hearingDetailExpired' },
+  { id: 'b4', loai: 'DT', tieu: 'Phiên đối thoại', va: 'HC-2026-0004', vaTen: 'Khiếu kiện quyết định hành chính về đất đai', vt: 'Người khởi kiện', tg: '14:00 · 12-11-2026', con: 'Còn 8 ngày', toa: COURT1, dd: 'Phòng đối thoại số 1', ht: 'Trực tuyến kết hợp trực tiếp — chọn điểm cầu hoặc có mặt tại Tòa án', online: true, trung: true, giay: ['Giấy mời', '[Số giấy mời] · Đã tống đạt ngày 02-11-2026'], ph: 'chua', go: 'hearingDetailOnline' },
+  { id: 'b5', loai: 'PH', tieu: 'Phiên họp công khai chứng cứ và hòa giải', va: 'DS-2026-0021', vaTen: 'Tranh chấp quyền sử dụng đất', vt: 'Người có quyền lợi, nghĩa vụ liên quan', tg: '15:30 · 12-11-2026', con: 'Còn 8 ngày', toa: KV2, dd: 'Phòng họp số 3', ht: 'Tham dự trực tuyến tại điểm cầu tự chọn', online: true, trung: true, nhanVb: 'Giấy triệu tập', ph: 'vang', go: 'hearingDetailAbsent' },
+  { id: 'b7', loai: 'TCD', tieu: 'Tiếp công dân', don: '[Mã đơn]', vt: 'Người khởi kiện', tg: '08:00 · 18-11-2026', con: 'Còn 14 ngày', toa: COURT1, dd: 'Phòng tiếp công dân', ht: 'Có mặt trực tiếp tại Tòa án', giay: ['Giấy mời tiếp công dân', '[Số giấy mời] · Đã tống đạt ngày 03-11-2026'], can: false }];
+/* thẻ thay đổi lịch thường (Hoãn / Tạm ngừng / Đổi lịch), phiên đã ấn định lại, khối kết quả */
+var LC_DU9D = [
+  { id: 'c1', loai: 'PT', tieu: 'Phiên tòa sơ thẩm', va: 'DS-2026-0012', vaTen: 'Tranh chấp hợp đồng vay tài sản', vt: 'Nguyên đơn', tg: '14:00 · 06-11-2026', toa: COURT1, dd: 'Phòng xử án số 1', ht: 'Có mặt trực tiếp tại Tòa án', giay: ['Giấy triệu tập', '[Số giấy triệu tập] · Đã tống đạt ngày 28-10-2026'], go: 'hearingDetailPostN',
+    thayDoi: { loai: 'Hoãn', tieuDe: 'Lịch cũ 06-11-2026 14:00', nd: 'Phiên tòa đã có Quyết định hoãn của Tòa án.' }, thayThe: '13-11-2026 14:00' },
+  { id: 'c2', loai: 'PT', tieu: 'Phiên tòa sơ thẩm', va: 'DS-2026-0012', vaTen: 'Tranh chấp hợp đồng vay tài sản', vt: 'Nguyên đơn', tg: '14:00 · 13-11-2026', con: 'Còn 9 ngày', toa: COURT1, dd: 'Phòng xử án số 1', ht: 'Có mặt trực tiếp tại Tòa án', giay: ['Giấy triệu tập', '[Số giấy triệu tập] · Đã tống đạt ngày 05-11-2026'], ph: 'chua', go: 'hearingDetailResetN',
+    ls: [{ nhan: 'Hoãn', cu: '06-11-2026 14:00', moi: '13-11-2026 14:00', ghi: '03-11-2026 09:10', vb: '[Số quyết định]', lyDo: 'Phiên tòa đã có Quyết định hoãn của Tòa án.' }] },
+  { id: 'c3', loai: 'PT', tieu: 'Phiên tòa sơ thẩm', va: 'DS-2026-0018', vaTen: 'Tranh chấp hợp đồng mua bán tài sản', vt: 'Bị đơn', tg: '08:00 · 03-11-2026', toa: COURT1, dd: 'Phòng xử án số 2', ht: 'Có mặt trực tiếp tại Tòa án', giay: ['Giấy triệu tập', '[Số giấy triệu tập] · Đã tống đạt ngày 22-10-2026'], go: 'hearingDetailPostN',
+    thayDoi: { loai: 'Tạm ngừng', tieuDe: 'Phiên xử ngày 03-11-2026 08:00', nd: 'Phiên tòa tạm ngừng theo Quyết định của Tòa án.' } },
+  { id: 'c4', loai: 'PH', tieu: 'Phiên họp kiểm tra việc giao nộp, tiếp cận, công khai chứng cứ', va: 'DS-2026-0021', vaTen: 'Tranh chấp quyền sử dụng đất', vt: 'Người có quyền lợi, nghĩa vụ liên quan', tg: '09:00 · 09-11-2026', toa: KV2, dd: 'Phòng họp số 1', ht: 'Có mặt trực tiếp tại Tòa án', giay: ['Giấy triệu tập', '[Số giấy triệu tập] · Đã tống đạt ngày 25-10-2026'], go: 'hearingDetailResetN',
+    thayDoi: { loai: 'Đổi lịch', tieuDe: 'Lịch cũ 07-11-2026 09:00', nd: 'Phiên tòa đã được thay đổi thời gian/địa điểm theo thông báo của Tòa án.' } },
+  { id: 'c5', loai: 'PT', tieu: 'Phiên tòa sơ thẩm', va: 'DS-2026-0008', vaTen: 'Tranh chấp hợp đồng tín dụng', vt: 'Nguyên đơn', tg: '07:30 · 04-11-2026', toa: COURT1, dd: 'Phòng xử án số 1', ht: 'Có mặt trực tiếp tại Tòa án', giay: ['Giấy triệu tập', '[Số giấy triệu tập] · Đã tống đạt ngày 21-10-2026'], ph: 'xn', go: 'hearingDetailDone',
+    kq: { so: '[Số bản án]', ngay: '04-11-2026', hl: 'Chưa có hiệu lực pháp luật', tt: '[Tóm tắt kết quả]' } }];
+function LcBuoi(p) {
+  var o = p.o, con = !o.thayDoi && !o.tamDung, can = o.can !== false, chua = o.ph === 'chua' || o.ph === 'het', het = o.ph === 'het', don = !!o.don;
+  var tag = !(can && con) || !o.ph ? null : o.ph === 'xn' ? h(T.StatusBadge, { tone: 'success', icon: false }, 'Đã xác nhận tham dự' + (o.online && o.dc ? ' · ' + o.dc : ''))
+    : o.ph === 'vang' ? h(T.StatusBadge, { tone: 'warning', icon: false }, 'Đã báo vắng mặt') : het ? h(T.StatusBadge, { tone: 'danger', icon: false, variant: 'outline' }, 'Hết hạn xác nhận') : h(T.StatusBadge, { tone: 'danger', icon: false }, 'Chưa trả lời');
+  var khoa = o.ph === 'vang' ? 'Bạn đã báo vắng mặt tại phiên này' : o.tamDung ? 'Vụ án đang tạm đình chỉ giải quyết' : !can ? 'Phiên không thuộc diện phải tham dự' : null;
+  var td = o.thayThe ? null : o.thayDoi, phong = o.online && !don && !o.thayDoi;
+  var rows = [['Thời gian', o.tg + (o.con ? ' · ' + o.con : '')], ['Địa điểm', o.toa + ' – ' + o.dd], o.hgv ? ['Hòa giải viên', o.hgv] : ['Hình thức', o.ht]]
+    .concat(o.online ? [['Điểm cầu tham dự', o.dc ? h('b', null, o.dc) : o.ph === 'xn' ? 'Điểm cầu cá nhân (tự bảo đảm thiết bị qua Tokenized URL)' : h('span', { className: 'va4-mo' }, 'Chưa đăng ký điểm cầu (mặc định Điểm cầu cá nhân)')]] : [],
+      [['Tư cách tham gia', o.vt], o.giay ? [o.giay[0], o.giay[1]] : [o.nhanVb || 'Giấy triệu tập', h('em', { className: 'va4-mo' }, 'Chưa ban hành văn bản tống đạt')]]);
+  return h('article', { className: 'va4-hr lc9-hr', onClickCapture: function () { window.__lcTu = null; window.__lcOn = !!o.online; } },
+    h('div', { className: 'va4-hr-tags' }, LcTag(o.loai), o.moLai ? h('span', { className: 'va4-tag va4-tag-cam' }, 'Mở lại sau tạm ngừng') : null, o.tamDung ? h('span', { className: 'va4-tag va4-tag-xam' }, 'Tạm dừng · vụ án tạm đình chỉ') : null, tag,
+      o.trung ? h('button', { type: 'button', className: 'lc9-trung lc9-loc', onClick: p.onTrung }, h(T.Icon, { name: 'alert' }), 'Trùng lịch') : null),
+    don ? h('b', { className: 'lc9-t' }, o.tieu) : h('button', { type: 'button', className: 'va4-hr-t', 'data-pt-go': o.go }, o.tieu),
+    don ? h('p', { className: 'lc9-sub' }, 'Đơn ' + o.don + ' (chưa lên vụ án)')
+      : h('button', { type: 'button', className: 'vk-link lc9-va', 'data-pt-go': 'caseDetail', onClickCapture: function () { window.__vaSel = { ma: o.va, ten: o.vaTen }; } }, 'Vụ án ', h('span', { className: 'tp-num' }, o.va), ' · ' + o.vaTen),
+    RvKV(rows),
+    td ? h('div', { className: 'va4-td va4-td-' + (td.khan ? 'khan' : 'thuong'), role: 'alert' }, td.khan ? h('span', { className: 'va4-td-k' }, 'KHẨN CẤP') : null,
+      h('b', null, td.khan ? 'CẢNH BÁO KHẨN: Phiên tòa đã bị hoãn theo Quyết định của Tòa án' : 'Thay đổi lịch do Tòa án quyết định'), h('span', { className: 'va4-tag va4-tag-cam' }, td.loai),
+      td.khan ? h('p', null, h('b', null, 'Đương sự vui lòng không di chuyển đến trụ sở Tòa án.'), ' — ' + td.lyDo) : h('p', null, h('b', null, td.tieuDe), ' — ' + td.nd)) : null,
+    o.ls || o.thayThe ? h('div', { className: 'va4-ls' }, o.thayThe ? h('p', { className: 'lc9-atl' }, 'Phiên này đã được Tòa án ấn định lại sang ', h('b', null, o.thayThe), '. Lịch sử thay đổi xem ở phiên mới.') : null,
+      o.ls ? h('b', null, 'Lịch sử thay đổi lịch (' + o.ls.length + ' lần)') : null, (o.ls || []).map(function (x, i) {
+        return h('div', { key: i, className: 'va4-ls-i' }, h('span', { className: 'va4-tag va4-tag-vang' }, x.nhan),
+          h('p', null, 'Lịch cũ ', h('b', null, x.cu), x.moi ? h(F, null, ' → Lịch mới ', h('b', null, x.moi)) : null, ' · ghi nhận ' + x.ghi + ' · văn bản ',
+            h('button', { type: 'button', className: 'vk-link va4-ls-vb', 'data-pt-go': 'mailDetail', onClickCapture: vaMoVb(x.vbT || 'Quyết định hoãn phiên tòa', x.vb, x.ghi.split(' ')[0]) }, x.vb)),
+          x.lyDo ? h('p', { className: 'va4-ls-ld' }, 'Lý do: ' + x.lyDo) : null);
+      })) : null,
+    o.kq ? h('div', { className: 'lc9-kq' }, h('b', null, (o.kq.so ? 'Bản án/QĐ số ' + o.kq.so : 'Đã có kết quả') + (o.kq.ngay ? ' · ' + o.kq.ngay : '') + (o.kq.hl ? ' · ' + o.kq.hl : '')), o.kq.tt ? h('p', null, o.kq.tt) : null) : null,
+    h('div', { className: 'va4-hr-a' },
+      can && con && chua && !don ? h('div', { className: 'ph-2btn' }, h(T.Button, { size: 'sm', disabled: het, className: het ? 'va4-khoa' : undefined, 'data-pt-go': het ? undefined : o.online ? 'attendReplyOnline' : 'attendReply' }, 'Xác nhận tham dự'),
+        h(T.Button, { size: 'sm', variant: 'secondary', disabled: het, className: 'va4-vang' + (het ? ' va4-khoa' : ''), 'data-pt-go': het ? undefined : 'attendAbsent' }, 'Báo vắng mặt')) : null,
+      het && can && con ? h('p', { className: 'va4-ly va4-ly-do' }, 'Đã hết thời hạn xác nhận trực tuyến. Vui lòng liên hệ trực tiếp Thư ký phiên tòa nếu có thay đổi đột xuất.') : null,
+      phong ? h(T.Button, { size: 'sm', variant: 'secondary', block: true, icon: 'arrowRight', disabled: !!khoa, className: khoa ? 'va4-khoa' : undefined, 'data-pt-go': khoa ? undefined : 'waitingRoom' }, 'Vào phòng chờ trực tuyến') : null,
+      phong ? VaLy(khoa) : null,
+      o.giay || !don ? h('div', { className: 'ph-2btn' }, o.giay ? h(T.Button, { size: 'sm', variant: 'secondary', icon: 'file', 'data-pt-go': 'hearingDocView', onClickCapture: function () { window.__lcVb = o.giay[0]; } }, 'Xem văn bản gốc') : null,
+        don ? null : h(T.Button, { size: 'sm', variant: 'secondary', 'data-pt-go': o.go }, 'Chi tiết phiên')) : null));
 }
-function LcQua() {
-  return h(F, null, h(LcLoc, { dem: LC_QUA.length + ' buổi đã diễn ra', qua: true }), h('ul', { className: 'qd-list' }, LC_QUA.map(function (r) {
-    return h('li', { key: r.id, className: 'qd-c lc-c' }, h('div', { className: 'tly-h' }, LcTag(r.loai), h(T.StatusBadge, { tone: r.kq[1] }, r.kq[0])),
-      h('b', { className: 'pt-c-t' }, r.ten), h('p', { className: 'pt-c-m' }, h('b', { className: 'tp-num' }, r.va), ' · ' + r.vaTen),
-      h('ul', { className: 'lc-li' }, h('li', null, h(T.Icon, { name: 'clock' }), r.tg), h('li', null, h(T.Icon, { name: 'building' }), r.toa)), h('p', { className: 'lc-kq' }, r.nd),
-      h('div', { className: 'lc-c-a' }, r.nut.map(function (n) { return Btn(n, 'secondary', { key: n, size: 'sm', icon: 'file', 'data-pt-go': 'snack:Đang mở văn bản (PDF).' }); })));
+function lcTai(t, loi) { return h('div', { className: 'lc-khoi' }, loi ? VaLoi(loi, false) : VaTai(t)); }
+function LcDu(p) {
+  var ds = p.doi ? LC_DU9D : LC_DU9;
+  if (p.du === 'load' || p.du === 'err') return h(F, null, h(LcLoc, { dem: null }), lcTai('Đang tải…', p.du === 'err' ? 'Không tải được danh sách phiên.' : null)); /* mục 14 */
+  if (p.du === 'empty') return h(F, null, h(LcLoc, { dem: '0 buổi phải dự' }), h('div', { className: 'lc-khoi' }, h(T.EmptyState, { variant: 'center', icon: 'calendar', title: 'Không có buổi nào sắp diễn ra.', className: 'lc9-es' })));
+  return h(F, null, h(LcLoc, { dem: ds.length + ' buổi phải dự' }), h('ul', { className: 'qd-list' }, ds.map(function (o) { return h('li', { key: o.id }, h(LcBuoi, { o: o, onTrung: p.onTrung })); }),
+    p.du === 'more' ? h('li', { className: 'ph-loadmore ib-more va4-more lc9-more', role: 'status' }, h('span', { className: 'tp-spinner', 'aria-hidden': 'true' }), h('span', null, 'Đang tải…')) : null)); /* phân trang: tải thêm khi cuộn như danh sách vụ án */
+}
+/* Phiên đã diễn ra (TheBuoiDaDienRaCard): nhãn 3 nhóm, trạng thái Tạm ngừng / Đã huỷ, đúng 1 nút văn bản theo loại + Hồ sơ vụ án */
+var LC_NHOM9 = { PT: ['Phiên tòa, phiên họp', 9], PH: ['Phiên tòa, phiên họp', 9], HG: ['Hòa giải, đối thoại', 10], DT: ['Hòa giải, đối thoại', 10], TCD: ['Tiếp công dân', 6] };
+var LC_QUA9 = [
+  { id: 'q1', loai: 'PT', ten: 'Phiên tòa sơ thẩm', va: 'DS-2026-0008', vaTen: 'Tranh chấp hợp đồng tín dụng', tg: '09:00 · 20-10-2026', toa: COURT1, dd: 'Phòng xử án số 1', kq: ['Đã tham dự', 'success'], nd: 'Bản án/QĐ số 45/2026/DS-ST ngày 20-10-2026. Chưa có hiệu lực pháp luật' },
+  { id: 'q2', loai: 'HG', ten: 'Phiên hòa giải', va: 'HG-2026-0011', vaTen: 'Hòa giải tranh chấp lối đi chung', tg: '14:00 · 15-10-2026', toa: KV2, dd: 'Phòng hòa giải số 1', kq: ['Đã hoãn', 'warning'], nd: 'Hoãn do vắng mặt người bị kiện có lý do chính đáng.' },
+  { id: 'q3', loai: 'PH', ten: 'Phiên họp kiểm tra việc giao nộp chứng cứ', va: 'DS-2026-0012', vaTen: 'Tranh chấp hợp đồng vay tài sản', tg: '08:30 · 08-10-2026', toa: COURT1, dd: 'Phòng họp số 3', kq: ['Vắng mặt', 'danger'], nd: 'Đã hoàn thành phiên theo kế hoạch của Tòa án.' },
+  { id: 'q4', loai: 'PT', ten: 'Phiên tòa sơ thẩm', va: 'DS-2026-0018', vaTen: 'Tranh chấp hợp đồng mua bán tài sản', tg: '08:00 · 02-10-2026', toa: COURT1, dd: 'Phòng xử án số 2', kq: ['Tạm ngừng', 'warning'], nd: 'Phiên tạm ngừng theo quyết định của Tòa án.' },
+  { id: 'q5', loai: 'DT', ten: 'Phiên đối thoại', va: 'HC-2026-0004', vaTen: 'Khiếu kiện quyết định hành chính về đất đai', tg: '14:00 · 25-09-2026', toa: COURT1, dd: 'Phòng đối thoại số 1', kq: ['Đã huỷ', 'neutral'], nd: 'Phiên đã huỷ theo quyết định của Tòa án.' },
+  { id: 'q6', loai: 'TCD', ten: 'Tiếp công dân', tg: '08:00 · 18-09-2026', toa: COURT1, dd: 'Phòng tiếp công dân', kq: ['Đã tham dự', 'success'], nd: 'Đã hoàn thành phiên theo kế hoạch của Tòa án.' }];
+function lcNutVb(r) { return r.loai === 'TCD' ? 'Xem phiếu hẹn' : r.loai === 'HG' || r.loai === 'DT' ? 'Xem biên bản' : r.kq[0] === 'Đã hoãn' ? 'Xem thông báo hoãn' : 'Xem quyết định'; }
+function LcQua(p) {
+  var gt = h('div', { className: 'lc-khoi lc9-gt' }, h('b', null, 'Các buổi đã diễn ra'), h('p', null, 'Lưu vết những buổi bạn đã dự hoặc vắng mặt, kèm kết quả và văn bản phát sinh. Dùng để đối chiếu khi cần trình bày lại quá trình tham gia tố tụng.')); /* mục 26 */
+  if (p.quaTt === 'load' || p.quaTt === 'err') return h(F, null, gt, h(LcLoc, { dem: null, qua: true }), lcTai('Đang tải…', p.quaTt === 'err' ? 'Không tải được danh sách phiên.' : null)); /* mục 27 */
+  if (p.quaTt === 'empty') return h(F, null, gt, h(LcLoc, { dem: '0 buổi đã diễn ra', qua: true }), h('div', { className: 'lc-khoi' }, h(T.EmptyState, { variant: 'center', icon: 'calendar', title: 'Chưa có buổi nào đã diễn ra.', className: 'lc9-es' })));
+  return h(F, null, gt, h(LcLoc, { dem: LC_QUA9.length + ' buổi đã diễn ra', qua: true }), h('ul', { className: 'qd-list' }, LC_QUA9.map(function (r) {
+    var nut = lcNutVb(r), chon = function () { window.__vaSel = { ma: r.va, ten: r.vaTen }; };
+    return h('li', { key: r.id, className: 'qd-c lc-c' }, h('div', { className: 'tly-h' }, h('span', { className: 'lc-tag tp-tag-' + LC_NHOM9[r.loai][1] }, LC_NHOM9[r.loai][0]), h(T.StatusBadge, { tone: r.kq[1] }, r.kq[0])),
+      h('b', { className: 'pt-c-t' }, r.ten), r.va ? h('p', { className: 'pt-c-m' }, h('b', { className: 'tp-num' }, r.va), ' · ' + r.vaTen) : null,
+      h('ul', { className: 'lc-li' }, h('li', null, h(T.Icon, { name: 'clock' }), [r.tg, r.toa, r.dd].join(' · '))), h('p', { className: 'lc-kq' }, r.nd),
+      h('div', { className: 'lc-c-a' }, Btn(nut, 'secondary', { size: 'sm', icon: 'file', 'data-pt-go': 'calPastDoc', onClickCapture: function () { window.__lcPs = { nut: nut, r: r }; } }),
+        r.va ? Btn('Hồ sơ vụ án', 'secondary', { size: 'sm', 'data-pt-go': 'caseDetail', onClickCapture: chon }) : null));
   })));
 }
 /* Nhắc lịch (CaiDatNhacViecSection + CaiDatThongBaoNhan): mỗi nhãn văn bản chọn nhắc trước 1/3/5/7 ngày */
-var LC_NHAC = [['GIAYMOI_TT', 'Giấy mời, triệu tập', 'Phiên tòa, phiên họp, hòa giải, đối thoại bạn được triệu tập.', 'Giấy triệu tập phiên tòa sơ thẩm', 3], ['THONG_BAO', 'Thông báo', 'Thông báo của Tòa án có mốc thời gian phải thực hiện.', 'Thông báo nộp tiền tạm ứng án phí', 3],
-  ['QUYET_DINH', 'Quyết định', 'Quyết định có thời hạn kháng cáo, khiếu nại.', 'Quyết định đưa vụ án ra xét xử', 5], ['BAN_AN', 'Bản án', 'Thời hạn kháng cáo bản án sơ thẩm.', null, 7], ['DON_YEUCAU', 'Đơn, yêu cầu', 'Hạn sửa đổi, bổ sung đơn, nộp tài liệu.', 'Thông báo sửa đổi, bổ sung đơn khởi kiện', 1]];
-function LcNhac() {
+/* 08-12 (v770): Nhắc lịch – 9 nhóm văn bản theo web (thứ tự, mô tả, ví dụ, giá trị mặc định); mỗi nhóm một khối (PA B1) */
+var LC_NHAC = [['BAN_AN', 'Bản án', 'Bản án do Tòa án tuyên giải quyết vụ việc. Sau khi nhận bản án, bạn có thể có hạn kháng cáo hoặc hạn thực hiện, nên cần theo dõi.', 'Bản án dân sự sơ thẩm; Bản án hành chính phúc thẩm', 5],
+  ['BIEN_BAN', 'Biên bản', 'Biên bản do Tòa án lập ghi lại diễn biến hoặc kết quả làm việc, hòa giải, đối thoại. Một số biên bản có thời hạn bạn phải xử lý.', 'Biên bản công nhận kết quả hòa giải; Biên bản hòa giải thành', 3],
+  ['GIAYMOI_TT', 'Giấy mời, triệu tập', 'Giấy mời hoặc giấy triệu tập yêu cầu bạn có mặt tại một phiên hòa giải, đối thoại, phiên họp hoặc phiên tòa. Kèm thời gian và địa điểm, nên nhắc trước giúp bạn không bỏ lỡ buổi làm việc.', 'Giấy mời tham gia phiên hòa giải; Giấy triệu tập đương sự', 5],
+  ['GIAY_XAC_NHAN', 'Giấy xác nhận', 'Giấy do Tòa án gửi để xác nhận một việc hoặc yêu cầu bạn bổ sung giấy tờ. Nếu có yêu cầu bổ sung, bạn phải làm trong thời hạn Tòa án nêu.', 'Giấy yêu cầu bổ sung; Giấy gửi cơ quan chuyển đơn', 7],
+  ['QUYET_DINH', 'Quyết định', 'Quyết định của Tòa án về việc giải quyết vụ việc, ví dụ đình chỉ, tạm đình chỉ hoặc công nhận kết quả hòa giải thành. Quyết định có thể kéo theo quyền khiếu nại hoặc nghĩa vụ phải thực hiện.', 'Quyết định đình chỉ giải quyết vụ án; Quyết định công nhận hòa giải thành', 3],
+  ['THONG_BAO', 'Thông báo', 'Thông báo của Tòa án về tiến trình hồ sơ như thụ lý, nộp tạm ứng án phí, sửa đổi bổ sung đơn hoặc trả lại đơn. Thường có thời hạn bạn phải làm theo.', 'Thông báo về việc thụ lý vụ án; Thông báo nộp tiền tạm ứng án phí', 3],
+  ['KHAC', 'Khác', 'Các văn bản khác của Tòa án không thuộc những nhóm trên.', null, 3],
+  ['TAI_LIEU', 'Tài liệu, chứng cứ', 'Tài liệu, chứng cứ bạn đã nộp kèm đơn trên Cổng hoặc tải lên Kho dữ liệu.', 'Giấy tờ tùy thân; Hợp đồng; Chứng từ kèm đơn khởi kiện', 3],
+  ['VAN_BAN', 'Văn bản', 'Văn bản, tệp đính kèm do Tòa án gửi chưa xác định được thuộc nhóm bản án, quyết định, thông báo, giấy mời, biên bản hay giấy xác nhận.', 'Tệp đính kèm văn bản tống đạt', 3]];
+var LC_NHAC_MAU = { BAN_AN: 10, BIEN_BAN: 6, GIAYMOI_TT: 9, GIAY_XAC_NHAN: 5, QUYET_DINH: 8, THONG_BAO: 3, KHAC: 0, TAI_LIEU: 0, VAN_BAN: 0 }; /* 0: chấm xám như web */
+function LcNhacScr(p) { /* v787: màn riêng mở từ nút bánh răng ở header Lịch tố tụng */
+  return DsShell('Cài đặt nhắc lịch', h(F, null, h('span', { className: 'lc-nhs', hidden: true }), h(LcNhac, p || {})));
+}
+function LcNhac(p) {
+  p = p || {};
   var v = React.useState(LC_NHAC.reduce(function (o, x) { o[x[0]] = x[4]; return o; }, {}));
-  return h(F, null, h('section', { className: 'lc-nhac' }, h('b', { className: 'lc-nhac-h' }, 'Nhắc trước bao lâu'),
-    /* v266: đổi tên chức năng Trung tâm thông báo → Thông báo */
-    P('Với từng nhãn văn bản của Tòa án, chọn nhắc trước hạn bao nhiêu ngày. Ngoài ra, hệ thống luôn nhắc thêm một lần vào ngày trước hạn. Muốn bật hoặc tắt thông báo, vào Thông báo, mục Cài đặt.', 'ph-muted'),
-    h('ul', { className: 'lc-nhac-l' }, LC_NHAC.map(function (x) {
-      return h('li', { key: x[0] }, h('div', { className: 'lc-nhac-t' }, h('i', { className: 'tp-tag-' + IB_MAU[x[0]], 'aria-hidden': 'true' }), h('div', null, h('b', null, x[1]), h('p', null, x[2]), x[3] ? h('small', null, 'Ví dụ: ' + x[3]) : null)),
-        h('div', { className: 'lc-nhac-o', role: 'radiogroup', 'aria-label': 'Nhắc trước – ' + x[1] }, [1, 3, 5, 7].map(function (n) { var on = v[0][x[0]] === n; return h('button', { key: n, type: 'button', role: 'radio', 'aria-checked': on, className: 'ib-chip2' + (on ? ' ib-chip2-on' : ''), onClick: function () { var o = Object.assign({}, v[0]); o[x[0]] = n; v[1](o); } }, n + ' ngày'); })));
-    }))), Btn('Lưu cài đặt', 'primary', { block: true, 'data-pt-go': 'snack:Đã lưu cài đặt nhắc lịch.' }));
+  var dat = function (k, n) { var o = Object.assign({}, v[0]); o[k] = n; v[1](o); };
+  return h(F, null,
+    h('section', { className: 'lc-nhac' }, h('b', { className: 'lc-nhac-h' }, 'Nhắc trước bao lâu'),
+      /* v266: đổi tên chức năng Trung tâm thông báo → Thông báo */
+      P('Với từng nhóm văn bản của Tòa án, chọn nhắc trước hạn bao nhiêu ngày. Ngoài ra, hệ thống luôn nhắc thêm một lần vào ngày trước hạn. Muốn bật hoặc tắt thông báo, vào Thông báo, mục Cài đặt.', 'ph-muted')),
+    /* 09-12 demo (mục 31): đang tải / lỗi tải cài đặt */
+    p.nhac === 'load' || p.nhac === 'err' ? h('section', { className: 'lc-nhac' }, p.nhac === 'err' ? h(T.EmptyState, { variant: 'center', icon: 'alert', title: 'Không tải được cài đặt nhắc lịch.', className: 'lc9-es' }) : VaTai('Đang tải cài đặt…')) :
+    LC_NHAC.map(function (x) {
+      var mau = LC_NHAC_MAU[x[0]];
+      return h('section', { key: x[0], className: 'lc-nhac ln-blk', 'aria-label': x[1] },
+        h('div', { className: 'ln-t' }, h('i', { className: 'ln-dot ' + (mau ? 'tp-tag-' + mau : 'ln-dot-xam'), 'aria-hidden': 'true' }), h('b', null, x[1])),
+        h('p', { className: 'ln-mt' }, x[2]), x[3] ? h('p', { className: 'ln-vd' }, h('span', null, 'Ví dụ: '), x[3]) : null,
+        h('div', { className: 'ln-chon' }, h('b', null, 'Nhắc trước'),
+          h('div', { className: 'ln-tags', role: 'radiogroup', 'aria-label': 'Nhắc trước – ' + x[1] }, [1, 3, 5, 7].map(function (n) { var on = v[0][x[0]] === n; /* v787: tag nhỏ thay thanh phân đoạn */
+            return h('button', { key: n, type: 'button', role: 'radio', 'aria-checked': on, className: 'ib-chip2 ln-tag' + (on ? ' ib-chip2-on' : ''), onClick: function () { dat(x[0], n); } }, n + ' ngày'); }))));
+    }),
+    p.nhac === 'load' || p.nhac === 'err' ? null : h('section', { className: 'lc-nhac ln-luu' }, p.nhac === 'luuLoi' ? h('p', { className: 'q2-err lc9-loi', role: 'alert' }, 'Không thể lưu cài đặt nhắc lịch. Vui lòng thử lại.') : null,
+      h(T.Button, { block: true, disabled: p.nhac === 'luu', 'data-pt-go': p.nhac === 'luu' ? undefined : 'snack:Đã lưu cài đặt nhắc lịch.' }, p.nhac === 'luu' ? 'Đang lưu…' : 'Lưu cài đặt')));
 }
 
-/* --- Chi tiết phiên tòa (phien-toa.tsx ChiTietPhienToa) --- */
-var LC_LS = [['Ấn định phiên', '28-10-2026', 'Quyết định đưa vụ án ra xét xử số [Số quyết định] – mở phiên 14:00 06-11-2026'], ['Tống đạt giấy triệu tập', '28-10-2026', 'Giấy triệu tập số [Số giấy triệu tập]']];
+/* --- Chi tiết phiên tòa (phien-toa.tsx ChiTietPhienToa) – 09-12 demo: dựng theo biến thể (LC_PT9) --- */
+var LC_LS = [{ ngay: '27-10-2026', loai: 'Ấn định phiên', nd: 'Quyết định đưa vụ án ra xét xử – mở phiên 14:00 06-11-2026', qd: '[Số quyết định]', ngayQd: '27-10-2026', vbT: 'Quyết định đưa vụ án ra xét xử' },
+  { ngay: '28-10-2026', loai: 'Tống đạt giấy triệu tập', nd: 'Giấy triệu tập số [Số giấy triệu tập]' }];
+var LC_LSH = [{ ngay: '21-10-2026', loai: 'Ấn định phiên', nd: 'Quyết định đưa vụ án ra xét xử – mở phiên 08:00 04-11-2026', qd: '[Số quyết định]', ngayQd: '21-10-2026', vbT: 'Quyết định đưa vụ án ra xét xử' },
+  { ngay: '22-10-2026', loai: 'Tống đạt giấy triệu tập', nd: 'Giấy triệu tập số [Số giấy triệu tập]' },
+  { ngay: '04-11-2026', loai: 'Hoãn phiên tòa', cu: '08:00 04-11-2026', moi: 'Chưa ấn định', lyDo: 'Thẩm phán được phân công giải quyết vắng mặt vì lý do bất khả kháng.', qd: '[Số quyết định]', ngayQd: '04-11-2026', vbT: 'Quyết định hoãn phiên tòa' }];
+var LC_P1 = { loai: 'PT', tieu: 'Phiên tòa sơ thẩm', va: 'DS-2026-0012', vaTen: 'Tranh chấp hợp đồng vay tài sản', vt: 'Nguyên đơn', toa: COURT1, tg: '14:00 · 06-11-2026', mo: '14:00 06-11-2026', con: 'Còn 2 ngày 3 giờ', dd: 'Phòng xử án số 1', han: '05-11-2026', ph: 'chua', vbNgay: '27-10-2026' };
+var LC_P2 = Object.assign({}, LC_P1, { tg: '08:30 · 05-11-2026', mo: '08:30 05-11-2026', con: 'Còn 20 giờ 15 phút', dd: 'Phòng họp trực tuyến số 2', online: true, ph: 'xn' });
+var LC_PT9 = {
+  chua: LC_P1, done: LC_P2,
+  soon: Object.assign({}, LC_P2, { con: 'Còn 25 phút', ttPhong: 'Đã sẵn sàng mở phòng — còn 24:59', ttXanh: true }),
+  doneHet: Object.assign({}, LC_P2, { con: 'Đã đến giờ mở phiên', ttPhong: 'Phiên đang diễn ra hoặc đã kết thúc', hetDoi: true }),
+  het: { loai: 'HG', tieu: 'Phiên hòa giải', va: 'HG-2026-0018', vaTen: 'Hòa giải tranh chấp hợp đồng thuê nhà', vt: 'Người khởi kiện', toa: KV2, tg: '09:00 · 10-11-2026', mo: '09:00 10-11-2026', con: 'Còn 5 ngày', dd: 'Phòng hòa giải số 2', han: '03-11-2026', ph: 'het', vbTen: 'Thông báo hòa giải', vbSo: '[Số thông báo]', vbNgay: '30-10-2026' },
+  online: { loai: 'DT', tieu: 'Phiên đối thoại', va: 'HC-2026-0004', vaTen: 'Khiếu kiện quyết định hành chính về đất đai', vt: 'Người khởi kiện', toa: COURT1, tg: '14:00 · 12-11-2026', mo: '14:00 12-11-2026', con: 'Còn 8 ngày', dd: 'Phòng đối thoại số 1', han: '10-11-2026', ph: 'chua', online: true, trung: 1, vbTen: 'Giấy mời', vbSo: '[Số giấy mời]', vbNgay: '02-11-2026' },
+  vang: { loai: 'PH', tieu: 'Phiên họp công khai chứng cứ và hòa giải', va: 'DS-2026-0021', vaTen: 'Tranh chấp quyền sử dụng đất', vt: 'Người có quyền lợi, nghĩa vụ liên quan', toa: KV2, tg: '15:30 · 12-11-2026', mo: '15:30 12-11-2026', con: 'Còn 8 ngày', dd: 'Phòng họp số 3', ph: 'vang', online: true, trung: 1, vbNgay: null },
+  tdc: Object.assign({}, LC_P2, { ph: 'chua', tdc: true, con: 'Còn 20 giờ 15 phút' }),
+  khong: { loai: 'PH', tieu: 'Phiên họp kiểm tra việc giao nộp, tiếp cận, công khai chứng cứ', va: 'DS-2026-0012', vaTen: 'Tranh chấp hợp đồng vay tài sản', vt: 'Nguyên đơn', toa: COURT1, tg: '09:00 · 16-11-2026', mo: '09:00 16-11-2026', con: 'Còn 12 ngày', dd: 'Phòng họp số 3', ph: 'chua', online: true, khong: true, vbNgay: null, vbKhongTep: true },
+  doi: { loai: 'PT', tieu: 'Phiên tòa sơ thẩm', va: 'DS-2026-0021', vaTen: 'Tranh chấp quyền sử dụng đất', vt: 'Người có quyền lợi, nghĩa vụ liên quan', toa: KV2, tg: '08:00 · 18-11-2026', mo: '08:00 18-11-2026', con: 'Còn 14 ngày', dd: 'Phòng xử án số 2', han: '16-11-2026', ph: 'chua', vbNgay: '05-11-2026',
+    doiLich: { khan: true, cu: '08:00 04-11-2026', lyDo: 'Thẩm phán được phân công giải quyết vắng mặt vì lý do bất khả kháng.' } },
+  doiN: Object.assign({}, LC_P1, { tg: '14:00 · 13-11-2026', mo: '14:00 13-11-2026', con: 'Còn 9 ngày', han: '12-11-2026', vbNgay: '05-11-2026', doiLich: { cu: '14:00 06-11-2026', lyDo: 'Phiên tòa đã có Quyết định hoãn của Tòa án.' } }),
+  hoan: { loai: 'PT', tieu: 'Phiên tòa sơ thẩm', va: 'DS-2026-0021', vaTen: 'Tranh chấp quyền sử dụng đất', vt: 'Người có quyền lợi, nghĩa vụ liên quan', toa: KV2, tg: '08:00 · 04-11-2026', dd: 'Phòng xử án số 2', hoan: true, khan: true, ls: LC_LSH,
+    qd: { so: '[Số quyết định]', ngay: '04-11-2026', lyDo: 'Thẩm phán được phân công giải quyết vắng mặt vì lý do bất khả kháng.' }, vbTruoc: true },
+  hoanN: Object.assign({}, LC_P1, { hoan: true, moi: '13-11-2026 14:00 · Phòng xử án số 1 · Có mặt trực tiếp tại Tòa án' })
+};
+var LC_NQ9 = [['Thời gian tham gia', 'Đương sự có mặt tại phòng xử án trực tuyến trước giờ mở phiên ít nhất 15–30 phút để Thư ký phiên tòa kiểm tra căn cước, phổ biến nội quy và kiểm tra kỹ thuật.'],
+  ['Trang phục và tác phong', 'Người tham gia phải mặc trang phục lịch sự, nghiêm túc; ngồi ở vị trí có ánh sáng đầy đủ, phông nền trang nghiêm, bảo đảm không gian yên tĩnh và không có người ngoài tham gia.'],
+  ['Thiết bị và đường truyền', 'Luôn bật camera trong suốt quá trình diễn ra phiên xử; chỉ bật micrô khi được Thẩm phán - Chủ tọa phiên tòa cho phép phát biểu.'],
+  ['Giấy tờ tùy thân', 'Đương sự phải chuẩn bị sẵn Thẻ CCCD gắn chip hoặc tài khoản định danh điện tử VNeID để xuất trình khi được yêu cầu đối chiếu.'],
+  ['Nghiêm cấm', 'Nghiêm cấm ghi âm, ghi hình, phát trực tiếp hoặc chia sẻ đường dẫn phòng xử án cho cá nhân khác không có thẩm quyền.']];
+/* Nội quy phiên trực tuyến (ModalNoiQuyTrucTuyen) – mục 62: câu chữ web, nút Đã hiểu */
+function LcNoiQuy(p) {
+  return h(LvSheet, { host: p.host, title: 'Nội quy phiên tòa, phiên họp trực tuyến', onClose: p.onClose, foot: Btn('Đã hiểu', 'secondary', { block: true, className: 'lc9-loc', onClick: p.onClose }) }, h('div', { className: 'lc-nq' },
+    NvCall({ tone: 'info', icon: 'info', title: 'Căn cứ' }, 'Nghị quyết số 33/2021/QH15 của Quốc hội và Thông tư liên tịch số 05/2021/TTLT-TANDTC-VKSNDTC-BCA-BQP-BTP.'),
+    h('ol', null, LC_NQ9.map(function (x) { return h('li', { key: x[0] }, h('b', null, x[0] + ': '), x[1]); }))));
+}
+function lcTepVang(f) {
+  return h('ul', { className: 'tp-files' }, h('li', { className: 'tp-file va4-tf' }, h('span', { className: 'tp-file-type', 'aria-hidden': 'true' }, (f.split('.').pop() || '').toUpperCase()),
+    h('span', { className: 'tp-file-text' }, h('span', { className: 'tp-file-name' }, f)),
+    h(T.Button, { variant: 'secondary', size: 'sm', icon: 'eye', className: 'ph-lib-view', 'aria-label': 'Xem ' + f, 'data-pt-go': 'attachment', onClickCapture: function () { window.__ibFile = f; } })));
+}
 function LcDetail(p) {
-  var anchor = React.useRef(null), host = useHost(anchor), sh = React.useState(p.sheet || null), hoan = !!p.hoan, done = !!p.done, online = !!p.online;
-  var tieu = hoan ? 'Phiên tòa sơ thẩm' : 'Phiên tòa sơ thẩm', va = hoan ? 'DS-2026-0021 · Tranh chấp quyền sử dụng đất' : 'DS-2026-0012 · Tranh chấp hợp đồng vay tài sản';
+  p = p || {};
+  var k = p.v || (p.hoan ? 'hoan' : p.done ? 'done' : 'chua'), d = LC_PT9[k];
+  var anchor = React.useRef(null), host = useHost(anchor), sh = React.useState(p.sheet || null);
+  /* mục 52: đường dẫn không hợp lệ / đang tải / không tìm thấy phiên */
+  if (p.tt) return SubS('Chi tiết phiên tòa', h('div', { className: 'lc-khoi' }, p.tt === 'load' ? VaTai('Đang tải…')
+    : h('div', { className: 'va4-loi-k' }, h(T.EmptyState, { variant: 'center', icon: 'alert', title: p.tt === 'link' ? 'Đường dẫn không hợp lệ.' : 'Không tìm thấy phiên này.', className: 'lc9-es' }),
+      p.tt === 'err' ? h(T.Button, { size: 'sm', variant: 'secondary', 'data-pt-go': 'back' }, 'Quay lại danh sách') : null)), null);
+  var hoan = !!d.hoan, on = !!d.online, ph = d.ph, het = ph === 'het';
+  var khoa = hoan ? 'Phiên tòa đã có quyết định hoãn' : ph === 'vang' ? 'Bạn đã báo vắng mặt tại phiên này' : d.tdc ? 'Vụ án đang tạm đình chỉ giải quyết nên phiên tạm dừng' : d.khong ? 'Phiên không thuộc diện phải tham dự' : null;
+  var nhan = hoan ? ['Đã hoãn', 'danger'] : d.tdc ? ['Tạm dừng · vụ án tạm đình chỉ', 'neutral'] : ['Sắp diễn ra', 'info'];
+  var dcTen = d.dc || 'Điểm cầu cá nhân (tự bảo đảm thiết bị)', vbTen = d.vbTen || 'Quyết định đưa vụ án ra xét xử';
+  var chonVa = function () { window.__vaSel = { ma: d.va, ten: d.vaTen }; };
+  var dl = d.doiLich;
+  var rep = hoan ? P('Phiên tòa đã có Quyết định hoãn của Tòa án nên đương sự không cần gửi phản hồi xác nhận tham dự.', 'ph-muted') /* mục 51 */
+    : d.tdc ? P('Vụ án đang tạm đình chỉ giải quyết (Điều 214 BLTTDS) nên phiên tạm dừng, chưa cần phản hồi tham dự.', 'ph-muted') /* mục 44 */
+    : d.khong ? P('Loại phiên này không thuộc diện phải gửi phản hồi xác nhận tham dự trước (chỉ áp dụng bắt buộc đối với phiên tòa xét xử và phiên hòa giải, đối thoại theo Điều 227, 228 BLTTDS).', 'ph-muted')
+    : ph === 'xn' ? h(F, null, h('p', { className: 'lc-ph lc-ph-ok' }, h(T.Icon, { name: 'checkCircle' }), 'Đã xác nhận có mặt lúc 09:12 03-11-2026'), on ? RvKV([['Điểm cầu', dcTen]]) : null,
+      d.hetDoi ? h('p', { className: 'va4-ly va4-ly-do' }, 'Đã hết hạn đổi phản hồi trực tuyến') : Btn('Đổi sang báo vắng', 'secondary', { size: 'sm', 'data-pt-go': 'attendAbsentSwitch' })) /* mục 46, 53 */
+    : ph === 'vang' ? h(F, null, h('p', { className: 'lc-ph lc9-ph-vang' }, h(T.Icon, { name: 'checkCircle' }), 'Đã báo vắng mặt lúc 10:05 03-11-2026'), /* mục 45 */
+      RvKV([['Lý do', LC_LYDO[0]], ['Chi tiết lý do', LC_CT]]), h('p', { className: 'lc9-xn' }, '✓ Có đề nghị Tòa án xét xử/hòa giải vắng mặt theo quy định'),
+      h('div', { className: 'lc9-tdk' }, h('b', null, 'Tài liệu đính kèm:'), lcTepVang(LC_TEP[0])),
+      d.hetDoi ? h('p', { className: 'va4-ly va4-ly-do' }, 'Đã hết hạn đổi phản hồi trực tuyến') : Btn('Đổi sang có mặt', 'secondary', { size: 'sm', 'data-pt-go': 'attendReplySwitch' }))
+    : h(F, null, h('p', { className: 'lc-ph' }, h(T.Icon, { name: 'clock' }), 'Chưa phản hồi · hạn xác nhận trực tuyến ' + d.han), k === 'chua' ? P('Phiên tòa xét xử thuộc diện phải gửi phản hồi xác nhận tham dự trước (Điều 227, 228 BLTTDS).', 'ph-muted lc-sm') : null,
+      h('div', { className: 'ph-2btn' }, h(T.Button, { disabled: het, className: het ? 'va4-khoa' : undefined, 'data-pt-go': het ? undefined : on ? 'attendReplyOnline' : 'attendReply' }, 'Xác nhận tham dự'), /* mục 42 */
+        h(T.Button, { variant: 'secondary', disabled: het, className: het ? 'va4-khoa' : undefined, 'data-pt-go': het ? undefined : 'attendAbsent' }, 'Báo vắng mặt')),
+      het ? h('p', { className: 'va4-ly va4-ly-do' }, 'Đã hết thời hạn xác nhận trực tuyến. Vui lòng liên hệ trực tiếp Thư ký phiên tòa nếu có thay đổi đột xuất.') : null); /* mục 43 */
   return SubS('Chi tiết phiên tòa', h(F, null, h('span', { ref: anchor, hidden: true }),
-    hoan ? h('div', { className: 'lc-khan', role: 'alert' }, h(T.Icon, { name: 'alert' }), h('div', null, h('b', null, 'KHẨN CẤP · Hoãn phiên trong vòng 24 giờ'), h('p', null, 'Thay đổi lịch do Tòa án quyết định · Hoãn theo Quyết định số [Số quyết định]. Đương sự vui lòng không di chuyển đến trụ sở Tòa án.'))) : null,
-    h('section', { className: 'lc-hd' }, h('div', { className: 'tly-h' }, LcTag('PT'), h(T.StatusBadge, { tone: hoan ? 'danger' : 'info' }, hoan ? 'Đã hoãn' : 'Sắp diễn ra')),
-      h('b', { className: 'lc-hd-t' }, tieu), h('p', { className: 'pt-c-m' }, va), h('p', { className: 'lc-hd-m' }, hoan ? 'Phiên tòa đã có quyết định hoãn' : 'Ấn định phiên · Phiên mở lúc ' + (online ? '08:30 05-11-2026' : '14:00 06-11-2026')),
-      hoan ? null : h('p', { className: 'lc-dem-ng tp-num' }, h(T.Icon, { name: 'clock' }), online ? 'Còn 20 giờ 15 phút' : 'Còn 2 ngày 3 giờ')),
-    FCard('Thông tin phiên', RvKV([['Vụ án', va], ['Tư cách tham gia', hoan ? 'Người có quyền lợi, nghĩa vụ liên quan' : 'Nguyên đơn'], [hoan ? 'Thời gian (lịch đã hoãn)' : 'Thời gian', hoan ? '08:00 · 04-11-2026' : online ? '08:30 · 05-11-2026' : '14:00 · 06-11-2026'],
-      ['Địa điểm / hình thức', online ? 'Trực tuyến · Phòng họp trực tuyến số 2' : 'Trực tiếp · Phòng xử án số 1'], ['Tòa án', hoan ? KV2 : COURT1]]), true),
-    hoan ? FCard('Quyết định hoãn phiên tòa', h(F, null, RvKV([['Số quyết định', '[Số quyết định]'], ['Ngày ban hành', '03-11-2026'], ['Lý do hoãn', 'Thẩm phán được phân công giải quyết vắng mặt vì lý do bất khả kháng']]),
-      Btn('Xem quyết định hoãn', 'secondary', { size: 'sm', icon: 'file', 'data-pt-go': 'mailDetail', onClickCapture: vaMoVb('Quyết định hoãn phiên tòa', '[Số quyết định]', '03-11-2026') }), NoteBox(h('p', null, 'Chưa ấn định lịch mới. Bạn sẽ nhận thông báo khi Tòa án có lịch mới.'))), true) : null,
-    FCard('Văn bản ấn định', h('ul', { className: 'lc-vb' }, [['Quyết định đưa vụ án ra xét xử', 'Số [Số quyết định] · Ban hành ngày 27-10-2026'], ['Giấy triệu tập', 'Số [Số giấy triệu tập] · Đã tống đạt ngày 28-10-2026']].map(function (x) {
-      return h('li', { key: x[0] }, h('div', null, h('b', null, x[0]), h('small', null, x[1])), h(T.Button, { variant: 'secondary', size: 'sm', icon: 'eye', className: 'ph-lib-view', 'aria-label': 'Xem ' + x[0], 'data-pt-go': 'mailDetail', onClickCapture: vaMoVb(x[0] === 'Giấy triệu tập' ? 14 : x[0], '[Số quyết định]', '27-10-2026') }));
-    })), true),
-    online && !hoan ? FCard('Tham dự trực tuyến', h(F, null, RvKV([['Điểm cầu của bạn', 'Điểm cầu cá nhân (tự bảo đảm thiết bị)'], ['Mã phòng', h('span', { className: 'tp-num' }, 'TA1-7Q4K-29')], ['Mật khẩu', h('span', { className: 'tp-num' }, '••••••')], ['Trạng thái', 'Mở trước giờ xử 30 phút']]),
-      P('Mã phòng họp bảo mật · Cấp tự động từ Hệ thống Quản lý án', 'ph-muted lc-sm'),
-      h('div', { className: 'ph-2btn' }, Btn('Vào phòng chờ', 'primary', { icon: 'arrowRight', 'data-pt-go': 'waitingRoom' }), Btn('Nội quy', 'secondary', { onClick: function () { sh[1]('nq'); } }))), true) : null,
-    FCard('Phản hồi tham dự của bạn', hoan ? P('Buổi này không còn ở trạng thái cần phản hồi (đã hoãn/huỷ/đã diễn ra).', 'ph-muted')
-      : done ? h(F, null, h('p', { className: 'lc-ph lc-ph-ok' }, h(T.Icon, { name: 'checkCircle' }), 'Đã xác nhận có mặt lúc 09:12 03-11-2026'), RvKV([['Điểm cầu', 'Điểm cầu cá nhân (tự bảo đảm thiết bị)']]), Btn('Đổi sang báo vắng', 'secondary', { size: 'sm', 'data-pt-go': 'attendAbsent' }))
-      : h(F, null, h('p', { className: 'lc-ph' }, h(T.Icon, { name: 'clock' }), 'Chưa phản hồi · hạn xác nhận trực tuyến 05-11-2026'), P('Phiên tòa xét xử thuộc diện phải gửi phản hồi xác nhận tham dự trước (Điều 227, 228 BLTTDS).', 'ph-muted lc-sm'),
-        h('div', { className: 'ph-2btn' }, Btn('Xác nhận có mặt', 'primary', { 'data-pt-go': 'attendReply' }), Btn('Báo vắng mặt', 'secondary', { 'data-pt-go': 'attendAbsent' }))), true),
-    h('button', { type: 'button', className: 'lc-ls', onClick: function () { sh[1]('ls'); } }, h(T.Icon, { name: 'clock' }), h('span', null, h('b', null, 'Lịch sử tố tụng'), h('small', null, hoan ? 'Các lần ấn định, hoãn và biến động lịch của phiên này (3 mốc), theo thứ tự từ cũ đến mới.' : 'Mốc ấn định và diễn biến xét xử của phiên này, ghi nhận từ Tòa án.')), h(T.Icon, { name: 'chevronRight' })),
-    sh[0] === 'ls' && host ? h(LvSheet, { host: host, title: 'Lịch sử tố tụng', onClose: function () { sh[1](null); } }, G1Std(LC_LS.concat(hoan ? [['Hoãn', '03-11-2026', 'Lịch cũ: 08:00 04-11-2026 → Lịch mới: chưa ấn định · Lý do: Thẩm phán vắng mặt vì lý do bất khả kháng · Quyết định số [Số quyết định]']] : []).slice().reverse().map(function (x) {
-      return { t: x[0], ngay: x[1], d: x[2], state: 'done' };
-    }))) : null, /* v441 */
-    sh[0] === 'nq' && host ? h(LvSheet, { host: host, title: 'Nội quy phiên tòa, phiên họp trực tuyến', onClose: function () { sh[1](null); } }, h('div', { className: 'lc-nq' },
-      NvCall({ tone: 'info', icon: 'info', title: 'Căn cứ' }, 'Nghị quyết số 33/2021/QH15 của Quốc hội và Thông tư liên tịch số 05/2021/TTLT-TANDTC-VKSNDTC-BCA-BQP-BTP.'),
-      h('ol', null, [['Thời gian tham gia', 'Có mặt tại phòng xử án trực tuyến trước giờ mở phiên ít nhất 15–30 phút để Thư ký kiểm tra căn cước, phổ biến nội quy và kiểm tra kỹ thuật.'], ['Trang phục và tác phong', 'Mặc trang phục lịch sự, nghiêm túc; nơi đủ ánh sáng, phông nền trang nghiêm, yên tĩnh, không có người ngoài tham gia.'],
-        ['Thiết bị và đường truyền', 'Luôn bật camera trong suốt phiên; chỉ bật micrô khi được Chủ tọa cho phép phát biểu.'], ['Giấy tờ tùy thân', 'Chuẩn bị sẵn Thẻ CCCD gắn chip hoặc tài khoản định danh điện tử VNeID để xuất trình khi được yêu cầu.'], ['Nghiêm cấm', 'Có mặt trước giờ mở phiên tòa 15 phút; tắt chuông điện thoại trong phòng xử án']].map(function (x) { return h('li', { key: x[0] }, h('b', null, x[0] + ': '), x[1]); })))) : null), null);
+    /* mục 47, 48: banner đã hoãn khẩn / thường + lịch mới */
+    hoan ? h('div', { className: 'lc-khoi' }, h('div', { className: d.khan ? 'lc-khan' : 'lc-khan lc9-hthuong', role: 'alert' }, h(T.Icon, { name: 'alert' }), h('div', null,
+      h('b', null, (d.khan ? 'CẢNH BÁO KHẨN: Phiên tòa đã hoãn' : 'Phiên tòa đã hoãn') + (d.qd ? ' theo Quyết định số ' + d.qd.so : '')),
+      h('p', null, d.khan ? 'Quyết định ban hành sát giờ mở phiên (dưới 24 giờ). Đương sự vui lòng không di chuyển đến trụ sở Tòa án.' : 'Tòa án đã cập nhật trạng thái hoãn và thông báo tới các bên tham gia tố tụng.'),
+      d.moi ? h('p', { className: 'lc9-moi' }, 'Lịch mới: ' + d.moi + ' · ', h('button', { type: 'button', className: 'vk-link lc9-va', 'data-pt-go': 'hearingDetailResetN' }, 'Xem phiên mới'))
+        : h('p', null, 'Chưa ấn định lịch mới. Bạn sẽ nhận thông báo khi Tòa án có lịch mới.')))) : null,
+    /* mục 35: phần đầu – tên vụ án, nhãn trạng thái + loại sự kiện + loại phiên, vai trò, liên kết Xem vụ án */
+    h('section', { className: 'lc-hd' }, h('div', { className: 'lc9-wrap' }, h(T.StatusBadge, { tone: nhan[1] }, nhan[0]), LcTag(d.loai), h('span', { className: 'lc9-loai' }, d.tieu)),
+      h('b', { className: 'lc-hd-t' }, d.vaTen || d.va), h('p', { className: 'lc-hd-m' }, 'Vai trò của bạn: ' + d.vt + ' · Tòa án thụ lý: ' + d.toa),
+      h('button', { type: 'button', className: 'vk-link lc9-va', 'data-pt-go': 'caseDetail', onClickCapture: chonVa }, h('span', { className: 'tp-num' }, d.va), ' · Xem vụ án →'),
+      h('p', { className: 'lc-hd-m' }, hoan ? 'Phiên tòa đã có quyết định hoãn' : 'Ấn định phiên · Phiên mở lúc ' + d.mo),
+      hoan ? null : h('p', { className: 'lc-dem-ng tp-num' }, h(T.Icon, { name: 'clock' }), d.con)), /* mục 38 */
+    /* mục 36: phiên đang hiệu lực đã từng hoãn */
+    dl ? h('div', { className: 'lc-khoi' }, h('div', { className: 'va4-td va4-td-' + (dl.khan ? 'khan' : 'thuong'), role: 'alert' },
+      h('b', null, dl.khan ? '[KHẨN CẤP — Hoãn phiên trong vòng 24 giờ]' : 'Thay đổi lịch do Tòa án quyết định'), dl.khan ? null : h('span', { className: 'va4-tag va4-tag-cam' }, 'Hoãn'),
+      h('p', null, h('b', null, 'Lịch cũ ' + dl.cu), ' — ' + dl.lyDo))) : null,
+    /* mục 37: hộp trùng lịch */
+    d.trung ? h('div', { className: 'lc-khoi' }, h(LcTrungBanCt, { n: d.trung, onMo: function () { sh[1]('trung'); } })) : null,
+    FCard('Thông tin phiên', RvKV([['Vụ án', d.va + ' · ' + d.vaTen], ['Tư cách tham gia', d.vt], [hoan ? 'Thời gian (lịch đã hoãn)' : 'Thời gian', hoan ? h('s', null, d.tg) : d.tg],
+      ['Địa điểm / hình thức', (on ? 'Trực tuyến · ' : 'Trực tiếp · ') + d.dd], ['Tòa án', d.toa]]), true),
+    /* mục 49: thông tin quyết định hoãn */
+    hoan ? FCard('Thông tin quyết định', d.qd ? h(F, null, RvKV([['Số quyết định', d.qd.so], ['Ngày ban hành', d.qd.ngay], ['Lý do', d.qd.lyDo]]),
+      Btn('Xem văn bản ký số PDF', 'secondary', { size: 'sm', icon: 'file', className: 'lc9-self', 'data-pt-go': 'mailDetail', onClickCapture: vaMoVb('Quyết định hoãn phiên tòa', d.qd.so, d.qd.ngay) }))
+      : h('p', { className: 'lc9-nghieng' }, 'Chưa có văn bản quyết định hoãn được đồng bộ.'), true) : null,
+    /* mục 50: văn bản đã ấn định trước khi hoãn (chỉ khi có dữ liệu) */
+    hoan && d.vbTruoc ? FCard('Văn bản đã ấn định trước khi hoãn', h('div', { className: 'lc9-vb' }, h('b', null, 'Quyết định đưa vụ án ra xét xử · Số [Số quyết định]'), h('p', null, 'Ngày ban hành: 21-10-2026'), h('p', null, 'Ký bởi: [Người ký] ([Chức vụ])'),
+      h('button', { type: 'button', className: 'vk-link lc9-va', 'data-pt-go': 'mailDetail', onClickCapture: vaMoVb('Quyết định đưa vụ án ra xét xử', '[Số quyết định]', '21-10-2026') }, 'Xem văn bản gốc trong Hộp thư tống đạt →')), true) : null,
+    /* mục 40: văn bản ấn định – 1 văn bản; có tệp → màn xem văn bản gốc, không có tệp → màn Văn bản ấn định */
+    hoan ? null : FCard('Văn bản ấn định', h('div', { className: 'lc9-vb' }, h('b', null, vbTen), h('p', null, 'Số: ' + (d.vbSo || '[Số quyết định]')), h('p', null, 'Ban hành ngày: ' + (d.vbNgay || 'Đang cập nhật')),
+      Btn('Xem văn bản gốc ký số PDF', 'secondary', { size: 'sm', icon: 'file', className: 'lc9-self', 'data-pt-go': d.vbKhongTep ? 'hearingDecree' : 'hearingDocView', onClickCapture: function () { window.__lcVb = vbTen; } })), true),
+    /* mục 39: khối tham gia trực tuyến – mọi phiên trực tuyến; khóa kèm lý do khi không phải tham dự */
+    on ? FCard('Tham dự trực tuyến', h(F, null, h('p', { className: 'lc9-dc' }, h('b', null, 'Điểm cầu: '), dcTen), P('Mã phòng họp bảo mật · Cấp tự động từ Hệ thống Quản lý án', 'ph-muted lc-sm'),
+      RvKV([['Điểm cầu của bạn', dcTen], ['Mã phòng', h('span', { className: 'tp-num' }, 'TA1-7Q4K-29')], ['Mật khẩu', h('span', { className: 'tp-num' }, '583 214')],
+        ['Trạng thái', h('span', { className: d.ttXanh ? 'lc9-xanh' : undefined }, d.ttPhong || 'Mở trước giờ xử 30 phút')]]),
+      h('div', { className: 'lc9-col' }, h(T.Button, { block: true, icon: 'arrowRight', disabled: !!khoa, className: khoa ? 'va4-khoa' : undefined, 'data-pt-go': khoa ? undefined : 'waitingRoom' }, 'Vào phòng chờ trực tuyến'),
+        h(T.Button, { block: true, variant: 'secondary', disabled: !!khoa, className: khoa ? 'va4-khoa' : 'lc9-loc', onClick: khoa ? undefined : function () { sh[1]('nq'); } }, 'Xem nội quy')), VaLy(khoa)), true) : null,
+    FCard('Phản hồi tham dự của bạn', rep, true),
+    h('button', { type: 'button', className: 'lc-ls', onClick: function () { sh[1]('ls'); } }, h(T.Icon, { name: 'clock' }), h('span', null, h('b', null, 'Lịch sử tố tụng'), h('small', null, hoan ? 'Các lần ấn định, hoãn và biến động lịch của phiên này (' + (d.ls || LC_LS).length + ' mốc), theo thứ tự từ cũ đến mới.' : 'Mốc ấn định và diễn biến xét xử của phiên này, ghi nhận từ Tòa án.')), h(T.Icon, { name: 'chevronRight' })),
+    /* mục 41: lịch sử tố tụng – câu dẫn, từ cũ đến mới, Quyết định số + Xem văn bản */
+    sh[0] === 'ls' && host ? h(LvSheet, { host: host, title: 'Lịch sử tố tụng', onClose: function () { sh[1](null); } }, h('div', { className: 'lc9-ls' }, P('Tiến trình biến động lịch xét xử, quyết định hoãn và ấn định lại theo thứ tự thời gian.', 'ph-muted'),
+      h('ol', { className: 'lc-tl' }, (d.ls || LC_LS).map(function (x, i) {
+        return h('li', { key: i }, h('b', null, x.ngay + ' – ' + x.loai), x.cu ? h('p', null, 'Lịch cũ: ' + x.cu) : null, x.cu ? h('p', null, 'Lịch mới: ' + x.moi) : x.nd ? h('p', null, x.nd) : null,
+          x.lyDo ? h('p', { className: 'lc9-do' }, 'Lý do: ' + x.lyDo) : null,
+          x.qd ? h('div', { className: 'lc9-qd' }, h('small', null, 'Quyết định số: ' + x.qd + ' (' + x.ngayQd + ')'), h(T.Button, { size: 'sm', variant: 'secondary', icon: 'file', 'data-pt-go': 'mailDetail', onClickCapture: vaMoVb(x.vbT, x.qd, x.ngayQd) }, 'Xem văn bản')) : null);
+      })))) : null,
+    sh[0] === 'nq' && host ? h(LcNoiQuy, { host: host, onClose: function () { sh[1](null); } }) : null,
+    sh[0] === 'trung' && host ? h(LcTrungSheet, { host: host, cap: LC_TRUNG9, onClose: function () { sh[1](null); } }) : null), null);
+}
+function LcTrungBanCt(p) {
+  return h('div', { className: 'lc9-cb lc9-cb-trung' }, h('div', { className: 'lc9-cb-h' }, h(T.Icon, { name: 'alert' }), h('b', null, p.n > 1 ? 'Buổi này trùng lịch với ' + p.n + ' buổi khác.' : 'Buổi này trùng lịch với 1 buổi khác.')),
+    h('button', { type: 'button', className: 'lc9-lk', onClick: p.onMo }, 'Xem chi tiết'));
 }
 /* Phản hồi tham dự phiên (ModalPhanHoi) */
 var LC_LYDO = ['Ốm đau điều trị tại viện', 'Công tác nước ngoài/đột xuất', 'Trở ngại khách quan, thiên tai', 'Lý do cá nhân khác'];
@@ -2772,11 +3092,11 @@ var LC_CT = 'Tôi đang điều trị nội trú tại Bệnh viện Bạch Mai 
 function LcReply(p) {
   p = p || {};
   var tu = window.__lcTu, on = p.online != null ? p.online : !!(tu === 'va' && window.__lcOn), het = !!p.expired;
-  var v = React.useState(p.vang ? 'vang' : 'co'), dc = React.useState(LC_DC[0].id);
+  var v = React.useState(p.vang || p.doi ? 'vang' : 'co'), dc = React.useState(LC_DC[0].id); /* 09-12 demo: p.doi = mở từ "Đổi sang báo vắng"; p.cu = mở lại, điền sẵn phản hồi cũ */
   var ly = React.useState(p.err || p.short || p.long ? '' : LC_LYDO[0]);
   var ct = React.useState(p.err ? '' : p.short ? 'Tôi bị ốm, không thể đến phiên tòa.' : p.long ? new Array(52).join('Tôi đang điều trị nội trú tại bệnh viện. ').slice(0, 1012) : LC_CT);
-  var fs = React.useState(p.err ? [] : p.full ? LC_TEP.slice() : [LC_TEP[0]]), dang = React.useState(!!p.uploading), fe = React.useState(p.fileErr ? 'Định dạng tệp không hợp lệ. Chỉ chấp nhận tệp PDF, JPG, PNG.' : p.fileBig ? 'Dung lượng tệp vượt quá 10MB. Vui lòng chọn tệp nhỏ hơn hoặc bằng 10MB.' /* v583 (1.33) */ : null);
-  var err = React.useState(!!(p.err || p.short || p.long)), gui = React.useState(false), d227 = React.useState(false);
+  var fs = React.useState(p.err ? [] : p.full ? LC_TEP.slice() : [LC_TEP[0]]), dang = React.useState(!!p.uploading), fe = React.useState(p.tepLoi ? 'Tải tệp thất bại. Vui lòng thử lại.' /* 09-12 demo (mục 57) */ : p.fileErr ? 'Định dạng tệp không hợp lệ. Chỉ chấp nhận tệp PDF, JPG, PNG.' : p.fileBig ? 'Dung lượng tệp vượt quá 10MB. Vui lòng chọn tệp nhỏ hơn hoặc bằng 10MB.' /* v583 (1.33) */ : null);
+  var err = React.useState(!!(p.err || p.short || p.long)), gui = React.useState(false), d227 = React.useState(!!p.cu);
   var vang = v[0] === 'vang', n = ct[0].trim().length;
   var eLy = !ly[0] ? 'Vui lòng chọn lý do vắng mặt.' : null;
   var eCt = !n ? 'Vui lòng nhập chi tiết lý do vắng mặt.' : n < 50 ? 'Chi tiết lý do vắng mặt cần tối thiểu 50 ký tự (hiện có ' + n + ' ký tự).' : n > 1000 ? 'Chi tiết lý do vắng mặt không được vượt quá 1000 ký tự.' : null;
@@ -2788,8 +3108,9 @@ function LcReply(p) {
     h('section', { className: 'lc-hd va4-full' }, LcTag('PT'), h('b', { className: 'lc-hd-t' }, 'Phiên tòa sơ thẩm — DS-2026-0012'), h('p', { className: 'pt-c-m tp-num' }, on ? '05-11-2026 08:30' : '06-11-2026 14:00'),
       h('p', { className: 'pt-c-m' }, on ? COURT1 + ' – Phòng họp trực tuyến số 2' : COURT1 + ' – Phòng xử án số 1'),
       /* người dùng 22/11: giữ nút chuyển 2 đoạn, gộp chung khối thông tin phiên */
-      h('div', { className: 'va4-seg-o' }, h(T.SegmentedControl, { label: 'Phản hồi', value: v[0], onChange: v[1], disabled: het, className: 'va4-seg' + (vang ? ' va4-seg-vang' : ''), options: [{ value: 'co', label: 'Xác nhận có mặt' }, { value: 'vang', label: 'Báo vắng mặt' }] }))),
-    het ? h('div', { className: 'va4-loi va4-full', role: 'alert' }, h('b', null, 'Đã hết thời hạn xác nhận trực tuyến.'), ' Vui lòng liên hệ trực tiếp Thư ký phiên tòa nếu có thay đổi đột xuất.') : null,
+      h('div', { className: 'va4-seg-o' }, h(T.SegmentedControl, { label: 'Phản hồi', value: v[0], onChange: v[1], disabled: het, className: 'va4-seg' + (vang ? ' va4-seg-vang' : ''), options: [{ value: 'co', label: 'Xác nhận có mặt', disabled: !!p.doi }, { value: 'vang', label: 'Báo vắng mặt' }] })),
+        p.doi ? P('Bạn đã xác nhận có mặt; chức năng này chỉ cho phép báo vắng mặt.', 'ph-muted lc-sm') : null), /* 09-12 demo (mục 53) */
+    het ? h('div', { className: 'lc-khoi va4-full' }, h('div', { className: 'va4-loi', role: 'alert' }, h('b', null, 'Đã hết thời hạn xác nhận trực tuyến.'), ' Vui lòng liên hệ trực tiếp Thư ký phiên tòa nếu có thay đổi đột xuất.')) : null,
     !vang && on ? Blk('Điểm cầu tham dự', h(ChonThe, { label: 'Điểm cầu tham dự', v: dc[0], onPick: dc[1], items: LC_DC.map(function (x) { return { id: x.id, t: x.name }; }) }), { cls: 'bx-blk' }) : null, /* người dùng 22/11 (4E.2): điểm cầu hiện luôn trên màn, không mở bảng từ đáy */
     vang ? h(F, null,
       Blk(null, h(F, null,
@@ -2814,8 +3135,9 @@ function LcReply(p) {
             : h('button', { type: 'button', className: 'tp-upload-add', 'aria-label': 'Tải lên tài liệu', onClick: them }, h(T.Icon, { name: 'plus' }))) : null,
         fe[0] ? h('p', { className: 'q2-err va4-loi12' }, fe[0]) : err[0] && eTep ? h('p', { className: 'q2-err va4-loi12' }, eTep) : null), true),
       h('div', { className: 'ph-commit' }, h(T.Checkbox, { label: 'Đề nghị Tòa án xét xử/hòa giải vắng mặt theo Điều 227 Bộ luật Tố tụng Dân sự.', checked: d227[0], onChange: function (e) { d227[1](e.target.checked); } })),
-      h('div', { className: 'va4-hoan va4-full' }, h('b', null, 'Bạn muốn xin hoãn thay vì xét xử vắng mặt?'), h('p', null, 'Nếu bạn không muốn xét xử vắng mặt mà muốn hoãn phiên tòa, hãy nộp Đơn yêu cầu hoãn phiên tòa.'),
+      p.don ? null : h('div', { className: 'va4-hoan va4-full' }, h('b', null, 'Bạn muốn xin hoãn thay vì xét xử vắng mặt?'), h('p', null, 'Nếu bạn không muốn xét xử vắng mặt mà muốn hoãn phiên tòa, hãy nộp Đơn yêu cầu hoãn phiên tòa.'),
         h(T.Button, { size: 'sm', variant: 'secondary', icon: 'pen', 'data-pt-go': 'caseDetailHoan' }, 'Làm đơn xin hoãn phiên này'))) : null,
+    p.guiLoi ? h('div', { className: 'lc-khoi va4-full' }, h('p', { className: 'va4-loi', role: 'alert' }, 'Không gửi được phản hồi.')) : null, /* 09-12 demo (mục 56) */
     het ? VaLy('Đã hết thời hạn xác nhận trực tuyến.') : null),
     Bar(Btn('Hủy', 'tonal', { 'data-pt-go': 'back' }), /* 22/11: chân màn theo thanh nút chuẩn (có lề), Hủy nền xám như Quay lại */
       h(T.Button, { disabled: het || gui[0] || dang[0], className: 'va4-gui', onClick: het || gui[0] || dang[0] ? undefined : guiDi }, gui[0] ? 'Đang gửi…' : vang ? 'Gửi báo vắng mặt' : 'Gửi xác nhận')));
@@ -2835,11 +3157,36 @@ function LcRoom(p) {
     /* người dùng 22/11: khối 100% như Soạn đơn – thông tin phòng, lưu ý ghi âm, lỗi trong cùng một khối */
     Blk(null, h(F, null, tt === 'err' ? h('p', { className: 'va4-loi', role: 'alert' }, 'Không tải được nội dung văn bản của Tòa án (đường dẫn phòng họp). Vui lòng thử lại sau.') : h('div', { className: 'va4-room' }, h('span', { className: 'va4-room-ic', 'aria-hidden': 'true' }, h(T.Icon, { name: 'calendar' })), h('div', null, h('b', null, tieu),
         tt === 'early' ? h('p', { className: 'ph-muted' }, 'Phòng chờ mở lúc 08:00 ngày 05-11-2026.') : null,
-        RvKV([['Mã phòng', h('span', { className: 'tp-num' }, 'TA1-7Q4K-29')], ['Mật khẩu', h('span', { className: 'tp-num' }, '583 214')]]))),
+        p.noCode ? null : RvKV([['Mã phòng', h('span', { className: 'tp-num' }, 'TA1-7Q4K-29')], ['Mật khẩu', h('span', { className: 'tp-num' }, '583 214')]]))), /* 09-12 demo (mục 63) */
       h('div', { className: 'va4-cb', role: 'note' }, h(T.Icon, { name: 'info' }), h('p', null, 'Phiên tòa trực tuyến được ghi âm, ghi hình. Bạn phải ngồi tại điểm cầu đã đăng ký, giữ nghiêm túc như tại phòng xử án; tự ý rời điểm cầu bị coi là vắng mặt. Nếu mất kết nối quá 10 phút, Hội đồng xét xử quyết định tiếp tục hay tạm ngừng phiên.')),
       nl[0] ? h('p', { className: 'va4-loi', role: 'alert' }, 'Văn bản chưa có đường dẫn phòng họp trực tuyến hợp lệ.') : null), { cls: 'bx-blk va4-room-b' })),
     h('div', { className: 'va4-room-f' }, tt === 'early' ? h('p', { className: 'va4-han' }, 'Mở vào phòng lúc 08:00 ngày 05-11-2026') : null,
       Bar(h(T.Button, { block: true, disabled: tt === 'early', className: 'va4-vao' + (tt === 'early' ? ' va4-khoa' : ''), onClick: tt === 'early' ? undefined : vao }, 'Vào phòng xét xử trực tuyến'))));
+}
+/* 09-12 demo (mục 59): Xem văn bản gốc (modal-xem-van-ban-goc) – tiêu đề theo nhãn giấy; đang tải / lỗi / không tải được tệp / chưa có tệp */
+function LcVbGoc(p) {
+  p = p || {};
+  var t = window.__lcVb || 'Giấy triệu tập';
+  if (!p.tt) return Sub(t, h('div', { className: 'pdf-view' }, PdfPage(1), PdfPage(2)));
+  return SubS(t, h('div', { className: 'lc-khoi' }, p.tt === 'load' ? VaTai('Đang tải văn bản…') : p.tt === 'err' ? VaLoi('Không tải được văn bản.', false)
+    : h(T.EmptyState, { variant: 'center', icon: 'file', title: p.tt === 'tepLoi' ? 'Không tải được tệp văn bản.' : 'Văn bản này chưa có tệp để xem.', className: 'lc9-es' })));
+}
+/* 09-12 demo (mục 60): Văn bản ấn định khi chưa có tệp (modal-xem-van-ban-an-dinh) */
+function LcVbAnDinh() {
+  return SubS('Quyết định đưa vụ án ra xét xử', h(F, null,
+    h('div', { className: 'lc-khoi' }, RvKV([['Loại văn bản', 'Quyết định'], ['Số hiệu & ngày ban hành', 'Đang cập nhật'], ['Vụ án', 'DS-2026-0012 — Tranh chấp hợp đồng vay tài sản'], ['Tư cách tham gia', 'Nguyên đơn'],
+      ['Thời gian mở phiên', '09:00 16-11-2026'], ['Địa điểm / Phòng xử', 'Phòng họp số 3'], ['Người ký văn bản', '[Người ký]'], ['Trạng thái tệp đính kèm', 'Chưa có tệp ký số']])),
+    h('div', { className: 'lc-khoi' }, NoteBox(h('p', null, 'Văn bản chưa có tệp tống đạt điện tử kèm theo hoặc đang được Tòa án cập nhật.')))),
+    Bar(Btn('Mở trong Hộp thư tống đạt', 'primary', { block: true, 'data-pt-go': 'mailDetail', onClickCapture: vaMoVb('Quyết định đưa vụ án ra xét xử', '[Số quyết định]', '') })));
+}
+/* 09-12 demo (mục 61): Văn bản phát sinh của buổi đã diễn ra (modal-van-ban-phat-sinh) */
+function LcVbPs(p) {
+  p = p || {};
+  var s = window.__lcPs || { nut: 'Xem quyết định', r: LC_QUA9[0] }, r = s.r;
+  var ten = s.nut.replace(/^Xem /, ''); ten = ten.charAt(0).toUpperCase() + ten.slice(1);
+  return SubS(s.nut, h('div', { className: 'lc-khoi' }, RvKV([['Tên buổi', r.ten], ['Thời gian & địa điểm', [r.tg, r.toa, r.dd].join(' · ')], ['Kết quả tham gia', r.kq[0]], ['Nội dung ghi chú / kết quả', r.nd]]),
+    p.chua ? h('p', { className: 'lc9-nghieng' }, 'Văn bản đang được Tòa án cập nhật tống đạt điện tử.') : null),
+    p.chua ? null : Bar(Btn('Mở trong Hộp thư tống đạt', 'primary', { block: true, 'data-pt-go': 'mailDetail', onClickCapture: vaMoVb(ten, '[Số văn bản]', r.tg.split(' · ')[1]) })));
 }
 /* =====================================================================
    v207 (04/11/2026): Hành động theo trạng thái – bảng map "Hanh_dong_theo_trang_thai" (122 dòng).
@@ -3155,7 +3502,7 @@ function KyTcRows(p) {
    nút tạo mới ở góc phải header (bỏ nút đỏ rộng + dòng mô tả), thẻ QdCard: hàng nhãn trạng thái + tình trạng · tên đậm · dòng nhãn–giá trị · "Việc cần làm" */
 function DsShell(title, body, nut, go) {
   return h(Phone, { cls: 'ph-hd qh-ph' }, h('header', { className: 'qh' + HdCls() }, h('button', { type: 'button', className: 'tp-icon-btn qh-back', 'aria-label': 'Quay lại', 'data-pt-go': 'back' }, h(T.Icon, { name: 'chevronLeft' })),
-    h('div', { className: 'qh-sel qh-tt' }, h('span', null, h('b', null, title))), nut ? HdNut(go, nut) : null), h(Body, { cls: 'ph-plain' }, body));
+    h('div', { className: 'qh-sel qh-tt' }, h('span', null, h('b', null, title))), nut ? (typeof nut === 'string' ? HdNut(go, nut) : nut) : null), h(Body, { cls: 'ph-plain' }, body));
 }
 function dsRows(rows) { return h('dl', { className: 'qc-ben' }, rows.filter(Boolean).map(function (r) { return h('div', { key: r[0] }, h('dt', null, r[0] + ':'), h('dd', null, r[1])); })); }
 function dsTop(st, tinh, tone) {
@@ -3256,9 +3603,19 @@ function KnHome(p) {
    bổ sung luồng web có mà app chưa có: gửi đánh giá hồ sơ lỗi DG-409-DA_DANH_GIA / DG-409-HET_HAN / DG-404-HO_SO (đóng màn, báo lỗi, về danh sách),
    đánh giá Cổng lỗi DG-409-DA_CO_PHIEU_KY / DG-409-KY_DA_DONG (báo lỗi, về phiếu đã gửi), Kết quả công khai: khối Cổng dưới ngưỡng lượt (chỉ tiêu đề) */
 var DG_LOI = { da: 'Bạn đã đánh giá hồ sơ này.', het: 'Hồ sơ đã hết thời hạn đánh giá.', hs: 'Hồ sơ chưa hoàn thành hoặc không tồn tại.', daCo: 'Bạn đã đánh giá Cổng trong kỳ này. Hãy sửa đánh giá đã gửi.', dong: 'Kỳ đánh giá đã kết thúc, không sửa được phiếu.' };
-function dsLoc(p) { /* khối ô tìm + chip lọc dính đầu (như Danh sách đơn) */
-  return h('div', { className: 'nv-stick qd-stick' }, h('div', { className: 'ph-ibar' }, h('div', { className: 'fx-search' }, Tf(p.nhan, { icon: 'search', placeholder: p.ph, value: p.q, onChange: function (e) { p.setQ(e.target.value); }, onClear: function () { p.setQ(''); } }))),
-    h(StRow, { label: p.nhanChip, value: p.f, onChange: p.setF, items: p.chips }));
+/* 08-12: ô tìm + nút Bộ lọc cùng hàng; chip loại hồ sơ vào bảng "Loại hồ sơ"; không hiện chip giá trị đang chọn, không Sắp xếp */
+function DsLoc(p) {
+  var o = React.useState(false), tmp = React.useState(p.f), anchor = React.useRef(null), host = useHost(anchor), tatCa = p.chips[0].key, on = p.f !== tatCa;
+  return h('div', { className: 'nv-stick qd-stick' }, h('span', { ref: anchor, hidden: true }),
+    h('div', { className: 'ph-ibar' }, h('div', { className: 'fx-search' }, Tf(p.nhan, { icon: 'search', placeholder: p.ph, value: p.q, onChange: function (e) { p.setQ(e.target.value); }, onClear: function () { p.setQ(''); } })),
+      h('button', { type: 'button', className: 'sf-pill kn-loc-pill' + (on ? ' sf-on' : ''), 'aria-label': 'Bộ lọc' + (on ? ', đang lọc 1 điều kiện' : ''), onClick: function () { tmp[1](p.f); o[1](true); } },
+        h(T.Icon, { name: 'filter' }), 'Bộ lọc', on ? h('span', { className: 'sf-badge tp-num', 'aria-hidden': 'true' }, 1) : null)),
+    o[0] && host ? h(LvSheet, { host: host, title: 'Loại hồ sơ', onClose: function () { o[1](false); },
+      foot: h(T.Button, { block: true, onClick: function () { p.setF(tmp[0]); o[1](false); } }, 'Áp dụng') },
+      h('div', { className: 'ib-pl sf-pl' }, h('ul', { className: 'ib-pl-list', role: 'radiogroup', 'aria-label': 'Loại hồ sơ' }, p.chips.map(function (x) {
+        var chon = tmp[0] === x.key;
+        return h('li', { key: x.key }, h('button', { type: 'button', role: 'radio', 'aria-checked': chon, className: 'ib-pl-it' + (chon ? ' ib-pl-on' : ''), onClick: function () { tmp[1](x.key); } }, h('span', { className: 'ib-pl-t' }, x.label), h('span', { className: 'ib-pl-n tp-num' }, x.count)));
+      })))) : null);
 }
 /* v339 (12/11/2026): Câu hỏi thường gặp theo chủ đề (PA B): mỗi chủ đề 1 khối (biểu tượng · tên · số câu hỏi), câu hỏi là dòng gọn;
    chạm dòng -> chi tiết câu hỏi trong bảng từ đáy (câu hỏi, chủ đề, ngày cập nhật, câu trả lời, phản hồi Hữu ích / Cần cải thiện).
@@ -3275,7 +3632,7 @@ function FaqSheet(p) {
     h('div', { className: 'tp-dlg tp-dlg-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'faq-sh-t' },
       h('div', { className: 'tp-dlg-head' }, h('h3', { id: 'faq-sh-t' }, 'Chi tiết câu hỏi'), h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Đóng', onClick: p.onClose }, h(T.Icon, { name: 'x' }))),
       h('div', { className: 'tp-dlg-body faq-sh-body' },
-        h('p', { className: 'faq-sh-meta' }, h('span', { className: 'faq-sh-cd' }, h(T.Icon, { name: faqIc(p.nhom.id) }), p.nhom.ten), h('span', null, 'Cập nhật ' + c.d)),
+        h('p', { className: 'faq-sh-meta' }, h('span', { className: 'faq-sh-cd' }, p.nhom.ten) /* 08-12: chủ đề không có biểu tượng */, h('span', null, 'Cập nhật ' + c.d)),
         h('b', { className: 'faq-sh-q' }, c.q),
         h('p', { className: 'faqc-a' }, c.a),
         h('div', { className: 'faqc-f' }, h(FaqFb, { guest: p.guest, st: p.st })))));
@@ -3285,14 +3642,34 @@ function FaqLoc(p) {
   var o = React.useState(null), sx = React.useState('Mới nhất'), anchor = React.useRef(null), host = useHost(anchor), on = p.f !== 'all';
   return h('div', { className: 'nv-stick qd-stick faq-loc' }, h('span', { ref: anchor, hidden: true }),
     h('div', { className: 'ph-ibar' }, h('div', { className: 'fx-search' }, Tf('Từ khóa tìm kiếm', { icon: 'search', placeholder: 'Ví dụ: nộp đơn, hòa giải, phục hồi…', value: p.q, onChange: function (e) { p.setQ(e.target.value); }, onClear: function () { p.setQ(''); } }))),
-    h('div', { className: 'sf-row faq-loc-row' },
-      h('button', { type: 'button', className: 'ph-ibar-sort ib-sort2', 'aria-label': 'Sắp xếp: ' + sx[0], onClick: function () { o[1]('sx'); } }, h(T.Icon, { name: 'sortDesc' }), sx[0]), h('span', { className: 'sf-sp' }),
-      h('button', { type: 'button', className: 'sf-pill' + (on ? ' sf-on' : ''), 'aria-label': on ? 'Chủ đề, đang lọc 1 chủ đề' : 'Chủ đề', onClick: function () { o[1]('cd'); } }, h(T.Icon, { name: 'filter' }), 'Chủ đề', on ? h('span', { className: 'sf-badge tp-num', 'aria-hidden': 'true' }, '1') : null)),
-    o[0] === 'sx' && host ? h(LvSheet, { host: host, title: 'Sắp xếp', onClose: function () { o[1](null); } }, h(LvRows, { label: 'Sắp xếp', cur: sx[0], items: ['Mới nhất', 'Cũ nhất'].map(function (x) { return { id: x, name: x }; }), onPick: function (id) { sx[1](id); o[1](null); } })) : null,
+    null, /* 08-12: bỏ hàng sắp xếp "Mới nhất" và nút Chủ đề */
+    false ? h(LvSheet, { host: host, title: 'Sắp xếp', onClose: function () { o[1](null); } }, h(LvRows, { label: 'Sắp xếp', cur: sx[0], items: ['Mới nhất', 'Cũ nhất'].map(function (x) { return { id: x, name: x }; }), onPick: function (id) { sx[1](id); o[1](null); } })) : null,
     o[0] === 'cd' && host ? h(LvSheet, { host: host, title: 'Chủ đề', onClose: function () { o[1](null); } }, h(LvRows, { label: 'Chủ đề', cur: p.f, items: p.chips.map(function (x) { return { id: x.key, name: x.label + ' (' + x.count + ')' }; }), onPick: function (id) { p.setF(id); o[1](null); } })) : null);
+}
+/* 08-12: câu hỏi nhóm theo chủ đề – A: khối gập mở tại chỗ; B: danh sách chủ đề, chạm sang màn câu hỏi của chủ đề. Đang tìm từ khóa: kết quả theo chủ đề, mở sẵn */
+var FAQ_PA = 'B';
+/* 08-12: số thứ tự chủ đề theo FAQ_NHOM, PA A */
+var FAQ_SO = 'A';
+function faqSo(n) { return FAQ_NHOM.map(function (x) { return x.id; }).indexOf(n.id) + 1; }
+function faqSoEl(n) { var s = faqSo(n); return FAQ_SO === 'C' ? null : h('span', { className: 'faqso faqso-' + FAQ_SO, 'aria-hidden': 'true' }, FAQ_SO === 'B' ? (s < 10 ? '0' + s : '' + s) : s); }
+function faqPhu(n) { return (FAQ_SO === 'C' ? 'Chủ đề ' + faqSo(n) + ' · ' : '') + n.ds.length + ' câu hỏi'; }
+function faqNhomDs(kq, tim, mn, nh, mo) {
+  var dong = function (n) { return n.ds.map(function (c) { return h(FaqRow, { key: c.id, c: c, onMo: function () { mo[1](c.id); } }); }); };
+  if (FAQ_PA === 'B' && !tim) return h('ul', { className: 'faqn' }, kq.map(function (n) {
+    return h('li', { key: n.id }, h('button', { type: 'button', className: 'faqn-r pt-chk', onClick: function () { nh[1](n.id); } },
+      faqSoEl(n), h('span', { className: 'faqn-tx' }, h('b', null, n.ten), h('small', null, faqPhu(n))), h(T.Icon, { name: 'chevronRight' })));
+  }));
+  return h('div', { className: 'faqk-ds' }, kq.map(function (n) {
+    var mo1 = tim || FAQ_PA !== 'A' || !!mn[0][n.id];
+    var hd = h(F, null, faqSoEl(n), h('b', null, n.ten), h('small', null, faqPhu(n)));
+    return h('section', { key: n.id, className: 'faqk' + (mo1 ? '' : ' faqk-dong'), 'aria-label': n.ten },
+      FAQ_PA === 'A' && !tim ? h('button', { type: 'button', className: 'faqk-h faqk-hb pt-chk', 'aria-expanded': mo1, onClick: function () { var x = Object.assign({}, mn[0]); x[n.id] = !x[n.id]; mn[1](x); } }, hd, h(T.Icon, { name: 'chevronDown' })) : h('div', { className: 'faqk-h' }, hd),
+      mo1 ? h('ul', { className: 'faqk-l' }, dong(n)) : null);
+  }));
 }
 function FaqScr(p) {
   var tab = React.useState(p.tab || 'ds'), q = React.useState(p.q || ''), cd = React.useState('all'), mo = React.useState(p.mo || null);
+  var mn = React.useState(p.mn || {}), nh = React.useState(p.nh || null); /* 08-12: chủ đề đang mở (khối gập) / chủ đề đang xem (màn 2) */
   var anchor = React.useRef(null), host = useHost(anchor);
   var gy = p.gyRong ? [] : FAQ_GOPY, tk = khongDau(q[0].trim());
   var kq = FAQ_NHOM.filter(function (n) { return cd[0] === 'all' || n.id === cd[0]; }).map(function (n) { return { id: n.id, ten: n.ten, ds: n.ds.filter(function (c) { return !tk || khongDau(c.q + ' ' + c.a).indexOf(tk) >= 0; }) }; }).filter(function (n) { return n.ds.length; });
@@ -3302,15 +3679,18 @@ function FaqScr(p) {
   /* v661: lỗi tải, khối trống, danh sách góp ý nằm trong khối trắng tràn mép – không thẳng trên nền xám */
   var dsBody = p.loi ? h('div', { className: 'faq-trang' }, h(T.EmptyState, { variant: 'center', icon: 'alert', title: 'Không tải được danh sách câu hỏi.', actionLabel: 'Thử lại', actionIcon: 'swap', onAction: noop, className: 'nv-err' })) : h(F, null,
     h(FaqLoc, { q: q[0], setQ: q[1], f: cd[0], setF: cd[1], chips: chips }),
-    kq.length ? h('div', { className: 'faqk-ds' }, kq.map(function (n) {
-      return h('section', { key: n.id, className: 'faqk', 'aria-label': n.ten },
-        h('div', { className: 'faqk-h' }, h('span', { className: 'faqk-ic', 'aria-hidden': 'true' }, h(T.Icon, { name: faqIc(n.id) })), h('b', null, n.ten), h('small', null, n.ds.length + ' câu hỏi')),
-        h('ul', { className: 'faqk-l' }, n.ds.map(function (c) { return h(FaqRow, { key: c.id, c: c, onMo: function () { mo[1](c.id); } }); })));
-    })) : h('div', { className: 'faq-trang' }, h(IbEmpty, { icon: 'search', title: coLoc ? 'Không tìm thấy câu hỏi phù hợp' + (q[0].trim() ? ' với “' + q[0].trim() + '”' : '') + '.' : 'Chưa có câu hỏi nào.', text: '', action: coLoc ? 'Xóa bộ lọc' : null, onAction: xoa })));
+    kq.length ? faqNhomDs(kq, !!tk, mn, nh, mo) : h('div', { className: 'faq-trang' }, h(IbEmpty, { icon: 'search', title: coLoc ? 'Không tìm thấy câu hỏi phù hợp' + (q[0].trim() ? ' với “' + q[0].trim() + '”' : '') + '.' : 'Chưa có câu hỏi nào.', text: '', action: coLoc ? 'Xóa bộ lọc' : null, onAction: xoa })));
   var gyBody = gy.length ? h('ul', { className: 'qd-list faq-gy' }, gy.map(function (g) {
-    return h('li', { key: g.ma, className: 'qd-c qc' }, h('div', { className: 'qc-th' }, h('b', { className: 'qc-t' }, g.q || '(Câu hỏi đã được gỡ khỏi danh sách)')),
-      dsRows([['Mã', h('span', { className: 'tp-num' }, g.ma)], ['Ngày gửi', g.d], ['Nội dung góp ý', g.nd]]));
+    /* 08-12: bỏ nhãn – theo web màn nhỏ: mã · ngày gửi, câu hỏi, nội dung góp ý */
+    return h('li', { key: g.ma, className: 'qd-c qc gyc' }, h('div', { className: 'gyc-meta' }, h('span', { className: 'tp-num' }, g.ma), h('span', null, g.d)),
+      h('b', { className: 'gyc-q' }, g.q || '(Câu hỏi đã được gỡ khỏi danh sách)'), h('p', { className: 'gyc-nd' }, g.nd));
   })) : h('div', { className: 'faq-trang' }, h(IbEmpty, { icon: 'message', title: 'Bạn chưa gửi góp ý nào về câu hỏi thường gặp.', text: 'Khi xem một câu trả lời, chọn “Cần cải thiện” nếu câu trả lời chưa đầy đủ để gửi góp ý cho bộ phận biên tập.' }));
+  var nhC = FAQ_PA === 'B' && nh[0] && tab[0] === 'ds' ? FAQ_NHOM.filter(function (n) { return n.id === nh[0]; })[0] : null;
+  if (nhC) return h(Phone, { cls: 'ph-hd qh-ph' }, h('header', { className: 'qh' + HdCls() }, h('button', { type: 'button', className: 'tp-icon-btn qh-back pt-chk', 'aria-label': 'Quay lại', onClick: function () { nh[1](null); } }, h(T.Icon, { name: 'chevronLeft' })),
+      h('div', { className: 'qh-sel qh-tt' }, h('span', null, h('b', null, nhC.ten)))),
+    h(Body, { cls: 'ph-plain' }, h('span', { ref: anchor, hidden: true }),
+      h('div', { className: 'faqk-ds' }, h('section', { className: 'faqk', 'aria-label': nhC.ten }, h('ul', { className: 'faqk-l' }, nhC.ds.map(function (c) { return h(FaqRow, { key: c.id, c: c, onMo: function () { mo[1](c.id); } }); })))),
+      chon && host ? ReactDOM.createPortal(h(FaqSheet, { key: chon.c.id, c: chon.c, nhom: chon.nhom, guest: p.guest, st: chon.c.id === p.mo ? p.st : null, onClose: function () { mo[1](null); } }), host) : null));
   return DsShell('Câu hỏi thường gặp', h(F, null,
     h('span', { ref: anchor, hidden: true }),
     p.guest ? null : h('div', { className: 'faq-tabs' }, h(T.Tabs, { label: 'Câu hỏi thường gặp', value: tab[0], onChange: tab[1], items: [{ key: 'ds', label: 'Câu hỏi thường gặp' }, { key: 'gy', label: 'Góp ý của tôi', count: gy.length }] })),
@@ -3319,6 +3699,7 @@ function FaqScr(p) {
 }
 /* danh sách hồ sơ chờ đánh giá / đánh giá đã gửi: 1 ô tìm + chip Tất cả · Vụ án · Đơn (thay 2 khối có ô tìm riêng của web) */
 function DgDs(p) {
+  var mo = React.useState(null), anchor = React.useRef(null), host = useHost(anchor); /* 08-12: bảng Chi tiết đánh giá */
   var q = React.useState(''), f = React.useState('all'), cho = p.kieu === 'cho', k = khongDau(q[0].trim());
   var ds = p.ds.filter(function (x) { return (f[0] === 'all' || x.nhom === f[0]) && (!k || khongDau([x.t, x.ma, x.loai, COURT1].join(' ')).indexOf(k) >= 0); });
   var chips = [['all', 'Tất cả'], ['VU_AN', 'Vụ án'], ['DON', 'Đơn']].map(function (c) { return { key: c[0], label: c[1], count: c[0] === 'all' ? p.ds.length : p.ds.filter(function (x) { return x.nhom === c[0]; }).length }; });
@@ -3326,19 +3707,28 @@ function DgDs(p) {
   if (!p.ds.length) rong = cho ? '[Không có hồ sơ chờ đánh giá]' : '[Bạn chưa gửi đánh giá nào]';
   else if (k) rong = cho ? 'Không tìm thấy ' + (ten || 'hồ sơ') + ' phù hợp với từ khoá.' : 'Không tìm thấy đánh giá ' + (ten ? ten + ' ' : '') + 'phù hợp với từ khoá.';
   else rong = cho ? 'Không có ' + ten + ' nào chờ đánh giá.' : 'Bạn chưa gửi đánh giá ' + ten + ' nào.';
-  return h(F, null,
-    p.ds.length ? dsLoc({ nhan: 'Tìm hồ sơ', ph: 'Tìm mã, tên hồ sơ, Tòa án…', q: q[0], setQ: q[1], nhanChip: cho ? 'Lọc hồ sơ chờ đánh giá' : 'Lọc đánh giá đã gửi', f: f[0], setF: f[1], chips: chips }) : null,
+  var xm = mo[0] ? p.ds.filter(function (x) { return x.ma === mo[0]; })[0] : null;
+  return h(F, null, h('span', { ref: anchor, hidden: true }),
+    p.ds.length ? h(DsLoc, { nhan: 'Tìm hồ sơ', ph: 'Tìm mã, tên hồ sơ, Tòa án…', q: q[0], setQ: q[1], nhanChip: cho ? 'Lọc hồ sơ chờ đánh giá' : 'Lọc đánh giá đã gửi', f: f[0], setF: f[1], chips: chips }) : null,
     !ds.length ? h(IbEmpty, { icon: cho ? 'checkCircle' : 'star', title: rong, text: '' }) : h('ul', { className: 'qd-list' }, ds.map(function (x) {
-      if (cho) return h('li', { key: x.ma, className: 'qd-c qc' }, h('div', { className: 'qc-top' }, h(T.StatusBadge, { tone: 'warning', icon: false }, 'Chờ đánh giá'), h(T.StatusBadge, { tone: 'neutral', icon: false }, x.loai)), /* v340b: hạn chỉ ở chân thẻ; v341: Loại thành thẻ cạnh trạng thái */
-        h('div', { className: 'qc-th' }, h('b', { className: 'qc-t' }, x.t)),
-        dsRows([[x.nhom === 'DON' ? 'Mã tiếp nhận' : 'Mã định danh', h('span', { className: 'tp-num' }, x.ma)], ['Tòa án', COURT1], ['Có kết quả', x.kq]]), /* v341: nhãn mã theo loại hồ sơ */
+      if (cho) return h('li', { key: x.ma, className: 'qd-c qc' }, h('div', { className: 'qc-top' }, h(T.StatusBadge, { tone: 'neutral', icon: false }, x.loai)), /* 08-12: bỏ nhãn Chờ đánh giá – trùng tên tab */ /* v340b: hạn chỉ ở chân thẻ; v341: Loại thành thẻ cạnh trạng thái */
+        h('div', { className: 'qc-th' }, dgMaTen(x)), /* 08-12: mã + tên một dòng */
+        dsRows([['Tòa án', COURT1], ['Có kết quả', x.kq]]), /* v341: nhãn mã theo loại hồ sơ */
         h('div', { className: 'qd-c-f dgb-f' }, h('span', { className: 'dgb-han' }, h(T.Icon, { name: 'clock' }), 'Hạn đánh giá: ' + x.han), Btn('Đánh giá', 'primary', { size: 'sm', icon: 'star', 'data-pt-go': 'rating' }))); /* v340: nút Đánh giá thay khối Việc cần làm */
-      return h('li', { key: x.ma, className: 'qd-c qc' }, h('div', { className: 'qc-top' }, h(T.StatusBadge, { tone: 'neutral', icon: false }, x.loai), h(SaoDoc, { v: x.sao }), x.an ? h('span', { className: 'dg-an' }, h(T.Icon, { name: 'eyeOff' }), 'Ẩn danh') : null),
-        h('div', { className: 'qc-th' }, h('b', { className: 'qc-t' }, x.t)),
-        dsRows([[x.nhom === 'DON' ? 'Mã tiếp nhận' : 'Mã định danh', h('span', { className: 'tp-num' }, x.ma)], ['Tòa án', COURT1], ['Ngày đánh giá', x.d]]), /* v341b: như thẻ Chờ đánh giá */
-        h('div', { className: 'faqc-f dgc-f' }, x.gy ? h('p', { className: 'dg-gy' }, x.gy) : null, h('ul', { className: 'dg-tc' }, x.tc.map(function (s, i) { return h('li', { key: i }, DG_TC_HS[i], h(SaoDoc, { v: s, sm: true })); }))));
-    })));
+      /* 08-12: thẻ gọn – bỏ khối góp ý + tiêu chí, chạm thẻ mở bảng Chi tiết đánh giá */
+      return h('li', { key: x.ma, className: 'qd-c qc dgc-tap pt-chk', role: 'button', tabIndex: 0, 'aria-haspopup': 'dialog', onClick: function () { mo[1](x.ma); } }, h('div', { className: 'qc-top' }, h(T.StatusBadge, { tone: 'neutral', icon: false }, x.loai), h(SaoDoc, { v: x.sao }), x.an ? h('span', { className: 'dg-an' }, h(T.Icon, { name: 'eyeOff' }), 'Ẩn danh') : null),
+        h('div', { className: 'qc-th' }, dgMaTen(x), h(T.Icon, { name: 'chevronRight', className: 'dgc-chev' })),
+        dsRows([['Tòa án', COURT1], ['Ngày đánh giá', x.d]]));
+    })),
+    xm && host ? h(LvSheet, { host: host, title: 'Chi tiết đánh giá', onClose: function () { mo[1](null); } },
+      h('div', { className: 'dgct' }, h('div', { className: 'qc-top' }, h(T.StatusBadge, { tone: 'neutral', icon: false }, xm.loai), h(SaoDoc, { v: xm.sao }), xm.an ? h('span', { className: 'dg-an' }, h(T.Icon, { name: 'eyeOff' }), 'Ẩn danh') : null),
+        dgMaTen(xm), dsRows([['Tòa án', COURT1], ['Ngày đánh giá', xm.d]]),
+        xm.gy ? h('div', { className: 'dgct-k' }, h('p', { className: 'dgct-h' }, 'Ý kiến góp ý'), h('p', { className: 'dg-gy' }, xm.gy)) : null,
+        h('div', { className: 'dgct-k' }, h('p', { className: 'dgct-h' }, 'Đánh giá theo tiêu chí'), h('ul', { className: 'dg-tc dg-tc-col' }, xm.tc.map(function (s, i) { return h('li', { key: i }, DG_TC_HS[i], h(SaoDoc, { v: s, sm: true })); }))))) : null);
 }
+/* 08-12: mã + tên hồ sơ một dòng, PA A */
+var DG_MT = 'A';
+function dgMaTen(x) { return DG_MT === 'A' ? h('b', { className: 'qc-t dgmt-a' }, h('span', { className: 'tp-num' }, x.ma), ' · ', x.t) : h('p', { className: 'dgmt-b', title: x.ma + ' · ' + x.t }, h('span', { className: 'tp-num dgmt-ma' }, x.ma), h('span', { className: 'dgmt-ch', 'aria-hidden': 'true' }, ' · '), h('b', null, x.t)); }
 function DgScr(p) {
   var tab = React.useState(p.tab || (p.guest ? 'ck' : 'cho')), rong = p.rong;
   var cho = rong ? [] : DG_CHO, gui = DG_GUI;
@@ -5858,6 +6248,27 @@ meMenu = function () { return meMenu1().map(function (g) {
   var a = g.findIndex(function (x) { return x.label === 'Quản lý chữ ký số'; }), b = g.findIndex(function (x) { return x.label === 'Phương thức giao dịch điện tử'; });
   if (a < 0 || b < 0) return g; g = g.slice(); var t = g[a]; g[a] = g[b]; g[b] = t; return g; }); };
 
+/* 09-12: Cá nhân – thêm Lịch tố tụng sau Quản lý chữ ký số */
+ME_ROWS['Lịch tố tụng'] = ['lichXetXu', 'Buổi phải dự, phiên đã diễn ra, nhắc lịch'];
+var meMenu2 = meMenu;
+meMenu = function () { return meMenu2().map(function (g) {
+  var a = g.findIndex(function (x) { return x.label === 'Quản lý chữ ký số'; });
+  if (a < 0 || g.some(function (x) { return x.label === 'Lịch tố tụng'; })) return g;
+  g = g.slice(); g.splice(a + 1, 0, { icon: 'calendar', label: 'Lịch tố tụng' }); return g; }); };
+/* 09-12: Cá nhân – bỏ Đăng ký lại thiết bị */
+var meMenu3 = meMenu;
+meMenu = function () { return meMenu3().map(function (g) { return g.filter(function (x) { return x.label !== 'Đăng ký lại thiết bị'; }); }).filter(function (g) { return g.length; }); };
+/* 09-12: Cá nhân – tách nhóm: Hồ sơ | Cam kết + Phương thức GDĐT | Quản lý chữ ký số | Lịch tố tụng | Đổi mật khẩu | Đăng xuất */
+var meMenu4 = meMenu;
+meMenu = function () {
+  var gs = meMenu4(), out = gs.filter(function (g) { return g.some(function (x) { return x.label === 'Đăng xuất'; }); });
+  var all = [].concat.apply([], gs.filter(function (g) { return out.indexOf(g) < 0; }));
+  var nhom = [function (l) { return l === 'Hồ sơ cá nhân' || l === 'Hồ sơ tổ chức' || l === 'Thông tin tài khoản'; }, function (l) { return l === 'Cam kết giao dịch điện tử' || l === 'Phương thức giao dịch điện tử'; },
+    function (l) { return l === 'Quản lý chữ ký số'; }, function (l) { return l === 'Lịch tố tụng'; }];
+  var res = nhom.map(function (f) { return all.filter(function (x) { return f(x.label); }); });
+  var con = all.filter(function (x) { return !nhom.some(function (f) { return f(x.label); }); });
+  return res.concat([con], out).filter(function (g) { return g.length; }); };
+
 /* v482: tab Dịch vụ – thẻ chức năng rõ hơn so với nền màn */
 var DVX_PA = 'E';
 function DvTab() {
@@ -6084,11 +6495,13 @@ KnHcCard = function (p) {
     h('div', { className: 'qc-top' }, h('span', { className: 'tp-badge knst knst-' + c.nhom }, c.st),
       c.baoVe ? h('span', { className: 'knd-pill knd-pill-bv' }, 'Bảo vệ người tố cáo') : null),
     h('div', { className: 'qc-th' }, h('b', { className: 'qc-t' }, c.tom || (nhap ? 'Chưa nhập nội dung' : ''))),
-    dsRows([['Mã tiếp nhận', h('span', { className: 'tp-num' }, c.ma)], nhap ? null : ['Tòa án tiếp nhận', COURT1], nhap ? null : ['Ngày gửi', c.gui], ['Thủ tục', knhcThuTuc(c)]]));
+    dsRows([['Mã tiếp nhận', h('span', { className: 'tp-num' }, c.ma)], nhap ? null : ['Tòa án tiếp nhận', COURT1], nhap ? null : ['Ngày gửi', c.gui], ['Thủ tục', knhcThuTuc(c)]]), c.hxl ? h('div', { className: 'knc-han-bar knc-han-' + c.hxl[1] }, h(T.Icon, { name: 'clock' }), 'Hạn xử lý ', h('b', { className: 'tp-num' }, c.hxl[0]), c.hxl[1] === 'qua' ? h('b', null, ' · Quá hạn') : null) : null); /* 05-12: thanh hạn xử lý chân thẻ */
 };
 
 /* v512: bỏ hồ sơ Đề nghị rút đơn (nhóm grut, không có trong bảng 9 trạng thái) khỏi danh sách hành chính */
 KNHC_DS = KNHC_DS.filter(function (c) { return c.nhom !== 'grut'; });
+/* 05-12: hạn xử lý mẫu [ngày, mức: an còn hạn | sap sắp đến hạn | qua quá hạn] (web: chỉ hồ sơ gateway trả hanXuLyStr) */
+KNHC_DS.forEach(function (c) { var hx = { 'KN-2026-0012': ['20-11-2026', 'qua'], 'TC-2026-0006': ['08-12-2026', 'sap'], 'KN-2026-0010': ['25-12-2026', 'an'] }[c.ma]; if (hx) c.hxl = hx; });
 
 /* v513: thẻ hồ sơ khiếu nại, tố cáo hành chính – khối Việc cần làm theo trạng thái (cùng quy tắc nút ở Chi tiết hồ sơ v452) */
 function knhcViec(c) {
