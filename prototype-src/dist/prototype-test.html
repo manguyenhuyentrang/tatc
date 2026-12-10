@@ -13977,16 +13977,17 @@ function SkLichSu(p) {
 }
 /* v691: bảng Lọc lịch sử ký theo kiểu Bộ lọc hộp thư (IbLocSheet): Trạng thái là viên chọn có số, Đơn là ô chọn, Thời gian ký 2 ô ngày; trường giữ như cũ */
 function SkLsLoc(p) {
-  var tt = React.useState('all'), don = React.useState(''), tu = React.useState(p.sai ? '28-10-2026' : '05-10-2026'), den = React.useState(p.sai ? '01-10-2026' : '04-11-2026');
+  var tt = React.useState('all'), don = React.useState(''), ng = React.useState(''), tu = React.useState(p.sai ? '28-10-2026' : '05-10-2026'), den = React.useState(p.sai ? '01-10-2026' : '04-11-2026');
   return h(LvSheet, { host: p.host, title: 'Lọc lịch sử ký', onClose: p.onClose,
-    foot: h(F, null, h(T.Button, { variant: 'secondary', onClick: function () { tt[1]('all'); don[1](''); tu[1]('05-10-2026'); den[1]('04-11-2026'); } }, 'Nhập lại'),
+    foot: h(F, null, h(T.Button, { variant: 'secondary', onClick: function () { tt[1]('all'); don[1](''); ng[1](''); tu[1]('05-10-2026'); den[1]('04-11-2026'); } }, 'Nhập lại'),
       h(T.Button, { onClick: function () { if (!p.sai) p.onClose(); } }, 'Áp dụng')) },
     h('div', { className: 'ib-loc' },
       h(IbPick, { host: p.host, label: 'Trạng thái', v: tt[0], onPick: tt[1], items: [['all', 'Tất cả'], ['Thành công', 'Thành công'], ['Ký một phần', 'Ký một phần'], ['Thất bại', 'Thất bại'], ['Hết thời gian chờ', 'Hết thời gian chờ'], ['Đang chờ', 'Đang chờ']].map(function (o) { return { id: o[0], name: o[1] }; }) }), /* v692: ô chọn như Đơn; v693: bỏ số đếm */
       h(IbPick, { host: p.host, label: 'Đơn', v: don[0], onPick: don[1], items: [{ id: '', name: 'Tất cả' }].concat(SK_LS.map(function (x) { return { id: x.don, name: x.don }; })) }),
+      h(IbPick, { host: p.host, label: 'Nguồn ký', v: ng[0], onPick: ng[1], items: [{ id: '', name: 'Tất cả' }, { id: 'NEAC', name: 'Ký số từ xa' }, { id: 'USB', name: 'USB ký số' }] }), /* 10-12 (8.1.3): Nguồn ký theo web */
       h('div', { className: 'ib-loc-2' } /* v692: bỏ nhãn Thời gian ký */,
-        h(NgayChonO, { label: 'Từ ngày', v: tu[0], maxNay: true, onDoi: tu[1] }),
-        h(NgayChonO, { label: 'Đến ngày', v: den[0], maxNay: true, onDoi: den[1] })),
+        h(NgayChonO, { label: 'Từ ngày', v: tu[0], onDoi: tu[1] }), /* 10-12 (8.1.3): cho chọn ngày sau hôm nay như web */
+        h(NgayChonO, { label: 'Đến ngày', v: den[0], onDoi: den[1] })),
       p.sai ? h('p', { className: 'q2-err', role: 'alert' }, h(T.Icon, { name: 'alert' }), 'Khoảng thời gian không hợp lệ — “Đến ngày” phải sau “Từ ngày” và tối đa 12 tháng.') : null));
 }
 function SignScr(p) {
@@ -15624,7 +15625,7 @@ function faqNhomDs(kq, tim, mn, nh, mo) {
 }
 function FaqScr(p) {
   var tab = React.useState(p.tab || 'ds'), q = React.useState(p.q || ''), cd = React.useState('all'), mo = React.useState(p.mo || null);
-  var mn = React.useState(p.mn || {}), nh = React.useState(p.nh || null); /* 08-12: chủ đề đang mở (khối gập) / chủ đề đang xem (màn 2) */
+  var mn = React.useState(p.mn || {}), nh = React.useState(p.nh || null), qn = React.useState(p.qn || ''); /* 10-12: từ khóa tìm trong chủ đề */ /* 08-12: chủ đề đang mở (khối gập) / chủ đề đang xem (màn 2) */
   var anchor = React.useRef(null), host = useHost(anchor);
   var gy = p.gyRong ? [] : FAQ_GOPY, tk = khongDau(q[0].trim());
   var kq = FAQ_NHOM.filter(function (n) { return cd[0] === 'all' || n.id === cd[0]; }).map(function (n) { return { id: n.id, ten: n.ten, ds: n.ds.filter(function (c) { return !tk || khongDau(c.q + ' ' + c.a).indexOf(tk) >= 0; }) }; }).filter(function (n) { return n.ds.length; });
@@ -15633,7 +15634,7 @@ function FaqScr(p) {
   var chon = null; FAQ_NHOM.forEach(function (n) { n.ds.forEach(function (c) { if (c.id === mo[0]) chon = { c: c, nhom: n }; }); });
   /* v661: lỗi tải, khối trống, danh sách góp ý nằm trong khối trắng tràn mép – không thẳng trên nền xám */
   var dsBody = p.loi ? h('div', { className: 'faq-trang' }, h(T.EmptyState, { variant: 'center', icon: 'alert', title: 'Không tải được danh sách câu hỏi.', actionLabel: 'Thử lại', actionIcon: 'swap', onAction: noop, className: 'nv-err' })) : h(F, null,
-    h(FaqLoc, { q: q[0], setQ: q[1], f: cd[0], setF: cd[1], chips: chips }),
+    null, /* 10-12: bỏ ô tìm ở màn danh sách chủ đề – tìm trong từng chủ đề */
     kq.length ? faqNhomDs(kq, !!tk, mn, nh, mo) : h('div', { className: 'faq-trang' }, h(IbEmpty, { icon: 'search', title: coLoc ? 'Không tìm thấy câu hỏi phù hợp' + (q[0].trim() ? ' với “' + q[0].trim() + '”' : '') + '.' : 'Chưa có câu hỏi nào.', text: '', action: coLoc ? 'Xóa bộ lọc' : null, onAction: xoa })));
   var gyBody = gy.length ? h('ul', { className: 'qd-list faq-gy' }, gy.map(function (g) {
     /* 08-12: bỏ nhãn – theo web màn nhỏ: mã · ngày gửi, câu hỏi, nội dung góp ý */
@@ -15641,10 +15642,13 @@ function FaqScr(p) {
       h('b', { className: 'gyc-q' }, g.q || '(Câu hỏi đã được gỡ khỏi danh sách)'), h('p', { className: 'gyc-nd' }, g.nd));
   })) : h('div', { className: 'faq-trang' }, h(IbEmpty, { icon: 'message', title: 'Bạn chưa gửi góp ý nào về câu hỏi thường gặp.', text: 'Khi xem một câu trả lời, chọn “Cần cải thiện” nếu câu trả lời chưa đầy đủ để gửi góp ý cho bộ phận biên tập.' }));
   var nhC = FAQ_PA === 'B' && nh[0] && tab[0] === 'ds' ? FAQ_NHOM.filter(function (n) { return n.id === nh[0]; })[0] : null;
-  if (nhC) return h(Phone, { cls: 'ph-hd qh-ph' }, h('header', { className: 'qh' + HdCls() }, h('button', { type: 'button', className: 'tp-icon-btn qh-back pt-chk', 'aria-label': 'Quay lại', onClick: function () { nh[1](null); } }, h(T.Icon, { name: 'chevronLeft' })),
+  if (nhC) return h(Phone, { cls: 'ph-hd qh-ph' }, h('header', { className: 'qh' + HdCls() }, h('button', { type: 'button', className: 'tp-icon-btn qh-back pt-chk', 'aria-label': 'Quay lại', onClick: function () { nh[1](null); qn[1](''); } }, h(T.Icon, { name: 'chevronLeft' })),
       h('div', { className: 'qh-sel qh-tt' }, h('span', null, h('b', null, nhC.ten)))),
     h(Body, { cls: 'ph-plain' }, h('span', { ref: anchor, hidden: true }),
-      h('div', { className: 'faqk-ds' }, h('section', { className: 'faqk', 'aria-label': nhC.ten }, h('ul', { className: 'faqk-l' }, nhC.ds.map(function (c) { return h(FaqRow, { key: c.id, c: c, onMo: function () { mo[1](c.id); } }); })))),
+      h('div', { className: 'nv-stick qd-stick faq-loc' }, h('div', { className: 'ph-ibar' }, h('div', { className: 'fx-search' }, Tf('Từ khóa tìm kiếm', { icon: 'search', placeholder: 'Ví dụ: nộp đơn, hòa giải, phục hồi…', value: qn[0], onChange: function (e) { qn[1](e.target.value); }, onClear: function () { qn[1](''); } })))), /* 10-12: tìm câu hỏi trong chủ đề */
+      (function () { var k = khongDau(qn[0].trim()), dsN = nhC.ds.filter(function (c) { return !k || khongDau(c.q + ' ' + c.a).indexOf(k) >= 0; });
+        return dsN.length ? h('div', { className: 'faqk-ds' }, h('section', { className: 'faqk', 'aria-label': nhC.ten }, h('ul', { className: 'faqk-l' }, dsN.map(function (c) { return h(FaqRow, { key: c.id, c: c, onMo: function () { mo[1](c.id); } }); }))))
+          : h('div', { className: 'faq-trang' }, h(IbEmpty, { icon: 'search', title: 'Không tìm thấy câu hỏi phù hợp với “' + qn[0].trim() + '”.', text: '' })); })(),
       chon && host ? ReactDOM.createPortal(h(FaqSheet, { key: chon.c.id, c: chon.c, nhom: chon.nhom, guest: p.guest, st: chon.c.id === p.mo ? p.st : null, onClose: function () { mo[1](null); } }), host) : null));
   return DsShell('Câu hỏi thường gặp', h(F, null,
     h('span', { ref: anchor, hidden: true }),
