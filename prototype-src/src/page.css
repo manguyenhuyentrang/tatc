@@ -4665,3 +4665,23 @@ button.faqk-hb{width:100%;border:0;text-align:left;cursor:pointer;padding:12px 1
 .lcg-note-do{color:var(--danger)}
 .qd-tinh-danger{color:var(--danger)}
 .qd-tinh-danger::before{background:var(--danger)!important}
+
+/* 10-12: Góp ý của tôi – khối nội dung nền trắng viền xám, tối đa 3 dòng, "… Xem thêm" nối cuối dòng 3 */
+.gyc .gyc-nd{position:relative;background:var(--surface);border:1px solid var(--border)}
+.gyc-tx{display:block}
+.gyc-tx.gyc-gon{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.gyc-them-in{position:absolute;right:12px;bottom:8px;display:inline-flex;align-items:baseline;gap:4px;padding:0 0 0 32px;border:0;background:linear-gradient(to right,transparent,var(--surface) 28px);font:500 14px/20px var(--font-sans);color:var(--success);cursor:pointer}
+.gyc-them-in .gyc-3c{font-weight:400;color:var(--ink-muted)}
+.gyc-thugon{display:block;margin:4px 0 0 auto;padding:0;border:0;background:none;font:500 14px/20px var(--font-sans);color:var(--success);cursor:pointer}
+.gyc-them-in:focus-visible,.gyc-thugon:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+
+/* 10-12 PA C: Cảnh báo trùng lịch – form thẻ phiên tòa */
+.lc12{display:flex;flex-direction:column;gap:12px}
+.lc12-cap{display:flex;flex-direction:column;gap:8px}
+.lc12 .lc12-the{align-items:stretch;padding:14px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);box-shadow:none}
+.lc12-a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;padding-top:10px;border-top:1px solid var(--border)}
+.lc12-va{padding:0;border:0;background:none;font:500 14px/20px var(--font-sans);color:var(--ink-muted);cursor:pointer;white-space:nowrap}
+.lc12-va:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+
+/* 10-12: Góp ý – bật bấm Xem thêm */
+.qd-c .gyc-them-in,.qd-c .gyc-thugon{pointer-events:auto;z-index:1}

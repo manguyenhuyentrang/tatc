@@ -2694,15 +2694,19 @@ function LcTrungBan(p) {
   return h('div', { className: 'lc9-cb lc9-cb-trung' }, h('div', { className: 'lc9-cb-h' }, h(T.Icon, { name: 'alert' }), h('b', null, 'Phát hiện ' + LC_TRUNG9.length + ' cặp phiên trùng lịch hoặc sát giờ nhau')),
     h('button', { type: 'button', className: 'lc9-lk', onClick: p.onMo }, p.nhan || 'Xem chi tiết →'));
 }
-function LcTrungSheet(p) {
-  return h(LvSheet, { host: p.host, title: 'Cảnh báo trùng lịch', onClose: p.onClose, foot: Btn('Đóng', 'secondary', { block: true, className: 'lc9-loc', onClick: p.onClose }) },
-    h('div', { className: 'lc-trung' }, NoteBox(h('p', null, 'Hệ thống phát hiện các phiên dưới đây ', h('b', null, 'trùng giờ'), ' hoặc ', h('b', null, 'cách nhau dưới 120 phút khác tòa án'), ' (kể cả hai phiên của cùng một vụ án). Theo Điều 233, 235 Bộ luật Tố tụng Dân sự, vui lòng chọn hướng giải quyết:')),
+function LcTrungSheet(p) { /* 10-12 PA C: mỗi phiên dùng form thẻ phiên tòa (nhãn loại + tình trạng, tiêu đề, bảng nhãn – giá trị) */
+  var khoa = function (t) { t = String(t || ''); return t.indexOf('Phiên đối thoại') === 0 ? 'DT' : t.indexOf('Phiên hòa giải') === 0 ? 'HG' : t.indexOf('Phiên họp') === 0 ? 'PH' : t.indexOf('Tiếp công dân') === 0 ? 'TCD' : 'PT'; };
+  return h(LvSheet, { host: p.host, title: 'Cảnh báo trùng lịch', onClose: p.onClose },
+    h('div', { className: 'lc-trung lc12' }, NoteBox(h('p', null, 'Hệ thống phát hiện các phiên dưới đây ', h('b', null, 'trùng giờ'), ' hoặc ', h('b', null, 'cách nhau dưới 120 phút khác tòa án'), ' (kể cả hai phiên của cùng một vụ án). Theo Điều 233, 235 Bộ luật Tố tụng Dân sự, vui lòng chọn hướng giải quyết:')),
       p.cap.map(function (c, i) {
-        return h('div', { key: i, className: 'lc9-cap' }, c.map(function (x) {
+        return h('section', { key: i, className: 'lc12-cap', 'aria-label': 'Cặp phiên trùng lịch ' + (i + 1) }, c.map(function (x) {
           var chon = function () { window.__vaSel = { ma: x.ma, ten: x.ten }; };
-          return h('div', { key: x.ma + x.tg, className: 'lc9-cap-t' }, h('div', { className: 'lc9-wrap' }, h(T.StatusBadge, { tone: x.tt[1], icon: false }, x.tt[0]), h('span', { className: 'lc9-loai' }, x.loai)), h('b', { className: 'lc9-cut2' }, x.ten || x.ma),
-            h('ul', { className: 'lc-li' }, h('li', null, h(T.Icon, { name: 'clock' }), x.tg || 'Chưa xác định thời gian'), h('li', null, h(T.Icon, { name: 'mapPin' }), x.toa + ' – ' + x.dd)),
-            h('div', { className: 'lc9-cap-a' }, h('button', { type: 'button', className: 'vk-link lc9-va', 'data-pt-go': 'caseDetail', onClickCapture: chon }, 'Chi tiết vụ án →'),
+          var rows = [['Vụ án', h('span', null, h('span', { className: 'tp-num' }, x.ma), x.ten ? ' · ' + x.ten : null)], ['Thời gian', h('span', { className: 'tp-num' }, x.tg || 'Chưa xác định thời gian')], ['Địa điểm', x.dd + ' – ' + x.toa]];
+          return h('div', { key: x.ma + x.tg, className: 'qd-c qc lc12-the' },
+            h('div', { className: 'qc-top' }, LcTag(khoa(x.loai)), h('span', { className: 'qd-tinh qc-tinh qd-tinh-' + x.tt[1] }, h('span', { className: 'qc-tinh-tx' }, x.tt[0]))),
+            h('div', { className: 'qc-th' }, h('b', { className: 'qc-t' }, x.loai)),
+            h('dl', { className: 'qc-ben' }, rows.map(function (r) { return h('div', { key: r[0] }, h('dt', null, r[0] + ':'), h('dd', null, r[1])); })),
+            h('div', { className: 'lc12-a' }, h('button', { type: 'button', className: 'lc12-va', 'data-pt-go': 'caseDetail', onClickCapture: chon }, 'Chi tiết vụ án →'),
               h(T.Button, { size: 'sm', variant: 'secondary', icon: 'pen', 'data-pt-go': 'caseDetailHoan', onClickCapture: chon }, 'Làm đơn xin hoãn phiên này')));
         }));
       })));
@@ -3690,6 +3694,15 @@ function faqNhomDs(kq, tim, mn, nh, mo) {
       mo1 ? h('ul', { className: 'faqk-l' }, dong(n)) : null);
   }));
 }
+/* 10-12: nội dung góp ý tối đa 3 dòng; dài hơn có "… Xem thêm" nối cuối dòng 3, mở tại chỗ, "Thu gọn" căn phải */
+function GyNd(p) {
+  var ref = React.useRef(null), mo = React.useState(false), dai = React.useState(false);
+  React.useLayoutEffect(function () { var el = ref.current; if (!el || mo[0]) return; var x = el.scrollHeight > el.clientHeight + 1; if (x !== dai[0]) dai[1](x); });
+  var bam = function () { mo[1](!mo[0]); };
+  return h('p', { className: 'gyc-nd' }, h('span', { ref: ref, className: mo[0] ? 'gyc-tx' : 'gyc-tx gyc-gon' }, p.children),
+    dai[0] && !mo[0] ? h('button', { type: 'button', className: 'gyc-them-in', 'aria-expanded': false, onClick: bam }, h('span', { className: 'gyc-3c', 'aria-hidden': 'true' }, '… '), 'Xem thêm') : null,
+    dai[0] && mo[0] ? h('button', { type: 'button', className: 'gyc-thugon', 'aria-expanded': true, onClick: bam }, 'Thu gọn') : null);
+}
 function FaqScr(p) {
   var tab = React.useState(p.tab || 'ds'), q = React.useState(p.q || ''), cd = React.useState('all'), mo = React.useState(p.mo || null);
   var mn = React.useState(p.mn || {}), nh = React.useState(p.nh || null), qn = React.useState(p.qn || ''); /* 10-12: từ khóa tìm trong chủ đề */ /* 08-12: chủ đề đang mở (khối gập) / chủ đề đang xem (màn 2) */
@@ -3706,7 +3719,7 @@ function FaqScr(p) {
   var gyBody = gy.length ? h('ul', { className: 'qd-list faq-gy' }, gy.map(function (g) {
     /* 08-12: bỏ nhãn – theo web màn nhỏ: mã · ngày gửi, câu hỏi, nội dung góp ý */
     return h('li', { key: g.ma, className: 'qd-c qc gyc' }, h('div', { className: 'gyc-meta' }, h('span', { className: 'tp-num' }, g.ma), h('span', null, g.d)),
-      h('b', { className: 'gyc-q' }, g.q || '(Câu hỏi đã được gỡ khỏi danh sách)'), h('p', { className: 'gyc-nd' }, g.nd));
+      h('b', { className: 'gyc-q' }, g.q || '(Câu hỏi đã được gỡ khỏi danh sách)'), h(GyNd, null, g.nd) /* 10-12: tối đa 3 dòng + Xem thêm */);
   })) : h('div', { className: 'faq-trang' }, h(IbEmpty, { icon: 'message', title: 'Bạn chưa gửi góp ý nào về câu hỏi thường gặp.', text: 'Khi xem một câu trả lời, chọn “Cần cải thiện” nếu câu trả lời chưa đầy đủ để gửi góp ý cho bộ phận biên tập.' }));
   var nhC = FAQ_PA === 'B' && nh[0] && tab[0] === 'ds' ? FAQ_NHOM.filter(function (n) { return n.id === nh[0]; })[0] : null;
   if (nhC) return h(Phone, { cls: 'ph-hd qh-ph' }, h('header', { className: 'qh' + HdCls() }, h('button', { type: 'button', className: 'tp-icon-btn qh-back pt-chk', 'aria-label': 'Quay lại', onClick: function () { nh[1](null); qn[1](''); } }, h(T.Icon, { name: 'chevronLeft' })),
@@ -3719,7 +3732,7 @@ function FaqScr(p) {
       chon && host ? ReactDOM.createPortal(h(FaqSheet, { key: chon.c.id, c: chon.c, nhom: chon.nhom, guest: p.guest, st: chon.c.id === p.mo ? p.st : null, onClose: function () { mo[1](null); } }), host) : null));
   return DsShell('Câu hỏi thường gặp', h(F, null,
     h('span', { ref: anchor, hidden: true }),
-    p.guest ? null : h('div', { className: 'faq-tabs' }, h(T.Tabs, { label: 'Câu hỏi thường gặp', value: tab[0], onChange: tab[1], items: [{ key: 'ds', label: 'Câu hỏi thường gặp' }, { key: 'gy', label: 'Góp ý của tôi', count: gy.length }] })),
+    p.guest ? null : h('div', { className: 'faq-tabs' }, h(T.Tabs, { label: 'Câu hỏi thường gặp', value: tab[0], onChange: tab[1], items: [{ key: 'ds', label: 'Câu hỏi thường gặp' }, { key: 'gy', label: 'Góp ý của tôi' } /* 10-12: bỏ số đếm ở tab */] })),
     tab[0] === 'gy' && !p.guest ? gyBody : dsBody,
     chon && host && !(tab[0] === 'gy' && !p.guest) ? ReactDOM.createPortal(h(FaqSheet, { key: chon.c.id, c: chon.c, nhom: chon.nhom, guest: p.guest, st: chon.c.id === p.mo ? p.st : null, onClose: function () { mo[1](null); } }), host) : null));
 }
