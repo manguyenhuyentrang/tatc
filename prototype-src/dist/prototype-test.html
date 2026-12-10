@@ -15672,7 +15672,7 @@ function DgDs(p) {
         h('div', { className: 'qd-c-f dgb-f' }, h('span', { className: 'dgb-han' }, h(T.Icon, { name: 'clock' }), 'Hạn đánh giá: ' + x.han), Btn('Đánh giá', 'primary', { size: 'sm', icon: 'star', 'data-pt-go': 'rating' }))); /* v340: nút Đánh giá thay khối Việc cần làm */
       /* 08-12: thẻ gọn – bỏ khối góp ý + tiêu chí, chạm thẻ mở bảng Chi tiết đánh giá */
       return h('li', { key: x.ma, className: 'qd-c qc dgc-tap pt-chk', role: 'button', tabIndex: 0, 'aria-haspopup': 'dialog', onClick: function () { mo[1](x.ma); } }, h('div', { className: 'qc-top' }, h(T.StatusBadge, { tone: 'neutral', icon: false }, x.loai), h(SaoDoc, { v: x.sao }), x.an ? h('span', { className: 'dg-an' }, h(T.Icon, { name: 'eyeOff' }), 'Ẩn danh') : null),
-        h('div', { className: 'qc-th' }, dgMaTen(x), h(T.Icon, { name: 'chevronRight', className: 'dgc-chev' })),
+        h('div', { className: 'qc-th' }, dgMaTen(x)), /* 10-12 v799: bỏ mũi tên, chạm cả thẻ vẫn mở Chi tiết đánh giá */
         dsRows([['Tòa án', COURT1], ['Ngày đánh giá', x.d]]));
     })),
     xm && host ? h(LvSheet, { host: host, title: 'Chi tiết đánh giá', onClose: function () { mo[1](null); } },
