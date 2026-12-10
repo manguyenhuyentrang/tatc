@@ -193,3 +193,26 @@ body{font-family:var(--font-sans);color:var(--ink);-webkit-font-smoothing:antial
 
 /* 07-12: dòng mô tả thẻ đơn kháng cáo (web moTaPhu) */
 .dq-mo-ta{margin:2px 0 4px}
+
+/* v790 (09-12-2026): thẻ đơn – Việc cần làm: mũi tên, tên 1 dòng cắt …, màu theo hạn */
+.qd-vk .vka-tx{flex:1;min-width:0}
+.qd-vk .vka-tx b{display:block;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.vkd-chv{flex:none;margin-left:auto;display:flex;color:var(--ink-muted)}.vkd-chv svg{width:20px;height:20px}
+.vkx-box .vkx.vkr-xanh{background:color-mix(in srgb,var(--success-border) 55%,var(--success-tint));border-color:color-mix(in srgb,var(--success-border) 75%,var(--success-dot))}
+.vkx-box .vkx.vkr-cam{background:var(--warning-tint);border-color:var(--warning-border)}
+.vkx-box .vkx.vkr-do{background:var(--danger-tint);border-color:var(--danger-border)}
+.vkx-box .vkx.vkr-xam{background:var(--surface-sunken);border-color:var(--border)}
+.vkr-cam .vka-han{color:var(--warning)}.vkr-do .vka-han{color:var(--danger)}
+.vkr-xam .vka-tx b,.vkr-xam .vka-tx small,.vkr-xam .vka-han,.vkr-xam .dq-qua-note{color:var(--ink-subtle)}
+/* v792 (09-12-2026): Buổi phải dự – số giấy triệu tập là liên kết */
+.lce-so{display:inline;margin:0;text-decoration:underline;text-underline-offset:2px}
+/* v796: Phiên đã diễn ra – nút trên lớp chạm thẻ */
+.qc .lc-qua-ca{position:relative;z-index:1}
+/* v797: Buổi phải dự – khối khẩn cấp + lịch sử thay đổi lịch */
+.qc .lce-kcb{pointer-events:none;align-self:stretch;margin:0}
+.qc .lce-ls{position:relative;align-self:stretch;display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface)}
+.lce-ls-h{font:600 13px/18px var(--font-sans);color:var(--ink)}
+.lce-ls-i{display:flex;flex-direction:column;gap:8px}
+.lce-ls-i+.lce-ls-i{padding-top:10px;border-top:1px solid var(--border)}
+.qc .lce-ls .vk-link{position:relative;z-index:1;pointer-events:auto}
+.lce-lsvb{display:inline!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;font:inherit!important;color:var(--primary)!important;text-decoration:underline;text-underline-offset:2px}

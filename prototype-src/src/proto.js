@@ -1342,7 +1342,7 @@ function QdLoaiList(kinds, pick) {
 /* ---------- thẻ đơn: 1.8 sao, 1.10 dòng thừa + thẻ phản tố, 1.11 tư cách, 1.14 việc quá hạn khóa ---------- */
 function QdCard(p) {
   var d = p.d, tt = qdTT(d.tt), pt = d.k === 'phanto';
-  var viec = qdViec(d).map(function (v) { return Object.assign({}, v, { lock: !!v.hn && v.hn[1] === 'qua' }); });
+  var viec = qdViec(d); /* v790: khóa theo qdViec (quá hạn chỉ khóa việc nộp tiền) */
   var ben = qdBen(d.tom).filter(function (x) { return ['Tòa án', 'Vụ án', 'Tình trạng vụ án'].indexOf(x[0]) < 0; });
   var tieuDe = pt ? 'Phản tố · Tranh chấp hợp đồng vay tài sản' : d.t;
   var rows = [['Mã tiếp nhận', h('span', { className: 'tp-num' }, vd(d.ma) + (d.ngay && d.ma && d.ma !== '—' ? ' - ' + d.ngay : ''))]].concat(d.vt ? [['Tư cách', d.vt]] : [], pt ? [] : ben, !viec.length && d.hanTh ? [['Hạn thực hiện', h('span', { className: 'vka-han vka-han-' + d.hanTh[1] }, d.hanTh[0])]] : []); /* 07-12: hạn khi không có việc cần làm */
@@ -1354,11 +1354,11 @@ function QdCard(p) {
     d.moTa ? h('p', { className: 'dq-pt-tom dq-mo-ta' }, d.moTa) : null, /* 07-12 */
     h('dl', { className: 'qc-ben' }, rows.map(function (b) { return h('div', { key: b[0] }, h('dt', null, b[0] + ':'), h('dd', null, vd(b[1]))); })),
     pt ? h('p', { className: 'dq-pt-tom' }, ['Bị đơn', COURT1, 'DS-2026-0012', 'Số thụ lý [Số thụ lý]'].join(' · ')) : null,
-    viec.length ? h('div', { className: 'qd-c-f qc-vk vkx-box' }, h('p', { className: 'qc-vk-h vkx-h' }, 'Việc cần làm'), h('ul', { className: 'qc-vk-l' }, viec.map(function (v) {
+    viec.length ? h('div', { className: 'qd-c-f qc-vk vkx-box qd-vk' }, h('p', { className: 'qc-vk-h vkx-h' }, 'Việc cần làm'), h('ul', { className: 'qc-vk-l' }, viec.map(function (v) {
       var m = v.hn ? v.hn[1] : 'an';
-      return h('li', { key: v.t, className: 'vk-card vka vkx vkx-' + (v.hn ? m : 'none') + (v.lock ? ' q1-lock' : '') }, h('button', { type: 'button', className: 'vka-b', 'aria-disabled': v.lock || undefined, 'data-pt-go': v.lock ? 'snack:' + DQ_QUA : v.go, 'aria-label': v.t + (v.lock ? ', đang bị khóa: ' + DQ_QUA : v.hn ? ', hạn xử lý ' + v.hn[0] : '') },
+      return h('li', { key: v.t, className: 'vk-card vka vkx ' + (v.lock ? 'vkr-xam q1-lock' : v.hn && m === 'qua' ? 'vkr-do' : v.hn ? 'vkr-cam' : 'vkr-xanh') }, h('button', { type: 'button', className: 'vka-b', 'aria-disabled': v.lock || undefined, 'data-pt-go': v.lock ? 'snack:' + DQ_QUA : v.go, 'aria-label': v.t + (v.lock ? ', đang bị khóa: ' + DQ_QUA : v.hn ? ', hạn xử lý ' + v.hn[0] : '') },
         h('span', { className: 'vka-tx' }, h('b', null, v.t), h('small', null, v.hn ? h(F, null, 'Hạn xử lý · ', h('span', { className: 'vka-han vka-han-' + m }, v.hn[0])) : 'Không có thời hạn'), v.lock ? h('small', { className: 'dq-qua-note' }, DQ_QUA) : null),
-        v.lock ? h('span', { className: 'q1-lock-ic', 'aria-hidden': 'true' }, h(T.Icon, { name: 'lock' })) : null));
+        v.lock ? h('span', { className: 'q1-lock-ic', 'aria-hidden': 'true' }, h(T.Icon, { name: 'lock' })) : h('span', { className: 'vkd-chv', 'aria-hidden': 'true' }, h(T.Icon, { name: 'chevronRight' }))));
     }))) : null);
 }
 
