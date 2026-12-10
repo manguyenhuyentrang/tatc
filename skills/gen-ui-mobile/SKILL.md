@@ -1,6 +1,6 @@
 ---
 name: "gen-ui-mobile"
-description: "Dùng khi cần thiết kế lại hoặc cập nhật màn hình app mobile TATC theo một URL web: pull nhánh develop, áp design system Cổng Dịch vụ Tư pháp, cập nhật prototype TATC (một tệp duy nhất Prototype-TATC.html). Dùng cả khi người dùng nhờ rà soát UX prototype TATC (vùng chạm, tương phản, cỡ chữ, nhãn đọc màn hình, xác nhận thao tác xóa/hủy/đăng xuất, hộp thoại có lối thoát) – skill có bộ luật lọc từ ui-ux-pro-max và hai script rà soát tự động."
+description: "Dùng khi cần thiết kế lại hoặc cập nhật màn hình app mobile TATC theo một URL web: đọc mã nhánh develop (chỉ đọc, không pull), áp design system Cổng Dịch vụ Tư pháp, cập nhật prototype TATC (một tệp duy nhất Prototype-TATC.html). Dùng cả khi người dùng nhờ rà soát UX prototype TATC (vùng chạm, tương phản, cỡ chữ, nhãn đọc màn hình, xác nhận thao tác xóa/hủy/đăng xuất, hộp thoại có lối thoát) – skill có bộ luật lọc từ ui-ux-pro-max và hai script rà soát tự động."
 ---
 
 # Gen_UI_Mobile – thiết kế màn mobile TATC từ URL web
@@ -21,12 +21,17 @@ description: "Dùng khi cần thiết kế lại hoặc cập nhật màn hình 
 
 ## Bước 1. Lấy mã nguồn mới nhất
 
-1. Thư mục mã nguồn: `E:\TATC\sourcecode\tatc.workspace` trên máy người dùng. Nếu thư mục chưa được kết nối với phiên, xin quyền truy cập thư mục này (một lần, nêu rõ lý do).
-2. Kiểm tra trạng thái git: nhánh hiện tại, có thay đổi chưa commit hay không.
-   - Đang ở nhánh khác `develop` hoặc có thay đổi chưa commit: **hỏi người dùng** trước khi chuyển nhánh hay pull. Không tự stash, reset hay bỏ thay đổi.
-3. Chạy `git pull` để lấy code mới nhất nhánh `develop` (`git checkout develop` chỉ khi người dùng đồng ý).
-4. Nếu pull lỗi (cần đăng nhập git, mạng chặn, xung đột): dừng lại, báo đúng lỗi và hỏi người dùng. Không tự sửa xung đột.
-5. Báo ngắn: commit mới nhất (mã, ngày, tiêu đề).
+`E:\TATC\sourcecode` **chỉ đọc**: không pull, checkout, stash, reset, sửa, tạo hay xóa gì trong đó (quy tắc ở `E:\TATC\AGENTS.md`).
+
+1. Thư mục mã nguồn: `E:\TATC\sourcecode\tatc.workspace`, gồm nhiều repo git con (`tatc.congdichvu.web`, `tatc.congdichvu.coreapi`…). Bản checkout trên máy có thể là nhánh cũ, **không đọc trực tiếp bản checkout**. Nếu thư mục chưa được kết nối với phiên, xin quyền truy cập (một lần, nêu rõ lý do).
+2. Với từng repo con cần đọc: `git fetch` rồi xuất nhánh develop ra thư mục tạm (scratchpad):
+   ```bash
+   git -C <repo con> fetch origin
+   git -C <repo con> archive origin/develop | tar -x -C <thư mục tạm>/<tên repo>
+   ```
+   Repo không có `develop` thì dùng `origin/main`.
+3. Nếu fetch lỗi (cần đăng nhập git, mạng chặn): dừng lại, báo đúng lỗi và hỏi người dùng.
+4. Báo ngắn: commit mới nhất của `origin/develop` mỗi repo (mã, ngày, tiêu đề).
 
 ## Bước 2. Đọc chức năng từ URL
 
@@ -62,8 +67,8 @@ Quy tắc đã chốt (bắt buộc):
 - Thao tác không hoàn tác được (xóa nháp, hủy yêu cầu đã gửi, rút đơn, thu hồi, xóa chứng thư, đăng xuất) phải hỏi xác nhận bằng hộp thoại giữa màn: tiêu đề là câu hỏi ("Hủy yêu cầu chuyển phương thức?", "Đăng xuất?"), một câu nói rõ hệ quả, nút "Không"/"Hủy" bên trái và nút hành động bên phải. Rút đơn đi qua luồng nhiều bước có bước xem lại thì không cần hộp thoại thêm. Riêng "Xóa dòng yêu cầu" trong biểu mẫu soạn đơn vẫn xóa ngay (người dùng đã xem demo hỏi lại / Hoàn tác và chọn giữ nguyên, 20/11/2026).
 - Màn chức năng con: `AppBar variant="plain"` nền trắng (quay lại, tiêu đề 20 đậm một dòng căn trái, thao tác chữ đỏ bên phải; luồng nhiều bước đặt "Lưu nháp" ở header). Màn trên thanh điều hướng (Hồ sơ, Hộp thư, Cá nhân) giữ header đỏ `variant="page"`. Trang chủ không có banner.
 - Nhãn trạng thái viết chữ thường ("Đã nhập", "Chờ xử lý").
-- **Bộ màu Status-color** – 30 màu trạng thái, tình trạng (chốt 25-11-2026; người dùng gọi tên "Status-color"): mỗi trạng thái gán cố định 1 màu `st-1`…`st-30` (chữ, nền, viền, chấm), xem `references/bo-mau-trang-thai.md`. **Còn 22 màu, đã bỏ hồng/tím; đã áp cho Vụ án và Đơn (v605)**; chức năng khác chỉ áp khi người dùng yêu cầu; đến lúc đó vẫn dùng 5 tông của `StatusBadge`.
-- Danh sách: `SearchToolbar` (phương án C) trong khối bộ lọc; thẻ `RecordCard`/`CaseCard` chạm cả thẻ để mở chi tiết. Trạng thái trống: `EmptyState` (khung nét đứt).
+- **Bộ màu Status-color** – 22 màu trạng thái, tình trạng (chốt 25-11-2026; người dùng gọi tên "Status-color"): `st-1`…`st-17`, `st-25`…`st-28`, `st-30`; đã bỏ hồng/tím (`st-18`…`st-24`, `st-29`), không dùng lại các số này. Mỗi trạng thái gán cố định 1 màu (chữ, nền, viền, chấm), xem `references/bo-mau-trang-thai.md`. Đã áp cho Vụ án và Đơn (v605); chức năng khác chỉ áp khi người dùng yêu cầu; đến lúc đó vẫn dùng 5 tông của `StatusBadge`.
+- Danh sách: `SearchToolbar` (phương án C) trong khối bộ lọc; thẻ `RecordCard`/`CaseCard` chạm cả thẻ để mở chi tiết. Trạng thái trống: `EmptyState` (khung viền liền 1px – không dùng nét đứt, chốt 02/11/2026).
 - Bảng chọn từ đáy: `Dialog variant="sheet"` + `MenuList` có `illustration`.
 - **Cần component mới** (chưa có trong design system): đề xuất 3 phương án (trang so sánh) để người dùng chọn, chỉ thêm vào design system sau khi đã chọn. Không tự thêm.
 
@@ -79,7 +84,7 @@ Chỉ làm việc và cập nhật trên **một bản prototype duy nhất** (c
 
 - Mã nguồn: `E:\TATC\Mobile\Design_System\prototype-src\src` (s1–s5.js, proto.js, page.css…), dựng bằng `python tools/build.py` → `dist/prototype-test.html`, `dist/app-index.html`, `dist/artifact.html`.
 - Tệp prototype duy nhất: `E:\TATC\Mobile\Design_System\prototype\Prototype-TATC.html` – ghi đè bằng `dist/prototype-test.html` mỗi lần chốt; `prototype-app/index.html` ghi đè bằng `dist/app-index.html`.
-- Trang claude.ai duy nhất: "Prototype TATC Gen UI" (https://claude.ai/artifact/CKnVgGSByzDJD7vDSWCnDd) – đăng `dist/artifact.html` làm index.html sau mỗi lần chốt.
+- Trang claude.ai duy nhất: "Prototype TATC Gen UI" (https://claude.ai/artifact/TMLLSsyvG6UWZhKBRaYh21, từ 10-12-2026; trang đang công khai nên hỏi người dùng trước khi đăng bản mới) – đăng `dist/artifact.html` làm index.html sau mỗi lần chốt.
 - Số phiên bản (vNNN) chỉ ghi trong nhật ký (tai-lieu/design-system-*.md, 00-BAT-DAU-TU-DAY.md), không dùng làm tên tệp.
 
 1. Demo trước trên bản sao tạm (thư mục tạm, không sửa src gốc); gửi ảnh demo + một câu hỏi. Chỉ sửa src gốc khi người dùng chốt.
@@ -130,7 +135,7 @@ Skill ui-ux-pro-max cài ở `E:\TATC\.claude\skills\ui-ux-pro-max`. Dùng khi d
 
 ## Kết quả báo lại
 
-- Commit đã pull, URL và route tương ứng.
+- Commit origin/develop đã đọc, URL và route tương ứng.
 - Danh sách màn đã thêm/sửa, luồng bấm mới.
 - Đường dẫn tệp prototype duy nhất đã cập nhật (Prototype-TATC.html), bản sao lưu src và số phiên bản ghi trong nhật ký.
 - Vấn đề UX đã xử lý (kèm mã luật) và kết quả rà soát: số mục bắt buộc đã sửa, các mục còn lại cần người dùng quyết định.
