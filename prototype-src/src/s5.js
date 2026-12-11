@@ -8755,3 +8755,22 @@ function IbDinhKem(ds) {
       h(T.Button, { variant: 'secondary', size: 'sm', icon: 'download', className: 'ph-lib-view', 'aria-label': 'Tải xuống ' + ten, onClick: function () { htTaiTep(ten); } }));
   }));
 }
+
+/* 11-12: Lịch tố tụng thay Xem tất cả */
+RecList = function () {
+  var ng = hm9Nhom(), tam = ng[0][1].concat(ng[1][1]);
+  var iL = tam.findIndex(function (t) { return t.ten === 'Lịch tố tụng'; }), iN = tam.findIndex(function (t) { return t.ten === 'Nghĩa vụ tài chính'; });
+  if (iL >= 0 && iN >= 0) { var tg = tam[iL]; tam[iL] = tam[iN]; tam[iN] = tg; } /* 11-12: đổi chỗ Lịch tố tụng ↔ Nghĩa vụ tài chính */
+  return h('div', { className: 'tp-tile-grid tp-tile-grid-illo ph-svc hm-rec-grid hm9 hm8' }, tam.map(function (x) { return h(T.ServiceTile, { key: x.ten, illustration: x.illo, label: x.tile }); }));
+};
+
+/* 11-12: Cá nhân bỏ Lịch tố tụng */
+var meMenu5 = meMenu;
+meMenu = function () { return meMenu5().map(function (g) { return g.filter(function (x) { return x.label !== 'Lịch tố tụng'; }); }).filter(function (g) { return g.length; }); };
+
+/* 11-12: Cá nhân gộp một khối */
+var meMenu6 = meMenu;
+meMenu = function () {
+  var gs = meMenu6(), out = gs.filter(function (g) { return g.some(function (x) { return x.label === 'Đăng xuất'; }); });
+  var all = [].concat.apply([], gs.filter(function (g) { return out.indexOf(g) < 0; }));
+  return [all].concat(out).filter(function (g) { return g.length; }); };

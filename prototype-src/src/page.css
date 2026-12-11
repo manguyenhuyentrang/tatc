@@ -4824,3 +4824,6 @@ button.faqk-hb{width:100%;border:0;text-align:left;cursor:pointer;padding:12px 1
 .ib-xd2 .nd-file-ic{width:32px;height:32px;border-radius:8px}
 .ib-xd2 .nd-file-ic .tp-ico{width:18px;height:18px}
 .ib-xd2-tai{width:36px;height:36px}
+
+/* 11-12: Trang chủ bỏ tiêu đề Theo dõi vụ án */
+.ph-blk.hm-rec>.ph-blk-head{display:none}
