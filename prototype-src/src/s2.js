@@ -355,17 +355,17 @@ function MailCard(p) {
         var k = IB.indexOf(m); window.__ibSel = k; window.__ibTuDs = k;
       } }),
     chon ? h('span', { className: 'ib-ck', 'aria-hidden': 'true' }, p.sel ? h(T.Icon, { name: 'check' }) : null) : null,
-    h('div', { className: 'ib-c-h' }, h(T.StatusBadge, { tone: chip[1], icon: false, className: chip[1] === 'danger' ? 'ib-dadoc' : 'ht-chip' }, chip[0]), h('span', { className: 'vk-tag' + ibTag(m.nh) }, IB_NHAN_TEN[m.nh]), h('span', { className: 'vk-code tp-num' }, m.va),
+    h('div', { className: 'ib-c-h' }, /* 11-12: chỉ thư chưa đọc có nhãn */ !m.doc ? h(T.StatusBadge, { tone: chip[1], icon: false, className: chip[1] === 'danger' ? 'ib-dadoc' : 'ht-chip' }, chip[0]) : null, h('span', { className: 'vk-tag' + ibTag(m.nh) }, IB_NHAN_TEN[m.nh]), h('span', { className: 'vk-code tp-num' }, m.va),
       h('span', { className: 'ib-c-act' },
         h('button', { type: 'button', className: 'ph-mail2-btn' + (m.star ? ' ph-mail2-on' : ''), 'aria-pressed': !!m.star, 'aria-label': 'Đánh dấu quan trọng', onClick: function () { m.star = !m.star; if (p.onDoi) p.onDoi(); } }, h(T.Icon, { name: 'star' })),
         h('button', { type: 'button', className: 'ph-mail2-btn' + (arch ? ' ph-mail2-on' : ''), 'aria-label': arch ? 'Bỏ lưu trữ' : 'Lưu trữ', 'data-pt-go': 'snack:' + (arch ? 'Đã đưa văn bản trở lại Hộp thư.' : 'Đã lưu trữ văn bản.'), onClickCapture: function () { m.arch = !arch; if (p.onDoi) p.onDoi(); } }, h(T.Icon, { name: 'archive' })))),
-    h('b', null, m.t, m.so ? h('span', { className: 'tp-num' }, ' · ' + m.so) : null, m.dk || m.dkThem ? h('span', { className: 'ht-kep', role: 'img', 'aria-label': 'Có tệp đính kèm' }, h(T.Icon, { name: 'paperclip' })) : null),
+    h('b', null, h('span', { className: 'ibk-t-tx' }, m.t, m.so ? h('span', { className: 'tp-num' }, ' · ' + m.so) : null)),
     h('small', null, m.from + ' · Tống đạt ', h('span', { className: 'tp-num' }, m.time)),
-    va ? h('ul', { className: 'ibk-rows' },
-      va[2] ? h('li', null, h(T.Icon, { name: 'file' }), h('span', null, 'Số TL ', h('b', { className: 'tp-num' }, va[2]), ' - ', h('span', { className: 'tp-num' }, va[3]))) : null,
-      h('li', null, h(T.Icon, { name: 'scale' }), h('span', null, va[0])),
-      h('li', null, h(T.Icon, { name: 'user' }), h('b', null, va[1]))) : null,
-    dem ? ibDueRow(m, dem) : null);
+    /* 11-12 PA G: khối vụ án – tư cách · tên vụ án; Số TL - ngày */
+    va ? h('div', { className: 'ibk-g' },
+      h('p', { className: 'ibk-g-ten' }, va[1] + ' · ' + va[0]),
+      va[2] ? h('p', { className: 'ibk-g-so' }, 'Số TL ', h('span', { className: 'tp-num' }, va[2]), ' - ', h('span', { className: 'tp-num' }, va[3])) : null) : null,
+    /* 11-12: bỏ khối việc cần làm + hạn xử lý trên thẻ thư */ null);
 }
 
 /* v345 (HT-W05): loại việc cần làm trên thẻ thư = tên việc đầu tiên của khối theo nhóm (nhãn nút lấy từ trường `ten` của BE – dữ liệu mẫu) */

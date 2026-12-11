@@ -151,8 +151,8 @@ var BANNER_HOME = [{ title: 'Nộp đơn khởi kiện trực tuyến', descript
 /* tên ô ngắt dòng cố định (\n) theo yêu cầu 02/11/2026 */
 /* 03/11/2026 (v157): đổi tên khối thành Dịch vụ và hỗ trợ; bỏ ô Nộp đơn khởi kiện (đã có banner); thêm ô Đánh giá ở cuối */
 /* 03/11/2026 (v159): đổi chỗ Trợ giúp pháp lý và Đánh giá – Đánh giá ở cuối */
-/* 04/11/2026 (v190): thứ tự mới – Đăng ký lịch tiếp dân (bổ sung), Lịch phiên tòa, Cấp trích lục, Khiếu nại tố cáo | Chữ ký số, Phương thức giao dịch, Trợ giúp pháp lý; bỏ Phản ánh kiến nghị; Đánh giá chuyển sang Cá nhân (đã có mục Đánh giá mức độ hài lòng) */
-var HOME_TILES = [['lichTiepDan', 'Đăng ký lịch\ntiếp dân'], ['lichXetXu', 'Lịch\ntố tụng'] /* v287 */, ['trichLuc', 'Cấp trích lục,\nbản sao'], ['khieuNai', 'Khiếu nại,\ntố cáo']]; /* v191: bỏ Chữ ký số, Phương thức giao dịch, Trợ giúp pháp lý – còn 4 ô */
+/* 04/11/2026 (v190): thứ tự mới – Đăng ký lịch tiếp công dân (bổ sung), Lịch phiên tòa, Cấp trích lục, Khiếu nại tố cáo | Chữ ký số, Phương thức giao dịch, Trợ giúp pháp lý; bỏ Phản ánh kiến nghị; Đánh giá chuyển sang Cá nhân (đã có mục Đánh giá mức độ hài lòng) */
+var HOME_TILES = [['lichTiepDan', 'Đăng ký lịch\ntiếp công dân'], ['lichXetXu', 'Lịch\ntố tụng'] /* v287 */, ['trichLuc', 'Cấp trích lục,\nbản sao'], ['khieuNai', 'Khiếu nại,\ntố cáo']]; /* v191: bỏ Chữ ký số, Phương thức giao dịch, Trợ giúp pháp lý – còn 4 ô */
 /* chỉ hiện khi tài khoản chưa ký cam kết; đóng thì ẩn trong phiên */
 /* v170 (người dùng chọn F): khối nhắc cam kết dạng banner nền đỏ nhạt – tiêu đề + nút nhỏ bên trái, hình minh họa lớn bên phải; nút đóng chỉ ở Trang chủ */
 function CkBanner(p) {

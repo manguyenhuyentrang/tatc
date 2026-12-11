@@ -273,7 +273,7 @@ var R = [
   ['home|homeAll', 'Nộp đơn ngay', function () { return laTC() ? 'draftNoRep' : 'draftAsk'; }] /* v333: hộp chưa có người đại diện chỉ ở tài khoản tổ chức */ /* v323: tài khoản tổ chức chưa có người đại diện – hộp chặn trước hộp đơn soạn dở */, ['draftNoRep', '=Khai báo người đại diện', 'replace:accountOrg', '.ph-norep'], ['home|homeAll', 'Nộp đơn khởi kiện', 'draftAsk', '.tp-qa, .tp-tile'], ['home|homeAll', 'Hồ sơ của tôi', 'tab:records'], ['home|homeAll', 'Lịch của tôi', 'calPersonal'],
   ['home|homeAll', '=Lịch tố tụng', 'calPersonal', '.tp-tile'], ['home|homeAll', '=Cấp trích lục, bản sao', 'copyList', '.tp-tile'] /* v193: vào thẳng màn Theo dõi yêu cầu */, ['home|homeAll', '=Chữ ký số', 'sign', '.tp-tile'], ['home|homeAll', '=Phương thức giao dịch', 'method', '.tp-tile'], ['home|homeAll', '=Đánh giá', 'ratings', '.tp-tile'],
   ['home|homeAll', '=Tra cứu hồ sơ', 'tab:records', '.tp-tile'], ['home|homeAll', '=Lịch xét xử', 'calPersonal', '.tp-tile'], ['home|homeAll', '=Văn bản tống đạt', 'inbox', '.tp-tile'],
-  ['home|homeAll', '=Đăng ký lịch tiếp dân', 'snack:Chức năng đang được phát triển', '.tp-tile'] /* v192: chưa mở luồng, chỉ báo đang phát triển */, ['home|homeAll', '', 'article', '.tp-news'],
+  ['home|homeAll', '=Đăng ký lịch tiếp công dân', 'snack:Chức năng đang được phát triển', '.tp-tile'] /* v192: chưa mở luồng, chỉ báo đang phát triển */, ['home|homeAll', '', 'article', '.tp-news'],
   ['sh:application-list', '', 'sheet:applications', '.tp-dlg .tp-menu2'],
   ['sh:mediation', 'Vụ việc hòa giải, đối thoại', 'sheet:mediation'], ['sh:mediation', 'Lịch hòa giải, đối thoại', 'sheet:calPersonal'],
   /* v266: 5 luật bấm của Trung tâm thông báo chuyển vào NOTI_GO (s1.js) */
@@ -1196,14 +1196,14 @@ R.unshift(['*', '=Dịch vụ', 'tab:services2', '.tp-nav'],
   ['home|homeAll|records', '=Giao nộp tài liệu, chứng cứ', 'evidence1', '.tp-tile'], ['home|homeAll|records', '=Đăng ký người bảo vệ', 'defenders', '.tp-tile'],
   ['home|homeAll|records', '=Vụ án, vụ việc của tôi', 'cases', '.tp-tile'], ['home|homeAll|records', '=Vụ việc phục hồi phá sản', 'proceedings', '.tp-tile'],
   ['home|homeAll|records', 'Nghĩa vụ tài chính', 'finance', '.tp-tile'] /* hình có chữ đ */,
-  ['services2', 'Đăng ký lịch tiếp dân', 'snack:Chức năng đang được phát triển'], ['services2', 'Lịch tố tụng', 'calPersonal'],
+  ['services2', 'Đăng ký lịch tiếp công dân', 'snack:Chức năng đang được phát triển'], ['services2', 'Lịch tố tụng', 'calPersonal'],
   ['services2', 'Cấp trích lục, bản sao', 'copyList'], ['services2', 'Khiếu nại, tố cáo', 'complaints']);
 /* v474: ô Lịch tố tụng ở Trang chủ (cả màn records) */
 R.unshift(['home|homeAll|records', '=Lịch tố tụng', 'calPersonal', '.tp-tile']);
 /* v479: 2 mục Khiếu nại, tố cáo ở tab Dịch vụ */
 R.unshift(['services2', 'Khiếu nại, tố cáo trong tố tụng', 'complaintsTt'], ['services2', 'Khiếu nại, tố cáo hành chính', 'complaints']);
 /* v480: banner tab Dịch vụ – luật bấm theo tên chức năng */
-R.unshift(['services2', 'Khiếu nại, tố cáo trong tố tụng', 'complaintsTt', '.dvb'], ['services2', 'Khiếu nại, tố cáo hành chính', 'complaints', '.dvb'], ['services2', 'Cấp trích lục, bản sao', 'copyList', '.dvb'], ['services2', 'Đăng ký lịch tiếp dân', 'snack:Chức năng đang được phát triển', '.dvb']);
+R.unshift(['services2', 'Khiếu nại, tố cáo trong tố tụng', 'complaintsTt', '.dvb'], ['services2', 'Khiếu nại, tố cáo hành chính', 'complaints', '.dvb'], ['services2', 'Cấp trích lục, bản sao', 'copyList', '.dvb'], ['services2', 'Đăng ký lịch tiếp công dân', 'snack:Chức năng đang được phát triển', '.dvb']);
 /* v480: tab Cá nhân; Câu hỏi thường gặp, Đánh giá ở tab Dịch vụ */
 R.unshift(['*', '=Cá nhân', 'tab:personal', '.tp-nav'], ['services2', 'Câu hỏi thường gặp', 'faq', '.dvm'], ['services2', 'Đánh giá mức độ hài lòng', 'ratings', '.dvm']);
 Object.keys(BASE).forEach(function (k) { if (BASE[k] === 'personal' && (/^faq/.test(k) || /^ratings/.test(k))) BASE[k] = 'services2'; });
@@ -1218,7 +1218,7 @@ R.unshift(['home|homeAll|records', '=Xem tất cả', 'allFn', '.hm-rec-grid'],
   ['allFn', 'Giao nộp tài liệu, chứng cứ', 'evidence1', '.hm9-l'], ['allFn', 'Đăng ký người bảo vệ', 'defenders', '.hm9-l'],
   ['allFn', 'Vụ án, vụ việc của tôi', 'cases', '.hm9-l'], ['allFn', 'Vụ việc phục hồi phá sản', 'proceedings', '.hm9-l'],
   ['allFn', 'Nghĩa vụ tài chính', 'finance', '.hm9-l'], ['allFn', 'Lịch tố tụng', 'calPersonal', '.hm9-l'],
-  ['allFn', 'Đăng ký lịch tiếp dân', 'snack:Chức năng đang được phát triển', '.hm9-l'], ['allFn', 'Cấp trích lục, bản sao', 'copyList', '.hm9-l'],
+  ['allFn', 'Đăng ký lịch tiếp công dân', 'snack:Chức năng đang được phát triển', '.hm9-l'], ['allFn', 'Cấp trích lục, bản sao', 'copyList', '.hm9-l'],
   ['allFn', 'Khiếu nại, tố cáo trong tố tụng', 'complaintsTt', '.hm9-l'], ['allFn', 'Khiếu nại, tố cáo hành chính', 'complaints', '.hm9-l'],
   ['allFn', 'Câu hỏi thường gặp', 'faq', '.hm9-l'], ['allFn', 'Đánh giá mức độ hài lòng', 'ratings', '.hm9-l']);
 /* v487: Danh sách đơn và tiến trình → bảng chọn loại đơn (6 loại, hình minh họa, số đơn); chọn loại → danh sách đơn của loại đó */

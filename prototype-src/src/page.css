@@ -4685,3 +4685,102 @@ button.faqk-hb{width:100%;border:0;text-align:left;cursor:pointer;padding:12px 1
 
 /* 10-12: Góp ý – bật bấm Xem thêm */
 .qd-c .gyc-them-in,.qd-c .gyc-thugon{pointer-events:auto;z-index:1}
+
+/* 10-12: Lịch – khối tháng không có sự kiện đặt dưới thẻ lịch */
+.lc9-ky-duoi{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+
+/* 11-12: Hộp thư – thẻ thư liền nhau, tràn ngang, gọn */
+.ib-cardlist{margin-left:-16px;margin-right:-16px;gap:0;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ib-cardlist .ib-c.ibk{gap:4px;padding-top:12px;padding-right:16px;padding-bottom:12px;border-radius:0;box-shadow:none;border-bottom:1px solid var(--border)}
+.ib-cardlist .ib-c.ibk:not(.ib-chon){padding-left:16px}
+.ib-cardlist .ib-c.ibk:last-of-type{border-bottom:0}
+.ib-cardlist .ib-c.ibk .ib-c-h{min-height:28px;margin:-2px 0 0}
+.ib-cardlist .ib-c.ibk .ibk-rows{margin-top:2px;padding-top:6px;gap:2px}
+.ib-cardlist .ib-c.ibk .ib-c-due{margin-top:2px;padding-top:6px}
+.ib-cardlist .ib-c.ibk.ib-un{background:var(--surface)}
+
+/* 11-12 PA G: Hộp thư – khối vụ án: tư cách · tên vụ án; Số TL - ngày */
+.ibk-g{display:flex;flex-direction:column;gap:2px;margin:4px 0 0}
+.ibk-g p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibk-g-ten{font:500 12px/16px var(--font-sans);color:var(--ink)}
+.ibk-g-so{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+
+/* 11-12: Hộp thư – bỏ kẻ trong thẻ thư */
+.ib-cardlist .ib-c.ibk .ibk-rows,.ib-cardlist .ib-c.ibk .ib-c-due{border-top:0;padding-top:0;margin-top:4px}
+
+/* 11-12: Hộp thư – nhãn Chưa đọc nền đỏ nhạt, chữ đỏ */
+.ib-cardlist .ib-c.ibk .ib-c-h .ib-dadoc{background:var(--brand-tint);border-color:var(--brand-tint);color:var(--brand-700)}
+
+/* 11-12: Hộp thư – dòng tư cách · tên vụ án in thường */
+.ibk-g-ten{font-weight:400}
+
+/* 11-12: Hộp thư – 3 dòng Tòa án / tư cách · tên vụ án / Số TL chung kiểu chữ */
+.ibk-g{margin:0;gap:4px}
+.ibk-g-ten,.ibk-g-so{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+
+/* 11-12: Hộp thư – tên văn bản 1 dòng, cắt … */
+.ib-cardlist .ib-c.ibk>b{display:flex;align-items:center;gap:6px;-webkit-line-clamp:unset}
+.ibk-t-tx{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib-cardlist .ib-c.ibk>b .ht-kep{flex:none}
+
+/* 11-12: Hộp thư – nút Phân loại thư (trái) và Tìm (phải) trên header; ô tìm chỉ hiện khi bấm Tìm */
+.ib-hdr{position:relative}
+.ph-main>.ib-hdr>.tp-appbar-page{padding-top:50px}
+.ib-hdr .tp-appbar-page .tp-appbar-title{padding-left:44px}
+.ib-hdr-menu{position:absolute;left:6px;top:50px;color:var(--white)}
+.ib-hdr-on::after{content:'';position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--warning)}
+.ib-stick .ph-ibar .ph-ibar-btn{display:none}
+.ph-main:not(.ib-tim-mo) .ib-stick .ph-ibar{display:none}
+
+/* 11-12: Hộp thư – header kiểu Outlook */
+.ib-ol{flex:none;padding:50px 12px 34px 6px;background:linear-gradient(135deg,var(--brand-950) 0%,var(--brand-800) 100%);color:var(--on-brand)}
+.ib-ol-r1{display:flex;align-items:center;gap:4px;min-height:48px}
+.ib-ol .tp-appbar-btn{flex:none;color:var(--on-brand)}
+.ib-ol-t{flex:1;min-width:0;margin:0 0 0 8px;font:700 20px/28px var(--font-sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib-ol-q{flex:1;min-width:0;height:44px;padding:0 4px;border:0;background:transparent;color:var(--on-brand);font:400 16px/24px var(--font-sans);outline:none}
+.ib-ol-q::placeholder{color:color-mix(in srgb,var(--on-brand) 72%,transparent)}
+.ib-ol-r2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-left:6px}
+.ib-ol-seg{display:flex;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--brand-950) 55%,transparent)}
+.ib-ol-sb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:0;border-radius:999px;background:none;color:color-mix(in srgb,var(--on-brand) 80%,transparent);font:500 14px/20px var(--font-sans);white-space:nowrap;cursor:pointer}
+.ib-ol-sb-on{background:color-mix(in srgb,var(--on-brand) 22%,transparent);color:var(--on-brand)}
+.ib-ol-loc{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:0;border-radius:999px;background:color-mix(in srgb,var(--on-brand) 16%,transparent);color:var(--on-brand);font:500 14px/20px var(--font-sans);cursor:pointer}
+.ib-ol-loc .tp-ico{width:18px;height:18px}
+.ib-ol-loc-on{background:color-mix(in srgb,var(--on-brand) 26%,transparent)}
+.ib-ol-n{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--on-brand);color:var(--brand-800);font:700 12px/18px var(--font-sans);text-align:center}
+.ib-ol-on .ib-stick .ph-ibar,.ib-ol-on .ib-docrow .sf-pill{display:none}
+
+/* 11-12: Hộp thư – tiêu đề header căn giữa */
+.ib-ol-t{margin:0;text-align:center}
+
+/* 11-12: Hộp thư – hàng lọc nhanh trên header thấp hơn */
+.ib-ol-seg{padding:2px}
+.ib-ol-sb{position:relative;height:28px;padding:0 12px}
+.ib-ol-loc{position:relative;height:32px;padding:0 12px}
+.ib-ol-sb::after,.ib-ol-loc::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.ib-ol-n{min-width:16px;height:16px;padding:0 4px;line-height:16px}
+
+/* 11-12 bo sap xep */
+.ib-ol-on .ib-stick{display:none}
+
+/* 11-12 than lien header */
+.ib-ol-on>.ph-body{border-radius:0;margin-top:0;padding-top:0}
+.ib-ol{padding-bottom:12px}
+
+/* 11-12 dv cn lien header */
+.ph-main:has(.dvm-d)>.ph-body,.ph-me-top+.ph-body{border-radius:0;margin-top:0}
+.ph-main:has(.dvm-d)>.tp-appbar-page{padding-bottom:12px}
+.ph-me-top+.ph-body{padding-top:12px}
+.ph-main>.ph-me-top:has(+.ph-body){padding-bottom:16px}
+
+/* 11-12 dv luoi 2x3 */
+.dvm.dvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dvm.dvg .dvg-it{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;min-height:0;padding:16px 12px 16px 16px;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-card);text-align:left;cursor:pointer}
+.dvm.dvg .dvg-it::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--brand-800),var(--gold-banner))}
+.dvg-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--dvx-s)}
+.dvg-ic .tp-illo{width:36px;height:36px}
+.dvg-tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.dvg-tx b{font:700 16px/24px var(--font-sans);color:var(--ink)}
+.dvg-tx small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+
+/* 11-12 dv bo duong ke */
+.dvm.dvg .dvg-it::before{content:none}

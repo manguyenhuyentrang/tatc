@@ -6108,6 +6108,105 @@ button.faqk-hb{width:100%;border:0;text-align:left;cursor:pointer;padding:12px 1
 /* 10-12: Góp ý – bật bấm Xem thêm */
 .qd-c .gyc-them-in,.qd-c .gyc-thugon{pointer-events:auto;z-index:1}
 
+/* 10-12: Lịch – khối tháng không có sự kiện đặt dưới thẻ lịch */
+.lc9-ky-duoi{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+
+/* 11-12: Hộp thư – thẻ thư liền nhau, tràn ngang, gọn */
+.ib-cardlist{margin-left:-16px;margin-right:-16px;gap:0;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ib-cardlist .ib-c.ibk{gap:4px;padding-top:12px;padding-right:16px;padding-bottom:12px;border-radius:0;box-shadow:none;border-bottom:1px solid var(--border)}
+.ib-cardlist .ib-c.ibk:not(.ib-chon){padding-left:16px}
+.ib-cardlist .ib-c.ibk:last-of-type{border-bottom:0}
+.ib-cardlist .ib-c.ibk .ib-c-h{min-height:28px;margin:-2px 0 0}
+.ib-cardlist .ib-c.ibk .ibk-rows{margin-top:2px;padding-top:6px;gap:2px}
+.ib-cardlist .ib-c.ibk .ib-c-due{margin-top:2px;padding-top:6px}
+.ib-cardlist .ib-c.ibk.ib-un{background:var(--surface)}
+
+/* 11-12 PA G: Hộp thư – khối vụ án: tư cách · tên vụ án; Số TL - ngày */
+.ibk-g{display:flex;flex-direction:column;gap:2px;margin:4px 0 0}
+.ibk-g p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibk-g-ten{font:500 12px/16px var(--font-sans);color:var(--ink)}
+.ibk-g-so{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+
+/* 11-12: Hộp thư – bỏ kẻ trong thẻ thư */
+.ib-cardlist .ib-c.ibk .ibk-rows,.ib-cardlist .ib-c.ibk .ib-c-due{border-top:0;padding-top:0;margin-top:4px}
+
+/* 11-12: Hộp thư – nhãn Chưa đọc nền đỏ nhạt, chữ đỏ */
+.ib-cardlist .ib-c.ibk .ib-c-h .ib-dadoc{background:var(--brand-tint);border-color:var(--brand-tint);color:var(--brand-700)}
+
+/* 11-12: Hộp thư – dòng tư cách · tên vụ án in thường */
+.ibk-g-ten{font-weight:400}
+
+/* 11-12: Hộp thư – 3 dòng Tòa án / tư cách · tên vụ án / Số TL chung kiểu chữ */
+.ibk-g{margin:0;gap:4px}
+.ibk-g-ten,.ibk-g-so{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+
+/* 11-12: Hộp thư – tên văn bản 1 dòng, cắt … */
+.ib-cardlist .ib-c.ibk>b{display:flex;align-items:center;gap:6px;-webkit-line-clamp:unset}
+.ibk-t-tx{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib-cardlist .ib-c.ibk>b .ht-kep{flex:none}
+
+/* 11-12: Hộp thư – nút Phân loại thư (trái) và Tìm (phải) trên header; ô tìm chỉ hiện khi bấm Tìm */
+.ib-hdr{position:relative}
+.ph-main>.ib-hdr>.tp-appbar-page{padding-top:50px}
+.ib-hdr .tp-appbar-page .tp-appbar-title{padding-left:44px}
+.ib-hdr-menu{position:absolute;left:6px;top:50px;color:var(--white)}
+.ib-hdr-on::after{content:'';position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--warning)}
+.ib-stick .ph-ibar .ph-ibar-btn{display:none}
+.ph-main:not(.ib-tim-mo) .ib-stick .ph-ibar{display:none}
+
+/* 11-12: Hộp thư – header kiểu Outlook */
+.ib-ol{flex:none;padding:50px 12px 34px 6px;background:linear-gradient(135deg,var(--brand-950) 0%,var(--brand-800) 100%);color:var(--on-brand)}
+.ib-ol-r1{display:flex;align-items:center;gap:4px;min-height:48px}
+.ib-ol .tp-appbar-btn{flex:none;color:var(--on-brand)}
+.ib-ol-t{flex:1;min-width:0;margin:0 0 0 8px;font:700 20px/28px var(--font-sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib-ol-q{flex:1;min-width:0;height:44px;padding:0 4px;border:0;background:transparent;color:var(--on-brand);font:400 16px/24px var(--font-sans);outline:none}
+.ib-ol-q::placeholder{color:color-mix(in srgb,var(--on-brand) 72%,transparent)}
+.ib-ol-r2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-left:6px}
+.ib-ol-seg{display:flex;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--brand-950) 55%,transparent)}
+.ib-ol-sb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:0;border-radius:999px;background:none;color:color-mix(in srgb,var(--on-brand) 80%,transparent);font:500 14px/20px var(--font-sans);white-space:nowrap;cursor:pointer}
+.ib-ol-sb-on{background:color-mix(in srgb,var(--on-brand) 22%,transparent);color:var(--on-brand)}
+.ib-ol-loc{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:0;border-radius:999px;background:color-mix(in srgb,var(--on-brand) 16%,transparent);color:var(--on-brand);font:500 14px/20px var(--font-sans);cursor:pointer}
+.ib-ol-loc .tp-ico{width:18px;height:18px}
+.ib-ol-loc-on{background:color-mix(in srgb,var(--on-brand) 26%,transparent)}
+.ib-ol-n{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--on-brand);color:var(--brand-800);font:700 12px/18px var(--font-sans);text-align:center}
+.ib-ol-on .ib-stick .ph-ibar,.ib-ol-on .ib-docrow .sf-pill{display:none}
+
+/* 11-12: Hộp thư – tiêu đề header căn giữa */
+.ib-ol-t{margin:0;text-align:center}
+
+/* 11-12: Hộp thư – hàng lọc nhanh trên header thấp hơn */
+.ib-ol-seg{padding:2px}
+.ib-ol-sb{position:relative;height:28px;padding:0 12px}
+.ib-ol-loc{position:relative;height:32px;padding:0 12px}
+.ib-ol-sb::after,.ib-ol-loc::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.ib-ol-n{min-width:16px;height:16px;padding:0 4px;line-height:16px}
+
+/* 11-12 bo sap xep */
+.ib-ol-on .ib-stick{display:none}
+
+/* 11-12 than lien header */
+.ib-ol-on>.ph-body{border-radius:0;margin-top:0;padding-top:0}
+.ib-ol{padding-bottom:12px}
+
+/* 11-12 dv cn lien header */
+.ph-main:has(.dvm-d)>.ph-body,.ph-me-top+.ph-body{border-radius:0;margin-top:0}
+.ph-main:has(.dvm-d)>.tp-appbar-page{padding-bottom:12px}
+.ph-me-top+.ph-body{padding-top:12px}
+.ph-main>.ph-me-top:has(+.ph-body){padding-bottom:16px}
+
+/* 11-12 dv luoi 2x3 */
+.dvm.dvg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dvm.dvg .dvg-it{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;min-height:0;padding:16px 12px 16px 16px;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-card);text-align:left;cursor:pointer}
+.dvm.dvg .dvg-it::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--brand-800),var(--gold-banner))}
+.dvg-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--dvx-s)}
+.dvg-ic .tp-illo{width:36px;height:36px}
+.dvg-tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.dvg-tx b{font:700 16px/24px var(--font-sans);color:var(--ink)}
+.dvg-tx small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+
+/* 11-12 dv bo duong ke */
+.dvm.dvg .dvg-it::before{content:none}
+
 /* Bố cục: bảng điều khiển trái + sân khấu điện thoại; một giao diện sáng cố định (app chỉ có chế độ sáng) */
 :root{color-scheme:light;--pt-bg:#e3e7ee;--pt-panel:#ffffff;--pt-line:#d5dbe4;--pt-hot:#1d6fd8;--pt-hot-tint:#e8f0fc;--pt-shell:#1b2230}
 html,body{background:var(--pt-bg)}
@@ -7414,8 +7513,8 @@ var BANNER_HOME = [{ title: 'Nộp đơn khởi kiện trực tuyến', descript
 /* tên ô ngắt dòng cố định (\n) theo yêu cầu 02/11/2026 */
 /* 03/11/2026 (v157): đổi tên khối thành Dịch vụ và hỗ trợ; bỏ ô Nộp đơn khởi kiện (đã có banner); thêm ô Đánh giá ở cuối */
 /* 03/11/2026 (v159): đổi chỗ Trợ giúp pháp lý và Đánh giá – Đánh giá ở cuối */
-/* 04/11/2026 (v190): thứ tự mới – Đăng ký lịch tiếp dân (bổ sung), Lịch phiên tòa, Cấp trích lục, Khiếu nại tố cáo | Chữ ký số, Phương thức giao dịch, Trợ giúp pháp lý; bỏ Phản ánh kiến nghị; Đánh giá chuyển sang Cá nhân (đã có mục Đánh giá mức độ hài lòng) */
-var HOME_TILES = [['lichTiepDan', 'Đăng ký lịch\ntiếp dân'], ['lichXetXu', 'Lịch\ntố tụng'] /* v287 */, ['trichLuc', 'Cấp trích lục,\nbản sao'], ['khieuNai', 'Khiếu nại,\ntố cáo']]; /* v191: bỏ Chữ ký số, Phương thức giao dịch, Trợ giúp pháp lý – còn 4 ô */
+/* 04/11/2026 (v190): thứ tự mới – Đăng ký lịch tiếp công dân (bổ sung), Lịch phiên tòa, Cấp trích lục, Khiếu nại tố cáo | Chữ ký số, Phương thức giao dịch, Trợ giúp pháp lý; bỏ Phản ánh kiến nghị; Đánh giá chuyển sang Cá nhân (đã có mục Đánh giá mức độ hài lòng) */
+var HOME_TILES = [['lichTiepDan', 'Đăng ký lịch\ntiếp công dân'], ['lichXetXu', 'Lịch\ntố tụng'] /* v287 */, ['trichLuc', 'Cấp trích lục,\nbản sao'], ['khieuNai', 'Khiếu nại,\ntố cáo']]; /* v191: bỏ Chữ ký số, Phương thức giao dịch, Trợ giúp pháp lý – còn 4 ô */
 /* chỉ hiện khi tài khoản chưa ký cam kết; đóng thì ẩn trong phiên */
 /* v170 (người dùng chọn F): khối nhắc cam kết dạng banner nền đỏ nhạt – tiêu đề + nút nhỏ bên trái, hình minh họa lớn bên phải; nút đóng chỉ ở Trang chủ */
 function CkBanner(p) {
@@ -7945,17 +8044,17 @@ function MailCard(p) {
         var k = IB.indexOf(m); window.__ibSel = k; window.__ibTuDs = k;
       } }),
     chon ? h('span', { className: 'ib-ck', 'aria-hidden': 'true' }, p.sel ? h(T.Icon, { name: 'check' }) : null) : null,
-    h('div', { className: 'ib-c-h' }, h(T.StatusBadge, { tone: chip[1], icon: false, className: chip[1] === 'danger' ? 'ib-dadoc' : 'ht-chip' }, chip[0]), h('span', { className: 'vk-tag' + ibTag(m.nh) }, IB_NHAN_TEN[m.nh]), h('span', { className: 'vk-code tp-num' }, m.va),
+    h('div', { className: 'ib-c-h' }, /* 11-12: chỉ thư chưa đọc có nhãn */ !m.doc ? h(T.StatusBadge, { tone: chip[1], icon: false, className: chip[1] === 'danger' ? 'ib-dadoc' : 'ht-chip' }, chip[0]) : null, h('span', { className: 'vk-tag' + ibTag(m.nh) }, IB_NHAN_TEN[m.nh]), h('span', { className: 'vk-code tp-num' }, m.va),
       h('span', { className: 'ib-c-act' },
         h('button', { type: 'button', className: 'ph-mail2-btn' + (m.star ? ' ph-mail2-on' : ''), 'aria-pressed': !!m.star, 'aria-label': 'Đánh dấu quan trọng', onClick: function () { m.star = !m.star; if (p.onDoi) p.onDoi(); } }, h(T.Icon, { name: 'star' })),
         h('button', { type: 'button', className: 'ph-mail2-btn' + (arch ? ' ph-mail2-on' : ''), 'aria-label': arch ? 'Bỏ lưu trữ' : 'Lưu trữ', 'data-pt-go': 'snack:' + (arch ? 'Đã đưa văn bản trở lại Hộp thư.' : 'Đã lưu trữ văn bản.'), onClickCapture: function () { m.arch = !arch; if (p.onDoi) p.onDoi(); } }, h(T.Icon, { name: 'archive' })))),
-    h('b', null, m.t, m.so ? h('span', { className: 'tp-num' }, ' · ' + m.so) : null, m.dk || m.dkThem ? h('span', { className: 'ht-kep', role: 'img', 'aria-label': 'Có tệp đính kèm' }, h(T.Icon, { name: 'paperclip' })) : null),
+    h('b', null, h('span', { className: 'ibk-t-tx' }, m.t, m.so ? h('span', { className: 'tp-num' }, ' · ' + m.so) : null)),
     h('small', null, m.from + ' · Tống đạt ', h('span', { className: 'tp-num' }, m.time)),
-    va ? h('ul', { className: 'ibk-rows' },
-      va[2] ? h('li', null, h(T.Icon, { name: 'file' }), h('span', null, 'Số TL ', h('b', { className: 'tp-num' }, va[2]), ' - ', h('span', { className: 'tp-num' }, va[3]))) : null,
-      h('li', null, h(T.Icon, { name: 'scale' }), h('span', null, va[0])),
-      h('li', null, h(T.Icon, { name: 'user' }), h('b', null, va[1]))) : null,
-    dem ? ibDueRow(m, dem) : null);
+    /* 11-12 PA G: khối vụ án – tư cách · tên vụ án; Số TL - ngày */
+    va ? h('div', { className: 'ibk-g' },
+      h('p', { className: 'ibk-g-ten' }, va[1] + ' · ' + va[0]),
+      va[2] ? h('p', { className: 'ibk-g-so' }, 'Số TL ', h('span', { className: 'tp-num' }, va[2]), ' - ', h('span', { className: 'tp-num' }, va[3])) : null) : null,
+    /* 11-12: bỏ khối việc cần làm + hạn xử lý trên thẻ thư */ null);
 }
 
 /* v345 (HT-W05): loại việc cần làm trên thẻ thư = tên việc đầu tiên của khối theo nhóm (nhãn nút lấy từ trường `ten` của BE – dữ liệu mẫu) */
@@ -14479,16 +14578,14 @@ function LcLich(p) {
   if (p.tai) return h(F, null, bar, h('div', { className: 'lc-khoi' }, p.tai === 'err' ? VaLoi('Không tải được lịch cá nhân.', false) : VaTai('Đang tải lịch…')));
   var chuThich = null; /* v781: bỏ đoạn chú thích nguồn lịch cuối danh sách */
   return h(F, null, h('span', { ref: anchor, hidden: true }), bar,
-    /* mục 5: kỳ không có sự kiện – dòng báo phía trên, lịch vẫn hiện đủ */
-    !ky.length ? h('div', { className: 'lc-khoi lc9-ky' }, h('b', null, 'Không có sự kiện nào trong ' + (mode[0] === 'week' ? 'tuần này' : 'tháng ' + tt + ' năm ' + nn)), h('p', null, 'Sự kiện tự xuất hiện khi có văn bản tống đạt mang mốc thời gian.'),
-      h('button', { type: 'button', className: 'vk-link lc9-va', 'data-pt-go': 'tab:inbox' }, 'Mở Hộp thư tống đạt →')) : null,
     h(T.CalendarCard, { monthLabel: 'Tháng ' + tt + ' Năm ' + nn, onTitle: noop /* v782: bộ chọn tháng theo hệ điều hành – prototype báo snack (luật R) */, modeList: ['month', 'list'] /* 09-12: bỏ chế độ Tuần */, mode: mode[0], onModeChange: mode[1], offset: (new Date(nn, tt - 1, 1).getDay() + 6) % 7, days: new Date(nn, tt, 0).getDate(), week: LC_WEEK, today: laT11 ? 4 : null, selected: laT11 ? sel[0] : null,
       eventDays: ds.map(function (e) { return e.d; }), onSelect: sel[1], onToday: function () { thg[1]([11, 2026]); sel[1](4); }, onPrev: function () { doiThang(-1); }, onNext: function () { doiThang(1); }, legend: 'Có buổi phải dự hoặc lịch hẹn' , foot: false /* v783: bỏ hàng chân */ }),
     mode[0] === 'list' ? h('section', { className: 'lc-sec' }, tim, h('p', { className: 'lc-sec-h' }, 'Danh sách sự kiện trong kỳ: ', h('b', null, ds.length + ' sự kiện')), /* mục 9 */
       ds.length ? h('ul', { className: 'lc-rows' }, ds.map(function (e) { return LcRow(e, mo); })) : LcRong(), chuThich)
       : h('section', { className: 'lc-sec' }, /* 08-12: bỏ dòng Ngày … · n việc trong ngày */
         ngay.length ? h('ul', { className: 'lc-rows' }, ngay.map(function (e) { return LcRow(e, mo); })) /* 08-12: thẻ ngày đồng nhất thẻ Danh sách */
-          : !ky.length ? null : h(T.EmptyState, { variant: 'center', icon: 'calendar', title: 'Không có buổi phải dự hay lịch hẹn trong ngày này.', className: 'lc9-es' }), chuThich), /* mục 6 */
+          : !ky.length ? /* mục 5 (10-12): kỳ không có sự kiện – khối báo trong khung dưới lịch */ h('div', { className: 'lc9-ky lc9-ky-duoi' }, h('b', null, 'Không có sự kiện nào trong ' + (mode[0] === 'week' ? 'tuần này' : 'tháng ' + tt + ' năm ' + nn)), h('p', null, 'Sự kiện tự xuất hiện khi có văn bản tống đạt mang mốc thời gian.'),
+      h('button', { type: 'button', className: 'vk-link lc9-va', 'data-pt-go': 'tab:inbox' }, 'Mở Hộp thư tống đạt →')) : h(T.EmptyState, { variant: 'center', icon: 'calendar', title: 'Không có buổi phải dự hay lịch hẹn trong ngày này.', className: 'lc9-es' }), chuThich), /* mục 6 */
     ev[0] && host ? h(LcEvSheet, { host: host, e: ev[0], phongTai: p.phongTai, onClose: function () { ev[1](null); } }) : null);
 }
 function LcLoaiTags(p) { /* 09-12: Loại sự kiện dạng tag, chọn nhiều; tag sáng = đang hiện */
@@ -16532,12 +16629,9 @@ function IbLocSheet(p) {
   var l = React.useState(p.loc), v = l[0], set = function (k, x) { var n = Object.assign({}, v); n[k] = x; l[1](n); };
   var dem = p.dem || { all: 0, unread: p.chuaDoc || 0, read: 0 };
   return h(LvSheet, { host: p.host, title: 'Bộ lọc hộp thư', onClose: p.onClose,
-    foot: h(F, null, h(T.Button, { variant: 'secondary', onClick: function () { l[1](Object.assign({}, v, { doc: 'all', toa: 'all', khoang: 'all', tu: '', den: '' })); } }, 'Nhập lại'), h(T.Button, { onClick: function () { p.onApply(v); } }, 'Áp dụng')) },
+    foot: h(F, null, h(T.Button, { variant: 'secondary', onClick: function () { l[1](Object.assign({}, v, { toa: 'all', khoang: 'all', tu: '', den: '' })); } }, 'Nhập lại'), h(T.Button, { onClick: function () { p.onApply(v); } }, 'Áp dụng')) },
     h('div', { className: 'ib-loc' },
-      h('div', null, h('p', { className: 'sf-h' }, 'Trạng thái đọc'), h('div', { className: 'sf-grid', role: 'radiogroup', 'aria-label': 'Trạng thái đọc' }, [['all', 'Tất cả'], ['unread', 'Chưa đọc'], ['read', 'Đã đọc']].map(function (o) {
-        var on = v.doc === o[0];
-        return h('button', { key: o[0], type: 'button', role: 'radio', 'aria-checked': on, className: 'ib-chip2' + (on ? ' ib-chip2-on' : ''), onClick: function () { set('doc', o[0]); } }, o[1], h('span', { className: 'ib-chip2-n tp-num' }, dem[o[0]]));
-      }))),
+      /* 11-12: bỏ Trạng thái đọc – đã ở header */
       h(IbPick, { host: p.host, label: 'Hồ sơ, vụ án', v: v.hs, moSan: p.moHs, q0: p.qHs, onPick: function (x) { set('hs', x); }, items: [{ id: '', name: 'Tất cả' }].concat(IB_HS.map(function (x) { return { id: x[0], name: x[0] + ' · ' + x[1] }; })).concat(p.hsThem || []) }),
       h(IbPick, { host: p.host, label: 'Tòa án ban hành', v: v.toa, onPick: function (x) { set('toa', x); }, items: [{ id: 'all', name: 'Tất cả' }].concat(IB_TOA.map(function (x) { return { id: x, name: x }; })) }),
       h(IbPick, { host: p.host, label: 'Thời gian gửi', v: v.khoang, onPick: function (x) { set('khoang', x); }, items: IB_KHOANG.map(function (x) { return { id: x[0], name: x[1] }; }) }),
@@ -16578,7 +16672,7 @@ IB_KHOI['ban-an'].b[0][1] = 'kc1'; IB_KHOI['phan-hoi'].b[0][1] = 'ykc1'; IB_KHOI
 function InboxScr(p) {
   p = p || {};
   var ghiUi = !p.fd0 && !p.loc0 && !p.du;
-  var fd = React.useState(p.fd0 || IB_UI.folder), lc = React.useState(p.loc0 || IB_UI.loc), sx = React.useState(IB_UI.sap), q = React.useState(p.q0 || ''), sh = React.useState(p.sh0 || null), n = React.useState(10), tai = React.useState(false), lk = React.useState(p.lk != null ? p.lk : null);
+  var fd = React.useState(p.fd0 || IB_UI.folder), lc = React.useState(p.loc0 || IB_UI.loc), sx = React.useState('new') /* 11-12: bỏ Sắp xếp */, q = React.useState(p.q0 || ''), sh = React.useState(p.sh0 || null), n = React.useState(10), tai = React.useState(false), lk = React.useState(p.lk != null ? p.lk : null);
   var anchor = React.useRef(null), host = useHost(anchor), end = React.useRef(null);
   /* 3B.4 (người dùng: giữ nguyên prototype) – giữ chế độ chọn nhiều (nhấn giữ thẻ), thanh "Đã chọn n văn bản · Đánh dấu đã đọc", nút Quan trọng / Lưu trữ trên thẻ */
   var dv = React.useState(0), doi = function () { dv[1](function (x) { return x + 1; }); }, chon = React.useState(null);
@@ -16587,9 +16681,10 @@ function InboxScr(p) {
   var chonLam = function (f, msg) { var c = chon[0] || []; c.forEach(f); chon[1](null); doi(); if (window.__ptSnack) window.__ptSnack(msg.replace('{n}', c.length)); };
   if (ghiUi) { IB_UI.folder = fd[0]; IB_UI.loc = lc[0]; IB_UI.sap = sx[0]; }
   htTuChuyen(p.tai, 'inbox');
+  var ibTim = React.useState(false); /* 11-12: bật/tắt hàng ô tìm từ nút Tìm trên header */
   var v = lc[0], nguon = p.du || IB, coLk = lk[0] != null && !!IB[lk[0]];
   var ds = coLk ? [IB[lk[0]]] : ibSapXep(htLocDs(nguon, v, q[0], fd[0]), sx[0]), hien = ds.slice(0, n[0]);
-  var soLoc = [v.doc !== 'all', !!v.hs, v.toa !== 'all', v.khoang !== 'all'].filter(Boolean).length, locOn = soLoc > 0, plOn = fd[0] !== 'inbox' || !!v.nhan;
+  var soLoc = [!!v.hs, v.toa !== 'all', v.khoang !== 'all'] /* 11-12: trạng thái đọc lên header, không tính vào số Bộ lọc */.filter(Boolean).length, locOn = soLoc > 0, plOn = fd[0] !== 'inbox' || !!v.nhan;
   var nenDoc = htLocDs(nguon, Object.assign({}, v, { doc: 'all' }), q[0], fd[0]), chuaDoc = nenDoc.filter(function (m) { return !m.doc; }).length;
   var coLoc = !!v.nhan || !!v.hs || !!q[0].trim() || coLk || v.doc !== 'all' || v.khoang !== 'all' || v.toa !== 'all';
   var tomTat = htTomTat(v, coLk);
@@ -16608,10 +16703,7 @@ function InboxScr(p) {
     h('div', { className: 'ph-ibar' },
       h('div', { className: 'fx-search' }, Tf('Tìm văn bản', { icon: 'search', placeholder: 'Tìm số hiệu, loại, tòa án, hồ sơ…', value: q[0], onChange: function (e) { q[1](e.target.value); if (e.target.value) boLk(); }, onClear: function () { q[1](''); } })),
       h('button', { type: 'button', className: 'ph-ibar-btn' + (plOn ? ' ib-loc-on' : ''), 'aria-label': plOn ? 'Phân loại thư (đang lọc)' : 'Phân loại thư', onClick: function () { sh[1]('pl'); } }, h(T.Icon, { name: 'grid' }))),
-    h('div', { className: 'ib-docrow st-row sf-row' },
-      h('button', { type: 'button', className: 'ph-ibar-sort ib-sort2', 'aria-label': 'Sắp xếp: ' + sapCur[2], onClick: function () { sh[1]('sap'); } }, h(T.Icon, { name: 'sortDesc' }), sapCur[2]),
-      h('span', { className: 'sf-sp' }),
-      h('button', { type: 'button', className: 'sf-pill' + (locOn ? ' sf-on' : ''), 'aria-label': locOn ? 'Bộ lọc, đang lọc ' + soLoc + ' điều kiện' : 'Bộ lọc', onClick: function () { sh[1]('loc'); } }, h(T.Icon, { name: 'filter' }), 'Bộ lọc', locOn ? h('span', { className: 'sf-badge tp-num', 'aria-hidden': 'true' }, soLoc) : null)),
+    null, /* 11-12: bỏ Sắp xếp – danh sách luôn theo ngày gửi mới nhất */
     /* 3B.2: dòng tóm tắt điều kiện lọc (web index.tsx:678-691) */
     null /* 3B.2 (người dùng 21/11): bỏ dòng "Đang lọc" + Xóa lọc như Nghĩa vụ tài chính – xóa điều kiện bằng Nhập lại trong Bộ lọc, từ khóa bằng ✕ ô tìm */),
     p.tai ? htTai('Đang tải hộp thư…')
@@ -16623,7 +16715,23 @@ function InboxScr(p) {
     sh[0] === 'pl' && host ? h(IbPlSheet, { host: host, loc: v, folder: fd[0], onClose: function () { sh[1](null); }, onApply: function (x, f) { lc[1](x); fd[1](f); sh[1](null); } }) : null,
     sh[0] === 'loc' && host ? h(IbLocSheet, { host: host, loc: v, folder: fd[0], chuaDoc: chuaDoc, dem: { all: nenDoc.length, unread: chuaDoc, read: nenDoc.length - chuaDoc }, hsThem: p.hsThem, moHs: p.moHs, qHs: p.qHs, onClose: function () { sh[1](null); }, onApply: function (x) { lc[1](x); sh[1](null); } }) : null,
     sh[0] === 'sap' && host ? h(LvSheet, { host: host, title: 'Sắp xếp', onClose: function () { sh[1](null); } }, h(LvRows, { label: 'Sắp xếp', cur: sx[0], items: IB_SAP.map(function (x) { return { id: x[0], name: x[1] }; }), onPick: function (id) { sx[1](id); sh[1](null); } })) : null);
-  return h(Phone, { cls: 'ph-main' }, h(T.AppBar, { variant: 'page', title: 'Hộp thư tống đạt' }), h(Body, { cls: 'tp-sheet' }, ct),
+  var olDoc = function (x) { boLk(); lc[1](Object.assign({}, v, { doc: x })); };
+  return h(Phone, { cls: 'ph-main ib-ol-on' }, h('div', { className: 'ib-ol' },
+    ibTim[0] ? h('div', { className: 'ib-ol-r1' },
+      h('button', { type: 'button', className: 'tp-appbar-btn', 'aria-label': 'Đóng tìm kiếm', onClick: function () { ibTim[1](false); q[1](''); } }, h(T.Icon, { name: 'arrowLeft' })),
+      h('input', { className: 'ib-ol-q', type: 'text', autoFocus: true, 'aria-label': 'Tìm văn bản', placeholder: 'Tìm số hiệu, loại, tòa án, hồ sơ…', value: q[0], onChange: function (e) { q[1](e.target.value); if (e.target.value) boLk(); } }),
+      q[0] ? h('button', { type: 'button', className: 'tp-appbar-btn', 'aria-label': 'Xóa từ khóa', onClick: function () { q[1](''); } }, h(T.Icon, { name: 'x' })) : null)
+    : h('div', { className: 'ib-ol-r1' },
+      h('button', { type: 'button', className: 'tp-appbar-btn' + (plOn ? ' ib-hdr-on' : ''), 'aria-label': plOn ? 'Phân loại thư (đang lọc)' : 'Phân loại thư', onClick: function () { sh[1]('pl'); } }, h(T.Icon, { name: 'menu' })),
+      h('h1', { className: 'ib-ol-t' }, 'Hộp thư tống đạt'),
+      h('button', { type: 'button', className: 'tp-appbar-btn', 'aria-label': 'Tìm văn bản', onClick: function () { ibTim[1](true); } }, h(T.Icon, { name: 'search' }))),
+    h('div', { className: 'ib-ol-r2' },
+      h('div', { className: 'ib-ol-seg', role: 'radiogroup', 'aria-label': 'Trạng thái đọc' }, [['all', 'Tất cả'], ['unread', 'Chưa đọc'], ['read', 'Đã đọc']].map(function (o) {
+        var on = v.doc === o[0];
+        return h('button', { key: o[0], type: 'button', role: 'radio', 'aria-checked': on, className: 'ib-ol-sb' + (on ? ' ib-ol-sb-on' : ''), onClick: function () { olDoc(o[0]); } }, o[1]); /* 11-12: bỏ số đếm Chưa đọc */
+      })),
+      h('button', { type: 'button', className: 'ib-ol-loc' + (locOn ? ' ib-ol-loc-on' : ''), 'aria-label': locOn ? 'Bộ lọc, đang lọc ' + soLoc + ' điều kiện' : 'Bộ lọc', onClick: function () { sh[1]('loc'); } }, h(T.Icon, { name: 'filter' }), 'Bộ lọc', locOn ? h('span', { className: 'ib-ol-n tp-num' }, soLoc) : null))),
+    h(Body, { cls: 'tp-sheet' }, ct),
     chon[0] ? h('div', { className: 'ib-chon-bar', role: 'toolbar', 'aria-label': 'Thao tác với văn bản đã chọn' },
       h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Bỏ chọn', onClick: function () { chon[1](null); } }, h(T.Icon, { name: 'x' })),
       h('b', { role: 'status' }, 'Đã chọn ' + chon[0].length + ' văn bản'),
@@ -18014,10 +18122,11 @@ meMenu = function () {
 var DVX_PA = 'E';
 function DvTab() {
   var m = window.__dvxPa || DVX_PA, ds = dvbItems();
-  return Main('svc', 'Dịch vụ và hỗ trợ', h('div', { className: 'dvm dvm-d dvx-' + m }, ds.map(function (x) {
-    return h('button', { key: x.k, type: 'button', className: 'dvm-d-it dvm-d-wide dvm-t-' + DVM_TONE[x.k] },
-      h('span', { className: 'dvm-tx' }, h('b', null, x.ten), h('small', null, x.mo)),
-      h('span', { className: 'dvm-d-ic', 'aria-hidden': 'true' }, h(T.Illustration, { name: x.illo })));
+  /* 11-12: lưới 2×3 theo ảnh mẫu – giữ lớp dvm/dvm-d-it để luật bấm cũ vẫn chạy */
+  return Main('svc', 'Dịch vụ và hỗ trợ', h('div', { className: 'dvm dvm-d dvg' }, ds.map(function (x) {
+    return h('button', { key: x.k, type: 'button', className: 'dvm-d-it dvg-it dvm-t-' + DVM_TONE[x.k] },
+      h('span', { className: 'dvg-ic', 'aria-hidden': 'true' }, h(T.Illustration, { name: x.illo })),
+      h('span', { className: 'dvg-tx' }, h('b', null, x.ten), h('small', null, x.mo)));
   })));
 }
 
@@ -18028,7 +18137,7 @@ DV_HT[0][3] = 'Tra cứu câu hỏi và góp ý câu trả lời';
 DV_HT[1][3] = 'Đánh giá dịch vụ và xem kết quả công khai';
 
 /* v486: Trang chủ – Theo dõi vụ án, vụ việc lưới 3x3, ô 9 "Xem tất cả" kiểu thư mục (chọn C); màn Tất cả chức năng dạng danh sách dòng theo nhóm (chọn B) */
-var HM9_TEN_DV = { lichTiepDan: 'Đăng ký lịch\ntiếp dân', trichLuc: 'Cấp trích lục,\nbản sao', knTt: 'Khiếu nại,\ntố cáo\ntrong tố tụng', knHc: 'Khiếu nại,\ntố cáo\nhành chính', faq: 'Câu hỏi\nthường gặp', danhGia: 'Đánh giá\nmức độ\nhài lòng' };
+var HM9_TEN_DV = { lichTiepDan: 'Đăng ký lịch\ntiếp công dân', trichLuc: 'Cấp trích lục,\nbản sao', knTt: 'Khiếu nại,\ntố cáo\ntrong tố tụng', knHc: 'Khiếu nại,\ntố cáo\nhành chính', faq: 'Câu hỏi\nthường gặp', danhGia: 'Đánh giá\nmức độ\nhài lòng' };
 function hm9Nhom() {
   var g1 = REC_MENU[0].map(function (x) { return { illo: REC_ILLO[x.label], ten: x.label, tile: HM_REC_TEN[x.label] || x.label, mo: x.description }; });
   var g2 = REC_MENU[1].map(function (x) { return { illo: REC_ILLO[x.label], ten: x.label, tile: HM_REC_TEN[x.label] || x.label, mo: x.description }; })
@@ -20700,7 +20809,7 @@ var R = [
   ['home|homeAll', 'Nộp đơn ngay', function () { return laTC() ? 'draftNoRep' : 'draftAsk'; }] /* v333: hộp chưa có người đại diện chỉ ở tài khoản tổ chức */ /* v323: tài khoản tổ chức chưa có người đại diện – hộp chặn trước hộp đơn soạn dở */, ['draftNoRep', '=Khai báo người đại diện', 'replace:accountOrg', '.ph-norep'], ['home|homeAll', 'Nộp đơn khởi kiện', 'draftAsk', '.tp-qa, .tp-tile'], ['home|homeAll', 'Hồ sơ của tôi', 'tab:records'], ['home|homeAll', 'Lịch của tôi', 'calPersonal'],
   ['home|homeAll', '=Lịch tố tụng', 'calPersonal', '.tp-tile'], ['home|homeAll', '=Cấp trích lục, bản sao', 'copyList', '.tp-tile'] /* v193: vào thẳng màn Theo dõi yêu cầu */, ['home|homeAll', '=Chữ ký số', 'sign', '.tp-tile'], ['home|homeAll', '=Phương thức giao dịch', 'method', '.tp-tile'], ['home|homeAll', '=Đánh giá', 'ratings', '.tp-tile'],
   ['home|homeAll', '=Tra cứu hồ sơ', 'tab:records', '.tp-tile'], ['home|homeAll', '=Lịch xét xử', 'calPersonal', '.tp-tile'], ['home|homeAll', '=Văn bản tống đạt', 'inbox', '.tp-tile'],
-  ['home|homeAll', '=Đăng ký lịch tiếp dân', 'snack:Chức năng đang được phát triển', '.tp-tile'] /* v192: chưa mở luồng, chỉ báo đang phát triển */, ['home|homeAll', '', 'article', '.tp-news'],
+  ['home|homeAll', '=Đăng ký lịch tiếp công dân', 'snack:Chức năng đang được phát triển', '.tp-tile'] /* v192: chưa mở luồng, chỉ báo đang phát triển */, ['home|homeAll', '', 'article', '.tp-news'],
   ['sh:application-list', '', 'sheet:applications', '.tp-dlg .tp-menu2'],
   ['sh:mediation', 'Vụ việc hòa giải, đối thoại', 'sheet:mediation'], ['sh:mediation', 'Lịch hòa giải, đối thoại', 'sheet:calPersonal'],
   /* v266: 5 luật bấm của Trung tâm thông báo chuyển vào NOTI_GO (s1.js) */
@@ -21623,14 +21732,14 @@ R.unshift(['*', '=Dịch vụ', 'tab:services2', '.tp-nav'],
   ['home|homeAll|records', '=Giao nộp tài liệu, chứng cứ', 'evidence1', '.tp-tile'], ['home|homeAll|records', '=Đăng ký người bảo vệ', 'defenders', '.tp-tile'],
   ['home|homeAll|records', '=Vụ án, vụ việc của tôi', 'cases', '.tp-tile'], ['home|homeAll|records', '=Vụ việc phục hồi phá sản', 'proceedings', '.tp-tile'],
   ['home|homeAll|records', 'Nghĩa vụ tài chính', 'finance', '.tp-tile'] /* hình có chữ đ */,
-  ['services2', 'Đăng ký lịch tiếp dân', 'snack:Chức năng đang được phát triển'], ['services2', 'Lịch tố tụng', 'calPersonal'],
+  ['services2', 'Đăng ký lịch tiếp công dân', 'snack:Chức năng đang được phát triển'], ['services2', 'Lịch tố tụng', 'calPersonal'],
   ['services2', 'Cấp trích lục, bản sao', 'copyList'], ['services2', 'Khiếu nại, tố cáo', 'complaints']);
 /* v474: ô Lịch tố tụng ở Trang chủ (cả màn records) */
 R.unshift(['home|homeAll|records', '=Lịch tố tụng', 'calPersonal', '.tp-tile']);
 /* v479: 2 mục Khiếu nại, tố cáo ở tab Dịch vụ */
 R.unshift(['services2', 'Khiếu nại, tố cáo trong tố tụng', 'complaintsTt'], ['services2', 'Khiếu nại, tố cáo hành chính', 'complaints']);
 /* v480: banner tab Dịch vụ – luật bấm theo tên chức năng */
-R.unshift(['services2', 'Khiếu nại, tố cáo trong tố tụng', 'complaintsTt', '.dvb'], ['services2', 'Khiếu nại, tố cáo hành chính', 'complaints', '.dvb'], ['services2', 'Cấp trích lục, bản sao', 'copyList', '.dvb'], ['services2', 'Đăng ký lịch tiếp dân', 'snack:Chức năng đang được phát triển', '.dvb']);
+R.unshift(['services2', 'Khiếu nại, tố cáo trong tố tụng', 'complaintsTt', '.dvb'], ['services2', 'Khiếu nại, tố cáo hành chính', 'complaints', '.dvb'], ['services2', 'Cấp trích lục, bản sao', 'copyList', '.dvb'], ['services2', 'Đăng ký lịch tiếp công dân', 'snack:Chức năng đang được phát triển', '.dvb']);
 /* v480: tab Cá nhân; Câu hỏi thường gặp, Đánh giá ở tab Dịch vụ */
 R.unshift(['*', '=Cá nhân', 'tab:personal', '.tp-nav'], ['services2', 'Câu hỏi thường gặp', 'faq', '.dvm'], ['services2', 'Đánh giá mức độ hài lòng', 'ratings', '.dvm']);
 Object.keys(BASE).forEach(function (k) { if (BASE[k] === 'personal' && (/^faq/.test(k) || /^ratings/.test(k))) BASE[k] = 'services2'; });
@@ -21645,7 +21754,7 @@ R.unshift(['home|homeAll|records', '=Xem tất cả', 'allFn', '.hm-rec-grid'],
   ['allFn', 'Giao nộp tài liệu, chứng cứ', 'evidence1', '.hm9-l'], ['allFn', 'Đăng ký người bảo vệ', 'defenders', '.hm9-l'],
   ['allFn', 'Vụ án, vụ việc của tôi', 'cases', '.hm9-l'], ['allFn', 'Vụ việc phục hồi phá sản', 'proceedings', '.hm9-l'],
   ['allFn', 'Nghĩa vụ tài chính', 'finance', '.hm9-l'], ['allFn', 'Lịch tố tụng', 'calPersonal', '.hm9-l'],
-  ['allFn', 'Đăng ký lịch tiếp dân', 'snack:Chức năng đang được phát triển', '.hm9-l'], ['allFn', 'Cấp trích lục, bản sao', 'copyList', '.hm9-l'],
+  ['allFn', 'Đăng ký lịch tiếp công dân', 'snack:Chức năng đang được phát triển', '.hm9-l'], ['allFn', 'Cấp trích lục, bản sao', 'copyList', '.hm9-l'],
   ['allFn', 'Khiếu nại, tố cáo trong tố tụng', 'complaintsTt', '.hm9-l'], ['allFn', 'Khiếu nại, tố cáo hành chính', 'complaints', '.hm9-l'],
   ['allFn', 'Câu hỏi thường gặp', 'faq', '.hm9-l'], ['allFn', 'Đánh giá mức độ hài lòng', 'ratings', '.hm9-l']);
 /* v487: Danh sách đơn và tiến trình → bảng chọn loại đơn (6 loại, hình minh họa, số đơn); chọn loại → danh sách đơn của loại đó */
