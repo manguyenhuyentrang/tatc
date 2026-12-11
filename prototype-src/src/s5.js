@@ -2598,7 +2598,7 @@ function BvPreview() { return SubS('Xem đăng ký người bảo vệ', h(F, nu
 /* ===== 11. Quản lý lịch, phiên tòa (v199, 04/11/2026 – web /lich: screens/lich/index.tsx, phien-toa.tsx, modals/*, components/phien-vu-an-section.tsx, cai-dat-thong-bao-nhan.tsx, canh-bao-*.tsx)
    Thay toàn bộ thiết kế Lịch cũ (Lịch cá nhân / Phiên tòa, phiên họp). 4 tab như web: Lịch, phiên tòa · Buổi phải dự · Phiên đã diễn ra · Nhắc lịch.
    Màu 5 loại sự kiện lấy bảng màu nhãn của design system (tp-tag-n) – web dùng mã màu riêng. Dữ liệu mẫu tháng 11/2026, hôm nay 04/11/2026. */
-var LC_LOAI = { PT: ['Phiên tòa', 9], PH: ['Phiên họp', 8], HG: ['Phiên hòa giải', 10], DT: ['Phiên đối thoại', 1], TCD: ['Tiếp công dân', 6] }; /* gần màu web: xanh lam, xanh biển, tím, hồng, xanh lục */
+var LC_LOAI = { PT: ['Phiên tòa', 9], PH: ['Phiên họp', 21] /* 11-12: cam sáng (tag-21) */, HG: ['Phiên hòa giải', 10], DT: ['Phiên đối thoại', 1], TCD: ['Tiếp công dân', 5] }; /* 11-12: bộ màu người dùng chọn từ bảng màu nhãn (1, 5, 9, 10, 21) */ /* gần màu web: xanh lam, xanh biển, tím, hồng, xanh lục */
 var LC_ORDER = ['PT', 'PH', 'HG', 'DT', 'TCD'];
 var LC_EV = [
   { id: 'e1', d: 5, gio: '08:30', loai: 'PH', ten: 'Phiên họp kiểm tra việc giao nộp, tiếp cận, công khai chứng cứ', va: 'DS-2026-0018', ht: 'Trực tuyến', dd: 'Phòng họp trực tuyến số 2', toa: COURT1, act: ['Xem giấy triệu tập', 'Vào phòng chờ'] },
@@ -2607,11 +2607,34 @@ var LC_EV = [
   { id: 'e4', d: 12, gio: '14:00', loai: 'DT', ten: 'Phiên đối thoại vụ án hành chính', va: 'HC-2026-0004', ht: 'Trực tuyến kết hợp trực tiếp', dd: 'Phòng đối thoại số 1', toa: COURT1, act: ['Xem giấy triệu tập', 'Vào phòng chờ'] },
   { id: 'e5', d: 12, gio: '15:30', loai: 'PH', ten: 'Phiên họp công khai chứng cứ và hòa giải', va: 'DS-2026-0021', ht: 'Trực tiếp', dd: 'Phòng họp số 3', toa: KV2, act: ['Xem giấy triệu tập'] },
   { id: 'e6', d: 18, gio: '08:00', loai: 'TCD', ten: 'Lịch tiếp công dân', va: null, ht: 'Trực tiếp', dd: 'Phòng tiếp công dân', toa: COURT1, act: ['Xem phiếu hẹn'] },
+  /* 12-12: dữ liệu mẫu ngày nhiều phiên như demo (v924) */
+  { id: 'e8', d: 17, gio: '08:00', loai: 'PT', ten: 'Phiên tòa sơ thẩm – Tranh chấp hợp đồng vay tài sản', va: 'DS-2026-0012', ht: 'Trực tiếp', dd: 'Phòng xử án số 1', toa: COURT1, act: ['Xem giấy triệu tập'] },
+  { id: 'e9', d: 17, gio: '10:00', loai: 'PH', ten: 'Phiên họp kiểm tra việc giao nộp, tiếp cận, công khai chứng cứ', va: 'DS-2026-0018', ht: 'Trực tuyến', dd: 'Phòng họp trực tuyến số 2', toa: COURT1, act: ['Xem giấy triệu tập', 'Vào phòng chờ'] },
+  { id: 'e10', d: 17, gio: '14:00', loai: 'HG', ten: 'Phiên hòa giải tranh chấp hợp đồng thuê nhà', va: 'HG-2026-0018', ht: 'Trực tiếp', dd: 'Phòng hòa giải số 2', toa: KV2, act: ['Xem giấy triệu tập'] },
+  { id: 'e11', d: 19, gio: '08:00', loai: 'PT', ten: 'Phiên tòa sơ thẩm – Tranh chấp hợp đồng vay tài sản', va: 'DS-2026-0012', ht: 'Trực tiếp', dd: 'Phòng xử án số 1', toa: COURT1, act: ['Xem giấy triệu tập'] },
+  { id: 'e12', d: 19, gio: '09:30', loai: 'PH', ten: 'Phiên họp kiểm tra việc giao nộp, tiếp cận, công khai chứng cứ', va: 'DS-2026-0018', ht: 'Trực tuyến', dd: 'Phòng họp trực tuyến số 2', toa: COURT1, act: ['Xem giấy triệu tập', 'Vào phòng chờ'] },
+  { id: 'e13', d: 19, gio: '14:00', loai: 'DT', ten: 'Phiên đối thoại vụ án hành chính', va: 'HC-2026-0004', ht: 'Trực tuyến kết hợp trực tiếp', dd: 'Phòng đối thoại số 1', toa: COURT1, act: ['Xem giấy triệu tập', 'Vào phòng chờ'] },
+  { id: 'e14', d: 19, gio: '16:00', loai: 'TCD', ten: 'Lịch tiếp công dân', va: null, ht: 'Trực tiếp', dd: 'Phòng tiếp công dân', toa: COURT1, act: ['Xem phiếu hẹn'] },
+  { id: 'e15', d: 24, gio: '07:30', loai: 'PT', ten: 'Phiên tòa sơ thẩm – Tranh chấp hợp đồng vay tài sản', va: 'DS-2026-0012', ht: 'Trực tiếp', dd: 'Phòng xử án số 1', toa: COURT1, act: ['Xem giấy triệu tập'] },
+  { id: 'e16', d: 24, gio: '09:00', loai: 'PH', ten: 'Phiên họp kiểm tra việc giao nộp, tiếp cận, công khai chứng cứ', va: 'DS-2026-0018', ht: 'Trực tuyến', dd: 'Phòng họp trực tuyến số 2', toa: COURT1, act: ['Xem giấy triệu tập', 'Vào phòng chờ'] },
+  { id: 'e17', d: 24, gio: '10:30', loai: 'HG', ten: 'Phiên hòa giải tranh chấp hợp đồng thuê nhà', va: 'HG-2026-0018', ht: 'Trực tiếp', dd: 'Phòng hòa giải số 2', toa: KV2, act: ['Xem giấy triệu tập'] },
+  { id: 'e18', d: 24, gio: '14:00', loai: 'DT', ten: 'Phiên đối thoại vụ án hành chính', va: 'HC-2026-0004', ht: 'Trực tuyến kết hợp trực tiếp', dd: 'Phòng đối thoại số 1', toa: COURT1, act: ['Xem giấy triệu tập', 'Vào phòng chờ'] },
+  { id: 'e19', d: 24, gio: '16:00', loai: 'TCD', ten: 'Lịch tiếp công dân', va: null, ht: 'Trực tiếp', dd: 'Phòng tiếp công dân', toa: COURT1, act: ['Xem phiếu hẹn'] },
+  { id: 'e20', d: 25, gio: '07:30', loai: 'PT', ten: 'Phiên tòa sơ thẩm – Tranh chấp hợp đồng vay tài sản', va: 'DS-2026-0012', ht: 'Trực tiếp', dd: 'Phòng xử án số 1', toa: COURT1, act: ['Xem giấy triệu tập'] },
+  { id: 'e21', d: 25, gio: '08:30', loai: 'PH', ten: 'Phiên họp kiểm tra việc giao nộp, tiếp cận, công khai chứng cứ', va: 'DS-2026-0018', ht: 'Trực tuyến', dd: 'Phòng họp trực tuyến số 2', toa: COURT1, act: ['Xem giấy triệu tập', 'Vào phòng chờ'] },
+  { id: 'e22', d: 25, gio: '09:30', loai: 'HG', ten: 'Phiên hòa giải tranh chấp hợp đồng thuê nhà', va: 'HG-2026-0018', ht: 'Trực tiếp', dd: 'Phòng hòa giải số 2', toa: KV2, act: ['Xem giấy triệu tập'] },
+  { id: 'e23', d: 25, gio: '10:30', loai: 'DT', ten: 'Phiên đối thoại vụ án hành chính', va: 'HC-2026-0004', ht: 'Trực tuyến kết hợp trực tiếp', dd: 'Phòng đối thoại số 1', toa: COURT1, act: ['Xem giấy triệu tập', 'Vào phòng chờ'] },
+  { id: 'e24', d: 25, gio: '13:30', loai: 'TCD', ten: 'Lịch tiếp công dân', va: null, ht: 'Trực tiếp', dd: 'Phòng tiếp công dân', toa: COURT1, act: ['Xem phiếu hẹn'] },
+  { id: 'e25', d: 25, gio: '15:00', loai: 'PT', ten: 'Phiên tòa sơ thẩm – Tranh chấp hợp đồng vay tài sản', va: 'DS-2026-0012', ht: 'Trực tiếp', dd: 'Phòng xử án số 1', toa: COURT1, act: ['Xem giấy triệu tập'] },
+  { id: 'e26', d: 25, gio: '16:30', loai: 'PH', ten: 'Phiên họp kiểm tra việc giao nộp, tiếp cận, công khai chứng cứ', va: 'DS-2026-0018', ht: 'Trực tuyến', dd: 'Phòng họp trực tuyến số 2', toa: COURT1, act: ['Xem giấy triệu tập', 'Vào phòng chờ'] },
   { id: 'e7', d: 26, gio: '08:30', loai: 'PT', ten: 'Phiên tòa sơ thẩm – Tranh chấp hợp đồng mua bán tài sản', va: 'DS-2026-0018', ht: 'Trực tiếp', dd: 'Phòng xử án số 2', toa: COURT1, act: ['Xem giấy triệu tập'] }];
 var LC_WEEK = [2, 3, 4, 5, 6, 7, 8];
 function lcNgay(d) { return (d < 10 ? '0' : '') + d + '-11-2026'; } /* 08-12: DD-MM-YYYY */
 function lcInfo(e, gio) { return [gio ? e.gio : null, e.ht, e.dd, e.toa].filter(Boolean).join(' · '); }
 function LcTag(loai) { return h('span', { className: 'lc-tag tp-tag-' + LC_LOAI[loai][1] }, LC_LOAI[loai][0]); }
+function lcVach(ds) { /* 11-12: {ngày: [màu loại lịch]} theo giờ tăng dần – vạch màu ô ngày lịch tháng (PA D) */
+  var m = {}; ds.slice().sort(function (a, b) { return (a.gio || '').localeCompare(b.gio || ''); }).forEach(function (e) { (m[e.d] = m[e.d] || []).push('var(--tag-' + LC_LOAI[e.loai][1] + ')'); }); return m;
+}
 function lcGo(a) { return a === 'Vào phòng chờ' ? 'waitingRoom' : a === 'Xem phiếu hẹn' ? 'snack:Đang mở phiếu hẹn (PDF).' : 'snack:Đang mở giấy triệu tập (PDF).'; }
 /* thẻ chi tiết trong khung "Ngày đang chọn" (ChiTietNgay): loại + giờ · tiêu đề · hình thức · địa điểm · tòa án · nút */
 function LcDayCard(e, onMo) {
@@ -2624,9 +2647,10 @@ function LcDayCard(e, onMo) {
 }
 /* dòng của chế độ Danh sách (SuKienCard): ngày · vạch màu · tiêu đề + giờ · hình thức · địa điểm · nhãn loại */
 function LcRow(e, onMo) {
+  var dm = (e.d < 10 ? '0' : '') + e.d + '/11/2026';
   return h('li', { key: e.id }, h('button', { type: 'button', className: 'lc-row tp-tag-' + LC_LOAI[e.loai][1], onClick: function () { onMo(e); } },
-    h('span', { className: 'lc-row-d' }, h('b', { className: 'tp-num' }, (e.d < 10 ? '0' : '') + e.d), h('small', null, 'TH11')), h('i', { className: 'lc-row-bar', 'aria-hidden': 'true' }),
-    h('span', { className: 'lc-row-tx' }, h('span', { className: 'lc-dc-h lc-row-h' }, e.gio ? h('span', { className: 'lc-dc-gio tp-num' }, h(T.Icon, { name: 'clock' }), e.gio) : null, LcTag(e.loai)) /* v781: giờ (nhãn xám) trước nhãn loại, cùng hàng */,
+    h('span', { className: 'l3-gn' }, h('small', null, e.d === LC_HOM_NAY ? 'Hôm nay' : lsThu(e.d + '/11/2026')), h('b', { className: 'tp-num' }, e.gio || dm), e.gio ? h('span', { className: 'tp-num' }, dm) : null), h('i', { className: 'lc-row-bar', 'aria-hidden': 'true' }), /* 11-12: cột như thẻ Lịch sắp tới */
+    h('span', { className: 'lc-row-tx' }, h('span', { className: 'lc-dc-h lc-row-h' }, LcTag(e.loai), /hoãn/i.test(e.tt || '') ? h(T.StatusBadge, { tone: 'danger' }, 'Đã hoãn') : null /* 11-12: nhãn Đã hoãn (v917) */),
       h('b', null, e.ten), h('small', null, lcInfo(e, false)))));
 }
 /* ===== 09-12 demo Lịch: bổ sung phần web có mà prototype còn thiếu (lich-thieu.md) ===== */
@@ -2640,7 +2664,7 @@ function LcEvSheet(p) {
   if (nq[0]) return h(LcNoiQuy, { host: p.host, onClose: function () { nq[1](false); } });
   var foot = p.phongTai ? h('div', { className: 'lc9-sk-a', role: 'status', 'aria-label': 'Đang tải thông tin phòng' }, h('span', { className: 'lc9-sk' }), h('span', { className: 'lc9-sk' }))
     : e.act.length ? h('div', { className: 'ph-2btn lc-ft' }, e.act.map(function (a) { return Btn(a, a === 'Vào phòng chờ' ? 'primary' : 'secondary', { key: a, 'data-pt-go': lcGo(a) }); }))
-    : Btn('Đóng', 'secondary', { block: true, className: 'lc9-loc', onClick: p.onClose });
+    : null; /* 11-12: bỏ nút Đóng – trùng nút ✕ */
   var rows = [['Hình thức / Địa điểm', on ? 'Trực tuyến qua hệ thống xét xử điện tử của Tòa án' : e.dd || 'Tại trụ sở Tòa án'], e.toa ? ['Tòa án', e.toa] : null, e.va ? ['Vụ án', e.va] : null,
     e.va ? ['Văn bản ấn định', 'Quyết định đưa vụ án ra xét xử · số [Số quyết định]'] : null, ['Trạng thái phiên', hoan ? h('b', { className: 'lc9-do' }, e.tt) : e.tt || 'Sắp diễn ra'], e.lyDo ? ['Lý do hoãn', e.lyDo] : null].filter(Boolean);
   return h(LvSheet, { host: p.host, title: 'Chi tiết sự kiện lịch', onClose: p.onClose, foot: foot },
@@ -2667,25 +2691,30 @@ function LcKhan(p) {
 /* v777: cảnh báo đầu Lịch – chép kiểu dải "n đơn cần bạn xử lý" của Danh sách đơn (QdBand); chi tiết mở bảng từ đáy */
 function LcBan(tieuDe, moTa, onXem, onDong) {
   return h('section', { className: 'ckb qbx-b lc9-ban', role: 'status' }, h('span', { className: 'qbx-ic', 'aria-hidden': 'true' }, h(T.Illustration, { name: 'nhacViec' })),
-    h('div', { className: 'ckb-tx' }, h('p', { className: 'qbx-p' }, h('b', null, tieuDe), ' — ' + moTa + '. ', h('button', { type: 'button', className: 'qd-band-link', onClick: onXem }, 'Xem chi tiết →'))),
+    h('div', { className: 'ckb-tx' }, h('p', { className: 'qbx-p' }, h('b', null, tieuDe), moTa ? ' — ' + moTa + '. ' : ' ' /* 12-12: không mô tả thì chỉ tiêu đề (v931) */, h('button', { type: 'button', className: 'qd-band-link', onClick: onXem }, 'Xem chi tiết →'))),
     onDong ? h('button', { type: 'button', className: 'ckb-x', 'aria-label': 'Đã hiểu, đóng cảnh báo', onClick: onDong }, h(T.Icon, { name: 'x' })) : null);
 }
 function LcCanhBao(p) {
   var n = Math.min(p.n || 1, LC_HOAN9.length);
-  return h(F, null,
+  return h('div', { className: 'lc-cb' }, /* 11-12: dải cảnh báo trong khối trắng sát tab */
     p.an ? null : LcBan(n === 1 ? 'Phiên tòa hôm nay đã hoãn sát giờ' : n + ' phiên tòa đã hoãn sát giờ', 'Quý vị không cần đến trụ sở Tòa án theo lịch cũ', p.onKhan, p.onDong),
-    LcBan(LC_TRUNG9.length + ' cặp phiên trùng lịch', 'Các phiên trùng giờ hoặc sát giờ nhau', p.onTrung));
+    LcBan(LC_TRUNG9.length + ' cặp phiên trùng lịch', null /* 12-12: bỏ câu mô tả (v931) */, p.onTrung));
 }
+var LC_KHAN_KEY = 'tatc-lich-hoan-sat-gio-da-xem'; /* 11-12: popup hoãn sát giờ chỉ hiện 1 lần (v918) */
+function lcKhanDaXem() { return !!window.__lcKhanDong; } /* 11-12: chỉ trong trang, không lưu bền (v921) */
+function lcKhanDanhDau() { window.__lcKhanDong = 1; }
+function lcKhanXoa() { window.__lcKhanDong = 0; window.__lcGapXem = 0; window.__lcTrungXem = 0; try { localStorage.removeItem(LC_KHAN_KEY); } catch (e) {} } /* 11-12: Chạy lại từ đầu xóa cờ (v920) */
 function LcKhanSheet(p) {
+  React.useEffect(function () { if (p.ghi !== false) lcKhanDanhDau(); }, []); /* hiện rồi là đã xem; màn trạng thái (khanMo) không ghi (v920) */
   var ds = LC_HOAN9.slice(0, p.n || 1);
-  return h(LvSheet, { host: p.host, title: 'Phiên tòa hoãn sát giờ', onClose: p.onClose }, /* v793: bỏ nút Đóng / Đã hiểu */
+  return ReactDOM.createPortal(h(T.Dialog, { variant: 'center', inline: true, open: true, className: 'qd-dlg lc-khan-dlg', title: 'Phiên tòa hoãn sát giờ', onClose: p.onClose }, /* 11-12: hộp giữa màn (modal), không dùng bảng từ đáy */
     h('div', { className: 'lc-trung lc86-sh' }, h('div', { className: 'lc84-ban lc84-ban-b', role: 'alert' }, h('p', null, 'Phiên tòa bị hoãn dưới 24 giờ trước giờ mở. Quý vị ', h('b', null, 'không cần di chuyển'), ' đến trụ sở Tòa án theo lịch cũ.')),
       h('ul', { className: 'lc84-ds' }, ds.map(function (x, i) { /* v786: đồng nhất với hộp đổi lịch sát giờ */
         return h('li', { key: i, className: 'lc84-the' }, h('div', { className: 'lc9-wrap' }, h(T.StatusBadge, { tone: 'danger', icon: false }, 'Đã hoãn'), h('span', { className: 'lc9-loai' }, x.loai)), h('b', { className: 'lc84-ten' }, x.ten),
           h('div', { className: 'lc84-tl' }, h('div', { className: 'lc84-tl-r lc84-cu' }, h('i', { 'aria-hidden': 'true' }), h('small', null, 'Lịch cũ'), h('s', { className: 'tp-num' }, x.cu || 'Chưa xác định thời gian'))),
           h('ul', { className: 'lc-li lc84-li' }, h('li', null, h(T.Icon, { name: 'mapPin' }), x.toa + ' – ' + x.dd), h('li', null, h(T.Icon, { name: 'info' }), 'Lý do: ' + x.lyDo)),
           Btn('Xem quyết định hoãn', 'secondary', { size: 'sm', className: 'lc86-nut', 'data-pt-go': 'hearingDetailPost' }));
-      }))));
+      })))), p.host);
 }
 /* cảnh báo trùng lịch (canh-bao-trung-lich.tsx): banner mọi tab + bảng cặp phiên trùng */
 var LC_TRUNG9 = [[{ tt: ['Sắp diễn ra', 'info'], loai: 'Phiên đối thoại', ma: 'HC-2026-0004', ten: 'Khiếu kiện quyết định hành chính về đất đai', tg: '14:00 · 12-11-2026', toa: COURT1, dd: 'Phòng đối thoại số 1' },
@@ -2740,52 +2769,80 @@ function LcGapDlg(p) { /* v784: đề xuất lại hộp đổi lịch sát gi�
         kv('Địa điểm', x.toa + ' – ' + x.dd), kv('Lý do', x.lyDo)),
       Btn('Xem chi tiết', 'secondary', { size: 'sm', className: 'lc86-nut', 'data-pt-go': x.go || 'hearingDetailPost' }));
   });
-  return h(LvSheet, { host: p.host, title: ds.length === 1 ? 'Phiên bị đổi lịch sát giờ' : ds.length + ' phiên bị đổi lịch sát giờ', onClose: p.onClose },
+  return ReactDOM.createPortal(h(T.Dialog, { variant: 'center', inline: true, open: true, className: 'qd-dlg lc-khan-dlg', title: ds.length === 1 ? 'Phiên bị đổi lịch sát giờ' : ds.length + ' phiên bị đổi lịch sát giờ', onClose: p.onClose }, /* 11-12: hộp giữa màn (modal), không dùng bảng từ đáy (v919) */
     h('div', { className: 'lc-trung lc86-sh' }, h('div', { className: 'lc84-ban lc84-ban-b', role: 'alert' }, h('p', null, 'Tòa án quyết định dưới 24 giờ trước giờ mở phiên. ', h('b', null, 'Quý vị không cần đến theo lịch cũ.'))),
-      h('ul', { className: 'lc84-ds' }, the)));
+      h('ul', { className: 'lc84-ds' }, the))), p.host);
 }
 function LcScr(p) {
   var tab = React.useState(p.tab || 'lich'), anchor = React.useRef(null), host = useHost(anchor);
-  var trung = React.useState(!!p.trung), gap = React.useState(!!p.khanDlg), anKhan = React.useState(false); var khanSh = React.useState(!!p.khanMo); /* v777 */
-  function doiTab(k) { tab[1](k); if (k === 'du' && !window.__lcGapXem) { window.__lcGapXem = 1; gap[1](true); } } /* web: hộp khẩn 1 lần/phiên, đóng xong mới mở bảng trùng lịch */
+  var trung = React.useState(!!p.trung), gap = React.useState(!!p.khanDlg), anKhan = React.useState(false); var khanSh = React.useState(!!p.khanMo || !(p.khanDlg || p.ev || p.evHoan || p.trung || p.tai || p.du === 'load' || p.du === 'err' || p.quaTt === 'load' || p.quaTt === 'err')); /* 11-12: mỗi lần vào màn hiện 1 lần, ✕ tắt trong lượt (v921) */ /* v777; 11-12: popup hoãn sát giờ tự mở khi vào màn, ✕ rồi không hiện lại */
+  function doiTab(k) { tab[1](k); if (k === 'du' && !window.__lcGapXem && !lcKhanDaXem() /* 11-12: popup hoãn sát giờ đã hiện thì không mở lại (v919) */) { window.__lcGapXem = 1; gap[1](true); } } /* web: hộp khẩn 1 lần/phiên, đóng xong mới mở bảng trùng lịch */
   function dongGap() { gap[1](false); if (!window.__lcTrungXem) { window.__lcTrungXem = 1; trung[1](true); } }
   var moTrung = function () { trung[1](true); };
   return DsShell('Lịch tố tụng', h(F, null, h('span', { ref: anchor, hidden: true }), /* 08-12: header, tab như Đánh giá */
     h('div', { className: 'dg-tabs lc-tabs' }, h(T.Tabs, { label: 'Lịch tố tụng', value: tab[0], onChange: doiTab, items: LC_TABS })),
-    h(LcCanhBao, { an: anKhan[0], n: p.khanN, onDong: function () { anKhan[1](true); }, onKhan: function () { khanSh[1](true); }, onTrung: moTrung }),
+    h(LcCanhBao, { an: true /* 11-12: thẻ hoãn sát giờ thành popup */, n: p.khanN, onDong: function () { anKhan[1](true); }, onKhan: function () { khanSh[1](true); }, onTrung: moTrung }),
     tab[0] === 'lich' ? h(LcLich, p) : tab[0] === 'du' ? h(LcDu, Object.assign({}, p, { onTrung: moTrung })) : h(LcQua, p),
     gap[0] && host ? h(LcGapDlg, { host: host, onClose: dongGap }) : null,
     trung[0] && host ? h(LcTrungSheet, { host: host, cap: LC_TRUNG9, onClose: function () { trung[1](false); } }) : null,
-    khanSh[0] && host ? h(LcKhanSheet, { host: host, n: p.khanN, onClose: function () { khanSh[1](false); }, onHieu: function () { khanSh[1](false); anKhan[1](true); } }) : null), h('button', { type: 'button', className: 'qh-cd', 'aria-label': 'Cài đặt nhắc lịch', title: 'Cài đặt nhắc lịch', 'data-pt-go': 'calRemind' }, h(T.Icon, { name: 'settings' })));
+    khanSh[0] && host ? h(LcKhanSheet, { host: host, n: p.khanN, ghi: !p.khanMo, onClose: function () { if (!p.khanMo) lcKhanDanhDau(); khanSh[1](false); }, onHieu: function () { if (!p.khanMo) lcKhanDanhDau(); khanSh[1](false); anKhan[1](true); } }) : null), h('button', { type: 'button', className: 'qh-cd', 'aria-label': 'Cài đặt nhắc lịch', title: 'Cài đặt nhắc lịch', 'data-pt-go': 'calRemind' }, h(T.Icon, { name: 'settings' })));
 }
 function LcLich(p) {
   var ev0 = p.evHoan ? LC_EVH : p.ev ? LC_EV[0] : null;
-  var mode = React.useState(p.mode || 'month'), sel = React.useState(p.selD || (ev0 ? ev0.d : p.rong ? 4 : 5)), tat = React.useState({}), q = React.useState(''), ev = React.useState(ev0), anchor = React.useRef(null), host = useHost(anchor), loc = React.useState(false), tmp = React.useState({});
+  var mode = React.useState(p.mode && p.mode !== 'week' ? p.mode : 'month'), gon = React.useState(p.mode ? p.mode === 'week' : true) /* 11-12: mặc định thu gọn về tuần */ /* 11-12: gộp Tuần + Tháng thành "Lịch" – gon: thu gọn về hàng tuần (PA A tay nắm) */, sel = React.useState(p.selD || (ev0 ? ev0.d : p.rong ? 4 : 5)), tat = React.useState({}), q = React.useState(''), ev = React.useState(ev0), anchor = React.useRef(null), host = useHost(anchor), loc = React.useState(false), tmp = React.useState({});
   var k = khongDau(q[0].trim()), locOn = LC_ORDER.some(function (l) { return tat[0][l]; }); /* 08-12: chip loại sự kiện vào Bộ lọc */
   var thg = React.useState(p.thang || [11, 2026]); /* v780: tháng đang xem [tháng, năm] */
   var tt = thg[0][0], nn = thg[0][1], laT11 = tt === 11 && nn === 2026;
+  var off = (new Date(nn, tt - 1, 1).getDay() + 6) % 7, hg = Math.floor((off + (laT11 ? sel[0] : 1) - 1) / 7) * 7 - off; /* 11-12: hàng tuần đang hiện khi thu gọn: ngày hg+1 … hg+7 */
   function doiThang(d) { var m = tt + d, y = nn; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } thg[1]([m, y]); }
   var nguon = p.rong || !laT11 ? [] : LC_EV9;
-  var ky = nguon.filter(function (e) { return !tat[0][e.loai] && (mode[0] !== 'week' || LC_WEEK.indexOf(e.d) >= 0); });
+  var ky = nguon.filter(function (e) { return !tat[0][e.loai] /* 12-12: Lịch lại lọc theo tag (v935) */ && (mode[0] !== 'month' || !gon[0] || (e.d > hg && e.d <= hg + 7)); });
+  var kyGoc = nguon.filter(function (e) { return mode[0] !== 'month' || !gon[0] || (e.d > hg && e.d <= hg + 7); }); /* 12-12: kỳ đang xem chưa lọc loại (v928) */
+  var locAn = nguon.some(function (e) { return e.d === sel[0]; }) ? 'ngay' : (!ky.length && kyGoc.length ? (gon[0] ? 'tuan' : 'thang') : null); /* trống do bỏ chọn tag loại: ngày / tuần / tháng */
+  /* 12-12: bỏ nhãn thứ/ngày của thẻ trống (v929) */
   var ds = ky.filter(function (e) { return !k || khongDau([e.ten, e.va, e.dd, e.toa].join(' ')).indexOf(k) >= 0; });
   var ngay = ds.filter(function (e) { return e.d === sel[0]; }), mo = function (e) { ev[1](e); };
   /* 09-12: Loại sự kiện thành tag trên màn (bỏ Bộ lọc); ô tìm chỉ ở chế độ Danh sách */
-  var tags = null, bar = h(LcLoaiTags, { v: tat[0], set: tat[1], cls: 'lc-tagin lc-tagin-c' }); /* v778: nhãn là bộ lọc cho cả lịch – đặt trên thẻ lịch */ /* v778: nhãn loại vào trong chế độ Tháng / Danh sách */
+  var tags = null, bar = null; /* 11-12: bỏ tag loại ở mọi chế độ (v909) */ /* v778: nhãn là bộ lọc cho cả lịch – đặt trên thẻ lịch */ /* v778: nhãn loại vào trong chế độ Tháng / Danh sách */
   var tim = h('div', { className: 'fx-search lc-tim' }, Tf('Tìm sự kiện', { icon: 'search', placeholder: 'Tìm sự kiện, vụ án, địa điểm...', value: q[0], onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } }));
   if (mode[0] !== 'list') { ds = ky; ngay = ds.filter(function (e) { return e.d === sel[0]; }); }
   /* mục 4: đang tải / lỗi tải lịch */
-  if (p.tai) return h(F, null, bar, h('div', { className: 'lc-khoi' }, p.tai === 'err' ? VaLoi('Không tải được lịch cá nhân.', false) : VaTai('Đang tải lịch…')));
+  if (p.tai) return h(F, null, h('div', { className: 'lc-khoi' }, p.tai === 'err' ? VaLoi('Không tải được lịch cá nhân.', false) : VaTai('Đang tải lịch…')));
   var chuThich = null; /* v781: bỏ đoạn chú thích nguồn lịch cuối danh sách */
-  return h(F, null, h('span', { ref: anchor, hidden: true }), bar,
-    h(T.CalendarCard, { monthLabel: 'Tháng ' + tt + ' Năm ' + nn, onTitle: noop /* v782: bộ chọn tháng theo hệ điều hành – prototype báo snack (luật R) */, modeList: ['month', 'list'] /* 09-12: bỏ chế độ Tuần */, mode: mode[0], onModeChange: mode[1], offset: (new Date(nn, tt - 1, 1).getDay() + 6) % 7, days: new Date(nn, tt, 0).getDate(), week: LC_WEEK, today: laT11 ? 4 : null, selected: laT11 ? sel[0] : null,
+  var demLoai = {}; nguon.forEach(function (e) { demLoai[e.loai] = (demLoai[e.loai] || 0) + 1; }); /* 11-12: số sự kiện từng loại trong tháng (bảng lọc) */
+  return h(F, null, h('span', { ref: anchor, hidden: true }), /* 11-12: nhãn loại vào trong khối lịch, dưới lưới ngày (PA D) */
+    lcCalTach(mode[0], { underHead: h(LcLoaiTags, { v: tat[0], set: tat[1], cls: 'lc-tagin lc-tagin-c' }) /* 12-12: thêm lại tag loại ở chế độ Lịch (v935, hoàn tác v933) */ /* 11-12: mỗi loại một tag dưới hàng tháng (v914) */, className: 'lc-cal-o lc-cal-dinh' /* 12-12: cố định khi cuộn ở mọi chế độ (v939) */ /* 11-12: cố định khi cuộn (Tuần, Danh sách); lc-cal-o: lịch tháng ô ngày + vạch màu (PA D) */, prevDays: new Date(nn, tt - 1, 0).getDate() /* 11-12: ô đầu/cuối hiện ngày tháng trước/sau mờ */, dayMarks: lcVach(ds) /* 11-12: vạch màu loại lịch ở đáy ô ngày */, monthLabel: 'Tháng ' + tt + ' Năm ' + nn, onTitle: noop /* v782: bộ chọn tháng theo hệ điều hành – prototype báo snack (luật R) */, modeList: ['month', 'list'], modeLabels: { month: 'Lịch' }, swipeMonths: true /* 11-12: vuốt ngang lưới ngày đổi tháng */, navButtons: false /* 11-12: bỏ 2 nút ‹ › */, modeIcons: [{ value: 'month', icon: 'calendar', label: 'Xem dạng lịch' }, { value: 'list', icon: 'list', label: 'Xem dạng danh sách' }] /* 11-12: thanh chế độ thành công tắc biểu tượng cuối hàng tháng (PA D) */, collapsed: gon[0], onCollapse: gon[1] /* 11-12: gộp Tuần + Tháng thành Lịch – thu gọn = hàng tuần, mở rộng = cả tháng, tay nắm đáy lịch (PA A) */, mode: mode[0], onModeChange: mode[1], offset: (new Date(nn, tt - 1, 1).getDay() + 6) % 7, days: new Date(nn, tt, 0).getDate(), week: LC_WEEK, today: laT11 ? 4 : null, selected: laT11 ? sel[0] : null,
       eventDays: ds.map(function (e) { return e.d; }), onSelect: sel[1], onToday: function () { thg[1]([11, 2026]); sel[1](4); }, onPrev: function () { doiThang(-1); }, onNext: function () { doiThang(1); }, legend: 'Có buổi phải dự hoặc lịch hẹn' , foot: false /* v783: bỏ hàng chân */ }),
-    mode[0] === 'list' ? h('section', { className: 'lc-sec' }, tim, h('p', { className: 'lc-sec-h' }, 'Danh sách sự kiện trong kỳ: ', h('b', null, ds.length + ' sự kiện')), /* mục 9 */
+    mode[0] === 'list' ? h('section', { className: 'lc-sec' }, tim, /* 11-12: bỏ dòng Danh sách sự kiện trong kỳ */
       ds.length ? h('ul', { className: 'lc-rows' }, ds.map(function (e) { return LcRow(e, mo); })) : LcRong(), chuThich)
       : h('section', { className: 'lc-sec' }, /* 08-12: bỏ dòng Ngày … · n việc trong ngày */
         ngay.length ? h('ul', { className: 'lc-rows' }, ngay.map(function (e) { return LcRow(e, mo); })) /* 08-12: thẻ ngày đồng nhất thẻ Danh sách */
-          : !ky.length ? /* mục 5 (10-12): kỳ không có sự kiện – khối báo trong khung dưới lịch */ h('div', { className: 'lc9-ky lc9-ky-duoi' }, h('b', null, 'Không có sự kiện nào trong ' + (mode[0] === 'week' ? 'tuần này' : 'tháng ' + tt + ' năm ' + nn)), h('p', null, 'Sự kiện tự xuất hiện khi có văn bản tống đạt mang mốc thời gian.'),
+          : locAn ? h('div', { className: 'lc-rong2 lc-rong2-c', role: 'status' }, /* 12-12: trống do bỏ chọn tag loại – thẻ viền đứt, biểu tượng lịch trong ô tròn + Không có sự kiện (kiểu C, v929) */
+            h('span', { className: 'lc-rong2-ico', 'aria-hidden': 'true' }, h(T.Icon, { name: 'calendar' })), h('b', null, 'Không có sự kiện'))
+          : !ky.length ? /* mục 5 (10-12): kỳ không có sự kiện – khối báo trong khung dưới lịch */ h('div', { className: 'lc9-ky lc9-ky-duoi' }, h('b', null, 'Không có sự kiện nào trong ' + (gon[0] ? 'tuần này' : 'tháng ' + tt + ' năm ' + nn)), h('p', null, 'Sự kiện tự xuất hiện khi có văn bản tống đạt mang mốc thời gian.'),
       h('button', { type: 'button', className: 'vk-link lc9-va', 'data-pt-go': 'tab:inbox' }, 'Mở Hộp thư tống đạt →')) : h(T.EmptyState, { variant: 'center', icon: 'calendar', title: 'Không có buổi phải dự hay lịch hẹn trong ngày này.', className: 'lc9-es' }), chuThich), /* mục 6 */
+    /* 11-12: bỏ bảng lọc loại (v914) */
     ev[0] && host ? h(LcEvSheet, { host: host, e: ev[0], phongTai: p.phongTai, onClose: function () { ev[1](null); } }) : null);
+}
+/* 11-12: lọc theo loại sự kiện (PA B) – ô chọn "Loại sự kiện: Tất cả ⌄" dưới hàng tháng, mở bảng Bộ lọc chọn nhiều loại */
+function LcLocLoaiNut(p) {
+  var chon = LC_ORDER.filter(function (l) { return !p.tat[l]; }), dangLoc = chon.length < LC_ORDER.length;
+  return h('button', { type: 'button', className: 'lc-ll' + (dangLoc ? ' lc-ll-on' : ''), 'aria-haspopup': 'dialog', onClick: p.onMo },
+    h('span', { className: 'lc-ll-l' }, 'Loại sự kiện:'), h('span', { className: 'lc-ll-v' }, dangLoc ? chon.map(function (l) { return LC_LOAI[l][0]; }).join(', ') : 'Tất cả'), h(T.Icon, { name: 'chevronDown' }));
+}
+function LcLocLoaiSheet(p) {
+  var soChon = LC_ORDER.filter(function (l) { return !p.v[l]; }).length;
+  return h(LvSheet, { host: p.host, title: 'Bộ lọc', onClose: p.onClose,
+    foot: h('div', { className: 'ph-2btn lc-ft' }, Btn('Nhập lại', 'secondary', { onClick: function () { p.onDoi({}); } }), Btn('Áp dụng', 'primary', { disabled: !soChon, onClick: p.onApDung })) },
+    h('div', { className: 'lc-ll-bang' }, h('p', { className: 'lc-ll-h' }, 'Loại sự kiện'),
+      h('ul', { className: 'lc-ll-ds' }, LC_ORDER.map(function (l) { var on = !p.v[l];
+        return h('li', { key: l }, h(T.Checkbox, { checked: on, onChange: function () { var n = Object.assign({}, p.v); n[l] = on; p.onDoi(n); },
+          label: h('span', { className: 'lc-ll-r tp-tag-' + LC_LOAI[l][1] }, h('i', { 'aria-hidden': 'true' }), h('span', { className: 'lc-ll-t' }, LC_LOAI[l][0]), h('span', { className: 'lc-ll-n tp-num' }, String(p.dem[l] || 0))) })); }))));
+}
+function lcCalTach(m, cp) { /* 12-12: chế độ Lịch – khung đầu chỉ hàng tháng (cố định), khung thân tag + lưới cuộn theo (v940) */
+  /* 12-12: Danh sách cũng tách khung, chỉ cố định hàng tháng (v941) */
+  return h(F, null, h(T.CalendarCard, Object.assign({}, cp, { className: cp.className + ' lc-cal-dau', underHead: null })),
+    h(T.CalendarCard, Object.assign({}, cp, { className: cp.className.replace(' lc-cal-dinh', '') + ' lc-cal-than' })));
 }
 function LcLoaiTags(p) { /* 09-12: Loại sự kiện dạng tag, chọn nhiều; tag sáng = đang hiện */
   return h('div', { className: 'lc-tags' + (p.cls ? ' ' + p.cls : ''), role: 'group', 'aria-label': 'Loại sự kiện' }, LC_ORDER.map(function (l) { var on = !p.v[l];
@@ -2810,7 +2867,7 @@ function LcLoc(p) {
       h('button', { type: 'button', className: 'sf-pill kn-loc-pill', 'aria-label': 'Bộ lọc', onClick: function () { sh[1](true); } }, h(T.Icon, { name: 'filter' }), 'Bộ lọc')),
     p.dem != null ? h('p', { className: 'lc-dem' }, p.dem) : null), /* 08-12: thanh tìm + Bộ lọc + dòng đếm trong khối trắng */
     sh[0] && host ? h(LvSheet, { host: host, title: 'Bộ lọc', onClose: function () { sh[1](false); }, foot: h('div', { className: 'ph-2btn lc-ft' }, Btn('Nhập lại', 'secondary', { onClick: function () { sh[1](false); } }), Btn('Áp dụng', 'primary', { onClick: function () { sh[1](false); } })) },
-      h('div', { className: 'kn-loc' }, h(SelSheet, { label: 'Tòa án', v: 'Tất cả', opts: ['Tất cả', COURT1, KV2] }), h(SelSheet, { label: 'Hình thức', v: 'Tất cả', opts: ['Tất cả', 'Trực tiếp', 'Trực tuyến', 'Kết hợp'] }),
+      h('div', { className: 'kn-loc lc-loc-sh' }, h(SelSheet, { label: 'Tòa án', v: 'Tất cả', opts: ['Tất cả', COURT1, KV2] }), h(SelSheet, { label: 'Hình thức', v: 'Tất cả', opts: ['Tất cả', 'Trực tiếp', 'Trực tuyến', 'Kết hợp'] }),
         h(SelSheet, { label: 'Thời gian', v: 'Tất cả', opts: p.qua ? ['Tất cả', 'Tháng này', 'Tháng trước'] : ['Tất cả', 'Tháng này', 'Tháng tới'] }))) : null);
 }
 function LcDuCard(r) {
@@ -2916,8 +2973,8 @@ function lcTai(t, loi) { return h('div', { className: 'lc-khoi' }, loi ? VaLoi(l
 function LcDu(p) {
   var ds = p.doi ? LC_DU9D : LC_DU9;
   if (p.du === 'load' || p.du === 'err') return h(F, null, h(LcLoc, { dem: null }), lcTai('Đang tải…', p.du === 'err' ? 'Không tải được danh sách phiên.' : null)); /* mục 14 */
-  if (p.du === 'empty') return h(F, null, h(LcLoc, { dem: '0 buổi phải dự' }), h('div', { className: 'lc-khoi' }, h(T.EmptyState, { variant: 'center', icon: 'calendar', title: 'Không có buổi nào sắp diễn ra.', className: 'lc9-es' })));
-  return h(F, null, h(LcLoc, { dem: ds.length + ' buổi phải dự' }), h('ul', { className: 'qd-list' }, ds.map(function (o) { return h('li', { key: o.id }, h(LcBuoi, { o: o, onTrung: p.onTrung })); }),
+  if (p.du === 'empty') return h(F, null, h(LcLoc, { dem: null /* 12-12: bỏ dòng đếm (v925) */ }), h('div', { className: 'lc-khoi' }, h(T.EmptyState, { variant: 'center', icon: 'calendar', title: 'Không có buổi nào sắp diễn ra.', className: 'lc9-es' })));
+  return h(F, null, h(LcLoc, { dem: null /* 12-12: bỏ dòng "n buổi phải dự" (v925) */ }), h('ul', { className: 'qd-list' }, ds.map(function (o) { return h('li', { key: o.id }, h(LcBuoi, { o: o, onTrung: p.onTrung })); }),
     p.du === 'more' ? h('li', { className: 'ph-loadmore ib-more va4-more lc9-more', role: 'status' }, h('span', { className: 'tp-spinner', 'aria-hidden': 'true' }), h('span', null, 'Đang tải…')) : null)); /* phân trang: tải thêm khi cuộn như danh sách vụ án */
 }
 /* Phiên đã diễn ra (TheBuoiDaDienRaCard): nhãn 3 nhóm, trạng thái Tạm ngừng / Đã huỷ, đúng 1 nút văn bản theo loại + Hồ sơ vụ án */
@@ -2931,7 +2988,7 @@ var LC_QUA9 = [
   { id: 'q6', loai: 'TCD', ten: 'Tiếp công dân', tg: '08:00 · 18-09-2026', toa: COURT1, dd: 'Phòng tiếp công dân', kq: ['Đã tham dự', 'success'], nd: 'Đã hoàn thành phiên theo kế hoạch của Tòa án.' }];
 function lcNutVb(r) { return r.loai === 'TCD' ? 'Xem phiếu hẹn' : r.loai === 'HG' || r.loai === 'DT' ? 'Xem biên bản' : r.kq[0] === 'Đã hoãn' ? 'Xem thông báo hoãn' : 'Xem quyết định'; }
 function LcQua(p) { /* v796: thẻ theo UI Buổi phải dự, giữ 2 nút */
-  var gt = h('div', { className: 'lc-khoi lc9-gt' }, h('b', null, 'Các buổi đã diễn ra'), h('p', null, 'Lưu vết những buổi bạn đã dự hoặc vắng mặt, kèm kết quả và văn bản phát sinh. Dùng để đối chiếu khi cần trình bày lại quá trình tham gia tố tụng.'));
+  var gt = null; /* 12-12: bỏ khối giới thiệu Các buổi đã diễn ra (v927) */ var gtCu = h('div', { className: 'lc-khoi lc9-gt' }, h('b', null, 'Các buổi đã diễn ra'), h('p', null, 'Lưu vết những buổi bạn đã dự hoặc vắng mặt, kèm kết quả và văn bản phát sinh. Dùng để đối chiếu khi cần trình bày lại quá trình tham gia tố tụng.'));
   if (p.quaTt === 'load' || p.quaTt === 'err') return h(F, null, gt, h(LcLoc, { dem: null, qua: true }), lcTai('Đang tải…', p.quaTt === 'err' ? 'Không tải được danh sách phiên.' : null));
   if (p.quaTt === 'empty') return h(F, null, gt, h(LcLoc, { dem: '0 buổi đã diễn ra', qua: true }), h('div', { className: 'lc-khoi' }, h(T.EmptyState, { variant: 'center', icon: 'calendar', title: 'Chưa có buổi nào đã diễn ra.', className: 'lc9-es' })));
   return h(F, null, gt, h(LcLoc, { dem: LC_QUA9.length + ' buổi đã diễn ra', qua: true }), h('ul', { className: 'qd-list' }, LC_QUA9.map(function (r) {
@@ -2970,7 +3027,7 @@ function LcNhac(p) {
   return h(F, null,
     h('section', { className: 'lc-nhac' }, h('b', { className: 'lc-nhac-h' }, 'Nhắc trước bao lâu'),
       /* v266: đổi tên chức năng Trung tâm thông báo → Thông báo */
-      P('Với từng nhóm văn bản của Tòa án, chọn nhắc trước hạn bao nhiêu ngày. Ngoài ra, hệ thống luôn nhắc thêm một lần vào ngày trước hạn. Muốn bật hoặc tắt thông báo, vào Thông báo, mục Cài đặt.', 'ph-muted')),
+      P('Với từng nhóm văn bản của Tòa án, chọn nhắc trước hạn bao nhiêu ngày. Ngoài ra, hệ thống luôn nhắc thêm một lần vào ngày trước hạn.', 'ph-muted')), /* 11-12: bỏ câu bật/tắt thông báo */
     /* 09-12 demo (mục 31): đang tải / lỗi tải cài đặt */
     p.nhac === 'load' || p.nhac === 'err' ? h('section', { className: 'lc-nhac' }, p.nhac === 'err' ? h(T.EmptyState, { variant: 'center', icon: 'alert', title: 'Không tải được cài đặt nhắc lịch.', className: 'lc9-es' }) : VaTai('Đang tải cài đặt…')) :
     LC_NHAC.map(function (x) {
@@ -6471,8 +6528,8 @@ function Home(all, o) {
       h(T.BannerCarousel, { slides: [Object.assign({ imageSrc: HERO || undefined }, BANNER_HOME[0])] }),
       Blk('Theo dõi vụ án, vụ việc', h(RecList), { cls: 'hm-rec' }),
       /* v582 (người dùng 23/11): bỏ thẻ "Vụ án của tôi" (biểu đồ) và thẻ "Hộp thư tống đạt" (biểu đồ) khỏi Trang chủ */
-      Blk('Việc cần làm', VkRows(all), { action: h(T.LinkArrow, { arrow: false }, all ? 'Thu gọn' : 'Xem tất cả'), cls: 'vr-blk' }),
-      h(LichHome)),
+      h(LichHome), /* 11-12: đổi chỗ Lịch sắp tới ↔ Việc cần làm */
+      Blk('Việc cần làm', VkRows(all), { action: h(T.LinkArrow, { arrow: false }, all ? 'Thu gọn' : 'Xem tất cả'), cls: 'vr-blk' })),
     Nav('home'), all ? null : h(CkPopup));
 }
 
@@ -6757,7 +6814,7 @@ Blk = function (title, children, o) {
     var txt = a.props.children, thu = txt === 'Thu gọn';
     o = Object.assign({}, o, { action: h(T.IconButton, { icon: thu ? 'chevronDown' : 'arrowRight', label: txt, className: 'xa-ib' + (thu ? ' xa-up' : '') }) });
   }
-  return Blk0x(title, children, o);
+  /* 11-12: bỏ biểu tượng tiêu đề Việc cần làm */ return Blk0x(title, children, o);
 };
 
 /* v530: Trang chủ – ô "Xem tất cả" ở lưới Theo dõi vụ án, vụ việc: biểu tượng ba chấm ngang (⋯) màu đỏ thay mũi tên (chọn C).
@@ -8756,12 +8813,38 @@ function IbDinhKem(ds) {
   }));
 }
 
+/* 11-12: kéo chuột dải thẻ Lịch sắp tới */
+function l3Buoc(el) { var c = el.children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : (el.clientWidth || 1); }
+function l3Keo(el) {
+  if (!el) return;
+  var dang = false, x0 = 0, s0 = 0, keo = false;
+  function xuong(e) { if (e.pointerType !== 'mouse' || e.button !== 0) return; dang = true; el.__dang = true; keo = false; x0 = e.clientX; s0 = el.scrollLeft; el.style.scrollSnapType = 'none'; }
+  function di(e) { if (!dang) return; var dx = e.clientX - x0; if (Math.abs(dx) > 4) keo = true; if (keo) { el.scrollLeft = s0 - dx; e.preventDefault(); } }
+  function len() { if (!dang) return; dang = false; el.__dang = false; var w = l3Buoc(el), i = Math.round(el.scrollLeft / w); el.style.scrollSnapType = ''; el.scrollTo({ left: i * w, behavior: 'smooth' }); }
+  function cham(e) { if (keo) { e.stopPropagation(); e.preventDefault(); keo = false; } }
+  el.addEventListener('pointerdown', xuong); window.addEventListener('pointermove', di); window.addEventListener('pointerup', len); el.addEventListener('click', cham, true);
+  el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  return function () { el.removeEventListener('pointerdown', xuong); window.removeEventListener('pointermove', di); window.removeEventListener('pointerup', len); el.removeEventListener('click', cham, true); };
+}
+/* 11-12: thẻ Trang chủ giờ ở cột ngày */
+function LcRowH(e, onMo) {
+  var dm = (e.d < 10 ? '0' : '') + e.d + '/11/2026'; /* 11-12: ngày có năm */
+  return h('li', { key: e.id }, h('button', { type: 'button', className: 'lc-row tp-tag-' + LC_LOAI[e.loai][1], onClick: function () { onMo(e); } },
+    h('span', { className: 'l3-gn' }, h('small', null, e.d === LC_HOM_NAY ? 'Hôm nay' : lsThu(e.d + '/11/2026')) /* 11-12: thêm thứ */, h('b', { className: 'tp-num' }, e.gio || dm), e.gio ? h('span', { className: 'tp-num' }, dm) : null), h('i', { className: 'lc-row-bar', 'aria-hidden': 'true' }), /* 11-12: giờ nổi bật (PA D) */
+    h('span', { className: 'lc-row-tx' }, h('span', { className: 'lc-dc-h lc-row-h' }, LcTag(e.loai)), h('b', null, e.ten), h('small', null, lcInfo(e, false)))));
+}
 /* 11-12: Lịch tố tụng thay Xem tất cả */
 RecList = function () {
   var ng = hm9Nhom(), tam = ng[0][1].concat(ng[1][1]);
   var iL = tam.findIndex(function (t) { return t.ten === 'Lịch tố tụng'; }), iN = tam.findIndex(function (t) { return t.ten === 'Nghĩa vụ tài chính'; });
   if (iL >= 0 && iN >= 0) { var tg = tam[iL]; tam[iL] = tam[iN]; tam[iN] = tg; } /* 11-12: đổi chỗ Lịch tố tụng ↔ Nghĩa vụ tài chính */
   return h('div', { className: 'tp-tile-grid tp-tile-grid-illo ph-svc hm-rec-grid hm9 hm8' }, tam.map(function (x) { return h(T.ServiceTile, { key: x.ten, illustration: x.illo, label: x.tile }); }));
+};
+/* 11-12: lưới Trang chủ bỏ ô Lịch tố tụng (đã có ở khối Lịch sắp tới), trả ô Xem tất cả kiểu v530 */
+RecList = function () {
+  var ng = hm9Nhom(), tam = ng[0][1].concat(ng[1][1]).filter(function (x) { return x.ten !== 'Lịch tố tụng'; });
+  return h('div', { className: 'tp-tile-grid tp-tile-grid-illo ph-svc hm-rec-grid hm9 hm8' }, tam.map(function (x) { return h(T.ServiceTile, { key: x.ten, illustration: x.illo, label: x.tile }); }),
+    h('button', { key: 'all', type: 'button', className: 'tp-tile hm9-all hm-xtc' }, h('span', { className: 'tp-illo-circle hm-xtc-ic', 'aria-hidden': 'true' }, h('span', { className: 'xt-dots' }, h('i'), h('i'), h('i'))), h('span', null, 'Xem tất cả')));
 };
 
 /* 11-12: Cá nhân bỏ Lịch tố tụng */
@@ -8774,3 +8857,26 @@ meMenu = function () {
   var gs = meMenu6(), out = gs.filter(function (g) { return g.some(function (x) { return x.label === 'Đăng xuất'; }); });
   var all = [].concat.apply([], gs.filter(function (g) { return out.indexOf(g) < 0; }));
   return [all].concat(out).filter(function (g) { return g.length; }); };
+
+/* 11-12: Lịch Trang chủ 3 lịch gần nhất */
+var LC_HOM_NAY = 4;
+LichHome = function () {
+  var HN = LC_HOM_NAY, THU = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+  var l = LC_EV9.filter(function (e) { return e.d >= HN; }).sort(function (a, b) { return a.d - b.d || a.gio.localeCompare(b.gio); }); l = ['PT', 'PH', 'DT'].map(function (k) { return l.filter(function (e) { return e.loai === k; })[0]; }).filter(Boolean); var a = l[0]; /* 11-12: mỗi loại phiên một thẻ */
+  function nhan(d) { return d === HN ? 'Hôm nay' : d === HN + 1 ? 'Ngày mai' : THU[(d - 2) % 7]; }
+  function so(d) { return ('0' + d).slice(-2); }
+  var act = { cls: 'lc-blk', action: h('span', { className: 'l3-xem', 'data-pt-go': 'calPersonal' }, h(T.IconButton, { icon: 'arrowRight', label: 'Mở Lịch tố tụng', className: 'xa-ib' })) }; /* 11-12: Lịch sắp tới kéo ngang */
+  var ev = React.useState(null), anchor = React.useRef(null), host = useHost(anchor); /* 11-12: chạm mục gần nhất mở Chi tiết sự kiện lịch */
+  if (!a) return Blk('Lịch sắp tới', h('p', { className: 'l3-trong' }, 'Không có lịch sắp tới.'), act);
+  var tong = LC_EV9.filter(function (e) { return e.d >= HN; }), nHn = tong.filter(function (e) { return e.d === HN; }).length; /* 11-12: tiêu đề thêm dòng phụ */
+  var tt = h('span', { className: 'l3-tt-c' }, 'Lịch sắp tới'); /* 11-12: bỏ dòng phụ số sự kiện */
+  /* 11-12: bỏ biểu tượng tiêu đề */
+  var cur = React.useState(0), carRef = React.useRef(null); React.useEffect(function () { return l3Keo(carRef.current); }, []); /* 11-12: kéo chuột dải thẻ Lịch sắp tới */
+  React.useEffect(function () { var el = carRef.current; if (!el) return; var t = setInterval(function () { if (el.__dang || el.children.length < 2) return; var w = l3Buoc(el), i = (Math.round(el.scrollLeft / w) + 1) % el.children.length; el.scrollTo({ left: i * w, behavior: 'smooth' }); }, 5000); return function () { clearInterval(t); }; }, []); /* 11-12: Lịch sắp tới tự chuyển 5 giây */
+  return Blk(tt, h(F, null,
+    h('span', { ref: anchor, hidden: true }),
+    h('div', { ref: carRef, className: 'l3-car', onScroll: function (x) { var el = x.currentTarget, w = l3Buoc(el); cur[1](Math.round(el.scrollLeft / w)); } },
+      l.map(function (e) { return h('ul', { key: e.id, className: 'lc-rows l3-row' + (e.d === HN ? ' l3-row-hn' : '') }, LcRowH(e, function (x) { ev[1](x); })); })),
+    l.length > 1 ? h('div', { className: 'l3-dots', 'aria-hidden': 'true' }, l.map(function (e, n) { return h('i', { key: n, className: n === cur[0] ? 'on' : '' }); })) : null,
+    ev[0] && host ? h(LcEvSheet, { host: host, e: ev[0], onClose: function () { ev[1](null); } }) : null), act);
+};

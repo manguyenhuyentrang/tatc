@@ -4827,3 +4827,218 @@ button.faqk-hb{width:100%;border:0;text-align:left;cursor:pointer;padding:12px 1
 
 /* 11-12: Trang chủ bỏ tiêu đề Theo dõi vụ án */
 .ph-blk.hm-rec>.ph-blk-head{display:none}
+
+/* 11-12: Lịch Trang chủ 3 lịch gần nhất */
+.l3-top{display:flex;gap:12px;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;font-family:var(--font-sans)}
+.l3-d{flex:none;width:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;border-radius:12px;background:var(--surface-sunken);color:var(--ink)}
+.l3-d small{font:500 12px/16px var(--font-sans);color:var(--ink-muted);white-space:nowrap}.l3-d b{font:700 24px/32px var(--font-sans)}
+.l3-d.l3-hn{background:var(--brand-tint,#fff2f0);color:var(--brand-800)}.l3-d.l3-hn small{color:var(--brand-800)}
+.l3-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.l3-tx b{font:500 14px/20px var(--font-sans);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l3-tx small{font:400 12px/16px var(--font-sans);color:var(--ink-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l3-g{display:flex;align-items:center;gap:8px;font:700 14px/20px var(--font-sans);color:var(--brand-800)}
+.l3-tt{display:inline-flex;padding:0 8px;border-radius:999px;background:var(--tag-1-bg,#fdecea);color:var(--tag-1-text,#a3121b);font:500 12px/20px var(--font-sans)}
+.l3-sap{margin:16px 0 4px;font:500 12px/16px var(--font-sans);color:var(--ink-muted)}
+.l3-mini{list-style:none;margin:0;padding:0}.l3-mini li+li{border-top:1px solid var(--border)}
+.l3-m{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;background:none;text-align:left;cursor:pointer;font-family:var(--font-sans)}
+.l3-m-d{flex:none;width:120px;white-space:nowrap;font:500 14px/20px var(--font-sans);color:var(--ink)}
+.l3-m-g{flex:none;font:700 14px/20px var(--font-sans);color:var(--brand-800)}
+.l3-m-t{flex:1;min-width:0;font:400 14px/20px var(--font-sans);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l3-trong{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink-muted)}
+
+/* 11-12: Lịch Trang chủ tên đủ */
+.l3-top .l3-tx b{white-space:normal;overflow:visible;text-overflow:clip}
+
+/* 11-12: Lịch Trang chủ đủ thông tin */
+.l3-top .l3-tx small{white-space:normal;overflow:visible;text-overflow:clip}
+.l3-g .lc-tag{font-weight:500}
+
+/* 11-12: ô ngày Hôm nay xanh lam */
+.l3-d.l3-hn{background:var(--tag-9-bg);color:var(--tag-9-text)}
+.l3-d.l3-hn small{color:var(--tag-9-text)}
+/* 11-12: Lịch Trang chủ nhãn Hôm nay */
+.l3-row-hn .lc-row-d{width:auto;min-width:56px}
+.l3-row-hn .lc-row-d::before{content:"Hôm nay";margin-bottom:2px;font:500 12px/16px var(--font-sans);color:var(--tag-text);white-space:nowrap}
+/* 11-12: Lịch Trang chủ chữ tháng 12px đen */
+.l3-row .lc-row-d small{font:700 12px/16px var(--font-sans);color:var(--ink)}
+/* 11-12: Lịch Trang chủ chữ Hôm nay đậm */
+.l3-row-hn .lc-row-d::before{font-weight:700}
+/* 11-12: Lịch Trang chủ ngày cùng màu nhãn loại */
+.l3-row .lc-row-d b,.l3-row .lc-row-d small{color:var(--tag-text)}
+/* 11-12: Lịch Trang chủ chữ Hôm nay 14px, dòng 16px */
+.l3-row-hn .lc-row-d::before{font-size:14px;line-height:16px;margin-bottom:0}
+/* 11-12: Lịch Trang chủ ô ngày giãn dòng */
+.l3-row .lc-row-d{gap:4px}
+/* 11-12: Lịch Trang chủ bỏ chữ Sắp tới */
+.l3-row+.l3-mini,.lc-blk .l3-mini{margin-top:8px}
+/* 11-12: Lịch Trang chủ dòng kế tiếp bỏ thứ */
+.l3-m .l3-m-d{width:52px}
+/* 11-12: Lịch Trang chủ giảm khoảng cách thẻ – dòng kế tiếp */
+.l3-row+.l3-mini,.lc-blk .l3-mini{margin-top:-8px}
+/* 11-12: Lịch Trang chủ tiêu đề có dòng phụ */
+.l3-tt-c{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.l3-tt-c small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+/* 11-12: Lịch sắp tới – biểu tượng tiêu đề, thẻ kéo ngang, chấm trang */
+.l3-tt-r{display:flex;align-items:center;gap:10px}.l3-tt-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;background:none;cursor:pointer}.l3-tt-ic>*{width:40px;height:40px}
+.l3-car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 2px;scroll-padding:0 16px;scrollbar-width:none}.l3-car::-webkit-scrollbar{display:none}
+.l3-car>ul{flex:none;width:86%;scroll-snap-align:start;display:flex}.l3-car>ul>li{display:flex;width:100%}.l3-car .lc-row{height:100%;align-items:stretch}
+.l3-dots{display:flex;justify-content:center;gap:6px;margin-top:4px}.l3-dots i{width:6px;height:6px;border-radius:3px;background:var(--border)}.l3-dots i.on{width:16px;background:var(--brand-800)}
+/* 11-12: thẻ Lịch sắp tới giờ ở cột ngày, thẻ cao bằng nhau */
+.l3-car>ul>li{flex:1}.l3-row .lc-row-d.l3-dg{min-width:64px;width:auto;justify-content:center}.l3-row .lc-row-d.l3-dg b{white-space:nowrap}.l3-row .lc-row-d.l3-dg small.l3-dg-g{font:600 14px/20px var(--font-sans);color:var(--ink)}
+/* 11-12: dải thẻ Lịch sắp tới kéo chuột */
+.l3-car{cursor:grab;user-select:none;-webkit-user-select:none}
+/* 11-12: thẻ Lịch sắp tới rộng hơn */
+.l3-car>ul{width:92%}
+/* 11-12: thẻ Lịch sắp tới rộng đủ khối, không lộ mép thẻ sau */
+.l3-car{gap:32px}.l3-car>ul{width:100%}
+/* 11-12: biểu tượng tiêu đề khối Trang chủ 28px */
+.l3-tt-r{gap:8px}.l3-tt-ic{width:28px;height:28px}.l3-tt-ic>*{width:28px;height:28px}
+/* 11-12: thẻ Lịch sắp tới giờ nổi bật (PA D) */
+.l3-gn{flex:none;min-width:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.l3-gn small{font:600 12px/16px var(--font-sans);color:var(--tag-text);white-space:nowrap}.l3-gn b{font:700 22px/28px var(--font-sans);color:var(--tag-text);white-space:nowrap}.l3-gn span{font:500 13px/18px var(--font-sans);color:var(--ink-muted);white-space:nowrap}
+/* 11-12: thẻ Lịch sắp tới giờ 18px */
+.l3-gn b{font-size:18px;line-height:24px}
+/* 11-12: thẻ Lịch tố tụng cột như thẻ Lịch sắp tới */
+.lc-rows .lc-row{align-items:stretch}
+/* 11-12: Lịch tố tụng Danh sách – khối tháng cố định dưới tab */
+.tp-cal.lc-cal-dinh{position:sticky;top:37px;z-index:2;box-shadow:0 1px 0 var(--border)}
+/* 11-12: thanh chế độ thẻ lịch bo tròn gọn (PA C) */
+.tp-cal .tp-seg{padding:3px;border-radius:999px}.tp-cal .tp-seg button{min-height:34px;border-radius:999px;font-size:13px}.tp-cal .tp-seg .tp-seg-on{font-weight:700}
+/* 11-12: tab Lịch tố tụng giãn 100% chiều rộng */
+.lc-tabs .tp-tabs-underline{width:100%}.lc-tabs .tp-tab{flex:1 1 auto}
+/* 11-12: vạch màu thẻ lịch 3px */
+.lc-row-bar{width:3px}
+/* 11-12: lịch tháng ô bo góc, số căn trái, vạch màu ở đáy ô, ngày chọn nền đỏ nhạt (PA D) */
+.lc-cal-o .tp-cal-grid{gap:6px;margin-top:4px}
+.lc-cal-o .tp-cal-grid>button,.lc-cal-o .tp-cal-grid>span{height:auto;min-height:64px;border-radius:10px;background:color-mix(in srgb,var(--surface-sunken) 45%,var(--surface));display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:6px 0 4px;overflow:hidden;box-sizing:border-box}
+.lc-cal-o .tp-cal-grid>button>span{align-self:flex-start;margin-left:4px;width:28px;height:28px;border-radius:8px;font-weight:600}
+.lc-cal-o .tp-cal-grid .tp-cal-ev::after{display:none}
+.lc-cal-o .tp-cal-grid .tp-cal-today>span{background:var(--brand-800);color:var(--on-primary);box-shadow:none}
+.lc-cal-o .tp-cal-grid .tp-cal-sel{background:var(--brand-50);box-shadow:inset 0 0 0 1.5px var(--brand-200)}
+.lc-cal-o .tp-cal-grid .tp-cal-sel>span{background:none;color:inherit;box-shadow:none}
+.lc-cal-o .tp-cal-grid .tp-cal-today.tp-cal-sel>span{background:var(--brand-800);color:var(--on-primary)}
+.lc-cal-o .tp-cal-grid>.tp-cal-out{align-items:flex-start;padding-left:12px;font:600 14px/28px var(--font-sans);color:var(--ink-subtle);opacity:.45}
+.lc-cal-o .tp-cal-mk{display:flex;flex-direction:column;gap:2px;margin-top:auto;padding:0 4px;font-style:normal}
+.lc-cal-o .tp-cal-mk i{display:block;height:4px;border-radius:2px}
+.lc-cal-o .tp-cal-mk b{font:600 10px/12px var(--font-sans);color:var(--ink-muted);text-align:left}
+/* 11-12: lịch tháng – hôm nay nền hồng, ngày chọn chỉ viền */
+.lc-cal-o .tp-cal-grid .tp-cal-today{background:var(--brand-50)}
+.lc-cal-o .tp-cal-grid .tp-cal-today>span{background:none;color:var(--brand-text);box-shadow:none}
+.lc-cal-o .tp-cal-grid .tp-cal-sel{background:color-mix(in srgb,var(--surface-sunken) 45%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--ink-subtle)} /* 11-12: viền xám */
+.lc-cal-o .tp-cal-grid .tp-cal-today.tp-cal-sel{background:var(--brand-50)}
+.lc-cal-o .tp-cal-grid .tp-cal-sel>span{background:none;color:inherit;box-shadow:none}
+.lc-cal-o .tp-cal-grid .tp-cal-today.tp-cal-sel>span{background:none;color:var(--brand-text)}
+/* 11-12: vạch màu ô ngày mảnh 3px, hiện đủ 5 vạch */
+.lc-cal-o .tp-cal-mk i{height:3px}
+/* 11-12: vạch màu ô ngày chung 1 hàng */
+.lc-cal-o .tp-cal-mk{flex-direction:row;flex-wrap:wrap}
+.lc-cal-o .tp-cal-mk i{flex:1 1 0;min-width:0}
+.lc-cal-o .tp-cal-mk b{flex:0 0 100%;order:-1}
+/* 11-12: vạch màu ô ngày rộng cố định 1/5 ô, căn trái */
+.lc-cal-o .tp-cal-mk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.lc-cal-o .tp-cal-mk b{grid-column:1/-1}
+/* 11-12: hàng tháng Lịch tố tụng – nút tháng trước, tên tháng, nút tháng sau sát nhau, căn trái */
+.lc-cal-o .tp-cal-head{justify-content:flex-start;gap:4px}
+.lc-cal-o .tp-cal-head h3{flex:0 1 auto;text-align:left}
+.lc-cal-o .tp-cal-title{flex:0 1 auto;justify-content:flex-start;padding:0 4px}
+/* 11-12: hàng vạch màu ô ngày cách mép ô 8px (trái, phải, đáy) */
+.lc-cal-o .tp-cal-mk{padding:0 8px 4px}
+/* 12-12: vạch màu ô ngày căn giữa, mỗi vạch rộng cố định 1/5 hàng, nhãn +n căn giữa (v923) */
+.lc-cal-o .tp-cal-mk{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.lc-cal-o .tp-cal-mk i{flex:0 0 calc((100% - 8px) / 5)}
+.lc-cal-o .tp-cal-mk b{flex:0 0 100%;text-align:center}
+/* 11-12: gộp Tuần + Tháng (PA A) – tay nắm đáy khối lịch: chạm hoặc vuốt để thu gọn về tuần / mở rộng cả tháng */
+.tp-cal-tay{display:flex;justify-content:center;align-items:center;width:100%;height:24px;margin:2px 0 -6px;padding:0;border:0;border-radius:var(--radius-sm);background:none;cursor:pointer;touch-action:none}
+.tp-cal-tay i{display:block;width:40px;height:4px;border-radius:2px;background:var(--border)} /* 12-12: xám nhạt hơn (v922) */
+.tp-cal-tay:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+/* 11-12: ô ngày lịch tháng thấp hơn – 52px */
+.lc-cal-o .tp-cal-grid>button,.lc-cal-o .tp-cal-grid>span{min-height:52px}
+/* 11-12: ô ngày lịch tháng vuông – cao = rộng */
+.lc-cal-o .tp-cal-grid{container-type:inline-size}
+.lc-cal-o .tp-cal-grid>button,.lc-cal-o .tp-cal-grid>span{min-height:calc((100cqw - 36px) / 7);padding-top:10px}
+.lc-cal-o .tp-cal-grid>button>span{height:20px}
+.lc-cal-o .tp-cal-grid>.tp-cal-out{line-height:20px}
+/* 11-12: công tắc biểu tượng chế độ Lịch | Danh sách cuối hàng tháng (PA D) */
+.tp-cal-cd{margin-left:auto;display:flex;align-items:center;height:36px;padding:2px;border-radius:18px;background:var(--surface-sunken);box-sizing:border-box}
+.tp-cal-cd button{display:grid;place-items:center;width:40px;height:32px;padding:0;border:0;border-radius:16px;background:none;color:var(--ink-subtle);cursor:pointer}
+.tp-cal-cd .tp-ico{width:18px;height:18px;stroke-width:2}
+.tp-cal-cd .tp-cal-cd-on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.14),0 0 0 1px var(--border)}
+.tp-cal-cd button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+/* 11-12: lưới ngày nhận vuốt ngang đổi tháng */
+.lc-cal-o .tp-cal-grid{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+/* 11-12 v906: Lịch tố tụng – dải cảnh báo + hàng nhãn loại vào khối trắng ngay dưới tab, không khoảng cách với header */
+.ph-body>.lc-cb{display:flex;flex-direction:column;gap:8px;margin:-8px -16px 0;padding:12px 16px 4px;background:var(--surface)}
+.ph-body>.lc-cb:empty{display:none}
+.ph-body>.lc-cb~.lc-tagin-c{margin-top:-8px;padding:8px 16px 4px;background:var(--surface)}
+.ph-body>.lc-cb~.lc-tagin-c+.tp-cal,.ph-body>.lc-cb~.lc-tagin-c+.lc-khoi,.ph-body>.lc-cb+span[hidden]+.lc-bar,.ph-body>.lc-cb+.lc9-gt{margin-top:-8px;border-top:0}
+/* 11-12 v906b: căn giữa số ngày – lịch tháng Lịch tố tụng */
+.lc-cal-o .tp-cal-grid>button>span{align-self:center;margin-left:0}
+.lc-cal-o .tp-cal-grid>.tp-cal-out{align-items:center;padding-left:0;text-align:center}
+/* 11-12 v908: Lịch tố tụng – nhãn loại dạng tag trong khối lịch, dưới lưới ngày (PA D), xuống dòng hiện đủ 5 nhãn */
+.lc-cal-o .tp-cal-below{margin-top:12px}
+.lc-cal-o .tp-cal-below>.lc-tagin-c{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin:0;padding:0;overflow:visible}
+.ph-body>.lc-cb+span[hidden]+.tp-cal{margin-top:-8px;border-top:0}
+.lc-cal-o .tp-cal-head+.tp-cal-below{padding-inline:4px} /* Danh sách: thẳng mép tên tháng, ô tìm */
+/* 11-12 v909: Lịch tố tụng – bỏ tag loại; khối đang tải liền khối cảnh báo */
+.ph-body>.lc-cb+.lc-khoi{margin-top:-8px;border-top:0}
+/* 11-12 v910: Lịch tố tụng – viền ngày đang chọn mảnh hơn */
+.lc-cal-o .tp-cal-grid .tp-cal-sel{box-shadow:inset 0 0 0 1px var(--ink-subtle)}
+/* 11-12 v911: Lịch tố tụng – lọc theo loại (PA B): ô chọn dưới hàng tháng + bảng Bộ lọc chọn nhiều loại */
+.lc-cal-o .lc-ll{display:flex;align-items:center;gap:6px;width:100%;height:40px;margin-top:8px;padding:0 12px 0 16px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font:400 14px/20px var(--font-sans);color:var(--ink-muted);cursor:pointer;text-align:left}
+.lc-cal-o .lc-ll-l{flex:none}
+.lc-cal-o .lc-ll-v{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:500;color:var(--ink)}
+.lc-cal-o .lc-ll .tp-icon{flex:none;width:18px;height:18px;color:var(--ink-muted)}
+.lc-cal-o .lc-ll.lc-ll-on{border-color:var(--brand-800);background:var(--brand-tint)}
+.lc-cal-o .lc-ll.lc-ll-on .lc-ll-v,.lc-cal-o .lc-ll.lc-ll-on .tp-icon{color:var(--brand-text)}
+.lc-ll-bang{padding:0 0 8px}
+.lc-ll-h{margin:0 0 4px;font:500 14px/20px var(--font-sans);color:var(--ink-muted)}
+.lc-ll-ds{list-style:none;margin:0;padding:0}
+.lc-ll-ds li{border-bottom:1px solid var(--border)}
+.lc-ll-ds li:last-child{border-bottom:0}
+.lc-ll-ds .tp-check{display:flex;align-items:center;width:100%;min-height:52px;margin:0}
+.lc-ll-ds .tp-check-text{flex:1;min-width:0}
+.lc-ll-r{display:flex;align-items:center;gap:10px;width:100%}
+.lc-ll-r>i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--tag)}
+.lc-ll-t{flex:1;min-width:0;font:500 16px/24px var(--font-sans);color:var(--ink)}
+.lc-ll-n{flex:none;font:400 14px/20px var(--font-sans);color:var(--ink-muted)}
+/* 11-12 v913: Lịch tố tụng – ô chọn loại sự kiện dạng tag */
+.lc-cal-o .lc-ll{display:inline-flex;width:auto;max-width:100%;height:36px;padding:0 10px 0 14px;align-self:flex-start;font:500 14px/20px var(--font-sans)}
+.lc-cal-o .lc-ll-v{flex:0 1 auto}
+/* 11-12 v914: Lịch tố tụng – mỗi loại một tag dưới hàng tháng, xuống dòng */
+.lc-cal-o>.lc-tagin-c{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin:8px 0 0;padding:0;overflow:visible}
+/* 12-12: bảng Bộ lọc Lịch tố tụng – ô chọn thẳng lề tiêu đề và nút (v926) */
+.kn-loc.lc-loc-sh{padding:0 0 16px}
+/* 12-12: tab Lịch – trống do bỏ chọn tag loại: thẻ viền đứt, biểu tượng lịch trong ô tròn nền xám nhạt + chữ (kiểu C, v929) */
+.lc-rong2{display:flex;align-items:center;gap:8px;padding:14px 12px;border:1px dashed color-mix(in srgb,var(--ink-subtle) 35%,var(--surface));border-radius:var(--radius-md);background:var(--surface)}
+.lc-rong2 b{font:600 13.5px/19px var(--font-sans);color:var(--ink-muted)}
+.lc-rong2-ico{flex:none;display:grid;place-items:center;color:var(--ink-subtle)}
+.lc-rong2-ico .tp-ico,.lc-rong2-ico svg{width:20px;height:20px}
+.lc-rong2-c{justify-content:flex-start;gap:12px;padding:12px}
+.lc-rong2-c .lc-rong2-ico{width:40px;height:40px;border-radius:50%;background:var(--surface-sunken)}
+/* 12-12: tag loại sự kiện nhỏ hơn – cỡ chip chuẩn design system: cao 32px, chữ 12px, chấm 8px (v930) */
+.lc-tagin-c .lc-tagc{height:32px;padding:0 10px;gap:6px;font:500 12px/16px var(--font-sans)}
+.lc-tagin-c .lc-tagc>i{width:8px;height:8px}
+/* 12-12: dải cảnh báo Lịch tố tụng gọn – 1 dòng chữ, cao 44px, biểu tượng cao bằng dòng chữ 20px (v931) */
+section.ckb.qbx-b.lc9-ban{align-items:center;gap:8px;padding:12px}
+.lc9-ban .qbx-ic,.lc9-ban .qbx-ic .tp-illo{width:20px;height:20px}
+/* 12-12: khối lịch giảm khoảng trắng – tháng→tag 8px, lưới→tay nắm, tay nắm→hết khối (v932) */
+.lc-cal-o>.lc-tagin-c{margin-top:-2px}
+.lc-cal-o .tp-cal-tay{margin:-6px 0 -12px}
+/* 12-12: khối lịch thẳng lề trái/phải 16px như dải cảnh báo, thẻ lịch (v934) */
+.ph-body>.tp-cal.lc-cal-o{padding-inline:16px}
+.lc-cal-o .tp-cal-head h3,.lc-cal-o .tp-cal-head .tp-cal-title{margin-left:0;padding-left:0}
+.lc-cal-o .tp-cal-head+.tp-cal-below{padding-inline:0}
+/* 12-12: chế độ Danh sách gộp chung một khối với hàng tháng + tag, không khoảng xám giữa (v936) */
+.ph-body>.tp-cal.lc-cal-o:not(:has(.tp-cal-grid))+.lc-sec{margin-top:-8px;border-top:0;padding-top:0}
+.ph-body>.tp-cal.lc-cal-o:not(:has(.tp-cal-grid)){box-shadow:none;border-bottom:0}
+/* 12-12: cột thời gian thẻ lịch – thứ/Hôm nay và ngày 14px, giờ 18px (v937) */
+.l3-gn.l3-gn.l3-gn>small{font-size:14px;line-height:20px}
+.l3-gn.l3-gn.l3-gn>b.tp-num{font-size:18px;line-height:24px}
+.l3-gn.l3-gn.l3-gn>span.tp-num{font-size:14px;line-height:20px}
+/* 12-12: Cài đặt nhắc lịch – hàng Nhắc trước thẳng mép tên nhóm, tag cỡ chip chuẩn 32px/12px (v938) */
+.ln-blk>.ln-chon{margin-left:20px}
+.ln-tags .ln-tag{height:32px;min-height:32px;padding:0 10px;font:500 12px/16px var(--font-sans)}
+/* 12-12: chế độ Lịch chỉ cố định hàng tháng – khung đầu / khung thân (v940) */
+.tp-cal.lc-cal-dau>:not(.tp-cal-head){display:none}
+.ph-body>.tp-cal.lc-cal-o.lc-cal-dau{padding-bottom:6px;border-bottom:0;box-shadow:none}
+.tp-cal.lc-cal-than>.tp-cal-head{display:none}
+.ph-body>.tp-cal.lc-cal-o.lc-cal-than{margin-top:-8px;border-top:0;padding-top:2px}
+.lc-cal-than>.lc-tagin-c{margin-top:0}

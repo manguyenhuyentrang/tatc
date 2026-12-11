@@ -39,6 +39,7 @@
     folder: ['M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
     chevronLeft: ['m15 18-6-6 6-6'],
     menu: ['M4 6h16', 'M4 12h16', 'M4 18h16'],
+    list: ['M9 6h11', 'M9 12h11', 'M9 18h11', 'M4 6h.01', 'M4 12h.01', 'M4 18h.01'], /* 11-12: danh sách gạch đầu dòng */
     chevronDown: ['m6 9 6 6 6-6'],
     eye: ['M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z', 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
     eyeOff: ['M3 3l18 18', 'M10.6 5.1A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1', 'M6.6 6.6C3.7 8.5 2 12 2 12s3.5 7 10 7a9.5 9.5 0 0 0 5.4-1.6', 'M9.9 9.9a3 3 0 0 0 4.2 4.2'],
@@ -601,21 +602,40 @@
 
   var WD = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
   function CalendarCard(p) {
-    var mode = p.mode || 'month', ev = p.eventDays || [], sel = p.selected, today = p.today;
-    var day = function (d, i) {
+    var mode = p.mode || 'month', ev = p.eventDays || [], sel = p.selected, today = p.today, mk = p.dayMarks || {}; /* 11-12: dayMarks {ngày: [màu]} – vạch màu ở đáy ô ngày (chế độ Tháng), tối đa 5 vạch, quá 5 thì +n */
+    var tay = React.useRef({ y: 0, vuot: false }); /* 11-12: collapsed – chỉ hiện hàng tuần có ngày đang chọn (không có thì hôm nay, ngày 1); onCollapse(bool) – tay nắm đáy lịch: chạm để đổi, vuốt lên thu gọn, vuốt xuống mở rộng */
+    var vach = function (m) { return m && m.length ? h('i', { className: 'tp-cal-mk', 'aria-hidden': 'true' }, m.slice(0, 5).map(function (c, j) { return h('i', { key: j, style: { background: c } }); }), m.length > 5 ? h('b', null, '+' + (m.length - 5)) : null) : null; };
+    var day = function (d, i, coMk) {
       if (!d) return h('span', { key: 'e' + i });
-      return h('button', { key: d, type: 'button', className: cx(d === today && 'tp-cal-today', d === sel && 'tp-cal-sel', ev.indexOf(d) >= 0 && 'tp-cal-ev', (i % 7) === 6 && 'tp-cal-sun'), 'aria-pressed': d === sel ? 'true' : 'false', onClick: function () { p.onSelect && p.onSelect(d); } }, h('span', null, d));
+      return h('button', { key: d, type: 'button', className: cx(d === today && 'tp-cal-today', d === sel && 'tp-cal-sel', ev.indexOf(d) >= 0 && 'tp-cal-ev', (i % 7) === 6 && 'tp-cal-sun'), 'aria-pressed': d === sel ? 'true' : 'false', onClick: function () { p.onSelect && p.onSelect(d); } }, h('span', null, d), vach(coMk && mk[d]));
     };
     var cells = []; for (var i = 0; i < (p.offset || 0); i++) cells.push(null); for (var d = 1; d <= (p.days || 31); d++) cells.push(d);
+    /* 11-12: prevDays – ô trống đầu/cuối lưới tháng hiện ngày tháng trước/sau (mờ, không chọn) */
+    if (p.prevDays) while (cells.length % 7) cells.push(null);
+    var ngoai = function (i) { var o = p.offset || 0, n = i < o ? p.prevDays - o + 1 + i : i - o - (p.days || 31) + 1; return h('span', { key: 'o' + i, className: 'tp-cal-out', 'aria-hidden': 'true' }, n); };
+    var r0 = 0, r1 = cells.length;
+    var vu = React.useRef({ x: 0, y: 0, vuot: false }); /* 11-12: swipeMonths – vuốt ngang lưới ngày: kéo sang phải = tháng trước, kéo sang trái = tháng sau */
+    var luot = { onPointerDown: function (e) { vu.current = { x: e.clientX, y: e.clientY, vuot: false }; },
+      onPointerUp: function (e) { var dx = e.clientX - vu.current.x, dy = e.clientY - vu.current.y; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { vu.current.vuot = true; if (dx > 0) { p.onPrev && p.onPrev(); } else { p.onNext && p.onNext(); } } },
+      onClickCapture: function (e) { if (vu.current.vuot) { vu.current.vuot = false; e.stopPropagation(); } } };
+    if (mode === 'month' && p.onCollapse && p.collapsed) { var k = sel ? cells.indexOf(sel) : -1; if (k < 0 && today) k = cells.indexOf(today); if (k < 0) k = cells.indexOf(1); r0 = Math.floor(Math.max(k, 0) / 7) * 7; r1 = r0 + 7; }
     return h('section', { className: cx('tp-cal', p.className) },
       h('div', { className: 'tp-cal-head' }, /* v779: nút tròn hai bên, tên tháng giữa */
-        h('button', { type: 'button', className: 'tp-cal-nav', 'aria-label': 'Tháng trước', onClick: p.onPrev }, h(Icon, { name: 'chevronLeft' })),
+        p.navButtons === false ? null : h('button', { type: 'button', className: 'tp-cal-nav', 'aria-label': 'Tháng trước', onClick: p.onPrev }, h(Icon, { name: 'chevronLeft' })), /* 11-12: navButtons false – bỏ 2 nút tháng */
         p.onTitle ? h('button', { type: 'button', className: 'tp-cal-title', 'aria-haspopup': 'dialog', 'aria-label': p.monthLabel + ', chọn tháng khác', onClick: p.onTitle }, h('h3', { 'aria-live': 'polite' }, p.monthLabel), h(Icon, { name: 'chevronDown' })) /* v780 */
           : h('h3', { 'aria-live': 'polite' }, p.monthLabel),
-        h('button', { type: 'button', className: 'tp-cal-nav', 'aria-label': 'Tháng sau', onClick: p.onNext }, h(Icon, { name: 'chevronRight' }))),
-      p.modes === false ? null : h(SegmentedControl, { label: 'Chế độ xem', value: mode, onChange: p.onModeChange, options: [{ value: 'month', label: 'Tháng' }, { value: 'week', label: 'Tuần' }, { value: 'list', label: 'Danh sách' }].filter(function (o) { return !p.modeList || p.modeList.indexOf(o.value) >= 0; }) }),
+        p.navButtons === false ? null : h('button', { type: 'button', className: 'tp-cal-nav', 'aria-label': 'Tháng sau', onClick: p.onNext }, h(Icon, { name: 'chevronRight' })),
+        p.modeIcons ? h('div', { className: 'tp-cal-cd', role: 'group', 'aria-label': 'Chế độ xem' }, p.modeIcons.map(function (o) { var on = o.value === mode; /* 11-12: công tắc biểu tượng chế độ cuối hàng tháng */
+          return h('button', { key: o.value, type: 'button', className: on ? 'tp-cal-cd-on' : undefined, 'aria-label': o.label, 'aria-pressed': on ? 'true' : 'false', onClick: function () { p.onModeChange && p.onModeChange(o.value); } }, h(Icon, { name: o.icon })); })) : null),
+      p.underHead || null, /* 11-12: vùng ngay dưới hàng tháng */
+      p.modes === false || p.modeIcons ? null : h(SegmentedControl, { label: 'Chế độ xem', value: mode, onChange: p.onModeChange, options: [{ value: 'month', label: (p.modeLabels || {}).month || 'Tháng' }, { value: 'week', label: (p.modeLabels || {}).week || 'Tuần' }, { value: 'list', label: (p.modeLabels || {}).list || 'Danh sách' }] /* 11-12: modeLabels đổi tên chế độ */.filter(function (o) { return !p.modeList || p.modeList.indexOf(o.value) >= 0; }).sort(function (x, y) { return p.modeList ? p.modeList.indexOf(x.value) - p.modeList.indexOf(y.value) : 0; }) }),
       mode === 'list' ? null : h('div', { className: 'tp-cal-wd', 'aria-hidden': 'true' }, WD.map(function (w) { return h('span', { key: w }, w); })),
-      mode === 'month' ? h('div', { className: 'tp-cal-grid' }, cells.map(day)) : null,
+      mode === 'month' ? h('div', Object.assign({ className: 'tp-cal-grid' }, p.swipeMonths ? luot : null), cells.slice(r0, r1).map(function (d, j) { var i = r0 + j; return !d && p.prevDays ? ngoai(i) : day(d, i, true); })) : null,
+      p.below ? h('div', { className: 'tp-cal-below' }, p.below) : null, /* 11-12: vùng dưới lưới ngày (Danh sách: dưới hàng tháng) */
+      mode === 'month' && p.onCollapse ? h('button', { type: 'button', className: 'tp-cal-tay', 'aria-label': p.collapsed ? 'Mở rộng xem cả tháng' : 'Thu gọn về tuần', 'aria-expanded': p.collapsed ? 'false' : 'true', /* 11-12: tay nắm thu gọn / mở rộng */
+        onPointerDown: function (e) { tay.current.y = e.clientY; tay.current.vuot = false; },
+        onPointerUp: function (e) { var dy = e.clientY - tay.current.y; if (Math.abs(dy) > 16) { tay.current.vuot = true; p.onCollapse(dy < 0); } },
+        onClick: function () { if (tay.current.vuot) { tay.current.vuot = false; return; } p.onCollapse(!p.collapsed); } }, h('i')) : null,
       mode === 'week' ? h('div', { className: 'tp-cal-week' }, (p.week || []).map(function (d, i) { return day(d, i); })) : null,
       p.foot === false ? null : /* v783 */ h('div', { className: 'tp-cal-foot' }, h('span', { className: 'tp-cal-key' }, h('i'), p.legend || 'Có lịch hoặc nhắc việc'), h('button', { type: 'button', className: 'tp-link', onClick: p.onToday }, 'Hôm nay')));
   }

@@ -547,7 +547,7 @@ function Proto() {
       h('p', { className: 'pt-path' }, stack.map(function (s) { return SCR[s][0]; }).join('  ›  ')),
       h('div', { className: 'pt-ctl' },
         h('button', { type: 'button', className: 'pt-btn', onClick: function () { act('back'); }, disabled: stack.length < 2 }, 'Quay lại màn trước'),
-        h('button', { type: 'button', className: 'pt-btn', onClick: function () { setStack(['splash']); } }, 'Chạy lại từ đầu'),
+        h('button', { type: 'button', className: 'pt-btn', onClick: function () { if (typeof lcKhanXoa === 'function') lcKhanXoa(); setStack(['splash']); } }, 'Chạy lại từ đầu') /* 11-12: xóa cờ popup hoãn sát giờ (v920) */,
         h('label', { className: 'pt-switch' }, h('input', { id: 'pt-hot', type: 'checkbox', checked: hot[0], onChange: function (e) { hot[1](e.target.checked); } }), h('span', null, 'Hiện vùng bấm được'))),
       h('p', { className: 'pt-help' }, 'Bấm trực tiếp trên điện thoại như dùng app thật. Vùng viền xanh (khi bật) là chỗ chuyển màn. Ô nhập gõ được nhưng không lưu.'),
       h(JumpBox, { id: id, onJump: jump })),

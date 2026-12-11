@@ -1074,6 +1074,7 @@ textarea.tp-field-input { padding: var(--space-3) var(--space-4); min-height: 10
 .tp-tag-18 { --tag: var(--tag-18); --tag-text: var(--tag-18-text); --tag-bg: var(--tag-18-bg); }
 .tp-tag-19 { --tag: var(--tag-19); --tag-text: var(--tag-19-text); --tag-bg: var(--tag-19-bg); }
 .tp-tag-20 { --tag: var(--tag-20); --tag-text: var(--tag-20-text); --tag-bg: var(--tag-20-bg); }
+.tp-tag-21 { --tag: var(--tag-21); --tag-text: var(--tag-21-text); --tag-bg: var(--tag-21-bg); } /* 11-12: cam sáng */
 .tp-tag.tp-tag-c { background: var(--tag-bg); color: var(--tag-text); box-shadow: none; }
 .tp-ibc-kind[class*="tp-tag-"] { background: var(--tag-bg); color: var(--tag-text); }
 .tp-choice-dot[class*="tp-tag-"] { background: var(--tag); }
