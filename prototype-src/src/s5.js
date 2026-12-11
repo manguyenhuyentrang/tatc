@@ -4853,12 +4853,14 @@ function IbKhoi(m, thay, khoa0) {
     h('div', { className: 'ib-khoi-h' }, h('h3', null, cf[0])),
     Rows(k.f),
     k.ph ? h('div', { className: 'ib-phong' }, h('p', null, 'Phòng họp trực tuyến'), Rows(k.ph)) : null,
-    dem ? h('p', { className: 'ib-han' + (het ? ' ib-han-qua' : '') }, h(T.Icon, { name: 'clock' }), 'Hạn: ' + m.han.split('-').join('-') + ' · ' + (het ? 'đã quá ' + (-dem.con) + ' ngày' : dem.con === 0 ? 'hết hạn hôm nay' : 'còn ' + dem.con + ' ngày'))
-      : k.vo ? h('p', { className: 'ib-han' }, h(T.Icon, { name: 'clock' }), 'Hạn: Vô thời hạn') : null,
-    het ? h('p', { className: 'ib-het-han' }, 'Đã hết hạn — công dân không thể thực hiện. Vui lòng liên hệ Tòa án để được hướng dẫn.') : null,
-    nut.length ? h('div', { className: 'ib-khoi-b' }, nut.map(function (x) {
-      return h(F, { key: x.b[0] }, h(T.Button, { block: true, variant: 'secondary', disabled: x.tat, 'data-pt-go': x.tat ? undefined : x.b[1] }, x.b[0]), x.ly && !chung ? lyEl(x.ly) : null);
-    }), chung ? lyEl(lys[0]) : null) : null);
+    /* 11-12: hạn đưa vào từng thẻ việc */
+    /* 11-12: bỏ câu hết hạn */
+    nut.length ? h('div', { className: 'ib-khoi-b qc-vk vkx-box ib-vk' }, h('ul', { className: 'qc-vk-l' }, nut.map(function (x) { /* 11-12: thẻ việc kiểu Việc cần làm */
+      var muc = !dem ? 'an' : het ? 'none' : 'sap', /* quy tắc màu Việc cần làm của đơn (v790): không hạn xanh · còn hạn cam · quá hạn bị khóa xám */ han = dem ? h(F, null, 'Hạn xử lý · ' + m.han + ' · ', h('span', { className: 'vka-han vka-han-' + muc }, het ? 'Đã quá ' + (-dem.con) + ' ngày' : dem.con === 0 ? 'Hết hạn hôm nay' : 'Còn ' + dem.con + ' ngày')) : k.vo ? 'Hạn xử lý · Vô thời hạn' : null;
+      return h('li', { key: x.b[0], className: 'vk-card vka vkx vkx-' + muc + (x.tat ? ' q1-lock' : '') }, h('button', { type: 'button', className: 'vka-b', 'aria-disabled': x.tat || undefined, 'data-pt-go': x.tat ? undefined : x.b[1] },
+        h('span', { className: 'vka-tx' }, h('b', null, x.b[0]), han ? h('small', null, han) : null),
+        x.tat ? h('span', { className: 'q1-lock-ic', 'aria-hidden': 'true' }, h(T.Icon, { name: 'lock' })) : h(T.Icon, { name: 'chevronRight' })), x.ly && !chung ? lyEl(x.ly) : null);
+    })), chung ? lyEl(lys[0]) : null) : null);
 }
 /* nút đã có màn trong prototype thì gắn màn; giữ "Chọn hòa giải viên" làm mẫu chưa có đường dẫn ("Gửi ý kiến, phản hồi" chưa có màn tương ứng) */
 IB_KHOI['ban-an'].b[0][1] = 'kc1'; IB_KHOI['phan-hoi'].b[0][1] = 'ykc1'; IB_KHOI['hoa-giai'].b[0][1] = 'hgReply';
@@ -4959,9 +4961,9 @@ function MailDetailScr(p) {
   if (!giu && !m.doc) m.doc = true; /* 3D.3: mở văn bản = ghi nhận đã đọc ngay trong lần mở này */
   var daDoc = m.doc && !giu, ngay = m.time.slice(0, 10), gio = m.time.slice(11, 16);
   var cta = IB_CTA[p.cta || 'hs'], tep = (m.so ? m.so.replace(/\//g, '-') : 'van-ban') + '.pdf', xxl = p.xxl || m.xxl;
-  return Sub('Văn bản tống đạt', h(F, null,
+  return Sub(m.so || 'Văn bản tống đạt', h(F, null, /* 11-12: tiêu đề chỉ số văn bản */
     h('section', { className: 'ph-blk ib-dh ib-dh2' },
-      h('div', { className: 'ib-c-h' }, h('span', { className: 'vk-tag' + ibTag(m.nh) }, IB_NHAN_TEN[m.nh]), h('span', { className: 'ib-so tp-num' }, m.so),
+      h('div', { className: 'ib-c-h' }, h('span', { className: 'vk-tag' + ibTag(m.nh) }, IB_NHAN_TEN[m.nh]),
         h('span', { className: 'ib-c-act' },
           h('button', { type: 'button', className: 'ph-mail2-btn' + (m.star ? ' ph-mail2-on' : ''), 'aria-pressed': !!m.star, 'aria-label': 'Đánh dấu quan trọng', onClick: function () { m.star = !m.star; doi(); } }, h(T.Icon, { name: 'star' })),
           h('button', { type: 'button', className: 'ph-mail2-btn' + (m.arch ? ' ph-mail2-on' : ''), 'aria-pressed': !!m.arch, 'aria-label': m.arch ? 'Bỏ lưu trữ' : 'Lưu trữ', 'data-pt-go': 'snack:' + (m.arch ? 'Đã đưa văn bản trở lại Hộp thư.' : 'Đã lưu trữ văn bản.'), onClickCapture: function () { m.arch = !m.arch; doi(); } }, h(T.Icon, { name: 'archive' })))),
@@ -4971,15 +4973,15 @@ function MailDetailScr(p) {
       /* 3D.2: chỉ nút mã đơn, chỉ khi văn bản gắn với đơn (web index.tsx:1315-1331) */
       m.don ? h('p', { className: 'ib-hsl' }, 'Hồ sơ:', h('button', { type: 'button', className: 'ib-hs-pill tp-num', 'aria-label': 'Mở đơn ' + m.don, 'data-pt-go': 'appDetail' }, m.don)) : null,
       p.noFile ? h('p', { className: 'ib-nofile' }, h(T.Icon, { name: 'info' }), 'Bản số hóa của văn bản đang được chuẩn bị. Trường hợp chưa sẵn sàng, Tòa án sẽ tống đạt bản giấy theo quy định.')
-        : IbFile(tep)),
+        : IbFileXd(tep)), /* 11-12: tệp văn bản theo kiểu dòng tệp đơn */
     p.viec ? h('section', { className: 'ph-blk ib-khoi' },
-      p.viec === 'het' ? h(F, null, h('p', { className: 'ib-han ib-han-qua' }, h(T.Icon, { name: 'clock' }), 'Đã hết hạn nộp: 30-10-2026'), h('p', { className: 'ib-het-han' }, 'Đã hết hạn — công dân không thể thực hiện. Vui lòng liên hệ Tòa án để được hướng dẫn.')) : null,
+      p.viec === 'het' ? h(F, null, h('p', { className: 'ib-han ib-han-qua' }, h(T.Icon, { name: 'clock' }), 'Đã hết hạn nộp: 30-10-2026')) : null,
       h('p', { className: 'ib-viec-h' }, '[Tên tình trạng] — việc bạn có thể làm:'),
       h('div', { className: 'ib-khoi-b' }, h(T.Button, { block: true, variant: 'secondary', disabled: p.viec === 'het' }, '[Tên việc 1]'), h(T.Button, { block: true, variant: 'secondary', disabled: p.viec === 'het' }, '[Tên việc 2]')))
     : m.nhom ? IbKhoi(m, p.thay, p.khoa)
     : h('section', { className: 'ph-blk ib-cta' }, h('p', null, cta[0]), h(T.Button, { block: true, variant: 'secondary', 'data-pt-go': p.khongHs ? 'snack:Không xác định được hồ sơ liên quan.' : cta[2] }, cta[1])),
     xxl ? HtXxl(xxl) : null, /* 3D.4 */
-    m.dk || m.dkThem ? Blk('Tài liệu đính kèm', h('div', { className: 'ib-files' }, m.dk ? [IbFile('Phu-luc-01.pdf'), IbFile('Danh-sach-tai-lieu.pdf')] : null, (m.dkThem || []).map(function (x) { return IbFile(x); }))) : null,
+    m.dk || m.dkThem ? Blk('Tài liệu đính kèm', IbDinhKem((m.dk ? ['Phu-luc-01.pdf', 'Danh-sach-tai-lieu.pdf'] : []).concat(m.dkThem || [])) /* 11-12: kiểu thẻ tài liệu */) : null,
     h('section', { className: 'ph-blk ib-kyso' },
       h('p', { className: 'ib-ks-r' }, h(T.Icon, { name: 'checkCircle' }), h('span', null, 'Đã ký số bởi ', h('b', null, m.from), ' · CKS hợp lệ')),
       h('p', { className: 'ib-ks-r ib-ks-g' }, h(T.Icon, { name: 'send' }), h('span', null, 'Tống đạt điện tử ', h('b', { className: 'tp-num' }, ngay + ' ' + gio))),
@@ -8731,4 +8733,25 @@ function VaLanGhi(d) {
   if (!d.caps.some(function (x) { return x.khoa; })) return null;
   return h('section', { className: 'tp-sec-card tp-sec-open va-ghi-lan' }, h('div', { className: 'tp-sec-body' }, h('p', { className: 'va5-khoa' }, h(T.Icon, { name: 'lock' }),
     'Chỉ hiện dữ liệu của lần thụ lý bạn tham gia (' + d.lan.map(function (x) { return x.id; }).join(', ') + '). Lần thụ lý bạn không tham gia không có trong bộ lọc.')));
+}
+
+/* 11-12: dòng tệp văn bản chính kiểu dòng tệp đơn (v377 xd-file) – giữ nút Xem và Tải như IbFile */
+function IbFileXd(name) { /* 11-12: kiểu dòng tệp đơn, biểu tượng Tệp, chỉ tên tệp, thêm nút Tải */
+  var di = IB_LOI_TEP[name] ? 'attachmentErr' : htXemDuoc(name) ? 'attachment' : 'attachmentKhongXem', dat = function () { window.__ibFile = name; };
+  return h('div', { className: 'xd-file ib-xd2' },
+    h('button', { type: 'button', className: 'ib-xd2-hit', 'data-pt-go': di, onClickCapture: dat, 'aria-label': 'Xem ' + name }),
+    h('span', { className: 'nd-file-ic ib-file-thu', 'aria-hidden': 'true' }, h(T.Icon, { name: 'file' })),
+    h('span', { className: 'xd-file-tx' }, h('b', null, name)),
+    h('span', { className: 'ib-xd2-eye', 'aria-hidden': 'true' }, h(T.Icon, { name: 'eye' })),
+    h('button', { type: 'button', className: 'ib-xd2-tai ht-tai-b', 'aria-label': 'Tải xuống ' + name, onClick: function () { htTaiTep(name); } }, h(T.Icon, { name: 'download' })));
+}
+
+/* 11-12: Tài liệu đính kèm kiểu thẻ tài liệu (như danh sách tài liệu ở chi tiết đơn) – web chỉ có tên tệp nên dòng nhỏ là loại tệp */
+function IbDinhKem(ds) {
+  return h('ul', { className: 'ph-ky dt-docs dt-docs-the' }, ds.map(function (ten) {
+    var di = IB_LOI_TEP[ten] ? 'attachmentErr' : htXemDuoc(ten) ? 'attachment' : 'attachmentKhongXem';
+    return h('li', { key: ten }, h('div', null, h('b', { className: 'tp-num' }, ten), h('small', null, (ten.split('.').pop() || '').toUpperCase())),
+      h(T.Button, { variant: 'secondary', size: 'sm', icon: 'eye', className: 'ph-lib-view', 'aria-label': 'Xem ' + ten, 'data-pt-go': di, onClickCapture: function () { window.__ibFile = ten; } }),
+      h(T.Button, { variant: 'secondary', size: 'sm', icon: 'download', className: 'ph-lib-view', 'aria-label': 'Tải xuống ' + ten, onClick: function () { htTaiTep(ten); } }));
+  }));
 }

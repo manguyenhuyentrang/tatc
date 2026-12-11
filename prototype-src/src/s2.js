@@ -212,7 +212,7 @@ var IB = [
   { t: 'Thông báo về phiên họp hòa giải', so: '[Số thông báo]', nh: 'THONG_BAO', from: KV2, time: '28-10-2026 07:30', va: 'HG-2026-0018', star: true, han: '01-11-2026', nhom: 'hoa-giai' },
   { t: 'Giấy xác nhận đã nhận tài liệu, chứng cứ', so: '[Số giấy xác nhận]', nh: 'GIAY_XAC_NHAN', from: TPHN, time: '27-10-2026 16:20', va: 'DS-2026-0012', doc: true },
   { t: 'Quyết định đưa vụ án ra xét xử', so: '[Số quyết định]', nh: 'QUYET_DINH', from: COURT1, time: '27-10-2026 14:05', va: 'DS-2026-0012', doc: false, star: true, han: '08-11-2026', nhom: 'lich-phien', dk: true },
-  { t: 'Giấy mời tham gia phiên họp đối thoại', so: '[Số giấy mời]', nh: 'GIAYMOI_TT', from: KV2, time: '26-10-2026 10:45', va: 'HG-2026-0018', doc: true, han: '04-11-2026', nhom: 'lich-phien-tt' },
+  { t: 'Giấy mời tham gia phiên họp đối thoại', so: 'MG-DS-1376-100000000001', nh: 'GIAYMOI_TT', from: KV2, time: '26-10-2026 10:45', va: 'HG-2026-0018', doc: true, han: '04-11-2026', nhom: 'lich-phien-tt' },
   { t: 'Thông báo kết quả xử lý đơn yêu cầu', so: '[Số thông báo]', nh: 'THONG_BAO', from: TPHN, time: '26-10-2026 09:10', va: 'DS-2026-0021', doc: false },
   { t: 'Bản án hành chính sơ thẩm', so: '[Số bản án]', nh: 'BAN_AN', from: COURT1, time: '25-10-2026 15:30', va: 'HC-2026-0003', doc: true, han: '04-11-2026', nhom: 'ban-an', dk: true },
   { t: 'Biên bản giao nhận văn bản tố tụng', so: '[Số biên bản]', nh: 'BIEN_BAN', from: KV2, time: '24-10-2026 11:20', va: 'DS-2026-0018', doc: true },
@@ -355,7 +355,7 @@ function MailCard(p) {
         var k = IB.indexOf(m); window.__ibSel = k; window.__ibTuDs = k;
       } }),
     chon ? h('span', { className: 'ib-ck', 'aria-hidden': 'true' }, p.sel ? h(T.Icon, { name: 'check' }) : null) : null,
-    h('div', { className: 'ib-c-h' }, /* 11-12: chỉ thư chưa đọc có nhãn */ !m.doc ? h(T.StatusBadge, { tone: chip[1], icon: false, className: chip[1] === 'danger' ? 'ib-dadoc' : 'ht-chip' }, chip[0]) : null, h('span', { className: 'vk-tag' + ibTag(m.nh) }, IB_NHAN_TEN[m.nh]), h('span', { className: 'vk-code tp-num' }, m.va),
+    h('div', { className: 'ib-c-h' }, /* 11-12: chỉ thư chưa đọc có nhãn */ !m.doc ? h(T.StatusBadge, { tone: chip[1], icon: false, className: chip[1] === 'danger' ? 'ib-dadoc' : 'ht-chip' }, chip[0]) : null, h('span', { className: 'vk-tag' + ibTag(m.nh) }, IB_NHAN_TEN[m.nh]), /* 11-12: bỏ mã hồ sơ */
       h('span', { className: 'ib-c-act' },
         h('button', { type: 'button', className: 'ph-mail2-btn' + (m.star ? ' ph-mail2-on' : ''), 'aria-pressed': !!m.star, 'aria-label': 'Đánh dấu quan trọng', onClick: function () { m.star = !m.star; if (p.onDoi) p.onDoi(); } }, h(T.Icon, { name: 'star' })),
         h('button', { type: 'button', className: 'ph-mail2-btn' + (arch ? ' ph-mail2-on' : ''), 'aria-label': arch ? 'Bỏ lưu trữ' : 'Lưu trữ', 'data-pt-go': 'snack:' + (arch ? 'Đã đưa văn bản trở lại Hộp thư.' : 'Đã lưu trữ văn bản.'), onClickCapture: function () { m.arch = !arch; if (p.onDoi) p.onDoi(); } }, h(T.Icon, { name: 'archive' })))),

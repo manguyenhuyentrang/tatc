@@ -847,7 +847,7 @@ body{margin:0;background:#dfe3ea;font-family:var(--font-sans);color:var(--ink);-
 .ib-dh2 .ib-c-act .ph-mail2-btn{border:0;width:30px}
 .ib-from2{display:flex;flex-direction:column;gap:2px;margin:0}
 .ib-from2 b{font:500 14px/20px var(--font-sans);color:var(--ink)}
-.ib-from2 small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.ib-from2 small{font:400 14px/20px var(--font-sans);color:var(--ink-muted)} /* 11-12: đồng nhất 14px */
 .ib-from2 strong{font-weight:500;color:var(--ink)}
 .ib-trich2{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink-muted)}
 
@@ -4790,3 +4790,37 @@ button.faqk-hb{width:100%;border:0;text-align:left;cursor:pointer;padding:12px 1
 
 /* 11-12 cn khoi vien bong */
 .me-groups>.rn-list{border:1px solid var(--border);box-shadow:0 1px 2px rgba(14,22,38,.04),0 8px 24px rgba(14,22,38,.1)}
+
+/* 11-12 hop thu khoi viec */
+.ib-vk{gap:0;margin:0;padding:0;border:0;background:none}
+.ib-vk .qc-vk-l{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.ib-vk .vka-b>.tp-ico{margin-left:auto}
+.ib-vk .q1-lock .vka-b{cursor:not-allowed;opacity:.6}
+
+/* 11-12 ib xd file */
+.xd-file.ib-xd{margin-top:12px;padding:10px 4px 10px 12px;cursor:default}
+.ib-xd .xd-file-tx{gap:2px}
+
+/* 11-12: ô biểu tượng bìa thư ở dòng tệp văn bản tống đạt */
+.ib-file-thu .tp-ico{width:20px;height:20px}
+
+/* 11-12: dòng tệp văn bản tống đạt + nút Tải */
+.xd-file.ib-xd2{cursor:default;padding-right:4px}
+.ib-xd2-hit{position:absolute;inset:0;z-index:0;border:0;border-radius:inherit;background:none;cursor:pointer}
+.ib-xd2-eye{display:grid;place-items:center;color:var(--brand-800);pointer-events:none}
+.ib-xd2-tai{position:relative;z-index:1;flex:none;width:40px;height:40px;display:grid;place-items:center;border:0;background:none;color:var(--brand-800);cursor:pointer}
+.ib-xd2 .tp-ico{width:20px;height:20px}
+
+/* 11-12: khoảng cách khối đầu */
+.ib-dh2{gap:0}
+.ib-dh2>.ib-c-h{margin-top:-6px;margin-bottom:-6px}
+.ib-dh2>h1{margin-top:8px}
+.ib-dh2>.ib-from2{margin-top:12px;gap:4px}
+.ib-dh2>.ib-ty,.ib-dh2>.ib-hsl{margin-top:12px}
+.ib-dh2>.xd-file,.ib-dh2>.ib-nofile{margin-top:16px}
+
+/* 11-12: dòng tệp thu nhỏ */
+.xd-file.ib-xd2{padding-top:8px;padding-bottom:8px}
+.ib-xd2 .nd-file-ic{width:32px;height:32px;border-radius:8px}
+.ib-xd2 .nd-file-ic .tp-ico{width:18px;height:18px}
+.ib-xd2-tai{width:36px;height:36px}
