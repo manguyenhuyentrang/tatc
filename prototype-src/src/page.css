@@ -5281,7 +5281,7 @@ section.ckb.qbx-b.lc9-ban{align-items:center;gap:8px;padding:12px}
 .kdl-ck,.kdl-ck *{pointer-events:auto}
 .kdl-c .qc-ben{align-self:stretch}
 .kdl-chip .tp-badge{white-space:normal;max-width:100%;text-align:left}
-.kdl-ck{position:relative;z-index:2;flex:none;padding-top:10px}
+.kdl-ck{position:relative;z-index:2;flex:none;padding-top:0}
 .kdl-hit{position:absolute;inset:0;z-index:1;border:0;background:none;cursor:pointer}
 .kdl-c-b{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:8px}
 .kdl-on{box-shadow:0 0 0 1px var(--brand-200);background:var(--brand-tint)}
@@ -5423,3 +5423,76 @@ section.ckb.qbx-b.lc9-ban{align-items:center;gap:8px;padding:12px}
 .qlth-c .qlth-han{line-height:20px}
 .qlth-c .qlth-han .tp-badge{margin:-2px 0}
 .qlth-c>.qlth-hit{position:absolute!important;inset:0!important;margin:0!important}
+
+/* v1002 kdl lien */
+.qd-list.kdl-list{margin:10px -16px 0;gap:8px}
+.qd-list.kdl-list>.qd-c{border-radius:0;box-shadow:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 16px}
+
+/* v1003 kdl co dinh */
+.kdl-ph .kdl-tabs{position:sticky;top:-12px;z-index:4}
+.kdl-ph .kdl-tabs+.kdl-loc{top:var(--kdl-tab-h,37px);z-index:3}
+
+/* v1005 kdl so dem */
+.kdl-tabs .tp-tabs-underline .tp-tab-count{min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;display:inline-grid;place-items:center;border-radius:var(--radius-pill);background:var(--surface-sunken);color:var(--ink-muted);font:500 12px/1 var(--font-sans)}
+.kdl-tabs .tp-tabs-underline .tp-tab-on .tp-tab-count{background:var(--brand-800);color:var(--on-primary)}
+
+/* v1007 kdl ct */
+.kdl-ctb>.ph-blk{margin-left:-16px;margin-right:-16px;border-radius:0;box-shadow:none;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.kdl-ct-f{background:var(--surface);border-top:1px solid var(--border);padding:12px 16px 16px}
+
+/* v1008 kdl tab */
+.kdl-tb{padding-top:0}
+.kdl-tb .tp-tabs-underline{margin:0 -16px;padding:0 16px}
+.kdl-tb .tp-tab:first-child{padding-left:0}
+.kdl-tb .kdl-p{margin:0}
+.kdl-tb-h{display:flex;justify-content:flex-end}
+
+/* v1010 kdl icon */
+.kdl-ct .kdl-act{justify-content:flex-end;gap:4px;padding-top:8px}
+.kdl-ct .kdl-ib{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 8px;border:0;background:none;border-radius:var(--radius-sm);color:var(--ink-muted);font:500 14px/20px var(--font-sans);cursor:pointer}
+.kdl-ct .kdl-ib .tp-ico{width:20px;height:20px}
+.kdl-ct .kdl-ib:active{background:var(--surface-sunken)}
+.kdl-ct .kdl-ib:last-child{margin-right:-8px}
+
+/* v1012 kdl vien */
+.kdl-ct .kdl-act{gap:8px;padding-top:12px}
+.kdl-ct .kdl-ib{height:36px;padding:0 12px;border:1px solid var(--border-strong,var(--border));border-radius:var(--radius-md);background:var(--surface)}
+.kdl-ct .kdl-ib:last-child{margin-right:0}
+
+/* v1013 kdl xoa do */
+.kdl-ct .kdl-ib[aria-label='Xóa khỏi Kho']{color:var(--danger);border-color:var(--danger)}
+
+/* v1014 kdl nho */
+.kdl-ct .kdl-act{gap:6px}
+.kdl-ct .kdl-ib{height:32px;padding:0 10px;gap:4px;font:500 14px/20px var(--font-sans);border-radius:var(--radius-sm)}
+.kdl-ct .kdl-ib .tp-ico{width:16px;height:16px}
+
+/* v1015 kdl sh tab */
+.kdl-sh-top{padding:0}
+.kdl-sh-top .tp-tabs-underline{padding:0}
+.kdl-sh-top .tp-tab:first-child{padding-left:0}
+
+/* v1019 thu hoi (v1020: chỉ cỡ biểu tượng) */
+.tp-btn.kdl-thbtn .tp-ico{width:16px;height:16px}
+
+/* v1022 kdl loi */
+.kdl-dlg .tp-field-error:has(.tp-field-count){position:relative}
+.kdl-dlg .tp-field-error .tp-field-count{position:absolute;right:0;bottom:0}
+.kdl-dlg .tp-field-error:has(.tp-field-count) .tp-field-help{padding-right:64px}
+
+/* v1023 kdl gn */
+.kdl-gn-ds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.kdl-gn-it{display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface)}
+.kdl-gn-on{border-color:var(--brand-200);background:var(--brand-tint)}
+.kdl-gn-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.kdl-gn-tx .kdl-ten{white-space:normal}
+.kdl-gn-tx small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.kdl-gn-f .tp-btn{width:100%}
+.kdl-gn-ghi{margin:8px 0 0;font:400 12px/16px var(--font-sans);color:var(--ink-muted);text-align:center}
+.kdl-gn-so{display:inline-block;margin:8px auto;padding:8px 16px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-sunken);font:700 16px/24px var(--font-sans);color:var(--ink)}
+
+/* v1031 kdl ky */
+.kdl-ctb .kdl-p:has(+.ph-ky){margin-bottom:0}
+.kdl-ctb .kdl-p+.ph-ky{margin-top:-8px}
+
+.kdl-f.kdl-f-r{justify-content:flex-end}

@@ -6660,7 +6660,7 @@ section.ckb.qbx-b.lc9-ban{align-items:center;gap:8px;padding:12px}
 .kdl-ck,.kdl-ck *{pointer-events:auto}
 .kdl-c .qc-ben{align-self:stretch}
 .kdl-chip .tp-badge{white-space:normal;max-width:100%;text-align:left}
-.kdl-ck{position:relative;z-index:2;flex:none;padding-top:10px}
+.kdl-ck{position:relative;z-index:2;flex:none;padding-top:0}
 .kdl-hit{position:absolute;inset:0;z-index:1;border:0;background:none;cursor:pointer}
 .kdl-c-b{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:8px}
 .kdl-on{box-shadow:0 0 0 1px var(--brand-200);background:var(--brand-tint)}
@@ -6802,6 +6802,79 @@ section.ckb.qbx-b.lc9-ban{align-items:center;gap:8px;padding:12px}
 .qlth-c .qlth-han{line-height:20px}
 .qlth-c .qlth-han .tp-badge{margin:-2px 0}
 .qlth-c>.qlth-hit{position:absolute!important;inset:0!important;margin:0!important}
+
+/* v1002 kdl lien */
+.qd-list.kdl-list{margin:10px -16px 0;gap:8px}
+.qd-list.kdl-list>.qd-c{border-radius:0;box-shadow:none;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 16px}
+
+/* v1003 kdl co dinh */
+.kdl-ph .kdl-tabs{position:sticky;top:-12px;z-index:4}
+.kdl-ph .kdl-tabs+.kdl-loc{top:var(--kdl-tab-h,37px);z-index:3}
+
+/* v1005 kdl so dem */
+.kdl-tabs .tp-tabs-underline .tp-tab-count{min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;display:inline-grid;place-items:center;border-radius:var(--radius-pill);background:var(--surface-sunken);color:var(--ink-muted);font:500 12px/1 var(--font-sans)}
+.kdl-tabs .tp-tabs-underline .tp-tab-on .tp-tab-count{background:var(--brand-800);color:var(--on-primary)}
+
+/* v1007 kdl ct */
+.kdl-ctb>.ph-blk{margin-left:-16px;margin-right:-16px;border-radius:0;box-shadow:none;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.kdl-ct-f{background:var(--surface);border-top:1px solid var(--border);padding:12px 16px 16px}
+
+/* v1008 kdl tab */
+.kdl-tb{padding-top:0}
+.kdl-tb .tp-tabs-underline{margin:0 -16px;padding:0 16px}
+.kdl-tb .tp-tab:first-child{padding-left:0}
+.kdl-tb .kdl-p{margin:0}
+.kdl-tb-h{display:flex;justify-content:flex-end}
+
+/* v1010 kdl icon */
+.kdl-ct .kdl-act{justify-content:flex-end;gap:4px;padding-top:8px}
+.kdl-ct .kdl-ib{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 8px;border:0;background:none;border-radius:var(--radius-sm);color:var(--ink-muted);font:500 14px/20px var(--font-sans);cursor:pointer}
+.kdl-ct .kdl-ib .tp-ico{width:20px;height:20px}
+.kdl-ct .kdl-ib:active{background:var(--surface-sunken)}
+.kdl-ct .kdl-ib:last-child{margin-right:-8px}
+
+/* v1012 kdl vien */
+.kdl-ct .kdl-act{gap:8px;padding-top:12px}
+.kdl-ct .kdl-ib{height:36px;padding:0 12px;border:1px solid var(--border-strong,var(--border));border-radius:var(--radius-md);background:var(--surface)}
+.kdl-ct .kdl-ib:last-child{margin-right:0}
+
+/* v1013 kdl xoa do */
+.kdl-ct .kdl-ib[aria-label='Xóa khỏi Kho']{color:var(--danger);border-color:var(--danger)}
+
+/* v1014 kdl nho */
+.kdl-ct .kdl-act{gap:6px}
+.kdl-ct .kdl-ib{height:32px;padding:0 10px;gap:4px;font:500 14px/20px var(--font-sans);border-radius:var(--radius-sm)}
+.kdl-ct .kdl-ib .tp-ico{width:16px;height:16px}
+
+/* v1015 kdl sh tab */
+.kdl-sh-top{padding:0}
+.kdl-sh-top .tp-tabs-underline{padding:0}
+.kdl-sh-top .tp-tab:first-child{padding-left:0}
+
+/* v1019 thu hoi (v1020: chỉ cỡ biểu tượng) */
+.tp-btn.kdl-thbtn .tp-ico{width:16px;height:16px}
+
+/* v1022 kdl loi */
+.kdl-dlg .tp-field-error:has(.tp-field-count){position:relative}
+.kdl-dlg .tp-field-error .tp-field-count{position:absolute;right:0;bottom:0}
+.kdl-dlg .tp-field-error:has(.tp-field-count) .tp-field-help{padding-right:64px}
+
+/* v1023 kdl gn */
+.kdl-gn-ds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.kdl-gn-it{display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface)}
+.kdl-gn-on{border-color:var(--brand-200);background:var(--brand-tint)}
+.kdl-gn-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.kdl-gn-tx .kdl-ten{white-space:normal}
+.kdl-gn-tx small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.kdl-gn-f .tp-btn{width:100%}
+.kdl-gn-ghi{margin:8px 0 0;font:400 12px/16px var(--font-sans);color:var(--ink-muted);text-align:center}
+.kdl-gn-so{display:inline-block;margin:8px auto;padding:8px 16px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-sunken);font:700 16px/24px var(--font-sans);color:var(--ink)}
+
+/* v1031 kdl ky */
+.kdl-ctb .kdl-p:has(+.ph-ky){margin-bottom:0}
+.kdl-ctb .kdl-p+.ph-ky{margin-top:-8px}
+
+.kdl-f.kdl-f-r{justify-content:flex-end}
 
 /* Bố cục: bảng điều khiển trái + sân khấu điện thoại; một giao diện sáng cố định (app chỉ có chế độ sáng) */
 :root{color-scheme:light;--pt-bg:#e3e7ee;--pt-panel:#ffffff;--pt-line:#d5dbe4;--pt-hot:#1d6fd8;--pt-hot-tint:#e8f0fc;--pt-shell:#1b2230}
@@ -19296,6 +19369,7 @@ function RecList() {
 /* v503: biểu tượng mục Dịch vụ trên thanh điều hướng – 4 ô vuông bo góc (chọn số 18), cùng nét với bộ biểu tượng */
 var ICON_THEM = { gridRound: ['M6 4h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M16 4h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M6 14h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z', 'M16 14h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z'] };
 /* v651 (30-11-2026): biểu tượng bánh răng "Cài đặt" (ngoài bộ TuPhap, cùng nét 24px) – nút Cài đặt thông báo ở header màn Thông báo */
+ICON_THEM.undo2 = ['M9 14 4 9l5-5', 'M4 9h10.5a5.5 5.5 0 0 1 0 11H11']; /* v1019: nút Thu hồi */
 ICON_THEM.checkCheck = ['M18 6L7 17l-5-5', 'M22 10l-7.5 7.5L13 16']; /* v653: đánh dấu tất cả đã đọc */
 ICON_THEM.caiDat = ['M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z', 'M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z'];
 var IconGoc = T.Icon;
@@ -22029,7 +22103,7 @@ var KDL_LOC0 = { loai: 0, nguon: 0, va: 0 };
 var KDL_DA = [[KDL[0], '13-12-2026', null], [KDL[1], '11-12-2026', '31-12-2026']];
 var KDL_TH = [[KDL[2], 'Chủ sở hữu thu hồi', 'Kết thúc phối hợp', 'neutral'], [KDL[4], 'Hết hạn', '[Lý do thu hồi]', 'warning']];
 function kdlO() { return h('span', { className: 'kdl-o', 'aria-hidden': 'true' }, 'PDF'); }
-function kdlDau(x, phu) { return h('div', { className: 'kdl-dau' }, kdlO(), h('div', { className: 'kdl-dau-tx' }, h('b', { className: 'kdl-ten' }, x.ten), h('small', null, phu || ('PDF · ' + x.kt + ' · Nạp ' + x.ngay)))); }
+function kdlDau(x, phu) { return h('div', { className: 'kdl-dau' }, h('div', { className: 'kdl-dau-tx' }, h('b', { className: 'kdl-ten' }, x.ten), h('small', null, phu || ('PDF · ' + x.kt + ' · Nạp ' + x.ngay)))); }
 function kdlChip(x) {
   var c = [];
   if (x.ky) c.push(h(T.StatusBadge, { key: 'k', tone: 'success', icon: false }, 'Đã ký số'));
@@ -22060,7 +22134,7 @@ function KdlLocSheet(p) {
 /* hộp giữa màn Thu hồi quyền chia sẻ: bắt buộc lý do (tối đa 200) */
 function KdlThDlg(p) {
   var ly = React.useState(''), loi = React.useState(!!p.loi);
-  return ReactDOM.createPortal(h(T.Dialog, { variant: 'center', inline: true, open: true, className: 'qd-dlg kdl-dlg', title: 'Thu hồi quyền chia sẻ', description: 'Thu hồi quyền của ' + KDL_NGUOI.ten + ' với tài liệu ' + p.x.ten + '. Quyền truy cập bị chặn ngay tức thì và tài liệu được gỡ khỏi mục Được chia sẻ với tôi của họ.',
+  return ReactDOM.createPortal(h(T.Dialog, { variant: 'sheet', inline: true, open: true, onClose: p.onClose, className: 'qd-dlg kdl-dlg', title: 'Thu hồi quyền chia sẻ', description: h(F, null, 'Thu hồi quyền của ', h('b', null, KDL_NGUOI.ten), ' với tài liệu ', h('b', null, p.x.ten), '. Quyền truy cập bị chặn ngay tức thì và tài liệu được gỡ khỏi mục Được chia sẻ với tôi của họ.'),
     footer: h(F, null, h(T.Button, { variant: 'secondary', onClick: p.onClose }, 'Giữ nguyên'), h(T.Button, { variant: 'primary', onClick: function () { if (!ly[0].trim()) { loi[1](true); return; } p.onClose(); window.__ptGo('snack:Đã thu hồi quyền chia sẻ của ' + KDL_NGUOI.ten); } }, 'Thu hồi quyền')) },
     h(T.TextField, { label: 'Lý do thu hồi', required: true, multiline: true, placeholder: 'Nhập lý do thu hồi', maxLength: 200, showCount: true, value: ly[0], onChange: function (e) { ly[1](e.target.value); if (e.target.value.trim()) loi[1](false); }, error: loi[0] ? 'Bắt buộc nhập lý do thu hồi' : undefined })), p.host);
 }
@@ -22081,23 +22155,22 @@ function KdlDs(p) {
     body = h(F, null, kdlTim('Tìm theo tên, mã tài liệu hoặc tên người nhận', q2[0], q2[1], KDL_LOC0, function () { moLoc[1](true); }), !d2.length ? kdlRong() : h('ul', { className: 'qd-list kdl-list' }, d2.map(function (r, i) {
       var x = r[0];
       return h('li', { key: i, className: 'qd-c qc kdl-c kdl-c2' }, h('button', { type: 'button', className: 'kdl-hit', 'aria-label': 'Xem chi tiết tài liệu ' + x.ten, 'data-pt-go': 'kdlCt' }),
-        h('div', { className: 'kdl-c-b' }, kdlDau(x), dsRows([['Người nhận', KDL_NGUOI.ten], ['CCCD/Mã định danh', h('span', { className: 'tp-num' }, KDL_NGUOI.cccd)], ['Ngày chia sẻ', r[1]]]),
-          h('div', { className: 'qd-c-f kdl-f' }, r[2] ? h(T.StatusBadge, { tone: 'warning', icon: false }, 'Đến ' + r[2]) : h(T.StatusBadge, { tone: 'neutral', icon: false }, 'Không giới hạn'), Btn('Thu hồi', 'secondary', { size: 'sm', className: 'kdl-th', onClick: function () { th[1](x); } }))));
+        h('div', { className: 'kdl-c-b' }, kdlDau(x), dsRows([['Người nhận', KDL_NGUOI.ten], ['Mã định danh', h('span', { className: 'tp-num' }, KDL_NGUOI.cccd)], ['Ngày chia sẻ', r[1]], ['Thời hạn', r[2] ? 'Đến ' + r[2] : 'Không giới hạn']]),
+          h('div', { className: 'qd-c-f kdl-f kdl-f-r' }, Btn(h(F, null, h(T.Icon, { name: 'undo2' }), 'Thu hồi'), 'secondary', { size: 'sm', className: 'kdl-th kdl-thbtn', onClick: function () { th[1](x); } }))));
     })));
   }
   if (t === 'duoc') {
     var k3 = kdlKhop(q3[0]), d3 = [KDL[3]].filter(function (x) { return k3(x.ten + ' ' + KDL_NGUOI.ten); });
     body = h(F, null, kdlTim('Tìm theo tên tài liệu hoặc tên người chia sẻ', q3[0], q3[1], KDL_LOC0, function () { moLoc[1](true); }), !d3.length ? kdlRong() : h('ul', { className: 'qd-list kdl-list' }, d3.map(function (x, i) {
-      return h('li', { key: i, className: 'qd-c qc kdl-c kdl-c2' }, h('div', { className: 'kdl-c-b' }, kdlDau(x),
-        dsRows([['Người chia sẻ', KDL_NGUOI.ten], ['CCCD/Mã định danh', h('span', { className: 'tp-num' }, KDL_NGUOI.cccd)], ['Ngày chia sẻ', '12-12-2026']]),
-        h('div', { className: 'qd-c-f kdl-f' }, h(T.StatusBadge, { tone: 'neutral', icon: false }, 'Không giới hạn'), Btn('Xem tài liệu', 'secondary', { size: 'sm', 'data-pt-go': 'attachment' }))));
+      return h('li', { key: i, className: 'qd-c qc kdl-c kdl-c2' }, h('button', { type: 'button', className: 'kdl-hit', 'aria-label': 'Xem tài liệu ' + x.ten, 'data-pt-go': 'attachment' }), h('div', { className: 'kdl-c-b' }, kdlDau(x),
+        dsRows([['Người chia sẻ', KDL_NGUOI.ten], ['Mã định danh', h('span', { className: 'tp-num' }, KDL_NGUOI.cccd)], ['Ngày chia sẻ', '12-12-2026'], ['Thời hạn', 'Không giới hạn']])));
     })));
   }
   if (t === 'th') {
     var k4 = kdlKhop(q4[0]), d4 = KDL_TH.filter(function (r) { return k4(r[0].ten + ' ' + KDL_NGUOI.ten + ' ' + r[2]); });
     body = h(F, null, kdlTim('Tìm theo tên tài liệu, đối tượng bị thu hồi hoặc lý do', q4[0], q4[1], null), !d4.length ? kdlRong() : h('ul', { className: 'qd-list kdl-list' }, d4.map(function (r, i) {
       return h('li', { key: i, className: 'qd-c qc kdl-c kdl-c2' }, h('div', { className: 'kdl-c-b' }, kdlDau(r[0]), h('div', { className: 'kdl-chip' }, h(T.StatusBadge, { tone: r[3], icon: false }, r[1])),
-        dsRows([['Đối tượng bị thu hồi', KDL_NGUOI.ten], ['CCCD/Mã định danh', h('span', { className: 'tp-num' }, KDL_NGUOI.cccd)], ['Lý do thu hồi', r[2]]])));
+        dsRows([['Đối tượng bị thu hồi', KDL_NGUOI.ten], ['Mã định danh', h('span', { className: 'tp-num' }, KDL_NGUOI.cccd)], ['Lý do thu hồi', r[2]]])));
     })));
   }
   var co = t === 'toi' && chon[0].length;
@@ -22105,27 +22178,77 @@ function KdlDs(p) {
     h(Body, { cls: 'ph-plain' }, h('span', { ref: anchor, hidden: true }), h('div', { className: 'kdl-tabs' }, h(T.Tabs, { label: 'Kho dữ liệu điện tử', value: t, onChange: tab[1], items: KDL_TAB })), body,
       moLoc[0] && host ? h(KdlLocSheet, { host: host, loc: l, onClose: function () { moLoc[1](false); }, onApply: function (v) { loc[1](v); moLoc[1](false); } }) : null,
       th[0] && host ? h(KdlThDlg, { host: host, x: th[0], onClose: function () { th[1](null); } }) : null),
-    co ? h('div', { className: 'ph-foot kdl-bar' }, h('p', { className: 'kdl-bar-t' }, 'Đã chọn ' + chon[0].length + ' tài liệu'), h('div', { className: 'ph-2btn' }, Btn('Chia sẻ và phân quyền', 'secondary', { 'data-pt-go': 'snack:Chức năng đang được phát triển' }), Btn('Giao nộp tài liệu', 'primary', { 'data-pt-go': 'evidence1' }))) : null);
+    co ? h('div', { className: 'ph-foot kdl-bar' }, h('p', { className: 'kdl-bar-t' }, 'Đã chọn ' + chon[0].length + ' tài liệu'), h('div', { className: 'ph-2btn' }, Btn('Chia sẻ và phân quyền', 'secondary', { 'data-pt-go': 'snack:Chức năng đang được phát triển' }), Btn('Giao nộp tài liệu', 'primary', { 'data-pt-go': 'kdlGnNhieu' }))) : null);
 }
 function KdlCt(p) {
   var anchor = React.useRef(null), host = useHost(anchor), x = KDL[0];
-  var xoa = React.useState(!!p.xoa), th = React.useState(p.thuHoi ? x : null), cs = React.useState(p.cs || null);
+  var tb = React.useState(p.tab || 'dk'), xoa = React.useState(!!p.xoa), th = React.useState(p.thuHoi ? x : null), cs = React.useState(p.cs || null);
   var tt = [['Dung lượng', 'PDF · ' + x.kt], ['Số trang', '1 trang'], ['Nguồn tài liệu', x.nguon], ['Nạp lên', x.ngay], ['Trạng thái', 'Đang dùng làm chứng cứ'], ['Vụ án gắn kèm', h('span', { className: 'tp-num' }, x.va)]];
   var dlg = null;
   if (xoa[0]) dlg = h(XnDlg, { title: 'Xác nhận xóa tài liệu', text: 'Bạn có chắc chắn muốn xóa tài liệu ' + KDL[1].ten + ' khỏi kho lưu trữ? Mọi liên kết chia sẻ tài liệu này với người dùng khác sẽ bị thu hồi hiệu lực ngay lập tức.', cancel: 'Hủy bỏ', ok: 'Xác nhận xóa', onKhong: function () { xoa[1](false); }, onOk: function () { xoa[1](false); }, go: 'goSnack:kdl|Xóa tài liệu khỏi kho cá nhân thành công' });
   if (th[0] && host) dlg = h(KdlThDlg, { host: host, x: th[0], loi: p.thuHoi === 'loi', onClose: function () { th[1](null); } });
   if (cs[0] && host) dlg = h(KdlCsSheet, { host: host, x: x, kieu: cs[0], onClose: function () { cs[1](null); }, onThuHoi: function () { cs[1](null); th[1](x); } });
   return h(Phone, { cls: 'ph-hd qh-ph kdl-ph' }, h('header', { className: 'qh' + HdCls() }, h('button', { type: 'button', className: 'tp-icon-btn qh-back', 'aria-label': 'Quay lại', 'data-pt-go': 'back' }, h(T.Icon, { name: 'chevronLeft' })), h('div', { className: 'qh-sel qh-tt' }, h('span', null, h('b', null, 'Chi tiết tài liệu')))),
-    h(Body, { cls: 'ph-plain' }, h('span', { ref: anchor, hidden: true }),
+    h(Body, { cls: 'ph-plain kdl-ctb' }, h('span', { ref: anchor, hidden: true }),
       h('section', { className: 'ph-blk kdl-ct' }, h('div', { className: 'kdl-dau kdl-dau-l' }, kdlO(), h('div', { className: 'kdl-dau-tx' }, h('h2', { className: 'kdl-tt' }, x.ten), h('div', { className: 'kdl-chip' }, h(T.StatusBadge, { tone: 'neutral', icon: false }, x.loai)))),
         h(T.InfoList, { variant: 'rows', items: tt.map(function (r) { return { label: r[0], value: r[1] }; }) }),
-        h('div', { className: 'kdl-act' }, Btn('Giao nộp tài liệu', 'secondary', { size: 'sm', 'data-pt-go': 'evidence1' }), Btn('Tải về', 'secondary', { size: 'sm', 'data-pt-go': 'snack:Đã tải về ' + x.ten + '.pdf' }), Btn('Xóa khỏi Kho', 'ghost', { size: 'sm', className: 'kdl-xoa', onClick: function () { xoa[1](true); } }))),
-      Blk('Đã đính kèm vào đơn', h(F, null, h('p', { className: 'kdl-p' }, 'Các lần giao nộp tài liệu, chứng cứ vào hồ sơ vụ án có sử dụng tài liệu này.'),
-        h('div', { className: 'kdl-dk' }, dsRows([['Biên nhận', h('span', { className: 'tp-num' }, '[Số biên nhận]')], ['Vụ án', h('span', null, h('span', { className: 'tp-num' }, KDL_VA), ' — Tranh chấp quyền sử dụng đất')], ['Ngày nộp', '13-12-2026']]), Btn('Mở vụ án', 'secondary', { size: 'sm', 'data-pt-go': 'caseDetail' })))),
-      Blk('Đang chia sẻ với', h('div', { className: 'kdl-cs' }, h('div', null, h('b', null, KDL_NGUOI.ten), h('p', null, 'CCCD/Định danh: ', h('span', { className: 'tp-num' }, KDL_NGUOI.cccd)), h('p', null, 'Thời hạn: Không giới hạn')), Btn('Thu hồi', 'secondary', { size: 'sm', onClick: function () { th[1](x); } })),
-        { action: h('button', { type: 'button', className: 'kdl-them', onClick: function () { cs[1]('moi'); } }, '+ Thêm người nhận chia sẻ') }),
+        h('div', { className: 'kdl-act' }, h('button', { type: 'button', className: 'kdl-ib', 'data-pt-go': 'attachment' }, h(T.Icon, { name: 'eye' }), 'Xem'), h('button', { type: 'button', className: 'kdl-ib', 'data-pt-go': 'snack:Đã tải về ' + x.ten + '.pdf' }, h(T.Icon, { name: 'download' }), 'Tải về'), h('button', { type: 'button', className: 'kdl-ib', 'aria-label': 'Xóa khỏi Kho', onClick: function () { xoa[1](true); } }, h(T.Icon, { name: 'trash' }), 'Xóa'))),
+      h('section', { className: 'ph-blk kdl-tb' }, h(T.Tabs, { label: 'Thông tin sử dụng tài liệu', value: tb[0], onChange: tb[1], items: [{ key: 'dk', label: 'Đã đính kèm vào đơn' }, { key: 'cs', label: 'Đang chia sẻ với' }] }),
+        tb[0] === 'dk' ? h(F, null, h('p', { className: 'kdl-p' }, 'Các lần giao nộp tài liệu, chứng cứ vào hồ sơ vụ án có sử dụng tài liệu này.'),
+        h('div', { className: 'kdl-dk' }, dsRows([['Biên nhận', h('span', { className: 'tp-num' }, '[Số biên nhận]')], ['Vụ án', h('span', null, h('span', { className: 'tp-num' }, KDL_VA), ' — Tranh chấp quyền sử dụng đất')], ['Ngày nộp', '13-12-2026']]), Btn('Mở vụ án', 'secondary', { size: 'sm', 'data-pt-go': 'caseDetail' }))) : h(F, null, h('div', { className: 'kdl-cs' }, h('div', null, h('b', null, KDL_NGUOI.ten), h('p', null, 'CCCD/Định danh: ', h('span', { className: 'tp-num' }, KDL_NGUOI.cccd)), h('p', null, 'Thời hạn: Không giới hạn')), Btn(h(F, null, h(T.Icon, { name: 'undo2' }), 'Thu hồi'), 'secondary', { size: 'sm', className: 'kdl-thbtn', onClick: function () { th[1](x); } })), h('div', { className: 'kdl-tb-h' }, h('button', { type: 'button', className: 'kdl-them', onClick: function () { cs[1]('moi'); } }, '+ Thêm người nhận chia sẻ')))),
       dlg),
-    h('div', { className: 'ph-foot' }, h('div', { className: 'ph-2btn' }, Btn('Chia sẻ tài liệu', 'secondary', { onClick: function () { cs[1]('moi'); } }), Btn('Xem trước trực tuyến', 'primary', { 'data-pt-go': 'attachment' }))));
+    h('div', { className: 'ph-foot kdl-ct-f' }, h('div', { className: 'ph-2btn' }, Btn('Chia sẻ tài liệu', 'secondary', { onClick: function () { cs[1]('moi'); } }), Btn('Giao nộp tài liệu', 'primary', { 'data-pt-go': 'kdlGn' }))));
+}
+/* v1023: Giao nộp tài liệu, chứng cứ từ Kho (web /kho-du-lieu/giao-nop): chọn vụ án đang giải quyết (mặc định vụ đầu), chọn tài liệu trong kho
+   (tài liệu mang sang từ Kho thì chỉ hiện các tài liệu đó, đã tích sẵn), phiếu giao nộp, ghi chú gửi Tòa án tối đa 300 ký tự; nút Ký số và giao nộp khóa khi chưa đủ */
+function KdlGn(p) {
+  p = p || {};
+  var ids = p.ids || null, ds = ids ? KDL.filter(function (x) { return ids.indexOf(x.id) >= 0; }) : KDL;
+  var anchor = React.useRef(null), host = useHost(anchor), moHs = React.useState(!p.hs0), hs = React.useState(p.hs0 || ''), chon = React.useState(ids ? ids.slice() : []), gc = React.useState('');
+  var va = EVI_HS.filter(function (x) { return x.id === hs[0]; })[0], n = chon[0].length, du = !!va && n > 0;
+  var bat = function (id) { chon[1](chon[0].indexOf(id) >= 0 ? chon[0].filter(function (z) { return z !== id; }) : chon[0].concat([id])); };
+  return h(Phone, { cls: 'ph-hd qh-ph kdl-ph' }, h('header', { className: 'qh' + HdCls() }, h('button', { type: 'button', className: 'tp-icon-btn qh-back', 'aria-label': 'Quay lại', 'data-pt-go': 'back' }, h(T.Icon, { name: 'chevronLeft' })), h('div', { className: 'qh-sel qh-tt' }, h('span', null, h('b', null, 'Giao nộp tài liệu, chứng cứ')))),
+    h(Body, { cls: 'ph-plain kdl-ctb kdl-gnb' }, h('span', { ref: anchor, hidden: true }),
+      h('section', { className: 'ph-blk kdl-gn-hs ph-s1' }, h('div', { className: 'ph-s1-hrow' }, Hd('Hồ sơ, vụ án nhận tài liệu', 1), va ? h('button', { type: 'button', className: 'ph-s1-doi', onClick: function () { moHs[1](true); } }, h(T.Icon, { name: 'pen' }), 'Đổi hồ sơ') : null),
+        va ? h('ul', { className: 'tp-menu2-group tp-menu2-illos ph-proc2 ph-proc2-cards ph-proc2-gon ph-proc2-lv', 'aria-label': 'Hồ sơ, vụ án nhận tài liệu' }, h('li', null, h('div', { className: 'tp-menu2-item' }, h('span', { className: 'tp-menu2-text' }, h('span', null, h('span', { className: 'ph-lv-code' }, va.code), va.name), h('small', null, va.desc)))))
+          : h(T.SelectField, { label: 'Hồ sơ, vụ án nhận tài liệu', placeholder: 'Chọn hồ sơ, vụ án nhận tài liệu', open: moHs[0], onClick: function () { moHs[1](true); } })),
+      moHs[0] && host ? h(LvSheet, { host: host, title: 'Hồ sơ, vụ án nhận tài liệu', onClose: function () { moHs[1](false); } }, h(LvRows, { label: 'Hồ sơ, vụ án nhận tài liệu', menu: true, the: true, cur: hs[0], items: EVI_HS.map(function (x) { return { id: x.id, code: x.code, name: x.name, desc: x.desc }; }), onPick: function (id) { hs[1](id); moHs[1](false); } })) : null,
+      Blk('Chọn tài liệu từ Kho dữ liệu điện tử', h(F, null,
+        h('ul', { className: 'kdl-gn-ds' }, ds.map(function (x) {
+          var on = chon[0].indexOf(x.id) >= 0;
+          return h('li', { key: x.id, className: 'kdl-gn-it' + (on ? ' kdl-gn-on' : '') }, h(ids ? 'div' : 'button', ids ? { className: 'kdl-gn-tx' } : { type: 'button', className: 'kdl-gn-tx', 'aria-pressed': on, onClick: function () { bat(x.id); } }, h('b', { className: 'kdl-ten' }, x.ten), h('small', null, ['PDF', x.kt].concat(x.ky ? ['đã ký số'] : []).concat(['nạp ' + x.ngay]).join(' · '))));
+        })))),
+      Blk('Phiếu giao nộp', h(F, null, dsRows([['Hồ sơ', va ? h('span', { className: 'tp-num' }, va.code) : '— Chưa chọn'], ['Số tài liệu', h('span', { className: 'tp-num' }, String(n))], ['Hình thức', 'Ký số cá nhân']]),
+        n ? null : h('div', { className: 'kdl-note' }, 'Chưa chọn tài liệu nào. Vui lòng tích chọn ít nhất 1 tài liệu ở danh sách bên trái.'),
+        h(T.TextField, { label: 'Ghi chú gửi Tòa án', multiline: true, placeholder: 'Nhập ghi chú gửi Tòa án', maxLength: 300, showCount: true, value: gc[0], onChange: function (e) { gc[1](e.target.value); } })))),
+    h('div', { className: 'ph-foot kdl-ct-f kdl-gn-f' }, Btn('Ký số và giao nộp', 'primary', du ? { 'data-pt-go': 'kdlGnKy' } : { disabled: true })));
+}
+/* v1030: Xem lại và ký gửi (Giao nộp từ Kho) – theo web ModalBienBan; mobile không nhúng xem trước, nút Xem sang màn xem tệp */
+function KdlGnKy(p) {
+  p = p || {};
+  var anchor = React.useRef(null), host = useHost(anchor), ky = React.useState(!!p.daKy), sh = React.useState(false), da = ky[0];
+  var ds = KDL.filter(function (x) { return (p.ids || [1]).indexOf(x.id) >= 0; }), n = ds.length;
+  var tep = ['bien-ban-giao-nhan-tai-lieu-chung-cu.pdf'].concat(ds.map(function (x) { return x.ten + '.pdf'; }));
+  var kyRows = laTC() ? h(KyTcRows, { tep: tep, onXong: function () { ky[1](true); } })
+    : h('li', null, h('span', { className: 'ph-ky-no' }, '1'), h('div', null, h('b', null, 'Hoàng Dương'), h('small', null, 'Người giao nộp'), da ? h('small', { className: 'ph-ky-da' }, KY_LUC) : null),
+      da ? h(T.StatusBadge, { tone: 'success', icon: 'checkCircle' }, 'Đã ký') : h(T.Button, { size: 'sm', icon: 'pen', className: 'ph-ky-btn', onClick: function () { sh[1](true); } }, 'Ký số'));
+  return h(Phone, { cls: 'ph-hd qh-ph kdl-ph' }, h('header', { className: 'qh' + HdCls() }, h('button', { type: 'button', className: 'tp-icon-btn qh-back', 'aria-label': 'Quay lại', 'data-pt-go': 'back' }, h(T.Icon, { name: 'chevronLeft' })), h('div', { className: 'qh-sel qh-tt' }, h('span', null, h('b', null, 'Xem lại và ký gửi')))),
+    h(Body, { cls: 'ph-plain kdl-ctb' }, h('span', { ref: anchor, hidden: true }),
+      Blk('Biên bản giao nhận tài liệu, chứng cứ', h(F, null, h('p', { className: 'kdl-p' }, 'Kiểm tra lại "Biên bản giao nhận tài liệu, chứng cứ", ký số rồi giao nộp tới Tòa án.'),
+        h('ul', { className: 'ph-ky' }, h('li', null, h('div', null, h('b', null, 'Biên bản giao nhận tài liệu, chứng cứ')), IcoBtn('eye', 'Xem biên bản')), kyRows),
+        da ? null : P(n ? 'Cần ký số một lần cho biên bản và ' + n + ' tài liệu đính kèm trước khi giao nộp.' : 'Cần ký số biên bản trước khi giao nộp.', 'ph-muted dt-small'))),
+      sh[0] && host ? ReactDOM.createPortal(h(KySheet, { tep: tep, onClose: function () { sh[1](false); }, onKy: function () { sh[1](false); ky[1](true); } }), host) : null),
+    h('div', { className: 'ph-foot kdl-ct-f' }, h('div', { className: 'ph-2btn' }, Btn('Hủy', 'secondary', { 'data-pt-go': 'back' }), Btn('Giao nộp', 'primary', da ? { 'data-pt-go': 'replace:kdlGnOk' } : { disabled: true }))));
+}
+/* v1023: kết quả giao nộp từ Kho (web giao-nop-tu-kho.tsx khối ketQua) */
+function KdlGnOk() {
+  var va = EVI_HS[0];
+  return h(Phone, { cls: 'ph-ok' },
+    h(Body, { cls: 'ph-ok-b' },
+      h('div', { className: 'ph-success' }, h('span', { className: 'ph-success-ico' }, h(T.Icon, { name: 'checkCircle' })), h('h2', null, 'Giao nộp tài liệu, chứng cứ', h('br'), 'thành công!'),
+        P('Biên nhận điện tử của bạn đã được cấp với số biên nhận:', 'ph-muted'), h('div', { className: 'kdl-gn-so tp-num' }, '[Số biên nhận]'),
+        P(h(F, null, 'Vụ án: ', h('b', { className: 'tp-num' }, va.code), ' — ' + va.name), 'ph-muted'))),
+    h('div', { className: 'ph-col ph-ok-foot' }, Btn('Xem chi tiết vụ án', 'primary', { 'data-pt-go': 'reset:records,cases,caseDetail' }), Btn('Về Kho dữ liệu điện tử', 'secondary', { 'data-pt-go': 'reset:services2,kdl' })));
 }
 var KDL_TH_HAN = ['Không giới hạn', 'Đặt ngày cụ thể'];
 function KdlCsSheet(p) {
@@ -22142,13 +22265,14 @@ function KdlCsSheet(p) {
   var form = h('div', { className: 'kdl-form' },
     h(T.TextField, { label: 'Họ và tên người nhận chia sẻ', required: true, placeholder: 'Nhập họ và tên người nhận chia sẻ', value: ten[0], onChange: function (ev) { ten[1](ev.target.value); if (e.ten) loi[1](Object.assign({}, e, { ten: undefined })); }, error: e.ten }),
     h(T.TextField, { label: 'Số CCCD/Mã định danh người nhận', required: true, placeholder: 'Nhập số CCCD/Mã định danh người nhận', inputMode: 'numeric', maxLength: 12, value: so[0], onChange: function (ev) { so[1](ev.target.value.replace(/\D/g, '').slice(0, 12)); if (e.so) loi[1](Object.assign({}, e, { so: undefined })); }, error: e.so }),
-    h(T.SelectField, { label: 'Thời hạn chia sẻ', labelVisible: true, value: han[0], open: moHan[0], onClick: function () { moHan[1](!moHan[0]); }, options: moHan[0] ? KDL_TH_HAN : undefined, onSelect: function (o) { han[1](typeof o === 'string' ? o : o.label); moHan[1](false); } }),
+    h(T.SelectField, { label: 'Thời hạn chia sẻ', labelVisible: true, value: han[0], open: moHan[0], onClick: function () { moHan[1](true); } }),
+    moHan[0] ? h(LvSheet, { host: p.host, title: 'Thời hạn chia sẻ', onClose: function () { moHan[1](false); } }, h(LvRows, { label: 'Thời hạn chia sẻ', menu: true, cur: han[0], items: KDL_TH_HAN.map(function (t) { return { id: t, name: t }; }), onPick: function (v) { han[1](v); moHan[1](false); } })) : null,
     han[0] === KDL_TH_HAN[1] ? h('div', { className: 'ph-2btn kdl-ngay' }, Tf('Từ ngày', { required: true, placeholder: 'DD-MM-YYYY', defaultValue: '13-12-2026' }), Tf('Đến ngày', { required: true, placeholder: 'DD-MM-YYYY' })) : null,
     h(T.TextField, { label: 'Lời nhắn cho người nhận', multiline: true, placeholder: 'Nhập lời nhắn cho người nhận', maxLength: 200, showCount: true, value: nhan[0], onChange: function (ev) { nhan[1](ev.target.value); } }),
-    h('div', { className: 'kdl-note' }, 'Người nhận chia sẻ có thể xem danh sách tài liệu này tại tab "Được chia sẻ với tôi". Bạn có thể thu hồi quyền bất kỳ lúc nào.'));
+    h('div', { className: 'kdl-note' }, 'Người nhận chia sẻ có thể xem danh sách tài liệu này tại tab "', h('b', null, 'Được chia sẻ với tôi'), '". Bạn có thể thu hồi quyền bất kỳ lúc nào.'));
   var ds = tab[0] === 'ds';
-  var dsEl = h('div', { className: 'kdl-cs kdl-cs-sh' }, h('div', null, h('b', null, KDL_NGUOI.ten), h('p', null, 'Thời hạn: Không giới hạn')), Btn('Thu hồi', 'secondary', { size: 'sm', onClick: p.onThuHoi }));
-  return h(LvSheet, { host: p.host, title: 'Chia sẻ tài liệu', onClose: p.onClose, top: h('div', { className: 'kdl-sh-top' }, h('p', { className: 'kdl-sh-ten' }, x.ten), h(T.Tabs, { label: 'Chia sẻ tài liệu', value: tab[0], onChange: tab[1], items: [{ key: 'moi', label: 'Chia sẻ mới' }, { key: 'ds', label: 'Đang chia sẻ' }] })),
+  var dsEl = h('div', { className: 'kdl-cs kdl-cs-sh' }, h('div', null, h('b', null, KDL_NGUOI.ten), h('p', null, 'Thời hạn: Không giới hạn')), Btn(h(F, null, h(T.Icon, { name: 'undo2' }), 'Thu hồi'), 'secondary', { size: 'sm', className: 'kdl-thbtn', onClick: p.onThuHoi }));
+  return h(LvSheet, { host: p.host, title: 'Chia sẻ tài liệu', onClose: p.onClose, top: h('div', { className: 'kdl-sh-top' }, h(T.Tabs, { label: 'Chia sẻ tài liệu', value: tab[0], onChange: tab[1], items: [{ key: 'moi', label: 'Chia sẻ mới' }, { key: 'ds', label: 'Đang chia sẻ' }] })),
     foot: ds ? null : h(F, null, h(T.Button, { variant: 'secondary', onClick: p.onClose }, 'Hủy'), h(T.Button, { onClick: gui }, 'Xác nhận chia sẻ')) }, ds ? dsEl : form);
 }
 
@@ -23498,9 +23622,16 @@ Object.assign(SCR, {
   kdlCs: ['Kho dữ liệu – Chia sẻ tài liệu', function () { return h(KdlCt, { cs: 'moi' }); }],
   kdlCsLoi: ['Kho dữ liệu – Chia sẻ, bỏ trống ô bắt buộc', function () { return h(KdlCt, { cs: 'loi' }); }],
   kdlCsDs: ['Kho dữ liệu – Chia sẻ, tab Đang chia sẻ', function () { return h(KdlCt, { cs: 'ds' }); }],
-  kdlThuHoi: ['Kho dữ liệu – Thu hồi quyền chia sẻ', function () { return h(KdlCt, { thuHoi: true }); }]
+  kdlThuHoi: ['Kho dữ liệu – Thu hồi quyền chia sẻ', function () { return h(KdlCt, { thuHoi: true }); }],
+  kdlGn: ['Kho dữ liệu – Giao nộp tài liệu, chứng cứ (từ Chi tiết)', function () { return h(KdlGn, { ids: [1] }); }],
+  kdlGnNhieu: ['Kho dữ liệu – Giao nộp tài liệu, chứng cứ (nhiều tài liệu)', function () { return h(KdlGn, { ids: [1, 2] }); }],
+  kdlGnTrong: ['Kho dữ liệu – Giao nộp, chưa chọn tài liệu', function () { return h(KdlGn, { hs0: 'a' }); }],
+  kdlGnDaChon: ['Kho dữ liệu – Giao nộp, đã chọn hồ sơ', function () { return h(KdlGn, { ids: [1], hs0: 'a' }); }],
+  kdlGnKy: ['Kho dữ liệu – Giao nộp, xem lại và ký gửi', function () { return h(KdlGnKy); }],
+  kdlGnKyDa: ['Kho dữ liệu – Giao nộp, đã ký biên bản', function () { return h(KdlGnKy, { daKy: true }); }],
+  kdlGnOk: ['Kho dữ liệu – Giao nộp thành công', function () { return h(KdlGnOk); }]
 });
-GROUPS2.forEach(function (g) { if (g[0] === 'Dịch vụ') Array.prototype.push.apply(g[1], ["kdl","kdlLoc","kdlChon","kdlRong","kdlDa","kdlDuoc","kdlTh","kdlCt","kdlXoa","kdlCs","kdlCsLoi","kdlCsDs","kdlThuHoi"]); });
+GROUPS2.forEach(function (g) { if (g[0] === 'Dịch vụ') Array.prototype.push.apply(g[1], ["kdl","kdlLoc","kdlChon","kdlRong","kdlDa","kdlDuoc","kdlTh","kdlCt","kdlXoa","kdlCs","kdlCsLoi","kdlCsDs","kdlThuHoi","kdlGn","kdlGnNhieu","kdlGnDaChon","kdlGnTrong","kdlGnKy","kdlGnKyDa","kdlGnOk"]); });
 ReactDOM.createRoot(document.getElementById('root')).render(h(Proto));
 
 /* v333: lớp dữ liệu luồng Tổ chức – thay dữ liệu mẫu của người dùng cá nhân (Hoàng Dương, CCCD 001090012345, địa chỉ thường trú) bằng tổ chức mẫu

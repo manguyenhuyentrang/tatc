@@ -1221,9 +1221,16 @@ Object.assign(SCR, {
   kdlCs: ['Kho dữ liệu – Chia sẻ tài liệu', function () { return h(KdlCt, { cs: 'moi' }); }],
   kdlCsLoi: ['Kho dữ liệu – Chia sẻ, bỏ trống ô bắt buộc', function () { return h(KdlCt, { cs: 'loi' }); }],
   kdlCsDs: ['Kho dữ liệu – Chia sẻ, tab Đang chia sẻ', function () { return h(KdlCt, { cs: 'ds' }); }],
-  kdlThuHoi: ['Kho dữ liệu – Thu hồi quyền chia sẻ', function () { return h(KdlCt, { thuHoi: true }); }]
+  kdlThuHoi: ['Kho dữ liệu – Thu hồi quyền chia sẻ', function () { return h(KdlCt, { thuHoi: true }); }],
+  kdlGn: ['Kho dữ liệu – Giao nộp tài liệu, chứng cứ (từ Chi tiết)', function () { return h(KdlGn, { ids: [1] }); }],
+  kdlGnNhieu: ['Kho dữ liệu – Giao nộp tài liệu, chứng cứ (nhiều tài liệu)', function () { return h(KdlGn, { ids: [1, 2] }); }],
+  kdlGnTrong: ['Kho dữ liệu – Giao nộp, chưa chọn tài liệu', function () { return h(KdlGn, { hs0: 'a' }); }],
+  kdlGnDaChon: ['Kho dữ liệu – Giao nộp, đã chọn hồ sơ', function () { return h(KdlGn, { ids: [1], hs0: 'a' }); }],
+  kdlGnKy: ['Kho dữ liệu – Giao nộp, xem lại và ký gửi', function () { return h(KdlGnKy); }],
+  kdlGnKyDa: ['Kho dữ liệu – Giao nộp, đã ký biên bản', function () { return h(KdlGnKy, { daKy: true }); }],
+  kdlGnOk: ['Kho dữ liệu – Giao nộp thành công', function () { return h(KdlGnOk); }]
 });
-GROUPS2.forEach(function (g) { if (g[0] === 'Dịch vụ') Array.prototype.push.apply(g[1], ["kdl","kdlLoc","kdlChon","kdlRong","kdlDa","kdlDuoc","kdlTh","kdlCt","kdlXoa","kdlCs","kdlCsLoi","kdlCsDs","kdlThuHoi"]); });
+GROUPS2.forEach(function (g) { if (g[0] === 'Dịch vụ') Array.prototype.push.apply(g[1], ["kdl","kdlLoc","kdlChon","kdlRong","kdlDa","kdlDuoc","kdlTh","kdlCt","kdlXoa","kdlCs","kdlCsLoi","kdlCsDs","kdlThuHoi","kdlGn","kdlGnNhieu","kdlGnDaChon","kdlGnTrong","kdlGnKy","kdlGnKyDa","kdlGnOk"]); });
 ReactDOM.createRoot(document.getElementById('root')).render(h(Proto));
 
 /* v333: lớp dữ liệu luồng Tổ chức – thay dữ liệu mẫu của người dùng cá nhân (Hoàng Dương, CCCD 001090012345, địa chỉ thường trú) bằng tổ chức mẫu
