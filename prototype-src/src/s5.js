@@ -2663,14 +2663,14 @@ function LcEvSheet(p) {
   var e = p.e, on = e.ht !== 'Trực tiếp', hoan = /hoãn/i.test(e.tt || ''), nq = React.useState(false);
   if (nq[0]) return h(LcNoiQuy, { host: p.host, onClose: function () { nq[1](false); } });
   var foot = p.phongTai ? h('div', { className: 'lc9-sk-a', role: 'status', 'aria-label': 'Đang tải thông tin phòng' }, h('span', { className: 'lc9-sk' }), h('span', { className: 'lc9-sk' }))
-    : e.act.length ? h('div', { className: 'ph-2btn lc-ft' }, e.act.map(function (a) { return Btn(a, a === 'Vào phòng chờ' ? 'primary' : 'secondary', { key: a, 'data-pt-go': lcGo(a) }); }))
+    : e.act.filter(function (a) { return a !== 'Vào phòng chờ'; }).length || on ? h('div', { className: 'ph-2btn lc-ft' }, on ? Btn('Xem nội quy', 'secondary', { key: 'nq', onClick: function () { nq[1](true); } }) : null, e.act.filter(function (a) { return a !== 'Vào phòng chờ'; }).map(function (a) { return Btn(a, 'secondary', { key: a, 'data-pt-go': lcGo(a) }); })) /* v1076 su kien lich nut phong cho */
     : null; /* 11-12: bỏ nút Đóng – trùng nút ✕ */
   var rows = [['Hình thức / Địa điểm', on ? 'Trực tuyến qua hệ thống xét xử điện tử của Tòa án' : e.dd || 'Tại trụ sở Tòa án'], e.toa ? ['Tòa án', e.toa] : null, e.va ? ['Vụ án', e.va] : null,
     e.va ? ['Văn bản ấn định', 'Quyết định đưa vụ án ra xét xử · số [Số quyết định]'] : null, ['Trạng thái phiên', hoan ? h('b', { className: 'lc9-do' }, e.tt) : e.tt || 'Sắp diễn ra'], e.lyDo ? ['Lý do hoãn', e.lyDo] : null].filter(Boolean);
   return h(LvSheet, { host: p.host, title: 'Chi tiết sự kiện lịch', onClose: p.onClose, foot: foot },
     h('div', { className: 'lc-ev' }, h('div', { className: 'lc-dc-h lc9-wrap' }, LcTag(e.loai), on ? h(T.StatusBadge, { tone: 'info', icon: false }, 'Trực tuyến') : null, hoan ? h(T.StatusBadge, { tone: 'danger', icon: false }, 'Đã hoãn') : null,
       h('span', { className: 'lc-dc-gio tp-num' }, h(T.Icon, { name: 'clock' }), e.gio + ' · ' + lcNgay(e.d))), h('b', { className: 'lc-ev-t' }, e.ten),
-      RvKV(rows), on ? h(T.Button, { variant: 'secondary', size: 'sm', className: 'lc9-self lc9-loc', onClick: function () { nq[1](true); } }, 'Xem nội quy') : null));
+      RvKV(rows)));
 }
 var LC_TABS = [{ key: 'lich', label: 'Lịch, phiên tòa' /* 08-12: theo web */ }, { key: 'du', label: 'Buổi phải dự' }, { key: 'qua', label: 'Phiên đã diễn ra' }]; /* v787: Nhắc lịch chuyển vào nút cài đặt ở header; v792: bỏ số đếm trên tab */
 /* cảnh báo khẩn hoãn sát giờ – mọi tab (canh-bao-hoan-khan-cap.tsx) */
@@ -2777,14 +2777,13 @@ function LcScr(p) {
   var tab = React.useState(p.tab || 'lich'), anchor = React.useRef(null), host = useHost(anchor);
   var trung = React.useState(!!p.trung), gap = React.useState(!!p.khanDlg), anKhan = React.useState(false); var khanSh = React.useState(!!p.khanMo || !(p.khanDlg || p.ev || p.evHoan || p.trung || p.tai || p.du === 'load' || p.du === 'err' || p.quaTt === 'load' || p.quaTt === 'err')); /* 11-12: mỗi lần vào màn hiện 1 lần, ✕ tắt trong lượt (v921) */ /* v777; 11-12: popup hoãn sát giờ tự mở khi vào màn, ✕ rồi không hiện lại */
   function doiTab(k) { tab[1](k); if (k === 'du' && !window.__lcGapXem && !lcKhanDaXem() /* 11-12: popup hoãn sát giờ đã hiện thì không mở lại (v919) */) { window.__lcGapXem = 1; gap[1](true); } } /* web: hộp khẩn 1 lần/phiên, đóng xong mới mở bảng trùng lịch */
-  function dongGap() { gap[1](false); if (!window.__lcTrungXem) { window.__lcTrungXem = 1; trung[1](true); } }
-  var moTrung = function () { trung[1](true); };
+  function dongGap() { gap[1](false); } /* v1075 trung lich man rieng */
+  var moTrung = function () { window.__ptGo('calDueClash'); };
   return DsShell('Lịch tố tụng', h(F, null, h('span', { ref: anchor, hidden: true }), /* 08-12: header, tab như Đánh giá */
     h('div', { className: 'dg-tabs lc-tabs' }, h(T.Tabs, { label: 'Lịch tố tụng', value: tab[0], onChange: doiTab, items: LC_TABS })),
     h(LcCanhBao, { an: true /* 11-12: thẻ hoãn sát giờ thành popup */, n: p.khanN, onDong: function () { anKhan[1](true); }, onKhan: function () { khanSh[1](true); }, onTrung: moTrung }),
     tab[0] === 'lich' ? h(LcLich, p) : tab[0] === 'du' ? h(LcDu, Object.assign({}, p, { onTrung: moTrung })) : h(LcQua, p),
     gap[0] && host ? h(LcGapDlg, { host: host, onClose: dongGap }) : null,
-    trung[0] && host ? h(LcTrungSheet, { host: host, cap: LC_TRUNG9, onClose: function () { trung[1](false); } }) : null,
     khanSh[0] && host ? h(LcKhanSheet, { host: host, n: p.khanN, ghi: !p.khanMo, onClose: function () { if (!p.khanMo) lcKhanDanhDau(); khanSh[1](false); }, onHieu: function () { if (!p.khanMo) lcKhanDanhDau(); khanSh[1](false); anKhan[1](true); } }) : null), h('button', { type: 'button', className: 'qh-cd', 'aria-label': 'Cài đặt nhắc lịch', title: 'Cài đặt nhắc lịch', 'data-pt-go': 'calRemind' }, h(T.Icon, { name: 'settings' })));
 }
 function LcLich(p) {
@@ -2814,9 +2813,9 @@ function LcLich(p) {
     lcCalTach(mode[0], { underHead: h(LcLoaiTags, { v: tat[0], set: tat[1], cls: 'lc-tagin lc-tagin-c' }) /* 12-12: thêm lại tag loại ở chế độ Lịch (v935, hoàn tác v933) */ /* 11-12: mỗi loại một tag dưới hàng tháng (v914) */, className: 'lc-cal-o lc-cal-dinh' /* 12-12: cố định khi cuộn ở mọi chế độ (v939) */ /* 11-12: cố định khi cuộn (Tuần, Danh sách); lc-cal-o: lịch tháng ô ngày + vạch màu (PA D) */, prevDays: new Date(nn, tt - 1, 0).getDate() /* 11-12: ô đầu/cuối hiện ngày tháng trước/sau mờ */, dayMarks: lcVach(ds) /* 11-12: vạch màu loại lịch ở đáy ô ngày */, monthLabel: 'Tháng ' + tt + ' Năm ' + nn, onTitle: noop /* v782: bộ chọn tháng theo hệ điều hành – prototype báo snack (luật R) */, modeList: ['month', 'list'], modeLabels: { month: 'Lịch' }, swipeMonths: true /* 11-12: vuốt ngang lưới ngày đổi tháng */, navButtons: false /* 11-12: bỏ 2 nút ‹ › */, modeIcons: [{ value: 'month', icon: 'calendar', label: 'Xem dạng lịch' }, { value: 'list', icon: 'list', label: 'Xem dạng danh sách' }] /* 11-12: thanh chế độ thành công tắc biểu tượng cuối hàng tháng (PA D) */, collapsed: gon[0], onCollapse: gon[1] /* 11-12: gộp Tuần + Tháng thành Lịch – thu gọn = hàng tuần, mở rộng = cả tháng, tay nắm đáy lịch (PA A) */, mode: mode[0], onModeChange: mode[1], offset: (new Date(nn, tt - 1, 1).getDay() + 6) % 7, days: new Date(nn, tt, 0).getDate(), week: LC_WEEK, today: laT11 ? 4 : null, selected: laT11 ? sel[0] : null,
       eventDays: ds.map(function (e) { return e.d; }), onSelect: sel[1], onToday: function () { thg[1]([11, 2026]); sel[1](4); }, onPrev: function () { doiThang(-1); }, onNext: function () { doiThang(1); }, legend: 'Có buổi phải dự hoặc lịch hẹn' , foot: false /* v783: bỏ hàng chân */ }),
     mode[0] === 'list' ? h('section', { className: 'lc-sec' }, tim, /* 11-12: bỏ dòng Danh sách sự kiện trong kỳ */
-      ds.length ? h('ul', { className: 'lc-rows' }, ds.map(function (e) { return LcRow(e, mo); })) : LcRong(), chuThich)
+      ds.length ? h('ul', { className: 'lc-rows' }, ds.map(function (e) { return LcRowPc(e, mo); })) : LcRong(), chuThich)
       : h('section', { className: 'lc-sec' }, /* 08-12: bỏ dòng Ngày … · n việc trong ngày */
-        ngay.length ? h('ul', { className: 'lc-rows' }, ngay.map(function (e) { return LcRow(e, mo); })) /* 08-12: thẻ ngày đồng nhất thẻ Danh sách */
+        ngay.length ? h('ul', { className: 'lc-rows' }, ngay.map(function (e) { return LcRowPc(e, mo); })) /* 08-12: thẻ ngày đồng nhất thẻ Danh sách */
           : locAn ? h('div', { className: 'lc-rong2 lc-rong2-c', role: 'status' }, /* 12-12: trống do bỏ chọn tag loại – thẻ viền đứt, biểu tượng lịch trong ô tròn + Không có sự kiện (kiểu C, v929) */
             h('span', { className: 'lc-rong2-ico', 'aria-hidden': 'true' }, h(T.Icon, { name: 'calendar' })), h('b', null, 'Không có sự kiện'))
           : !ky.length ? /* mục 5 (10-12): kỳ không có sự kiện – khối báo trong khung dưới lịch */ h('div', { className: 'lc9-ky lc9-ky-duoi' }, h('b', null, 'Không có sự kiện nào trong ' + (gon[0] ? 'tuần này' : 'tháng ' + tt + ' năm ' + nn)), h('p', null, 'Sự kiện tự xuất hiện khi có văn bản tống đạt mang mốc thời gian.'),
@@ -2947,19 +2946,18 @@ function lc13Chan(o, s) { /* v951 (12-12): chân thẻ Buổi phải dự theo d
      hết hạn: 2 nút disabled + câu E1 tp-hs-note; phiên trực tuyến: Button secondary "Vào phòng chờ trực tuyến".
      chân thẻ: LinkArrow "Xem văn bản gốc" (không mũi tên) | "Chi tiết phiên →" */
   var cho = s.tuongTac && s.can && !s.daPh, a = [];
-  if (cho && !s.het) a.push(h('p', { key: 'han', className: 'tp-hs-note tp-hs-note-warning' }, 'Hạn xác nhận trực tuyến ', h('span', { className: 'tp-num' }, (o.han || ['[Hạn xác nhận]'])[0])));
-  if (cho) a.push(h('div', { key: 'nut', className: 'lc16-2' },
+  /* v1055: bỏ dòng Hạn xác nhận trực tuyến */
+  if (cho && !s.het /* v1046 (14-12): hết hạn thì ẩn 2 nút, chỉ giữ câu hướng dẫn */) a.push(h('div', { key: 'nut', className: 'lc16-2' },
     Btn('Báo vắng mặt', 'tonal', { size: 'sm', disabled: !!s.het, 'data-pt-go': s.het ? undefined : 'attendAbsent' }),
     Btn('Xác nhận tham dự', 'primary', { size: 'sm', disabled: !!s.het, 'data-pt-go': s.het ? undefined : o.online ? 'attendReplyOnline' : 'attendReply' })));
-  if (cho && s.het) a.push(h('p', { key: 'het', className: 'tp-hs-note' }, 'Đã hết thời hạn xác nhận trực tuyến. Vui lòng liên hệ trực tiếp Thư ký phiên tòa nếu có thay đổi đột xuất.'));
+  /* v1051 (14-12): bỏ câu hết hạn xác nhận ở thẻ Buổi phải dự */
   if (s.tuongTac && o.online && !s.don) {
     a.push(Btn('Vào phòng chờ trực tuyến', 'secondary', { key: 'pc', size: 'sm', disabled: !!s.khongDu, 'data-pt-go': s.khongDu ? undefined : 'waitingRoom' }));
     if (s.khongDu) a.push(h('p', { key: 'ly', className: 'tp-hs-note' }, s.lyDo));
   }
   var vb = o.giay ? h('span', { className: 'lc16-lk', 'data-pt-go': 'hearingDocView', onClickCapture: function () { window.__lcVb = o.giay[0]; } }, h(T.LinkArrow, { arrow: false }, 'Xem văn bản gốc')) : null;
   var ct = s.don ? null : h('span', { className: 'lc16-lk', 'data-pt-go': o.go }, h(T.LinkArrow, null, 'Chi tiết phiên'));
-  return h(F, null, a.length ? h('div', { className: 'lc16-act' }, a) : null,
-    vb || ct ? h('div', { className: 'lc16-foot' }, vb || h('span'), ct) : null);
+  return h(F, null, a.length ? h('div', { className: 'lc16-act' }, a) : null /* v1045 (14-12): bỏ hàng Xem văn bản gốc | Chi tiết phiên, chạm thẻ để xem chi tiết */);
 }
 function LcBuoi(p) { /* v789: thẻ kiểu Đơn khởi kiện, đủ trường hợp web TheBuoiPhaiDuCard */
   var o = p.o, can = o.can !== false, don = !!o.don, td = o.thayThe ? null : o.thayDoi;
@@ -2998,7 +2996,8 @@ function LcBuoi(p) { /* v789: thẻ kiểu Đơn khởi kiện, đủ trường 
       o.dang ? h(T.StatusBadge, { tone: 'success' }, 'Đang diễn ra') : null,
       o.trung ? h('button', { type: 'button', className: 'lc17-trung', onClick: p.onTrung, 'aria-label': 'Trùng lịch – xem chi tiết' }, h(T.StatusBadge, { tone: 'danger', icon: 'alert' }, 'Trùng lịch')) : null),
     h('div', { className: 'qc-th' }, h('b', { className: 'qc-t' }, o.tieu)),
-    h('dl', { className: 'qc-ben' }, rows.map(function (b) { return h('div', { key: b[0] }, h('dt', null, b[0] + ':'), h('dd', null, b[1])); })),
+    h('div', { className: 'lcx-m' } /* v1044 (14-12): thứ tự vụ án → hình thức · phòng · tòa → các thông tin còn lại */, h('small', { className: 'lcx-va' } /* v1052: bỏ biểu tượng, sát tên phiên, đường kẻ mảnh dưới */, rows[0][1]), h('small', null, h(T.Icon, { name: 'clock' }), (o.online ? 'Trực tuyến' : 'Trực tiếp') + ' · ', h('span', { className: 'tp-num' }, o.tg), o.con && !o.thayDoi ? ' · ' + o.con : null) /* v1050: dòng thời gian */, h('small', null, h(T.Icon, { name: 'mapPin' }), [o.dd, o.toa].filter(Boolean).join(' · ')) /* v1050: dòng địa điểm */,
+      rows.slice(1).filter(function (b) { return b[0] !== 'Địa điểm' && b[0] !== 'Hình thức' && b[0] !== 'Thời gian'; }).map(function (b) { return h('small', { key: b[0] }, b[0] === 'Điểm cầu' ? h(T.Icon, { name: 'building' }) : null /* v1056: biểu tượng Điểm cầu (PA A) */, b[0] === 'Thời gian' ? b[1] : h(F, null, b[0] + ': ', b[1])); })),
     td && td.khan ? null : box, /* v798: bỏ khối khẩn cấp + lịch sử thay đổi lịch ở thẻ danh sách */ null /* v949 (12-12): bỏ khối Bản án/QĐ ở thẻ */,
     lc13Chan(o, { can: can, tuongTac: tuongTac, daPh: daPh, het: het, khongDu: khongDu, lyDo: lyDo, don: don })); /* 12-12: chân thẻ kiểu B (v946) */
   return the;
@@ -3024,8 +3023,8 @@ function lcNutVb(r) { return r.loai === 'TCD' ? 'Xem phiếu hẹn' : r.loai ===
 function LcQua(p) { /* v796: thẻ theo UI Buổi phải dự, giữ 2 nút */
   var gt = null; /* 12-12: bỏ khối giới thiệu Các buổi đã diễn ra (v927) */ var gtCu = h('div', { className: 'lc-khoi lc9-gt' }, h('b', null, 'Các buổi đã diễn ra'), h('p', null, 'Lưu vết những buổi bạn đã dự hoặc vắng mặt, kèm kết quả và văn bản phát sinh. Dùng để đối chiếu khi cần trình bày lại quá trình tham gia tố tụng.'));
   if (p.quaTt === 'load' || p.quaTt === 'err') return h(F, null, gt, h(LcLoc, { dem: null, qua: true }), lcTai('Đang tải…', p.quaTt === 'err' ? 'Không tải được danh sách phiên.' : null));
-  if (p.quaTt === 'empty') return h(F, null, gt, h(LcLoc, { dem: '0 buổi đã diễn ra', qua: true }), h('div', { className: 'lc-khoi' }, h(T.EmptyState, { variant: 'center', icon: 'calendar', title: 'Chưa có buổi nào đã diễn ra.', className: 'lc9-es' })));
-  return h(F, null, gt, h(LcLoc, { dem: LC_QUA9.length + ' buổi đã diễn ra', qua: true }), h('ul', { className: 'qd-list' }, LC_QUA9.map(function (r) {
+  if (p.quaTt === 'empty') return h(F, null, gt, h(LcLoc, { dem: null /* 14-12: bỏ dòng đếm (v1042) */, qua: true }), h('div', { className: 'lc-khoi' }, h(T.EmptyState, { variant: 'center', icon: 'calendar', title: 'Chưa có buổi nào đã diễn ra.', className: 'lc9-es' })));
+  return h(F, null, gt, h(LcLoc, { dem: null /* 14-12: bỏ dòng "n buổi đã diễn ra" (v1042) */, qua: true }), h('ul', { className: 'qd-list' }, LC_QUA9.map(function (r) {
     var nut = lcNutVb(r), chon = function () { window.__vaSel = { ma: r.va, ten: r.vaTen }; };
     var rows = [r.va ? ['Vụ án', h('span', null, h('span', { className: 'tp-num' }, r.va), ' · ' + r.vaTen)] : null,
       ['Thời gian', h('span', { className: 'tp-num' }, r.tg)], ['Địa điểm', r.dd + ' – ' + r.toa], ['Kết quả', r.nd]].filter(Boolean);
@@ -3078,6 +3077,7 @@ function LcNhac(p) {
 }
 
 /* --- Chi tiết phiên tòa (phien-toa.tsx ChiTietPhienToa) – 09-12 demo: dựng theo biến thể (LC_PT9) --- */
+var LC_LS_MOI = [{ ngay: '26-11-2026', loai: 'Ấn định phiên', nd: 'Phiên mở lúc 15-12-2026 · 08:30', qd: '2611-QA-07/GTT', ngayQd: '26-11-2026', vbT: 'Quyết định đưa vụ án ra xét xử' }, { ngay: '26-11-2026', loai: 'Đã tạm ngừng · Ấn định lại', cu: '15-12-2026 · 08:30', moi: '15-12-2026 · 15:00', qd: '2611-QA-08/QĐ-TNPT', ngayQd: '26-11-2026', vbT: 'Quyết định đưa vụ án ra xét xử' }, { ngay: '26-11-2026', loai: 'Đã đổi lịch · Ấn định lại', cu: '15-12-2026 · 15:00', moi: '22-12-2026 · 08:30', qd: '2611-QA-09/TB-MLPT', ngayQd: '26-11-2026', vbT: 'Quyết định đưa vụ án ra xét xử' }]; /* v1068: theo ảnh web Lịch sử tố tụng */
 var LC_LS = [{ ngay: '27-10-2026', loai: 'Ấn định phiên', nd: 'Quyết định đưa vụ án ra xét xử – mở phiên 14:00 06-11-2026', qd: '[Số quyết định]', ngayQd: '27-10-2026', vbT: 'Quyết định đưa vụ án ra xét xử' },
   { ngay: '28-10-2026', loai: 'Tống đạt giấy triệu tập', nd: 'Giấy triệu tập số [Số giấy triệu tập]' }];
 var LC_LSH = [{ ngay: '21-10-2026', loai: 'Ấn định phiên', nd: 'Quyết định đưa vụ án ra xét xử – mở phiên 08:00 04-11-2026', qd: '[Số quyết định]', ngayQd: '21-10-2026', vbT: 'Quyết định đưa vụ án ra xét xử' },
@@ -3109,7 +3109,7 @@ var LC_NQ9 = [['Thời gian tham gia', 'Đương sự có mặt tại phòng x�
   ['Nghiêm cấm', 'Nghiêm cấm ghi âm, ghi hình, phát trực tiếp hoặc chia sẻ đường dẫn phòng xử án cho cá nhân khác không có thẩm quyền.']];
 /* Nội quy phiên trực tuyến (ModalNoiQuyTrucTuyen) – mục 62: câu chữ web, nút Đã hiểu */
 function LcNoiQuy(p) {
-  return h(LvSheet, { host: p.host, title: 'Nội quy phiên tòa, phiên họp trực tuyến', onClose: p.onClose, foot: Btn('Đã hiểu', 'secondary', { block: true, className: 'lc9-loc', onClick: p.onClose }) }, h('div', { className: 'lc-nq' },
+  return h(LvSheet, { host: p.host, title: 'Nội quy phiên tòa, phiên họp trực tuyến', onClose: p.onClose, }, h('div', { className: 'lc-nq' },
     NvCall({ tone: 'info', icon: 'info', title: 'Căn cứ' }, 'Nghị quyết số 33/2021/QH15 của Quốc hội và Thông tư liên tịch số 05/2021/TTLT-TANDTC-VKSNDTC-BCA-BQP-BTP.'),
     h('ol', null, LC_NQ9.map(function (x) { return h('li', { key: x[0] }, h('b', null, x[0] + ': '), x[1]); }))));
 }
@@ -3121,6 +3121,70 @@ function lcTepVang(f) {
 function lc13Con(han) { /* số ngày còn tới hạn xác nhận, mốc "hôm nay" của dữ liệu mẫu 04-11-2026 */
   var m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(han || ''); if (!m) return null;
   var n = Math.round((new Date(+m[3], +m[2] - 1, +m[1]) - new Date(2026, 10, 4)) / 864e5); return n > 0 ? 'còn ' + n + ' ngày' : n === 0 ? 'hạn hôm nay' : null;
+}
+function LcDetailMoi(p) { /* v1057–v1058 (14-12): Chi tiết phiên tòa theo design system – khối đầu dòng biểu tượng, hộp hoãn/thay đổi lịch/trùng lịch, Tham dự trực tuyến, Văn bản, Lịch sử tố tụng, Phản hồi; chân màn 2 nút khi chưa phản hồi và còn hạn */
+  p = p || {};
+  var k = p.v || (p.hoan ? 'hoan' : p.done ? 'done' : 'chua'), d = window.__lcCur && window.__lcCur.v === k ? window.__lcCur : LC_PT9[k];
+  var anchor = React.useRef(null), host = useHost(anchor), sh = React.useState(p.sheet === 'nq' ? 'nq' : null);
+  if (p.tt) return h(LcDetail, p);
+  var hoan = !!d.hoan, on = !!d.online, ph = d.ph, het = ph === 'het';
+  var khoa = hoan ? 'Phiên tòa đã có quyết định hoãn' : ph === 'vang' ? 'Bạn đã báo vắng mặt tại phiên này' : d.tdc ? 'Vụ án đang tạm đình chỉ giải quyết nên phiên tạm dừng' : d.khong ? 'Phiên không thuộc diện phải tham dự' : null;
+  var nhan = hoan ? ['Đã hoãn', 'danger'] : d.tdc ? ['Tạm dừng · vụ án tạm đình chỉ', 'neutral'] : ['Sắp diễn ra', 'info'];
+  var chua = !hoan && !d.tdc && !d.khong && ph !== 'xn' && ph !== 'vang';
+  var tinh = hoan || d.tdc || d.khong ? null : ph === 'xn' ? ['Đã xác nhận tham dự', 'success'] : ph === 'vang' ? ['Đã báo vắng mặt', 'warning'] : het ? ['Hết hạn xác nhận', 'danger'] : ['Chưa trả lời', 'warning'];
+  var con = lc13Con(d.han), dcTen = d.dc || 'Điểm cầu cá nhân (tự bảo đảm thiết bị)', vbTen = d.vbTen || 'Quyết định đưa vụ án ra xét xử', dl = d.doiLich;
+  function dong(icon, noiDung) { return h('small', { key: icon }, h(T.Icon, { name: icon }), noiDung); }
+  var hopHoan = hoan ? h('div', { role: 'alert' }, NoteBox(h(F, null, h('p', null, h('b', null, d.khan ? 'Phiên tòa đã hoãn sát giờ' : 'Phiên tòa đã hoãn')),
+    h('p', null, (d.qd ? 'Quyết định hoãn số ' + d.qd.so + '. ' : '') + (d.khan ? 'Quyết định ban hành sát giờ mở phiên (dưới 24 giờ). Đương sự vui lòng không di chuyển đến trụ sở Tòa án.' : 'Tòa án đã cập nhật trạng thái hoãn và thông báo tới các bên tham gia tố tụng.')),
+    d.moi ? h('p', { className: 'lc9-moi' }, 'Lịch mới: ' + d.moi + ' · ', h('button', { type: 'button', className: 'vk-link lc9-va', 'data-pt-go': 'hearingDetailResetN' }, 'Xem phiên mới')) : h('p', null, 'Chưa ấn định lịch mới. Bạn sẽ nhận thông báo khi Tòa án có lịch mới.')))) : null;
+  var hopDoi = dl ? h('div', { className: 'va4-td va4-td-' + (dl.khan ? 'khan' : 'thuong'), role: 'alert' },
+    h('b', null, dl.khan ? '[KHẨN CẤP — Hoãn phiên trong vòng 24 giờ]' : 'Thay đổi lịch do Tòa án quyết định'), dl.khan ? null : h('span', { className: 'va4-tag va4-tag-cam' }, 'Hoãn'),
+    h('p', null, h('b', null, 'Lịch cũ ' + dl.cu), ' — ' + dl.lyDo)) : null;
+  var trung = d.trung ? h(LcTrungBanCt, { n: d.trung, onMo: function () { window.__ptGo('hearingDetailClash'); } }) : null;
+  var dau = h('section', { className: 'ph-blk lcd-dau' },
+    h('div', { className: 'lcd-tag' }, d.loai ? LcTag(d.loai) : null, h(T.StatusBadge, { tone: nhan[1] }, nhan[0]), tinh ? h('span', { className: 'tp-badge tp-badge-' + tinh[1] }, tinh[0]) : null),
+    h('h1', { className: 'lcd-t' }, d.tieu),
+    h('div', { className: 'lcx-m' },
+      h('small', { className: 'lcx-va' }, d.va + ' · ' + d.vaTen) /* v1067: dòng xám, không liên kết */,
+      dong('clock', h(F, null, (on ? 'Trực tuyến' : 'Trực tiếp') + ' · ', hoan ? h('s', { className: 'tp-num' }, d.tg) : h('span', { className: 'tp-num' }, d.tg), !hoan && d.con ? ' · ' + d.con : null)),
+      dong('mapPin', [d.dd, d.toa].filter(Boolean).join(' · ')),
+      dong('user', h(F, null, 'Vai trò của bạn: ', h('b', null, d.vt)))), /* v1059: bỏ nút Xem vụ án */ hopHoan, hopDoi, trung);
+  var truc = on ? Blk('Tham dự trực tuyến', h(F, null,
+    RvKV([['Điểm cầu', dcTen], ['Mã phòng', h('span', { className: 'tp-num' }, 'TA1-7Q4K-29')], ['Mật khẩu', h('span', { className: 'tp-num' }, '583 214')], ['Trạng thái', h('span', { className: d.ttXanh ? 'lc9-xanh' : undefined }, d.ttPhong || 'Mở trước giờ xử 30 phút')]]),
+    khoa ? VaLy(khoa) : h('div', { className: 'lcd-2' } /* v1060: 2 nút một hàng */, Btn('Xem nội quy', 'secondary', { size: 'sm', onClick: function () { sh[1]('nq'); } }), Btn('Vào phòng chờ trực tuyến', 'primary', { size: 'sm', 'data-pt-go': 'waitingRoom' })))) : null;
+  function dongVb(ten, dongs, nut) { return h('div', { className: 'lcd-vb' }, h('span', { className: 'lcd-vb-i' }, h(T.Icon, { name: 'file' })), h('div', null, h('b', null, ten), dongs.map(function (x, i) { return h('small', { key: i }, x); })), nut); }
+  var vb = hoan ? h(F, null,
+      Blk('Thông tin quyết định', d.qd ? dongVb('Quyết định hoãn phiên tòa', ['Số: ' + d.qd.so, 'Ngày ban hành: ' + d.qd.ngay, 'Lý do: ' + d.qd.lyDo],
+        h('div', { className: 'lcd-ib' }, h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Xem Quyết định hoãn phiên tòa', 'data-pt-go': 'mailDetail', onClickCapture: vaMoVb('Quyết định hoãn phiên tòa', d.qd.so, d.qd.ngay) }, h(T.Icon, { name: 'eye' })), h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Tải về Quyết định hoãn phiên tòa', 'data-pt-go': 'snack:Đã tải về Quyết định hoãn phiên tòa.pdf' }, h(T.Icon, { name: 'download' }))))
+        : h('p', { className: 'lcd-ghi' }, 'Chưa có văn bản quyết định hoãn được đồng bộ.')),
+      d.vbTruoc ? Blk('Văn bản đã ấn định trước khi hoãn', dongVb('Quyết định đưa vụ án ra xét xử', ['Số: [Số quyết định]', 'Ngày ban hành: 21-10-2026', 'Ký bởi: [Người ký] ([Chức vụ])'],
+        h('div', { className: 'lcd-ib' }, h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Xem Quyết định đưa vụ án ra xét xử', 'data-pt-go': 'mailDetail', onClickCapture: vaMoVb('Quyết định đưa vụ án ra xét xử', '[Số quyết định]', '21-10-2026') }, h(T.Icon, { name: 'eye' })), h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Tải về Quyết định đưa vụ án ra xét xử', 'data-pt-go': 'snack:Đã tải về Quyết định đưa vụ án ra xét xử.pdf' }, h(T.Icon, { name: 'download' }))))) : null)
+    : Blk('Văn bản ấn định', dongVb(vbTen, [h(F, null, 'Số: ', h('span', { className: 'tp-num' }, d.vbSo || '[Số quyết định]')), h(F, null, 'Ban hành ngày: ', h('span', { className: 'tp-num' }, d.vbNgay || 'Đang cập nhật'))],
+      h('div', { className: 'lcd-ib' }, h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Xem ' + vbTen, 'data-pt-go': d.vbKhongTep ? 'hearingDecree' : 'hearingDocView', onClickCapture: function () { window.__lcVb = vbTen; } }, h(T.Icon, { name: 'eye' })), h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Tải về ' + vbTen, 'data-pt-go': d.vbKhongTep ? 'hearingDecree' : 'snack:Đã tải về ' + vbTen + '.pdf' }, h(T.Icon, { name: 'download' })))));
+  var lsDs = LC_LS_MOI; /* v1068: dữ liệu mẫu theo web */
+  var ls = Blk('Lịch sử tố tụng', h('ol', { className: 'g1 lcd-ls' } /* v1066: kiểu lịch sử đơn */, lsDs.map(function (x, i) {
+    return h('li', { key: i, className: 'g1-2' + (i === lsDs.length - 1 ? ' g1-now' : '') }, h('time', { className: 'g1-t2 tp-num' }, h('b', null, x.ngay)),
+      h('span', { className: 'g1-dot', 'aria-hidden': 'true' }), h('div', { className: 'g1-c' }, h('b', null, x.loai),
+        x.cu ? h('small', null, 'Lịch cũ: ' + x.cu) : null, x.cu ? h('small', null, 'Lịch mới: ' + x.moi) : x.nd ? h('small', null, x.nd) : null,
+        x.lyDo ? h('small', null, 'Lý do: ' + x.lyDo) : null,
+        x.qd ? h('div', { className: 'lsq' } /* v1068 */, h('small', null, 'Quyết định số: ', h('span', { className: 'tp-num' }, x.qd), ' (' + x.ngayQd + ')'), h('div', { className: 'lcd-ib' }, h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Xem văn bản ' + x.qd, 'data-pt-go': 'mailDetail', onClickCapture: vaMoVb(x.vbT, x.qd, x.ngayQd) }, h(T.Icon, { name: 'eye' })))) : null));
+  })));
+  var han = d.han ? h('p', { className: 'tp-hs-note tp-hs-note-' + (het ? 'danger' : 'warning') }, 'Hạn xác nhận trực tuyến ', h('span', { className: 'tp-num' }, d.han), !het && con ? ' · ' + con : null) : null;
+  var repNd = hoan ? h('p', { className: 'lcd-ghi' }, 'Phiên tòa đã có Quyết định hoãn của Tòa án nên đương sự không cần gửi phản hồi xác nhận tham dự.')
+    : d.tdc ? h('p', { className: 'lcd-ghi' }, 'Vụ án đang tạm đình chỉ giải quyết (Điều 214 BLTTDS) nên phiên tạm dừng, chưa cần phản hồi tham dự.')
+    : d.khong ? h('p', { className: 'lcd-ghi' }, 'Loại phiên này không thuộc diện phải gửi phản hồi xác nhận tham dự trước (chỉ áp dụng bắt buộc đối với phiên tòa xét xử và phiên hòa giải, đối thoại theo Điều 227, 228 BLTTDS).')
+    : ph === 'xn' || ph === 'vang' ? h('div', { className: 'phr' } /* v1079 phan hoi tham du theo web */,
+      h('div', { className: 'phr-h' }, h('span', { className: 'phr-ic phr-ic-' + (ph === 'xn' ? 'ok' : 'vang') }, h(T.Icon, { name: ph === 'xn' ? 'checkCircle' : 'alert' })),
+        h('div', null, h('b', null, ph === 'xn' ? 'Đã xác nhận có mặt' : 'Đã báo vắng mặt'), h('small', { className: 'tp-num' }, 'Lúc ' + (d.lucPh || (ph === 'xn' ? '03-11-2026 09:12' : '03-11-2026 10:05'))))),
+      ph === 'xn' ? (on ? phrKV([['Điểm cầu tham dự', dcTen]]) : null) : phrKV([['Lý do', LC_LYDO[0]], ['Chi tiết lý do', LC_CT], ['Tài liệu đính kèm', phrTep(LC_TEP[0])]]),
+      d.hetDoi ? h('p', { className: 'phr-het' }, h(T.Icon, { name: 'clock' }), 'Đã hết hạn đổi phản hồi trực tuyến')
+        : Btn(ph === 'xn' ? 'Đổi sang báo vắng' : 'Đổi sang có mặt', 'secondary', { size: 'sm', block: true, 'data-pt-go': ph === 'xn' ? 'attendAbsentSwitch' : 'attendReplySwitch' }))
+    : het ? NoteBox(h(F, null, h('p', null, h('b', null, 'Đã hết thời hạn xác nhận trực tuyến.')), h('p', null, 'Vui lòng liên hệ trực tiếp Thư ký phiên tòa nếu có thay đổi đột xuất.')))
+    : han || h('p', { className: 'tp-hs-note tp-hs-note-warning' }, 'Hạn xác nhận trực tuyến ', h('span', { className: 'tp-num' }, '[Hạn xác nhận]'));
+  var rep = Blk('Phản hồi tham dự của bạn', h(F, null, repNd, chua && !het ? h('div', { className: 'lcd-2' } /* v1061: 2 nút trong khối Phản hồi */, Btn('Báo vắng mặt', 'secondary', { size: 'sm', 'data-pt-go': 'attendAbsent' }), Btn('Xác nhận tham dự', 'primary', { size: 'sm', 'data-pt-go': on ? 'attendReplyOnline' : 'attendReply' })) : null));
+  var foot = null; /* v1061: bỏ chân màn */
+  return SubS('Chi tiết phiên tòa', h('div', { className: 'lcd' }, h('span', { ref: anchor, hidden: true }), dau, vb, truc /* v1062: đổi vị trí */, hoan ? null : rep /* v1071: đã hoãn thì ẩn khối Phản hồi */, ls /* v1064: xuống cuối */,
+    sh[0] === 'nq' && host ? h(LcNoiQuy, { host: host, onClose: function () { sh[1](null); } }) : null), foot);
 }
 function LcDetail(p) { /* v946 (12-12): kiểu A theo mẫu Chi tiết đơn – đầu màn (mã vụ án · giờ mở, tiêu đề, huy hiệu), Việc cần làm có 2 nút, tab Thông tin phiên / Văn bản / Lịch sử tố tụng */
   p = p || {};
@@ -3225,17 +3289,18 @@ function LcReply(p) {
   var dich = vang || tu === 'va' ? 'back' : 'replace:hearingDetailDone'; /* v539: gửi xong không thanh thông báo; Chi tiết vụ án giữ bản gốc */
   function them() { if (fs[0].length >= 3) { fe[1]('Chỉ được đính kèm tối đa 3 tệp.'); return; } fe[1](null); dang[1](true); setTimeout(function () { dang[1](false); fs[1](function (a) { return a.concat([LC_TEP.filter(function (x) { return a.indexOf(x) < 0; })[0]]); }); }, 700); }
   function guiDi() { if (vang && (eLy || eCt || eTep)) { err[1](true); return; } gui[1](true); setTimeout(function () { window.__ptGo(dich); }, 800); }
-  var seg = h('div', { className: 'va4-seg-o' }, h(T.SegmentedControl, { label: 'Phản hồi', value: v[0], onChange: v[1], disabled: het, className: 'va4-seg' + (vang ? ' va4-seg-vang' : ''), options: [{ value: 'co', label: 'Xác nhận có mặt', disabled: !!p.doi }, { value: 'vang', label: 'Báo vắng mặt' }] }));
+  var seg = h('div', { className: 'bpd-chon' + (het ? ' bpd-khoa' : '') }, h(ChonThe, { label: 'Phản hồi', v: v[0], onPick: function (x) { if (het || (p.doi && x === 'co')) return; v[1](x); }, items: [{ id: 'co', t: 'Xác nhận có mặt' }, { id: 'vang', t: 'Báo vắng mặt' }] }));
   var dauVang = vang ? h(F, null, FCard('Thông tin phiên', RvKV([['Phiên', 'Phiên tòa sơ thẩm'], ['Vụ án', h('span', { className: 'tp-num' }, 'DS-2026-0012')], ['Thời gian', h('span', { className: 'tp-num' }, on ? '08:30 · 05-11-2026' : '14:00 · 06-11-2026')],
       ['Địa điểm', on ? COURT1 + ' – Phòng họp trực tuyến số 2' : COURT1 + ' – Phòng xử án số 1']]), true), /* v946 (12-12): báo vắng kiểu A */
     FCard('Phản hồi', h(F, null, seg, p.doi ? P('Bạn đã xác nhận có mặt; chức năng này chỉ cho phép báo vắng mặt.', 'ph-muted lc-sm') : null,
       h('div', { className: 'va4-cb lc13-cb', role: 'note' }, h(T.Icon, { name: 'alert' }), h('p', null, 'Nếu vắng mặt không có lý do chính đáng hoặc không có đơn xin xét xử vắng mặt, Tòa án có quyền đình chỉ giải quyết hoặc tiến hành xét xử vắng mặt theo quy định của pháp luật.'))), true)) : null;
+  dauVang = null; /* v1072 bao vang dau giong xac nhan */
   return SubS('Phản hồi tham dự phiên', h(F, null, dauVang,
-    vang ? null : h('section', { className: 'lc-hd va4-full' }, LcTag('PT'), h('b', { className: 'lc-hd-t' }, 'Phiên tòa sơ thẩm — DS-2026-0012'), h('p', { className: 'pt-c-m tp-num' }, on ? '05-11-2026 08:30' : '06-11-2026 14:00'),
+    h('section', { className: 'lc-hd va4-full' }, LcTag('PT'), h('b', { className: 'lc-hd-t' }, 'Phiên tòa sơ thẩm — DS-2026-0012'), h('p', { className: 'pt-c-m tp-num' }, on ? '05-11-2026 08:30' : '06-11-2026 14:00'),
       h('p', { className: 'pt-c-m' }, on ? COURT1 + ' – Phòng họp trực tuyến số 2' : COURT1 + ' – Phòng xử án số 1'),
       /* người dùng 22/11: giữ nút chuyển 2 đoạn, gộp chung khối thông tin phiên */
-      h('div', { className: 'va4-seg-o' }, h(T.SegmentedControl, { label: 'Phản hồi', value: v[0], onChange: v[1], disabled: het, className: 'va4-seg' + (vang ? ' va4-seg-vang' : ''), options: [{ value: 'co', label: 'Xác nhận có mặt', disabled: !!p.doi }, { value: 'vang', label: 'Báo vắng mặt' }] })),
-        p.doi ? P('Bạn đã xác nhận có mặt; chức năng này chỉ cho phép báo vắng mặt.', 'ph-muted lc-sm') : null), /* 09-12 demo (mục 53) */
+      h('div', { className: 'bpd-chon' + (het ? ' bpd-khoa' : '') }, h(ChonThe, { label: 'Phản hồi', v: v[0], onPick: function (x) { if (het || (p.doi && x === 'co')) return; v[1](x); }, items: [{ id: 'co', t: 'Xác nhận có mặt' }, { id: 'vang', t: 'Báo vắng mặt' }] })),
+        p.doi ? P('Bạn đã xác nhận có mặt; chức năng này chỉ cho phép báo vắng mặt.', 'ph-muted lc-sm') : null, vang ? h('div', { className: 'va4-cb lc13-cb', role: 'note' }, h(T.Icon, { name: 'alert' }), h('p', null, 'Nếu vắng mặt không có lý do chính đáng hoặc không có đơn xin xét xử vắng mặt, Tòa án có quyền đình chỉ giải quyết hoặc tiến hành xét xử vắng mặt theo quy định của pháp luật.')) : null), /* 09-12 demo (mục 53); v1072: lưu ý vắng mặt trong khối đầu */
     het ? h('div', { className: 'lc-khoi va4-full' }, h('div', { className: 'va4-loi', role: 'alert' }, h('b', null, 'Đã hết thời hạn xác nhận trực tuyến.'), ' Vui lòng liên hệ trực tiếp Thư ký phiên tòa nếu có thay đổi đột xuất.')) : null,
     !vang && on ? Blk('Điểm cầu tham dự', h(ChonThe, { label: 'Điểm cầu tham dự', v: dc[0], onPick: dc[1], items: LC_DC.map(function (x) { return { id: x.id, t: x.name }; }) }), { cls: 'bx-blk' }) : null, /* người dùng 22/11 (4E.2): điểm cầu hiện luôn trên màn, không mở bảng từ đáy */
     vang ? h(F, null, /* v946 (12-12): báo vắng kiểu A theo mẫu Soạn đơn – khối thu gọn Lý do vắng mặt, Tài liệu chứng minh (dòng tệp), Đề nghị, Xin hoãn */
@@ -9610,3 +9675,170 @@ function HomeTinTg() {
       h('span', { className: 'dvg-tx' }, h('b', null, x.ten), h('small', null, x.mo)));
   }));
 }
+
+/* v1070 ct phien trung lich kieu dai */
+function LcTrungBanCt(p) {
+  return LcBan(p.n > 1 ? 'Buổi này trùng lịch với ' + p.n + ' buổi khác.' : 'Buổi này trùng lịch với 1 buổi khác.', null, p.onMo);
+}
+
+/* v1073 buoi phai du dong nhat */
+LcRoom = function (p) {
+  p = p || {};
+  var tt = p.tt || (p.loi ? 'err' : 'open'), nl = React.useState(!!p.bam);
+  var nhan = tt === 'early' ? ['Chưa đến giờ', 'info'] : tt === 'live' ? ['Đang diễn ra', 'success'] : ['Phòng chờ đã mở', 'success'];
+  var vao = function () { if (tt === 'nolink' || tt === 'err') nl[1](true); else window.__ptGo('phongHopExt'); };
+  var dau = h('section', { className: 'lc-hd va4-full' }, h('div', { className: 'lcd-tag' }, LcTag('PT'), h(T.StatusBadge, { tone: nhan[1] }, nhan[0])),
+    h('b', { className: 'lc-hd-t' }, 'Phiên tòa sơ thẩm — DS-2026-0012'), h('p', { className: 'pt-c-m tp-num' }, '05-11-2026 08:30'), h('p', { className: 'pt-c-m' }, COURT1 + ' – Phòng họp trực tuyến số 2'));
+  var phong = Blk('Phòng họp trực tuyến', h('div', { className: 'bpd-f' },
+    tt === 'err' ? h('p', { className: 'va4-loi', role: 'alert' }, 'Không tải được nội dung văn bản của Tòa án (đường dẫn phòng họp). Vui lòng thử lại sau.')
+      : RvKV([['Giấy triệu tập', h('span', { className: 'tp-num' }, '[Số giấy triệu tập]')], ['Điểm cầu', LC_DC[0].name]].concat(p.noCode ? [] : [['Mã phòng', h('span', { className: 'tp-num' }, 'TA1-7Q4K-29')], ['Mật khẩu', h('span', { className: 'tp-num' }, '583 214')]],
+        [['Mở phòng chờ', h('span', { className: 'tp-num' }, '08:00 · 05-11-2026')]])),
+    h('div', { className: 'va4-cb', role: 'note' }, h(T.Icon, { name: 'info' }), h('p', null, 'Phiên tòa trực tuyến được ghi âm, ghi hình. Bạn phải ngồi tại điểm cầu đã đăng ký, giữ nghiêm túc như tại phòng xử án; tự ý rời điểm cầu bị coi là vắng mặt. Nếu mất kết nối quá 10 phút, Hội đồng xét xử quyết định tiếp tục hay tạm ngừng phiên.')),
+    nl[0] ? h('p', { className: 'va4-loi', role: 'alert' }, 'Văn bản chưa có đường dẫn phòng họp trực tuyến hợp lệ.') : null));
+  return SubS('Phòng chờ trực tuyến', h('div', { className: 'lcd' }, dau, phong),
+    h('div', { className: 'va4-room-f' }, tt === 'early' ? h('p', { className: 'va4-han' }, 'Mở vào phòng lúc 08:00 ngày 05-11-2026') : null,
+      Bar(h(T.Button, { block: true, disabled: tt === 'early', className: 'va4-vao' + (tt === 'early' ? ' va4-khoa' : ''), onClick: tt === 'early' ? undefined : vao }, 'Vào phòng xét xử trực tuyến'))));
+};
+
+/* v1075 trung lich man rieng */
+function LcTrungScr() {
+  return SubS('Cảnh báo trùng lịch', h('div', { className: 'lc-trung lc12 lc13-tr lct-man' }, Blk(null, NoteBox(h('p', null, 'Hệ thống phát hiện các phiên dưới đây ', h('b', null, 'trùng giờ'), ' hoặc ', h('b', null, 'cách nhau dưới 120 phút khác tòa án'), ' (kể cả hai phiên của cùng một vụ án). Theo Điều 233, 235 Bộ luật Tố tụng Dân sự, vui lòng chọn hướng giải quyết:'))),
+    LC_TRUNG9.map(function (c, i) {
+      return h('ul', { key: i, className: 'qd-list lc13-cap', 'aria-label': 'Cặp phiên trùng lịch ' + (i + 1) }, c.map(function (x) {
+        var chon = function () { window.__vaSel = { ma: x.ma, ten: x.ten }; };
+        var rows = [['Vụ án', h('span', null, h('span', { className: 'tp-num' }, x.ma), x.ten ? ' · ' + x.ten : null)], ['Thời gian', h('span', { className: 'tp-num' }, x.tg || 'Chưa xác định thời gian')], ['Địa điểm', (x.dd ? x.dd + ' – ' : '') + x.toa]];
+        return h('li', { key: x.ma + x.tg, className: 'qd-c qc' },
+          h('div', { className: 'qc-top' }, h(T.StatusBadge, { tone: x.tt[1] }, x.tt[0])),
+          h('div', { className: 'qc-th' }, h('b', { className: 'qc-t' }, x.loai)),
+          h('dl', { className: 'qc-ben' }, rows.map(function (r) { return h('div', { key: r[0] }, h('dt', null, r[0] + ':'), h('dd', null, r[1])); })),
+          h('div', { className: 'qd-c-f qc-vk vkx-box qd-vk' }, h('p', { className: 'qc-vk-h vkx-h' }, 'Việc cần làm'), h('ul', { className: 'qc-vk-l' },
+            h('li', { className: 'vk-card vka vkx vkr-xanh' }, h('button', { type: 'button', className: 'vka-b', 'data-pt-go': 'caseDetailHoan', onClickCapture: chon, 'aria-label': 'Làm đơn xin hoãn phiên này' },
+              h('span', { className: 'vka-tx' }, h('b', null, 'Làm đơn xin hoãn phiên này'), h('small', null, 'Không có thời hạn')), h('span', { className: 'vkd-chv', 'aria-hidden': 'true' }, h(T.Icon, { name: 'chevronRight' })))))));
+      }));
+    })));
+}
+
+/* v1076 su kien lich nut phong cho */
+function LcRowPc(e, onMo) {
+  if (e.act.indexOf('Vào phòng chờ') < 0) return LcRow(e, onMo);
+  var r = LcRow(e, onMo);
+  return h('li', { key: e.id, className: 'lc-row-pc' }, r.props.children, h('div', { className: 'lc-row-pc-a' }, Btn('Vào phòng chờ', 'primary', { size: 'sm', icon: 'arrowRight', 'data-pt-go': lcGo('Vào phòng chờ') })));
+}
+
+/* v1077 nut phong cho can trai */
+LcRowPc = function (e, onMo) {
+  if (e.act.indexOf('Vào phòng chờ') < 0) return LcRow(e, onMo);
+  var dm = (e.d < 10 ? '0' : '') + e.d + '/11/2026', mo = function () { onMo(e); };
+  return h('li', { key: e.id }, h('div', { className: 'lc-row lc-row-pc2 tp-tag-' + LC_LOAI[e.loai][1], role: 'button', tabIndex: 0, onClick: mo, onKeyDown: function (k) { if (k.target === k.currentTarget && (k.key === 'Enter' || k.key === ' ')) { k.preventDefault(); mo(); } } },
+    h('span', { className: 'l3-gn' }, h('small', null, e.d === LC_HOM_NAY ? 'Hôm nay' : lsThu(e.d + '/11/2026')), h('b', { className: 'tp-num' }, e.gio || dm), e.gio ? h('span', { className: 'tp-num' }, dm) : null), h('i', { className: 'lc-row-bar', 'aria-hidden': 'true' }),
+    h('span', { className: 'lc-row-tx' }, h('span', { className: 'lc-dc-h lc-row-h' }, LcTag(e.loai), /hoãn/i.test(e.tt || '') ? h(T.StatusBadge, { tone: 'danger' }, 'Đã hoãn') : null),
+      h('b', null, e.ten), h('small', null, lcInfo(e, false)),
+      h('span', { className: 'lc-row-pc-a', onClick: function (k) { k.stopPropagation(); } }, Btn('Vào phòng chờ', 'primary', { size: 'sm', icon: 'arrowRight', 'data-pt-go': lcGo('Vào phòng chờ') })))));
+};
+
+/* v1078 phong cho bang tu day */
+function LcRoomSheet(p) {
+  var tt = p.tt || (p.loi ? 'err' : 'open'), nl = React.useState(!!p.bam);
+  var nhan = tt === 'early' ? ['Chưa đến giờ', 'info'] : tt === 'live' ? ['Đang diễn ra', 'success'] : ['Phòng chờ đã mở', 'success'];
+  var vao = function () { if (tt === 'nolink' || tt === 'err') nl[1](true); else { p.onClose(true); window.__ptGo('phongHopExt'); } };
+  var foot = h('div', { className: 'va4-room-f lcr-f' }, tt === 'early' ? h('p', { className: 'va4-han' }, 'Mở vào phòng lúc 08:00 ngày 05-11-2026') : null,
+    h(T.Button, { block: true, disabled: tt === 'early', className: 'va4-vao' + (tt === 'early' ? ' va4-khoa' : ''), onClick: tt === 'early' ? undefined : vao }, 'Vào phòng xét xử trực tuyến'));
+  return h(LvSheet, { host: p.host, title: 'Phòng chờ trực tuyến', onClose: function () { p.onClose(); }, foot: foot },
+    h('div', { className: 'lcr' },
+      h('div', { className: 'lcr-dau' }, h('div', { className: 'lcd-tag' }, LcTag('PT'), h(T.StatusBadge, { tone: nhan[1] }, nhan[0])),
+        h('b', { className: 'lc-hd-t' }, 'Phiên tòa sơ thẩm — DS-2026-0012'), h('p', { className: 'pt-c-m tp-num' }, '05-11-2026 08:30'), h('p', { className: 'pt-c-m' }, COURT1 + ' – Phòng họp trực tuyến số 2')),
+      tt === 'err' ? h('p', { className: 'va4-loi', role: 'alert' }, 'Không tải được nội dung văn bản của Tòa án (đường dẫn phòng họp). Vui lòng thử lại sau.')
+        : RvKV([['Giấy triệu tập', h('span', { className: 'tp-num' }, '[Số giấy triệu tập]')], ['Điểm cầu', LC_DC[0].name]].concat(p.noCode ? [] : [['Mã phòng', h('span', { className: 'tp-num' }, 'TA1-7Q4K-29')], ['Mật khẩu', h('span', { className: 'tp-num' }, '583 214')]],
+          [['Mở phòng chờ', h('span', { className: 'tp-num' }, '08:00 · 05-11-2026')]])),
+      h('div', { className: 'va4-cb', role: 'note' }, h(T.Icon, { name: 'info' }), h('p', null, 'Phiên tòa trực tuyến được ghi âm, ghi hình. Bạn phải ngồi tại điểm cầu đã đăng ký, giữ nghiêm túc như tại phòng xử án; tự ý rời điểm cầu bị coi là vắng mặt. Nếu mất kết nối quá 10 phút, Hội đồng xét xử quyết định tiếp tục hay tạm ngừng phiên.')),
+      nl[0] ? h('p', { className: 'va4-loi', role: 'alert' }, 'Văn bản chưa có đường dẫn phòng họp trực tuyến hợp lệ.') : null));
+}
+/* mã màn Phòng chờ: bảng mở sẵn trên nền Chi tiết phiên trực tuyến; đóng bảng thì quay lại */
+LcRoom = function (p) {
+  p = p || {};
+  var hs = React.useState(null);
+  React.useEffect(function () { hs[1](document.querySelector('.pt-phone .ph') || document.querySelector('.ph')); }, []);
+  return h(F, null, h(LcDetailMoi, { v: 'online' }), hs[0] ? h(LcRoomSheet, Object.assign({}, p, { host: hs[0], onClose: function (di) { if (!di) window.__ptGo('back'); } })) : null);
+};
+/* mọi nút "Vào phòng chờ" (data-pt-go="waitingRoom") mở bảng trên màn đang xem, không chuyển màn */
+(function () {
+  if (window.__lcRoomBat) return; window.__lcRoomBat = 1;
+  window.addEventListener('click', function (e) {
+    var g = e.target.closest && e.target.closest('[data-pt-go="waitingRoom"]'); if (!g) return;
+    var host = g.closest('.ph'); if (!host) return;
+    e.preventDefault(); e.stopPropagation();
+    var box = document.createElement('div'); host.appendChild(box);
+    var root = ReactDOM.createRoot(box);
+    root.render(h(LcRoomSheet, { host: host, onClose: function () { setTimeout(function () { root.unmount(); box.remove(); }, 0); } }));
+  }, true);
+})();
+
+/* v1079 phan hoi tham du theo web */
+/* nhãn – giá trị của khối Phản hồi: hiện đủ, không cắt 5 dòng / Xem toàn bộ */
+function phrKV(items) { return h('dl', { className: 'ph-rvkv phr-kv' }, items.map(function (r) { return h('div', { key: r[0] }, h('dt', null, r[0]), h('dd', null, r[1])); })); }
+function phrTep(f) {
+  return h('div', { className: 'phr-tep' }, h(T.Icon, { name: 'file' }), h('span', { className: 'phr-tep-n' }, f),
+    h('button', { type: 'button', className: 'phr-tep-x', 'aria-label': 'Xem ' + f, 'data-pt-go': 'attachment', onClickCapture: function () { window.__ibFile = f; } }, h(T.Icon, { name: 'eye' })));
+}
+LC_PT9.vangHet = Object.assign({}, LC_PT9.vang, { hetDoi: true });
+
+/* v1080 phien da dien ra dong nhat */
+function lcQuaDong(r) {
+  return h('div', { className: 'lcx-m' }, r.va ? h('small', { className: 'lcx-va' }, h('span', { className: 'tp-num' }, r.va), ' · ' + r.vaTen) : null,
+    h('small', null, h(T.Icon, { name: 'clock' }), h('span', { className: 'tp-num' }, r.tg)),
+    h('small', null, h(T.Icon, { name: 'mapPin' }), [r.dd, r.toa].filter(Boolean).join(' · ')));
+}
+LcQua = function (p) {
+  if (p.quaTt === 'load' || p.quaTt === 'err') return h(F, null, h(LcLoc, { dem: null, qua: true }), lcTai('Đang tải…', p.quaTt === 'err' ? 'Không tải được danh sách phiên.' : null));
+  if (p.quaTt === 'empty') return h(F, null, h(LcLoc, { dem: null, qua: true }), h('div', { className: 'lc-khoi' }, h(T.EmptyState, { variant: 'center', icon: 'calendar', title: 'Chưa có buổi nào đã diễn ra.', className: 'lc9-es' })));
+  return h(F, null, h(LcLoc, { dem: null, qua: true }), h('ul', { className: 'qd-list' }, LC_QUA9.map(function (r) {
+    var nut = lcNutVb(r), mo = function () { window.__lcPs = { nut: nut, r: r }; }, chon = function () { window.__vaSel = { ma: r.va, ten: r.vaTen }; };
+    return h('li', { key: r.id }, h('div', { className: 'qd-c qc lc13 lcq lcq-d' },
+      h('button', { type: 'button', className: 'ph-mail2-hit', 'aria-label': 'Xem chi tiết: ' + r.ten, 'data-pt-go': 'calPastDoc', onClickCapture: mo }),
+      h('div', { className: 'qc-top lc17-top' }, LcTag(r.loai), h(T.StatusBadge, { tone: r.kq[1], icon: false }, r.kq[0])),
+      h('div', { className: 'qc-th' }, h('b', { className: 'qc-t' }, r.ten)),
+      lcQuaDong(r, h('small', { className: 'lcq-kq2' }, h(T.Icon, { name: 'file' }), h('b', null, 'Kết quả: '), r.nd)),
+      h('div', { className: r.va ? 'lc16-2 lcq-nut' : 'lcq-nut' }, Btn(nut, 'secondary', { size: 'sm', block: !r.va, 'data-pt-go': 'calPastDoc', onClickCapture: mo }),
+        r.va ? Btn('Hồ sơ vụ án', 'secondary', { size: 'sm', 'data-pt-go': 'caseDetail', onClickCapture: chon }) : null)));
+  })));
+};
+LcVbPs = function (p) {
+  p = p || {};
+  var s = window.__lcPs || { nut: 'Xem quyết định', r: LC_QUA9[0] }, r = s.r;
+  var ten = s.nut.replace(/^Xem /, ''); ten = ten.charAt(0).toUpperCase() + ten.slice(1);
+  var ngay = r.tg.split(' · ')[1];
+  var dau = h('section', { className: 'ph-blk lcd-dau' }, h('div', { className: 'lcd-tag' }, LcTag(r.loai), h(T.StatusBadge, { tone: r.kq[1], icon: false }, r.kq[0])),
+    h('h1', { className: 'lcd-t' }, r.ten), lcQuaDong(r));
+  var vb = Blk('Văn bản phát sinh', p.chua ? NoteBox(h('p', null, 'Văn bản đang được Tòa án cập nhật tống đạt điện tử.'))
+    : h('div', { className: 'lcd-vb' }, h('span', { className: 'lcd-vb-i' }, h(T.Icon, { name: 'file' })),
+      h('div', null, h('b', null, ten), h('small', null, 'Số: [Số văn bản]'), h('small', null, 'Ban hành ngày: ' + ngay)),
+      h('div', { className: 'lcd-ib' }, h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Xem ' + ten, 'data-pt-go': 'mailDetail', onClickCapture: vaMoVb(ten, '[Số văn bản]', ngay) }, h(T.Icon, { name: 'eye' })))));
+  return SubS('Chi tiết phiên đã diễn ra', h('div', { className: 'lcd' }, dau, Blk('Kết quả', h('p', { className: 'lcq-nd' }, r.nd)), vb), null);
+};
+
+/* v1081 su kien lich giay trieu tap + noi quy */
+LcEvSheet = function (p) {
+  var e = p.e, on = e.ht !== 'Trực tiếp', hoan = /hoãn/i.test(e.tt || ''), nq = React.useState(false), PA = 'D';
+  if (nq[0]) return h(LcNoiQuy, { host: p.host, onClose: function () { nq[1](false); } });
+  var vbs = e.act.filter(function (a) { return a !== 'Vào phòng chờ'; });
+  var foot = p.phongTai ? h('div', { className: 'lc9-sk-a', role: 'status', 'aria-label': 'Đang tải thông tin phòng' }, h('span', { className: 'lc9-sk' }), h('span', { className: 'lc9-sk' })) : null;
+  var htVal = on ? 'Trực tuyến qua hệ thống xét xử điện tử của Tòa án' : e.dd || 'Tại trụ sở Tòa án';
+  if (on && PA === 'D') htVal = h('div', { className: 'lcev-ht' }, h('span', null, htVal), Btn('Xem nội quy', 'secondary', { size: 'sm', onClick: function () { nq[1](true); } }));
+  var rows = [['Hình thức / Địa điểm', htVal], e.toa ? ['Tòa án', e.toa] : null, e.va ? ['Vụ án', e.va] : null,
+    e.va ? ['Văn bản ấn định', 'Quyết định đưa vụ án ra xét xử · số [Số quyết định]'] : null, ['Trạng thái phiên', hoan ? h('b', { className: 'lc9-do' }, e.tt) : e.tt || 'Sắp diễn ra'], e.lyDo ? ['Lý do hoãn', e.lyDo] : null].filter(Boolean);
+  function dong(key, ten, phu, nut) { return h('div', { key: key, className: 'lcd-vb' }, h('span', { className: 'lcd-vb-i' }, h(T.Icon, { name: 'file' })), h('div', null, h('b', null, ten), phu ? h('small', null, phu) : null),
+    h('div', { className: 'lcd-ib' }, h('button', Object.assign({ type: 'button', className: 'tp-icon-btn', 'aria-label': 'Xem ' + ten }, nut), h(T.Icon, { name: 'eye' })))); }
+  var ds = vbs.map(function (a) { var t = a.replace(/^Xem /, ''); t = t.charAt(0).toUpperCase() + t.slice(1); return dong(a, t, 'Số: [Số văn bản]', { 'data-pt-go': lcGo(a) }); });
+  if (on && PA === 'C') ds.push(dong('nq', 'Nội quy phiên tòa, phiên họp trực tuyến', null, { onClick: function () { nq[1](true); } }));
+  return h(LvSheet, { host: p.host, title: 'Chi tiết sự kiện lịch', onClose: p.onClose, foot: foot },
+    h('div', { className: 'lc-ev' }, h('div', { className: 'lc-dc-h lc9-wrap' }, LcTag(e.loai), on ? h(T.StatusBadge, { tone: 'info', icon: false }, 'Trực tuyến') : null, hoan ? h(T.StatusBadge, { tone: 'danger', icon: false }, 'Đã hoãn') : null,
+      h('span', { className: 'lc-dc-gio tp-num' }, h(T.Icon, { name: 'clock' }), e.gio + ' · ' + lcNgay(e.d))), h('b', { className: 'lc-ev-t' }, e.ten),
+      (on && PA === 'D' ? phrKV(rows) : RvKV(rows)), ds.length ? h('div', { className: 'lcev-vb' }, ds) : null));
+};
+
+/* v1082 phien qua ket qua */
+lcQuaDong = function (r, them) {
+  return h('div', { className: 'lcx-m' }, r.va ? h('small', { className: 'lcx-va' }, h('span', { className: 'tp-num' }, r.va), ' · ' + r.vaTen) : null,
+    h('small', null, h(T.Icon, { name: 'clock' }), h('span', { className: 'tp-num' }, r.tg)),
+    h('small', null, h(T.Icon, { name: 'mapPin' }), [r.dd, r.toa].filter(Boolean).join(' · ')), them || null);
+};

@@ -5496,3 +5496,102 @@ section.ckb.qbx-b.lc9-ban{align-items:center;gap:8px;padding:12px}
 .kdl-ctb .kdl-p+.ph-ky{margin-top:-8px}
 
 .kdl-f.kdl-f-r{justify-content:flex-end}
+
+/* v1042: bỏ đường kẻ giữa ô tìm và dải cảnh báo */
+.ph-body:has(>.lc-cb:not(:empty))>.lc-bar:has(.fx-search){border-bottom:0!important}
+
+/* v1044: thẻ Buổi phải dự dạng dòng mô tả */
+.lcx-m{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.lcx-m small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+/* v1049: thẻ Buổi phải dự PA B – chữ 14 đen, biểu tượng đầu dòng */
+.lcx-m{gap:6px;margin-top:6px}
+.lcx-m small{display:block;position:relative;padding-left:24px;font:400 14px/20px var(--font-sans);color:var(--ink)}
+.lcx-m small .tp-ico{position:absolute;left:0;top:2px;width:16px;height:16px;color:var(--ink-muted)}
+/* v1052: dòng vụ án sát tên phiên + đường kẻ mảnh */
+.lcx-m{margin-top:2px}
+.lcx-m small.lcx-va{padding:0 0 10px;margin-bottom:4px;border-bottom:1px solid var(--border)}
+/* v1053: dòng vụ án chữ xám 12/16 đậm, sát tên phiên (cách 2px) */
+.lc13 .lcx-m{margin-top:-4px}
+.lcx-m small.lcx-va{font:400 12px/16px var(--font-sans);color:var(--ink-muted)} /* v1054: in thường */
+
+/* v1057: Chi tiết phiên tòa mới */
+.lcd{display:flex;flex-direction:column;gap:8px}
+.lcd .lc9-cb{margin:0}
+.lcd-tag{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lcd-t{margin:0;font:700 18px/26px var(--font-sans);color:var(--ink)}
+.lcd-dau{gap:8px}
+.lcd-dau .lcx-m{margin-top:-4px}
+.lcd-lk{align-self:flex-start}
+.lcd-ghi{margin:0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.lcd-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lcd-2 .tp-btn{width:100%}
+.lcd-vb{display:flex;gap:12px;align-items:center}
+.lcd-vb>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lcd-vb b{font:500 14px/20px var(--font-sans);color:var(--ink)}
+.lcd-vb small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.lcd-vb-i{flex:none;width:40px;height:40px;border-radius:var(--radius-md);background:var(--surface-sunken);display:grid;place-items:center;color:var(--ink-muted)}
+.lcd-vb-i .tp-ico{width:20px;height:20px}
+.lcd .tp-hs-note{margin:0}
+
+/* v1058: Chi tiết phiên tòa – khối rộng 100%, nút Xem/Tải về chỉ biểu tượng có viền, hộp cảnh báo trong khối đầu */
+.lcd-ib{display:flex;flex:none;margin-right:-10px}
+.lcd>.ph-blk{margin-left:0;margin-right:0;border-radius:0;box-shadow:none;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ph-steps>.lcd{margin-left:0;margin-right:0}.lcd>[role=alert]>.ph-s1-note,.lcd>.va4-td,.lcd>.lc9-cb{border-radius:0;border-left:0;border-right:0;margin:0}.lcd-vb>div.lcd-ib{flex:none;flex-direction:row;gap:0;margin-right:-10px}
+.lcd-vb>div.lcd-ib{gap:8px;margin-right:0}.lcd-ib .tp-icon-btn{width:36px;height:36px;border:1px solid var(--border);border-radius:var(--radius-sm)}.lcd-ib .tp-icon-btn .tp-ico{width:18px;height:18px}
+
+/* v1059: khối vụ án trong Chi tiết phiên tòa */
+.lcx-m .lcd-va-c{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 6px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-sunken);text-align:left;cursor:pointer}.lcd-va-i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:var(--radius-sm);background:var(--surface);color:var(--ink-muted)}.lcd-va-i .tp-ico{width:18px;height:18px}.lcd-va-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.lcd-va-t b{font:500 14px/20px var(--font-sans);color:var(--ink)}.lcx-m .lcd-va-t small{padding:0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}.lcd-va-c>.tp-ico{flex:none;width:16px;height:16px;color:var(--ink-muted)}
+.lcx-m .lcd-va-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lcx-m .lcd-va-c{background:var(--info-tint);border-color:var(--info-border)}.lcd-va-i{background:var(--brand-50);color:var(--brand-text)}
+
+/* v1060: 2 nút một hàng khối Tham dự trực tuyến */
+.lcd-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lcd-2 .tp-btn{width:100%;min-width:0;padding:0 8px}
+
+/* v1063: nhãn loại phiên cân với nhãn trạng thái */
+.lcd-tag .lc-tag{align-self:center;padding:3px 10px 3px 8px;border:1px solid transparent;margin:0}
+
+/* v1065: tiêu đề phiên 16px */
+.lcd-t{font:700 16px/24px var(--font-sans)}
+
+/* v1066: Lịch sử tố tụng kiểu lịch sử đơn */
+.lcd-ls{margin:0}.lcd-ls .g1-c .tp-btn{margin-top:4px}
+
+/* v1068: dòng quyết định + nút xem biểu tượng trong Lịch sử tố tụng */
+.g1-c .lsq{display:flex;align-items:center;gap:8px;width:100%}.g1-c .lsq small{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lsq .lcd-ib{flex:none;display:flex}
+.lsq .lcd-ib{flex:none;display:flex;margin-right:0}.g1-c .lsq{align-self:stretch;width:auto}
+
+/* v1073 buoi phai du dong nhat */
+.bpd-ph,.bpd-f{display:flex;flex-direction:column;gap:12px}
+.bpd-chon{margin-top:12px}.bpd-chon .mg-opts{margin:0}
+.bpd-khoa{opacity:.5;pointer-events:none}
+.lcd>.lc-khoi{margin:0}
+
+/* v1074 bieu tuong dong phien 14px */
+.lcx-m small .tp-ico{width:14px;height:14px;top:3px}
+
+/* v1075 trung lich man rieng */
+.lct-man{gap:12px}
+
+/* v1076 su kien lich nut phong cho */
+.lc-row-pc{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface)}.lc-row-pc>.lc-row{border:0;border-radius:var(--radius-md) var(--radius-md) 0 0}.lc-row-pc-a{display:flex;justify-content:flex-end;padding:0 12px 12px}
+
+/* v1077 nut phong cho can trai */
+.lc-row-pc2 .lc-row-pc-a{display:flex;justify-content:flex-start;padding:0;margin-top:8px}
+
+/* v1078 phong cho bang tu day */
+.lcr{display:flex;flex-direction:column;gap:12px}.lcr-dau{display:flex;flex-direction:column;gap:6px;padding-bottom:12px;border-bottom:1px solid var(--border)}.lcr-dau .lcd-tag{margin-bottom:2px}.lcr-f{width:100%}.lcr-dau p{margin:0}
+
+/* v1079 phan hoi tham du theo web */
+.phr{display:flex;flex-direction:column;gap:12px;padding:12px;border:1px solid var(--border);border-radius:var(--radius-md)}.phr-h{display:flex;gap:10px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid var(--border)}.phr-h>div{display:flex;flex-direction:column;gap:2px}.phr-h b{font:500 14px/20px var(--font-sans);color:var(--ink)}.phr-h small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}.phr-ic{display:inline-flex;width:20px;height:20px;flex:none}.phr-ic .tp-ico{width:20px;height:20px}.phr-ic-ok{color:var(--success)}.phr-ic-vang{color:var(--warning)}
+.phr-het{display:flex;align-items:center;gap:8px;margin:0;padding:10px 12px;border-radius:var(--radius-md);background:var(--warning-tint);border:1px solid var(--warning-border);font:500 14px/20px var(--font-sans);color:var(--warning-ink)}.phr-het .tp-ico{width:16px;height:16px}
+.phr-tep{display:inline-flex;align-items:center;gap:6px;max-width:100%;height:32px;padding:0 4px 0 10px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);color:var(--ink)}.phr-tep>.tp-ico{width:14px;height:14px;flex:none;color:var(--ink-muted)}.phr-tep-n{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 14px/20px var(--font-sans)}.phr-tep-x{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border:0;background:none;color:var(--ink-muted);cursor:pointer;position:relative}.phr-tep-x .tp-ico{width:16px;height:16px}.phr-tep-x::after{content:'';position:absolute;inset:-8px}
+
+/* v1080 phien da dien ra dong nhat */
+.lcq-kq{margin:8px 0 0;font:400 14px/20px var(--font-sans);color:var(--ink)}.lcq-kq>span{color:var(--ink-muted)}.lcq-nd{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink)}.lcd-dau .lcx-m small.lcx-va+small{margin-top:0}
+.lcq-d .lcq-kq{margin:6px 0 0}.lcq-nut{position:relative;z-index:2;margin-top:12px}.lcq-d .lcx-m{gap:4px}.lcq-nut.lc16-2 .tp-btn,.lcq-nut .tp-btn{width:100%;margin:0}.lcq-nut{width:100%;align-self:stretch;box-sizing:border-box}
+
+.lcev-vb{display:flex;flex-direction:column;gap:12px;margin-top:4px;padding-top:12px;border-top:1px solid var(--border)}
+.lcev-ht{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.lcev-ht .tp-btn{margin-left:-12px}
+
+.lcx-m small.lcq-kq2{padding-left:24px}.lcq-kq2 b{font-weight:700;color:var(--primary)}
+
+/* v1083 */
+.lcev-ht{gap:8px}.lcev-ht .tp-btn{margin-left:0}
