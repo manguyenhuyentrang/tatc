@@ -2163,6 +2163,16 @@ Mọi luồng nhiều bước dùng chung: header `AppBar plain` + "Lưu nháp" 
 - v1081 (14-12): Chi tiết sự kiện lịch: Giấy triệu tập thành dòng tệp (biểu tượng file, Số văn bản) + nút xem biểu tượng trong thân bảng dưới đường kẻ; Xem nội quy (phiên trực tuyến) thành nút chữ ghost nhỏ dưới giá trị Hình thức / Địa điểm; bỏ chân bảng (script va-su-kien-lich-giay-trieu-tap-20261214.js).
 - v1082 (14-12): thẻ Phiên đã diễn ra: dòng Kết quả chung style dòng giờ/địa điểm (trong khối lcx-m, biểu tượng file, thụt thẳng cột chữ), "Kết quả:" đỏ đậm (script va-phien-qua-ket-qua-20261214.js).
 - v1083 (14-12): Chi tiết sự kiện lịch: nút Xem nội quy dưới Hình thức / Địa điểm đổi sang secondary nhỏ có viền, thẳng cột chữ (script va-noi-quy-co-vien-20261214.js).
+- v1084 (14-12): danh sách Tin tức & thông báo: thêm trích yếu dưới tiêu đề (14/20 chữ phụ), tối đa 2 dòng, dài quá cắt "…" (script va-tin-tuc-trich-yeu-20261214.js).
+- v1085 (14-12): Hướng dẫn thủ tục: thêm 10 bài ví dụ vào nhóm Yêu cầu giải quyết việc dân sự (12 bài, 4 lĩnh vực: Dân sự, Hôn nhân và gia đình, Kinh doanh thương mại, Lao động) để thấy nhóm nhiều bài; giao diện giữ nguyên (script va-hdtt-nhom-nhieu-bai-20261214.js).
+- v1086 (14-12): Danh sách bài hướng dẫn (HDTT): mỗi dòng loại việc là tên chính 14px đậm vừa, tên bài đầy đủ thành dòng phụ 12px xám 1 dòng "…"; tiêu đề nhóm lĩnh vực chữ đỏ chủ đạo 16px đậm (script va-hdtt-danh-sach-bai-20261214.js).
+- v1087 (14-12): Hướng dẫn thủ tục – danh sách thủ tục: số thứ tự nền hồng nhạt (brand-50), chữ đỏ chủ đạo; chỉ màn HDTT, FAQ giữ nguyên (script va-hdtt-stt-hong-20261214.js).
+- v1088 (14-12): Danh sách bài hướng dẫn: tiêu đề nhóm lĩnh vực có số thứ tự (vòng 24px nền hồng nhạt, chữ đỏ); tên nhóm đổi về chữ đen 16 đậm (script va-hdtt-nhom-stt-20261214.js).
+- v1089 (14-12): Danh sách bài hướng dẫn: vòng số thứ tự nhóm lĩnh vực 32px, chữ số 14px, bằng danh sách thủ tục (script va-hdtt-stt-32-20261214.js).
+- v1090 (14-12): Quản lý thời hạn: dòng nhỏ trên tên văn bản là mã biểu mẫu (ví dụ VB-BMG-DS-4280-100000000001) thay mã hồ sơ; thêm dòng "Hồ sơ" dưới Ngày tống đạt (ví dụ VA-12344); cả hai là dữ liệu ví dụ người dùng đưa, dùng chung mọi thẻ (script va-qlth-ma-bieu-mau-20261214.js).
+- v1091 (14-12): Quản lý thời hạn: thu khoảng cách vùng lọc – thẻ đầu từ 24px xuống 12px (script va-qlth-thu-khoang-cach-20261214.js).
+- v1092 (14-12): Quản lý thời hạn: số đếm tab thành viên tròn như Kho dữ liệu (nền xám, tab đang chọn nền đỏ đậm chữ trắng) (script va-qlth-so-dem-tab-20261214.js).
+- v1093 (14-12): Tài liệu hướng dẫn sử dụng (đổi tên từ "… Cổng") theo kiểu Hướng dẫn thủ tục: cấp 1 tab Video/Tài liệu + danh sách nhóm đánh số (vòng 32px hồng/đỏ, số video/tài liệu), bỏ ô tìm và chip nhóm; chạm nhóm mở màn tên nhóm có ô tìm trong nhóm + danh sách (script va-hdsd-kieu-hdtt-20261214.js).
 - v1067 (14-12): Chi tiết phiên tòa: vụ án về dòng chữ xám "mã · tên" dưới tiêu đề như v1058 (bỏ khối vụ án v1059), không liên kết sang màn vụ án.
 $L
 - v786 (09-12-2026): Lịch tố tụng – bảng từ đáy "Phiên tòa hoãn sát giờ" (LcKhanSheet) đồng nhất với hộp "Phiên bị đổi lịch sát giờ": khối cảnh báo đỏ nhạt viền trái đỏ thay khung ghi chú, thẻ trắng viền mảnh, Lịch cũ dạng chấm xám + gạch ngang, địa điểm/lý do thành dòng biểu tượng; giữ nguyên câu chữ và nút. Vá: de-xuat/ban-va/va-lich-bang-hoan-khan-dong-nhat-20261209.py. nerr 4.

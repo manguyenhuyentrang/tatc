@@ -9067,11 +9067,11 @@ function HdDs(p) {
   if (tt[0]) {
     var g = hdNhomTt().filter(function (x) { return x.ten === tt[0]; })[0], d2 = hdLoc(g.ds, q2[0]);
     return h(Phone, { cls: 'ph-hd qh-ph' }, h('header', { className: 'qh' + HdCls() }, h('button', { type: 'button', className: 'tp-icon-btn qh-back pt-chk', 'aria-label': 'Quay lại', onClick: function () { tt[1](null); q2[1](''); } }, h(T.Icon, { name: 'chevronLeft' })), h('div', { className: 'qh-sel qh-tt' }, h('span', null, h('b', null, g.ten)))),
-      h(Body, { cls: 'ph-plain' }, h(HdTim, { q: q2[0], setQ: q2[1] }), d2.length ? h('div', { className: 'faqk-ds' }, hdNhomLv(d2).map(function (l) { return HdKhoi(l.ten, l.ds); })) : hdRong()));
+      h(Body, { cls: 'ph-plain' }, h(HdTim, { q: q2[0], setQ: q2[1] }), d2.length ? h('div', { className: 'faqk-ds' }, hdNhomLv(d2).map(function (l, i) { return HdKhoi(l.ten, l.ds, i); })) : hdRong()));
   }
   var kq = hdLoc(HD_BAI, q[0]);
   var body = q[0].trim() ? (kq.length ? h('div', { className: 'faqk-ds' }, hdNhomTt().map(function (g) { var d = g.ds.filter(function (b) { return kq.indexOf(b) >= 0; }); return d.length ? HdKhoi(g.ten, d) : null; })) : hdRong())
-    : h('ul', { className: 'faqn' }, hdNhomTt().map(function (g, i) { return h('li', { key: g.ten }, h('button', { type: 'button', className: 'faqn-r pt-chk', onClick: function () { tt[1](g.ten); } }, h('span', { className: 'faqso faqso-A', 'aria-hidden': 'true' }, i + 1), h('span', { className: 'faqn-tx' }, h('b', null, g.ten), h('small', null, g.ds.length + ' bài hướng dẫn')), h(T.Icon, { name: 'chevronRight' }))); }));
+    : h('ul', { className: 'faqn hd-n' }, hdNhomTt().map(function (g, i) { return h('li', { key: g.ten }, h('button', { type: 'button', className: 'faqn-r pt-chk', onClick: function () { tt[1](g.ten); } }, h('span', { className: 'faqso faqso-A', 'aria-hidden': 'true' }, i + 1), h('span', { className: 'faqn-tx' }, h('b', null, g.ten), h('small', null, g.ds.length + ' bài hướng dẫn')), h(T.Icon, { name: 'chevronRight' }))); }));
   return DsShell('Hướng dẫn thủ tục', h(F, null, null /* 13-12: như Câu hỏi thường gặp – bỏ ô tìm ở danh sách thủ tục, tìm trong từng thủ tục */, body));
 }
 var HD_TAB = [{ key: 'dk', label: 'Điều kiện và các bước' }, { key: 'hs', label: 'Thành phần hồ sơ' }, { key: 'phi', label: 'Án phí dự kiến' }, { key: 'th', label: 'Thời hạn giải quyết' }, { key: 'ta', label: 'Tòa án có thẩm quyền' }];
@@ -9112,7 +9112,7 @@ function HdCt(p) {
 /* 13-12 (v968): tab Dịch vụ tạm thêm chức năng */
 var DV_THEM = [
   { k: 'thoiHan', illo: 'nhacViec', ten: 'Quản lý thời hạn', mo: 'Việc phải làm và ngày hết hạn' },
-  { k: 'hdsd', illo: 'huongDanSD', ten: 'Tài liệu hướng dẫn sử dụng Cổng', mo: 'Tài liệu & video thao tác trên Cổng' },
+  { k: 'hdsd', illo: 'huongDanSD', ten: 'Tài liệu hướng dẫn sử dụng', mo: 'Tài liệu & video thao tác trên Cổng' },
   { k: 'khoDl', illo: 'chungCu', ten: 'Kho dữ liệu điện tử', mo: '' }
 ]; /* 14-12: bỏ Hướng dẫn thủ tục (v989), Tin tức, Trợ giúp pháp lý (v996) ở tab Dịch vụ */
 Object.assign(DVM_TONE, { thoiHan: 'teal', tinTuc: 'navy', troGiup: 'red', hdsd: 'amber', khoDl: 'violet', hdtt: 'blue' });
@@ -9129,6 +9129,7 @@ DvTab = function () {
 var QLTH_LOAI = [['PHAN_HOI', 'Gửi ý kiến / Phản hồi'], ['SU_KIEN', 'Tham gia phiên họp / Phiên tòa'], ['BO_SUNG_HO_SO', 'Bổ sung hồ sơ'], ['BAN_AN_QUYET_DINH', 'Bản án / Quyết định'], ['BPKCTT', 'Biện pháp khẩn cấp tạm thời'], ['THU_LY', 'Thông báo thụ lý'], ['NOP_TIEN', 'Nộp tiền']];
 var QLTH_TEN = {}; QLTH_LOAI.forEach(function (x) { QLTH_TEN[x[0]] = x[1]; });
 /* dữ liệu ví dụ theo văn bản mẫu Hộp thư (MAIL, IB_HS), ngày tham chiếu 02-11-2026; con = số ngày lịch tới hạn; DO < 0, VANG 0..3, XANH > 3 (như web) */
+var QLTH_MBM = 'VB-BMG-DS-4280-100000000001', QLTH_HSVD = 'VA-12344'; /* v1090: mã biểu mẫu, mã hồ sơ ví dụ */
 var QLTH_DS = [
   { t: 'Thông báo về phiên họp hòa giải', hs: 'HG-2026-0018', loai: 'SU_KIEN', td: '28-10-2026 07:30', han: '28-10-2026', con: -5 },
   { t: 'Quyết định tạm đình chỉ giải quyết vụ án', hs: 'DS-2026-0012', loai: 'BAN_AN_QUYET_DINH', td: '23-10-2026 16:40', han: '27-10-2026', con: -6, quaVanNop: true },
@@ -9147,8 +9148,8 @@ function QlthThe(p) {
   var x = p.x, m = qlthMuc(x);
   return h('li', { className: 'qd-c qc qlth-c' },
     h('button', { type: 'button', className: 'qlth-hit pt-chk', 'aria-label': 'Xem văn bản gốc: ' + x.t, 'data-pt-go': 'mailDetail' }),
-    h('div', { className: 'qc-th qlth-t qlth-t2' }, h('small', null, x.hs), h('b', null, x.t)),
-    dsRows([['Ngày tống đạt', h('span', { className: 'tp-num' }, x.td)], ['Việc phải làm', QLTH_TEN[x.loai]], ['Hạn cuối', h('span', { className: 'qlth-han' }, h('b', { className: 'tp-num' }, x.han), h(T.StatusBadge, { tone: QLTH_MUC[m][1], icon: false }, qlthDem(x)))]]));
+    h('div', { className: 'qc-th qlth-t qlth-t2' }, h('small', { className: 'tp-num' }, x.mbm || QLTH_MBM), h('b', null, x.t)),
+    dsRows([['Ngày tống đạt', h('span', { className: 'tp-num' }, x.td)], ['Hồ sơ', h('span', { className: 'tp-num' }, x.mhs || QLTH_HSVD)], ['Việc phải làm', QLTH_TEN[x.loai]], ['Hạn cuối', h('span', { className: 'qlth-han' }, h('b', { className: 'tp-num' }, x.han), h(T.StatusBadge, { tone: QLTH_MUC[m][1], icon: false }, qlthDem(x)))]]));
 }
 function QlthScr(p) {
   var f = React.useState(p.f || 'TAT_CA'), loai = React.useState(p.loai || ''), loi = React.useState(!!p.loi);
@@ -9638,7 +9639,7 @@ var TIN_TAB = [{ key: '', label: 'Tất cả' }].concat(TIN_LOAI.map(function (l
 function TinDong(p) {
   var b = p.b;
   return h('li', null, h('button', { type: 'button', className: 'tin-mn-r tin2-r pt-chk', 'data-pt-go': 'article' }, h('img', { src: b.anh, alt: '' }),
-    h('span', null, h('span', { className: 'tin2-m' }, h(T.StatusBadge, { tone: 'neutral', icon: false }, b.tenLoai), b.ngay ? h('small', { className: 'tp-num' }, b.ngay) : null), h('b', null, b.t))));
+    h('span', null, h('span', { className: 'tin2-m' }, h(T.StatusBadge, { tone: 'neutral', icon: false }, b.tenLoai), b.ngay ? h('small', { className: 'tp-num' }, b.ngay) : null), h('b', null, b.t), b.tt ? h('span', { className: 'tin2-tt' }, b.tt) : null)));
 }
 function TinDs(p) {
   var f0 = window.__tinLoai !== undefined ? window.__tinLoai : (p.f || ''); window.__tinLoai = undefined;
@@ -9841,4 +9842,73 @@ lcQuaDong = function (r, them) {
   return h('div', { className: 'lcx-m' }, r.va ? h('small', { className: 'lcx-va' }, h('span', { className: 'tp-num' }, r.va), ' · ' + r.vaTen) : null,
     h('small', null, h(T.Icon, { name: 'clock' }), h('span', { className: 'tp-num' }, r.tg)),
     h('small', null, h(T.Icon, { name: 'mapPin' }), [r.dd, r.toa].filter(Boolean).join(' · ')), them || null);
+};
+
+/* v1085 hdtt nhom nhieu bai (du lieu vi du) */
+HD_BAI = HD_BAI.concat([
+  { id: 901, tt: 'Yêu cầu giải quyết việc dân sự', lv: 'Dân sự', vc: 'Tuyên bố một người mất tích', t: 'Hướng dẫn thủ tục yêu cầu tuyên bố một người mất tích' },
+  { id: 902, tt: 'Yêu cầu giải quyết việc dân sự', lv: 'Dân sự', vc: 'Tuyên bố một người là đã chết', t: 'Hướng dẫn thủ tục yêu cầu tuyên bố một người là đã chết' },
+  { id: 903, tt: 'Yêu cầu giải quyết việc dân sự', lv: 'Dân sự', vc: 'Hủy bỏ quyết định tuyên bố mất tích', t: 'Hướng dẫn thủ tục yêu cầu hủy bỏ quyết định tuyên bố một người mất tích' },
+  { id: 904, tt: 'Yêu cầu giải quyết việc dân sự', lv: 'Hôn nhân và gia đình', vc: 'Hủy kết hôn trái pháp luật', t: 'Hướng dẫn thủ tục yêu cầu hủy việc kết hôn trái pháp luật' },
+  { id: 905, tt: 'Yêu cầu giải quyết việc dân sự', lv: 'Hôn nhân và gia đình', vc: 'Thay đổi người trực tiếp nuôi con', t: 'Hướng dẫn thủ tục yêu cầu thay đổi người trực tiếp nuôi con sau khi ly hôn' },
+  { id: 906, tt: 'Yêu cầu giải quyết việc dân sự', lv: 'Hôn nhân và gia đình', vc: 'Công nhận cha, mẹ cho con', t: 'Hướng dẫn thủ tục yêu cầu xác định cha, mẹ cho con' },
+  { id: 907, tt: 'Yêu cầu giải quyết việc dân sự', lv: 'Kinh doanh, thương mại', vc: 'Hủy phán quyết trọng tài thương mại', t: 'Hướng dẫn thủ tục yêu cầu hủy phán quyết trọng tài thương mại' },
+  { id: 908, tt: 'Yêu cầu giải quyết việc dân sự', lv: 'Kinh doanh, thương mại', vc: 'Công nhận phán quyết trọng tài nước ngoài', t: 'Hướng dẫn thủ tục yêu cầu công nhận và cho thi hành phán quyết của Trọng tài nước ngoài' },
+  { id: 909, tt: 'Yêu cầu giải quyết việc dân sự', lv: 'Lao động', vc: 'Tuyên bố đình công bất hợp pháp', t: 'Hướng dẫn thủ tục yêu cầu xét tính hợp pháp của cuộc đình công' },
+  { id: 910, tt: 'Yêu cầu giải quyết việc dân sự', lv: 'Lao động', vc: 'Tuyên bố hợp đồng lao động vô hiệu', t: 'Hướng dẫn thủ tục yêu cầu tuyên bố hợp đồng lao động, thỏa ước lao động tập thể vô hiệu' }
+]);
+
+/* v1086 hdtt danh sach bai gon */
+function hdTenGon(t) { var x = t.replace(/^Hướng dẫn thủ tục\s*/i, ''); return x.charAt(0).toUpperCase() + x.slice(1); }
+HdRow = function (p) { var b = p.b, PA = 'B';
+  var noi = PA === 'B' ? h('span', null, h('b', { className: 'hdl-t' }, b.vc), h('small', { className: 'hdl-s' }, b.t)) : h('span', null, h('span', { className: 'hdl-t2' }, hdTenGon(b.t)));
+  return h('li', { className: 'faqr' }, h('button', { type: 'button', className: 'faqr-q hd-r hdl-r pt-chk', 'data-pt-go': 'guideProc' }, noi, h(T.Icon, { name: 'chevronRight' }))); };
+if ('B' === 'C') HdDs = function (p) {
+  var q = React.useState(p.q || ''), tt = React.useState(p.tt || null), q2 = React.useState(''), lv = React.useState('');
+  if (tt[0]) {
+    var g = hdNhomTt().filter(function (x) { return x.ten === tt[0]; })[0], ds0 = hdLoc(g.ds, q2[0]), nh = hdNhomLv(g.ds);
+    var tabs = [{ key: '', label: 'Tất cả' }].concat(nh.filter(function (l) { return l.ten; }).map(function (l) { return { key: l.ten, label: l.ten }; }));
+    var d2 = ds0.filter(function (b) { return !lv[0] || (b.lv || '') === lv[0]; });
+    return h(Phone, { cls: 'ph-hd qh-ph' }, h('header', { className: 'qh' + HdCls() }, h('button', { type: 'button', className: 'tp-icon-btn qh-back pt-chk', 'aria-label': 'Quay lại', onClick: function () { tt[1](null); q2[1](''); } }, h(T.Icon, { name: 'chevronLeft' })), h('div', { className: 'qh-sel qh-tt' }, h('span', null, h('b', null, g.ten)))),
+      h(Body, { cls: 'ph-plain' }, h(HdTim, { q: q2[0], setQ: q2[1] }), tabs.length > 2 ? h('div', { className: 'hdl-tabs tin2-tabs' }, h(T.Tabs, { label: 'Lọc theo lĩnh vực', value: lv[0], onChange: lv[1], items: tabs })) : null,
+        d2.length ? h('div', { className: 'faqk-ds hdl-ds' }, HdKhoi(null, d2)) : hdRong()));
+  }
+  var kq = hdLoc(HD_BAI, q[0]);
+  var body = q[0].trim() ? (kq.length ? h('div', { className: 'faqk-ds' }, hdNhomTt().map(function (g) { var d = g.ds.filter(function (b) { return kq.indexOf(b) >= 0; }); return d.length ? HdKhoi(g.ten, d) : null; })) : hdRong())
+    : h('ul', { className: 'faqn hd-n' }, hdNhomTt().map(function (g, i) { return h('li', { key: g.ten }, h('button', { type: 'button', className: 'faqn-r pt-chk', onClick: function () { tt[1](g.ten); } }, h('span', { className: 'faqso faqso-A', 'aria-hidden': 'true' }, i + 1), h('span', { className: 'faqn-tx' }, h('b', null, g.ten), h('small', null, g.ds.length + ' bài hướng dẫn')), h(T.Icon, { name: 'chevronRight' }))); }));
+  return DsShell('Hướng dẫn thủ tục', h(F, null, null, body));
+};
+
+/* v1086 tieu de nhom */
+var HdKhoiG = HdKhoi; HdKhoi = function (ten, ds) { return h('div', { key: ten || 'k', className: 'hdl-ds' }, HdKhoiG(ten, ds)); };
+
+/* v1088 hdtt nhom co stt */
+HdKhoi = function (ten, ds, i) {
+  return h('div', { key: ten || 'k', className: 'hdl-ds' }, h('section', { className: 'faqk', 'aria-label': ten || 'Bài hướng dẫn' },
+    ten ? h('div', { className: 'faqk-h' }, i != null ? h('span', { className: 'faqso faqso-A', 'aria-hidden': 'true' }, i + 1) : null, h('b', null, ten), h('small', null, ds.length + ' bài hướng dẫn')) : null,
+    h('ul', { className: 'faqk-l' }, ds.map(function (b) { return h(HdRow, { key: b.id, b: b }); }))));
+};
+
+/* v1093 hdsd kieu hdtt */
+HsdScr = function (p) {
+  var tabS = React.useState(p.tab || 'vd'), nhS = React.useState(p.f || (p.q ? HSD_TL[0].nhom : null)), qS = React.useState(p.q || ''), xemS = React.useState(p.xem ? HSD_VD[0].ma : null);
+  var tab = tabS[0], vd = tab === 'vd', ds = vd ? HSD_VD : HSD_TL, donVi = vd ? 'video' : 'tài liệu', q = qS[0];
+  var anchor = React.useRef(null), host = useHost(anchor);
+  var xemV = xemS[0] ? HSD_VD.filter(function (v) { return v.ma === xemS[0]; })[0] : null;
+  var dlg = xemV && host ? ReactDOM.createPortal(h(HsdVdDlg, { v: xemV, onClose: function () { xemS[1](null); } }), host) : null;
+  if (nhS[0]) {
+    var g = hsdNhom(ds).filter(function (x) { return x.ten === nhS[0]; })[0] || { ten: nhS[0], ds: [] }, k = khongDau(q.trim());
+    var kq = g.ds.filter(function (x) { return !k || khongDau(x.ten + ' ' + (x.moTa || '')).indexOf(k) >= 0; });
+    var body = kq.length ? h('div', { className: 'faqk-ds hsd2-ds' }, h('section', { className: 'faqk' }, vd ? h('ul', { className: 'faqk-l' }, kq.map(function (v) { return hsdVdRow(v, function () { xemS[1](v.ma); }); }))
+        : h('ul', { className: 'ph-ky dt-docs hsd-tl' }, kq.map(hsdTlRow))))
+      : h('div', { className: 'faq-trang' }, h(IbEmpty, { icon: 'search', title: 'Không tìm thấy ' + (vd ? 'video' : 'tài liệu hướng dẫn') + ' nào phù hợp với từ khóa “' + q.trim() + '”.', text: 'Bạn có thể thử tìm với từ khóa tổng quát hơn hoặc tra cứu Câu hỏi thường gặp.', action: 'Xem Câu hỏi thường gặp', onAction: noop }));
+    return h(Phone, { cls: 'ph-hd qh-ph' }, h('header', { className: 'qh' + HdCls() }, h('button', { type: 'button', className: 'tp-icon-btn qh-back pt-chk', 'aria-label': 'Quay lại', onClick: function () { nhS[1](null); qS[1](''); } }, h(T.Icon, { name: 'chevronLeft' })), h('div', { className: 'qh-sel qh-tt' }, h('span', null, h('b', null, g.ten)))),
+      h(Body, { cls: 'ph-plain' }, h('span', { ref: anchor, hidden: true }),
+        h('div', { className: 'nv-stick qd-stick faq-loc hd-loc' }, h('div', { className: 'ph-ibar' }, h('div', { className: 'fx-search' }, Tf('Tìm kiếm', { icon: 'search', placeholder: vd ? 'Tìm kiếm video hướng dẫn…' : 'Tìm kiếm tài liệu hướng dẫn…', value: q, onChange: function (e) { qS[1](e.target.value); }, onClear: function () { qS[1](''); } })))),
+        body, dlg));
+  }
+  var ds1 = h('ul', { className: 'faqn hd-n' }, hsdNhom(ds).map(function (g, i) { return h('li', { key: g.ten }, h('button', { type: 'button', className: 'faqn-r pt-chk', onClick: function () { nhS[1](g.ten); } }, h('span', { className: 'faqso faqso-A', 'aria-hidden': 'true' }, i + 1), h('span', { className: 'faqn-tx' }, h('b', null, g.ten), h('small', null, g.ds.length + ' ' + donVi)), h(T.Icon, { name: 'chevronRight' }))); }));
+  return DsShell('Tài liệu hướng dẫn sử dụng', h(F, null, h('span', { ref: anchor, hidden: true }),
+    h('div', { className: 'faq-tabs' }, h(T.Tabs, { label: 'Tài liệu và video hướng dẫn', value: tab, onChange: function (t) { tabS[1](t); nhS[1](null); qS[1](''); }, items: [{ key: 'vd', label: 'Video hướng dẫn thao tác' }, { key: 'tl', label: 'Tài liệu hướng dẫn sử dụng' }] })),
+    ds1, dlg));
 };

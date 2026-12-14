@@ -1200,11 +1200,11 @@ GROUPS2.forEach(function (g) { if (g[0] !== 'Dịch vụ') return; var i = g[1].
 
 /* 13-12 (v972): Hướng dẫn sử dụng */
 Object.assign(SCR, {
-  guidesPortal: ['Tài liệu hướng dẫn sử dụng Cổng – Video', function () { return h(HsdScr, { tab: 'vd' }); }],
-  guidePortal: ['Tài liệu hướng dẫn sử dụng Cổng – xem video', function () { return h(HsdScr, { tab: 'vd', xem: true }); }],
-  guidesPortalTl: ['Tài liệu hướng dẫn sử dụng Cổng – Tài liệu', function () { return h(HsdScr, { tab: 'tl' }); }],
-  guidesPortalTlNhom: ['Tài liệu hướng dẫn sử dụng Cổng – lọc nhóm tài liệu', function () { return h(HsdScr, { tab: 'tl', f: 'Phá sản, phục hồi' }); }],
-  guidesPortalTlRong: ['Tài liệu hướng dẫn sử dụng Cổng – tìm không có kết quả', function () { return h(HsdScr, { tab: 'tl', q: 'ký số' }); }]
+  guidesPortal: ['Tài liệu hướng dẫn sử dụng – Video', function () { return h(HsdScr, { tab: 'vd' }); }],
+  guidePortal: ['Tài liệu hướng dẫn sử dụng – xem video', function () { return h(HsdScr, { tab: 'vd', xem: true }); }],
+  guidesPortalTl: ['Tài liệu hướng dẫn sử dụng – Tài liệu', function () { return h(HsdScr, { tab: 'tl' }); }],
+  guidesPortalTlNhom: ['Tài liệu hướng dẫn sử dụng – lọc nhóm tài liệu', function () { return h(HsdScr, { tab: 'tl', f: 'Phá sản, phục hồi' }); }],
+  guidesPortalTlRong: ['Tài liệu hướng dẫn sử dụng – tìm không có kết quả', function () { return h(HsdScr, { tab: 'tl', q: 'ký số' }); }]
 });
 GROUPS2.forEach(function (g) { if (g[0] !== 'Dịch vụ') return; var i = g[1].indexOf('guidePortal'); if (i >= 0) g[1].splice(i + 1, 0, 'guidesPortalTl', 'guidesPortalTlNhom', 'guidesPortalTlRong'); });
 
@@ -1946,7 +1946,7 @@ LOCAL += ', .cvt-x, .cvt-on';
 LOCAL += ', .hd-tra, .hd-sel .tp-select-btn, .hd-sel button, .hd-loc button';
 
 /* 13-12 (v968): tab Dịch vụ tạm thêm chức năng */
-R.unshift(['services2', 'Quản lý thời hạn', 'snack:Chức năng đang được phát triển', '.dvg'], ['services2', 'Tin tức', 'news', '.dvg'], ['services2', 'Trợ giúp pháp lý', 'aid', '.dvg'], ['services2', 'Tài liệu hướng dẫn sử dụng Cổng', 'guidesPortal', '.dvg'], ['services2', 'Kho dữ liệu điện tử', 'snack:Chức năng đang được phát triển', '.dvg'], ['services2', 'Hướng dẫn thủ tục', 'guidesProc', '.dvg']);
+R.unshift(['services2', 'Quản lý thời hạn', 'snack:Chức năng đang được phát triển', '.dvg'], ['services2', 'Tin tức', 'news', '.dvg'], ['services2', 'Trợ giúp pháp lý', 'aid', '.dvg'], ['services2', 'Tài liệu hướng dẫn sử dụng', 'guidesPortal', '.dvg'], ['services2', 'Kho dữ liệu điện tử', 'snack:Chức năng đang được phát triển', '.dvg'], ['services2', 'Hướng dẫn thủ tục', 'guidesProc', '.dvg']);
 
 /* 13-12 (v969): Quản lý thời hạn */
 LOCAL += ', .qlth-pill, .qlth-ad, .qlth-err button, .qlth-loc .ib-pl-it';
