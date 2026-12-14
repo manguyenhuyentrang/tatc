@@ -1962,3 +1962,6 @@ R.unshift(['personal', 'Kho dữ liệu điện tử', 'kdl']);
 
 /* v975 banner HDTT */
 R.unshift(['*', '=Hướng dẫn thủ tục', 'guidesProc', '.tp-slide']);
+
+/* 14-12: banner Trang chủ – nút "Nộp đơn ngay" đổi thành "Nộp đơn" */
+R.unshift(['home|homeAll', '=Nộp đơn', function () { return laTC() ? 'draftNoRep' : 'draftAsk'; }, '.tp-slide']);

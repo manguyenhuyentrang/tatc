@@ -6565,7 +6565,8 @@ function Home(all, o) {
       Blk('Theo dõi vụ án, vụ việc', h(RecList), { cls: 'hm-rec' }),
       /* v582 (người dùng 23/11): bỏ thẻ "Vụ án của tôi" (biểu đồ) và thẻ "Hộp thư tống đạt" (biểu đồ) khỏi Trang chủ */
       h(LichHome), /* 11-12: đổi chỗ Lịch sắp tới ↔ Việc cần làm */
-      Blk('Việc cần làm', VkRows(all), { action: h(T.LinkArrow, { arrow: false }, all ? 'Thu gọn' : 'Xem tất cả'), cls: 'vr-blk' })),
+      Blk('Việc cần làm', VkRows(all), { action: h(T.LinkArrow, { arrow: false }, all ? 'Thu gọn' : 'Xem tất cả'), cls: 'vr-blk' }),
+      h(HomeTinTg)),
     Nav('home'), all ? null : h(CkPopup));
 }
 
@@ -9045,11 +9046,9 @@ function HdCt(p) {
 /* 13-12 (v968): tab Dịch vụ tạm thêm chức năng */
 var DV_THEM = [
   { k: 'thoiHan', illo: 'nhacViec', ten: 'Quản lý thời hạn', mo: 'Việc phải làm và ngày hết hạn' },
-  { k: 'tinTuc', illo: 'tinTuc', ten: 'Tin tức', mo: 'Thông tin hoạt động của Tòa án' },
-  { k: 'troGiup', illo: 'hoTro', ten: 'Trợ giúp pháp lý', mo: 'Tra cứu điểm và điều kiện trợ giúp miễn phí' },
   { k: 'hdsd', illo: 'huongDanSD', ten: 'Tài liệu hướng dẫn sử dụng Cổng', mo: 'Tài liệu & video thao tác trên Cổng' },
   { k: 'khoDl', illo: 'chungCu', ten: 'Kho dữ liệu điện tử', mo: '' }
-]; /* 14-12: bỏ Hướng dẫn thủ tục ở tab Dịch vụ */
+]; /* 14-12: bỏ Hướng dẫn thủ tục (v989), Tin tức, Trợ giúp pháp lý (v996) ở tab Dịch vụ */
 Object.assign(DVM_TONE, { thoiHan: 'teal', tinTuc: 'navy', troGiup: 'red', hdsd: 'amber', khoDl: 'violet', hdtt: 'blue' });
 DvTab = function () {
   var ds = dvbItems().concat(DV_THEM);
@@ -9079,39 +9078,31 @@ function qlthMuc(x) { return x.con < 0 ? 'DO' : x.con <= 3 ? 'VANG' : 'XANH'; }
 var QLTH_MUC = { DO: ['Đã quá hạn', 'danger'], VANG: ['Sắp hết hạn', 'warning'], XANH: ['Còn hạn', 'success'] };
 function qlthDem(x) { return x.con < 0 ? 'Đã quá hạn' : x.con === 0 ? 'Hạn hôm nay' : 'Còn ' + x.con + ' ngày'; }
 function QlthThe(p) {
-  var x = p.x, m = qlthMuc(x), khoa = x.con < 0 && !x.quaVanNop;
+  var x = p.x, m = qlthMuc(x);
   return h('li', { className: 'qd-c qc qlth-c' },
     h('button', { type: 'button', className: 'qlth-hit pt-chk', 'aria-label': 'Xem văn bản gốc: ' + x.t, 'data-pt-go': 'mailDetail' }),
-    h('div', { className: 'qc-top' }, h(T.StatusBadge, { tone: QLTH_MUC[m][1], icon: false }, qlthDem(x))),
-    h('div', { className: 'qc-th qlth-t' }, h('b', null, x.t), h('small', null, 'hồ sơ ' + x.hs)),
-    dsRows([['Việc phải làm', QLTH_TEN[x.loai]], ['Ngày tống đạt', h('span', { className: 'tp-num' }, x.td)], ['Hạn cuối', h('b', { className: 'tp-num' }, x.han)]]),
-    h('div', { className: 'qd-c-f qlth-f' }, khoa ? h('span', { className: 'qlth-khoa' }, 'Đã quá hạn — không thể thực hiện') : h('span'),
-      Btn('Thực hiện ngay', 'secondary', { size: 'sm', disabled: khoa, 'data-pt-go': khoa ? undefined : (QLTH_DI[x.loai] || 'snack:Chức năng đang được cập nhật.') })));
+    h('div', { className: 'qc-th qlth-t qlth-t2' }, h('small', null, x.hs), h('b', null, x.t)),
+    dsRows([['Ngày tống đạt', h('span', { className: 'tp-num' }, x.td)], ['Việc phải làm', QLTH_TEN[x.loai]], ['Hạn cuối', h('span', { className: 'qlth-han' }, h('b', { className: 'tp-num' }, x.han), h(T.StatusBadge, { tone: QLTH_MUC[m][1], icon: false }, qlthDem(x)))]]));
 }
 function QlthScr(p) {
   var f = React.useState(p.f || 'TAT_CA'), loai = React.useState(p.loai || ''), loi = React.useState(!!p.loi);
   var o = React.useState(!!p.sheet), tam = React.useState(p.sheet ? (p.sheetChon || '') : ''), anchor = React.useRef(null), host = useHost(anchor);
-  var cref = React.useRef(null); React.useLayoutEffect(function () { var w = cref.current && cref.current.querySelector('.tp-tabs'), on = w && w.querySelector('[aria-selected="true"]'); if (on) w.scrollLeft = on.offsetLeft - (w.clientWidth - on.offsetWidth) / 2; });
+  var cref = React.useRef(null); React.useLayoutEffect(function () { var w = cref.current && cref.current.querySelector('.tp-tabs'), on = w && w.querySelector('[aria-selected="true"]'); if (on) w.scrollLeft = on.getBoundingClientRect().left - w.getBoundingClientRect().left + w.scrollLeft - (w.clientWidth - on.offsetWidth) / 2; });
   var dem = { DO: 0, VANG: 0, XANH: 0 }; QLTH_DS.forEach(function (x) { dem[qlthMuc(x)]++; });
   var goc = p.trong ? [] : QLTH_DS, rong = p.trong || loi[0];
   var ds = goc.filter(function (x) { return (f[0] === 'TAT_CA' || qlthMuc(x) === f[0]) && (!loai[0] || x.loai === loai[0]); });
   var chips = [{ key: 'TAT_CA', label: 'Tất cả', count: rong ? 0 : QLTH_DS.length }].concat(['DO', 'VANG', 'XANH'].map(function (k) { return { key: k, label: QLTH_MUC[k][0], count: rong ? 0 : dem[k] }; }));
   var loc = h('div', { className: 'nv-stick qd-stick qlth-loc' }, h('span', { ref: anchor, hidden: true }),
-    h('div', { className: 'qlth-chips', ref: cref }, h(T.Tabs, { variant: 'chip', label: 'Lọc theo mức độ thời hạn', value: f[0], onChange: f[1], items: chips })),
-    h('div', { className: 'qlth-loc2' }, h('span', { className: 'qlth-so' }, loi[0] ? '' : (ds.length + ' việc')),
-      h('button', { type: 'button', className: 'sf-pill kn-loc-pill qlth-pill' + (loai[0] ? ' sf-on' : ''), 'aria-label': 'Bộ lọc' + (loai[0] ? ', đang lọc 1 điều kiện' : ''), onClick: function () { tam[1](loai[0]); o[1](true); } },
-        h(T.Icon, { name: 'filter' }), 'Bộ lọc', loai[0] ? h('span', { className: 'sf-badge tp-num', 'aria-hidden': 'true' }, 1) : null)));
+    h('div', { className: 'qlth-chips qlth-tab2', ref: cref }, h(T.Tabs, { label: 'Lọc theo mức độ thời hạn', value: f[0], onChange: f[1], items: chips })),
+    h('div', { className: 'qlth-loai' }, h(T.SelectField, { label: 'Loại việc', goiYGiu: true, placeholder: 'Tất cả loại việc', value: loai[0] ? QLTH_TEN[loai[0]] : undefined, onClick: function () { o[1](true); } })));
   var body;
   if (loi[0]) body = h('div', { className: 'faq-trang' }, h(T.EmptyState, { variant: 'center', icon: 'alert', title: 'Không tải được danh sách thời hạn.', actionLabel: 'Thử lại', actionIcon: 'swap', onAction: function () { loi[1](false); }, className: 'nv-err qlth-err' }));
   else if (p.trong) body = h('div', { className: 'faq-trang' }, h(IbEmpty, { icon: 'checkCircle', title: 'Không có việc tồn đọng', text: 'Tuyệt vời! Bạn không có nghĩa vụ tố tụng nào cần xử lý lúc này.' }));
   else if (!ds.length) body = h('div', { className: 'faq-trang' }, h(T.EmptyState, { variant: 'center', icon: 'alert', title: 'Không tìm thấy kết quả phù hợp' }));
   else body = h('ul', { className: 'qd-list' }, ds.map(function (x, i) { return h(QlthThe, { key: x.t + i, x: x }); }));
   return DsShell('Quản lý thời hạn', h(F, null, loc, body,
-    o[0] && host ? h(LvSheet, { host: host, title: 'Loại việc', onClose: function () { o[1](false); }, foot: h(T.Button, { block: true, className: 'qlth-ad', onClick: function () { loai[1](tam[0]); o[1](false); } }, 'Áp dụng') },
-      h('div', { className: 'ib-pl sf-pl' }, h('ul', { className: 'ib-pl-list', role: 'radiogroup', 'aria-label': 'Loại việc' }, [['', 'Tất cả loại việc']].concat(QLTH_LOAI).map(function (l) {
-        var chon = tam[0] === l[0], n = QLTH_DS.filter(function (x) { return !l[0] || x.loai === l[0]; }).length;
-        return h('li', { key: l[0] || 'all' }, h('button', { type: 'button', role: 'radio', 'aria-checked': chon, className: 'ib-pl-it' + (chon ? ' ib-pl-on' : ''), onClick: function () { tam[1](l[0]); } }, h('span', { className: 'ib-pl-t' }, l[1]), h('span', { className: 'ib-pl-n tp-num' }, n)));
-      })))) : null));
+    o[0] && host ? h(LvSheet, { host: host, title: 'Loại việc', onClose: function () { o[1](false); } },
+      h(LvRows, { label: 'Loại việc', cur: p.sheet ? (p.sheetChon || '') : loai[0], items: [{ id: '', name: 'Tất cả loại việc' }].concat(QLTH_LOAI.map(function (l) { return { id: l[0], name: l[1] }; })), onPick: function (id) { loai[1](id); o[1](false); } })) : null));
 }
 
 
@@ -9467,7 +9458,7 @@ T.BannerCarousel = function (p) {
       return h('div', { key: i, className: 'tp-slide', 'aria-label': (i + 1) + ' / ' + slides.length },
         s.imageSrc ? h('img', { src: s.imageSrc, alt: '' }) : null,
         h('div', { className: 'tp-slide-body' }, s.eyebrow ? h('div', { className: 'tp-slide-k' }, s.eyebrow) : null, h('div', { className: 'tp-slide-t' }, s.title), s.description ? h('div', { className: 'tp-slide-d' }, s.description) : null,
-          s.cta2 ? h('div', { className: 'tp-slide-cta-row' }, cta, h('button', { type: 'button', className: 'tp-slide-cta2', onClick: s.onClick2 }, s.cta2)) : cta));
+          s.cta2 ? h('div', { className: 'tp-slide-cta-row' }, cta, h('button', { type: 'button', className: 'tp-btn tp-btn-outline-light tp-btn-sm tp-slide-cta2 tp-slide-ol', onClick: s.onClick2 }, s.cta2)) : cta));
     })),
     slides.length > 1 ? h('div', { className: 'tp-dots', 'aria-hidden': 'true' }, slides.map(function (_, i) { return h('i', { key: i, className: i === idx ? 'on' : '' }); })) : null);
 };
@@ -9554,4 +9545,17 @@ function TinCt() {
         h('div', { className: 'tin-nd' }, h('p', null, 'Bắt đầu từ quý III/2026, hình thức ', h('strong', null, 'tống đạt điện tử'), ' được áp dụng trên phạm vi toàn quốc đối với các văn bản tố tụng phù hợp.'),
           h('blockquote', null, 'Người dân nhận thông báo, quyết định của Tòa án ngay trên Cổng Dịch vụ công và hộp thư tống đạt cá nhân.'),
           h('p', null, 'Đây là một bước tiến quan trọng trong tiến trình chuyển đổi số ngành Tòa án.'))))));
+}
+
+/* 14-12: banner Trang chủ – nút "Nộp đơn ngay" đổi thành "Nộp đơn" */
+BANNER_HOME[0].cta = 'Nộp đơn';
+
+/* 14-12: Trang chủ – 2 khối vuông Tin tức, Trợ giúp pháp lý dưới Việc cần làm */
+function HomeTinTg() {
+  var ds = [{ k: 'tinTuc', illo: 'tinTuc', ten: 'Tin tức', mo: 'Tin tức, thông báo, văn bản hướng dẫn của Tòa án', go: 'news' }, { k: 'troGiup', illo: 'hoTro', ten: 'Trợ giúp pháp lý', mo: 'Tra cứu điểm và điều kiện trợ giúp miễn phí', go: 'aid' }];
+  return h('div', { className: 'dvm dvm-d dvg hm-2o' }, ds.map(function (x) {
+    return h('button', { key: x.k, type: 'button', className: 'dvm-d-it dvg-it dvm-t-' + DVM_TONE[x.k], 'data-pt-go': x.go },
+      h('span', { className: 'dvg-ic', 'aria-hidden': 'true' }, h(T.Illustration, { name: x.illo })),
+      h('span', { className: 'dvg-tx' }, h('b', null, x.ten), h('small', null, x.mo)));
+  }));
 }
