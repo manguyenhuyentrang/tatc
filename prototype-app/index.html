@@ -7051,6 +7051,15 @@ section.ckb.qbx-b.lc9-ban{align-items:center;gap:8px;padding:12px}
 /* v1093 hdsd kieu hdtt */
 .hsd2-ds .faqk-l,.hsd2-ds .hsd-tl{margin:0}
 
+/* v1094 */
+:is(.ph-steps,.ph-plain)>.ph-commit.dg-an{border-top:0;border-radius:0}
+
+/* danh gia ho so bang tu day */
+.dg-cong.dg-hs2{margin:0;padding:0;border:0;background:none;overflow:visible}.dg-hs2-dau{display:flex;flex-direction:column;gap:4px}.dg-hs2-dau b{font:700 16px/24px var(--font-sans);color:var(--ink)}.dg-hs2-dau p{margin:0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}.dg-pa-A{align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--border)}.dg-pa-A>b{font:700 16px/24px var(--font-sans)!important}.dg-pa-A p{font:400 14px/20px var(--font-sans)!important}
+
+/* kdl the lien nhau */
+.qd-list.kdl-list.kdl-list-toi{gap:0}.qd-list.kdl-list.kdl-list-toi>.qd-c+.qd-c{border-top:0}
+
 /* Bố cục: bảng điều khiển trái + sân khấu điện thoại; một giao diện sáng cố định (app chỉ có chế độ sáng) */
 :root{color-scheme:light;--pt-bg:#e3e7ee;--pt-panel:#ffffff;--pt-line:#d5dbe4;--pt-hot:#1d6fd8;--pt-hot-tint:#e8f0fc;--pt-shell:#1b2230}
 html,body{background:var(--pt-bg)}
@@ -13933,7 +13942,7 @@ function DgForm(p) {
       return h('li', { key: t }, h(T.RatingStars, { label: t, value: tc[0][i], onChange: function (v) { var n = tc[0].slice(); n[i] = v; tc[1](n); } }));
     }))), /* 08-12: Cổng – bỏ khối gập "Tiêu chí về Cổng" */
     h('div', { className: 'dg-fld' }, Tf(p.nhanGy, { multiline: true, maxLength: 500, value: gy[0], onChange: function (e) { gy[1](e.target.value); }, placeholder: p.phGy, help: (p.chiDem ? '' : '(không bắt buộc) · ') + gy[0].length + '/500' }), p.ghiChu || null),
-    h('div', { className: 'ph-commit' }, h(T.Checkbox, { checked: an[0], onChange: function (e) { an[1](e.target.checked); }, label: 'Gửi đánh giá ẩn danh' /* 08-12: bỏ phần giải thích */ })));
+    h('div', { className: 'ph-commit dg-an' }, h(T.Checkbox, { checked: an[0], onChange: function (e) { an[1](e.target.checked); }, label: 'Gửi đánh giá ẩn danh' /* 08-12: bỏ phần giải thích */ })));
 }
 /* đánh giá 1 hồ sơ (hộp thoại web → màn riêng trên app) */
 function ptSnack(m) { if (window.__ptSnack) window.__ptSnack(m); }
@@ -22067,7 +22076,7 @@ function KdlCard(p) {
   return h('li', { className: 'qd-c qc kdl-c' + (p.chon ? ' kdl-on' : '') },
     h('div', { className: 'kdl-ck' }, h(T.Checkbox, { 'aria-label': 'Chọn ' + x.ten, checked: !!p.chon, onChange: p.onChon })),
     h('button', { type: 'button', className: 'kdl-hit', 'aria-label': 'Xem chi tiết tài liệu ' + x.ten, 'data-pt-go': 'kdlCt' }),
-    h('div', { className: 'kdl-c-b' }, kdlDau(x), kdlChip(x), dsRows([['Nguồn nạp', x.nguon], ['Vụ án gắn kèm', x.va || 'Chưa gắn vụ án']])));
+    h('div', { className: 'kdl-c-b' }, h('div', { className: 'kdl-dau' }, h('div', { className: 'kdl-dau-tx' }, h('b', { className: 'kdl-ten' }, x.ten), h('small', null, 'PDF · ' + x.kt + ' · Nạp ' + x.ngay), h('small', { className: 'kdl-va' }, 'Vụ án gắn kèm: ' + (x.va || 'Chưa gắn vụ án')))), kdlChip(x)));
 }
 function KdlLocSheet(p) {
   var l = React.useState(p.loc), v = l[0];
@@ -22091,7 +22100,7 @@ function KdlDs(p) {
     var k1 = kdlKhop(q1[0]), ds = KDL.filter(function (x) {
       return k1(x.ten) && (!l.loai || x.loai === KDL_LOC[0][2][l.loai]) && (!l.nguon || x.nguon === KDL_LOC[1][2][l.nguon]) && (!l.va || (l.va === 1 ? !x.va : x.va === KDL_LOC[2][2][l.va]));
     });
-    body = h(F, null, kdlTim('Tìm theo tên, mã tài liệu', q1[0], q1[1], l, function () { moLoc[1](true); }), !ds.length ? kdlRong() : h('ul', { className: 'qd-list kdl-list' }, ds.map(function (x) { return h(KdlCard, { key: x.id, x: x, chon: chon[0].indexOf(x.id) >= 0, onChon: function () { dat(x.id); } }); })));
+    body = h(F, null, kdlTim('Tìm theo tên, mã tài liệu', q1[0], q1[1], l, function () { moLoc[1](true); }), !ds.length ? kdlRong() : h('ul', { className: 'qd-list kdl-list kdl-list-toi' }, ds.map(function (x) { return h(KdlCard, { key: x.id, x: x, chon: chon[0].indexOf(x.id) >= 0, onChon: function () { dat(x.id); } }); })));
   }
   if (t === 'da') {
     var k2 = kdlKhop(q2[0]), d2 = KDL_DA.filter(function (r) { return k2(r[0].ten + ' ' + KDL_NGUOI.ten); });
@@ -22577,6 +22586,33 @@ HsdScr = function (p) {
     h('div', { className: 'faq-tabs' }, h(T.Tabs, { label: 'Tài liệu và video hướng dẫn', value: tab, onChange: function (t) { tabS[1](t); nhS[1](null); qS[1](''); }, items: [{ key: 'vd', label: 'Video hướng dẫn thao tác' }, { key: 'tl', label: 'Tài liệu hướng dẫn sử dụng' }] })),
     ds1, dlg));
 };
+
+/* danh gia ho so bang tu day */
+function RatingSheet(p) {
+  var api = React.useRef(null);
+  var gui = function () { if (p.loi) { ptSnack(p.loi); p.onClose(); return; } if (api.current.ok()) { p.onClose(true); window.__ptGo('ratingOk'); } };
+  return h(LvSheet, { host: p.host, title: 'Đánh giá dịch vụ', onClose: function () { p.onClose(); }, foot: Btn('Gửi đánh giá', 'primary', { block: true, onClick: gui }) },
+    h('div', { className: 'dg-cong dg-hs2' }, h('div', { className: 'dg-hs2-dau dg-pa-A' }, h(T.StatusBadge, { tone: 'neutral', icon: false }, 'Vụ án · Sơ thẩm'), h('b', null, 'Tranh chấp hợp đồng vay tài sản'), h('p', null, h('span', { className: 'tp-num' }, 'DS-2026-0012'), ' · ' + COURT1)),
+      h(DgForm, { reg: function (a) { api.current = a; }, chung: p.loi ? 4 : 0, nhanChung: 'Mức độ hài lòng chung của bạn', boMuc: true, boTieuDeTc: true, chiDem: true, tieuChi: DG_TC_HS, nhanGy: 'Nhận xét, góp ý', phGy: 'Chia sẻ thêm trải nghiệm của bạn…' })));
+}
+/* mã màn chấm sao hồ sơ: bảng mở sẵn trên nền danh sách Chờ đánh giá; đóng bảng thì quay lại */
+Rating = function (p) {
+  p = p || {};
+  var hs = React.useState(null);
+  React.useEffect(function () { hs[1](document.querySelector('.pt-phone .ph') || document.querySelector('.ph')); }, []);
+  return h(F, null, h(DgScr), hs[0] ? h(RatingSheet, Object.assign({}, p, { host: hs[0], onClose: function (di) { if (!di) window.__ptGo('back'); } })) : null);
+};
+(function () {
+  if (window.__dgSheetBat) return; window.__dgSheetBat = 1;
+  window.addEventListener('click', function (e) {
+    var g = e.target.closest && e.target.closest('[data-pt-go="rating"]'); if (!g) return;
+    var host = g.closest('.ph'); if (!host) return;
+    e.preventDefault(); e.stopPropagation();
+    var box = document.createElement('div'); host.appendChild(box);
+    var root = ReactDOM.createRoot(box);
+    root.render(h(RatingSheet, { host: host, onClose: function () { setTimeout(function () { root.unmount(); box.remove(); }, 0); } }));
+  }, true);
+})();
 
 /* File 2: prototype bấm được, dùng lại các màn của file duyệt */
 var SCR = {

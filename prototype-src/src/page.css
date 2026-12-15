@@ -5624,3 +5624,12 @@ section.ckb.qbx-b.lc9-ban{align-items:center;gap:8px;padding:12px}
 
 /* v1093 hdsd kieu hdtt */
 .hsd2-ds .faqk-l,.hsd2-ds .hsd-tl{margin:0}
+
+/* v1094 */
+:is(.ph-steps,.ph-plain)>.ph-commit.dg-an{border-top:0;border-radius:0}
+
+/* danh gia ho so bang tu day */
+.dg-cong.dg-hs2{margin:0;padding:0;border:0;background:none;overflow:visible}.dg-hs2-dau{display:flex;flex-direction:column;gap:4px}.dg-hs2-dau b{font:700 16px/24px var(--font-sans);color:var(--ink)}.dg-hs2-dau p{margin:0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}.dg-pa-A{align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--border)}.dg-pa-A>b{font:700 16px/24px var(--font-sans)!important}.dg-pa-A p{font:400 14px/20px var(--font-sans)!important}
+
+/* kdl the lien nhau */
+.qd-list.kdl-list.kdl-list-toi{gap:0}.qd-list.kdl-list.kdl-list-toi>.qd-c+.qd-c{border-top:0}

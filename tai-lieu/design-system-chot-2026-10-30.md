@@ -1106,6 +1106,9 @@ Nguồn: mã nguồn `tatc.congdichvu.web/src/screens/nop-don-khoi-kien/steps/st
 - v1091 (14-12): Quản lý thời hạn: thu khoảng cách vùng lọc – thẻ đầu từ 24px xuống 12px (script va-qlth-thu-khoang-cach-20261214.js).
 - v1092 (14-12): Quản lý thời hạn: số đếm tab thành viên tròn như Kho dữ liệu (nền xám, tab đang chọn nền đỏ đậm chữ trắng) (script va-qlth-so-dem-tab-20261214.js).
 - v1093 (14-12): Tài liệu hướng dẫn sử dụng (đổi tên từ "… Cổng") theo kiểu Hướng dẫn thủ tục: cấp 1 tab Video/Tài liệu + danh sách nhóm đánh số (vòng 32px hồng/đỏ, số video/tài liệu), bỏ ô tìm và chip nhóm; chạm nhóm mở màn tên nhóm có ô tìm trong nhóm + danh sách (script va-hdsd-kieu-hdtt-20261214.js).
+- v1094 (15-12): Đánh giá – chấm sao hồ sơ: bỏ đường kẻ trên ô "Gửi đánh giá ẩn danh", bỏ bo tròn khối để liền với khối Nhận xét, góp ý (script va-danh-gia-bo-line-an-danh-20261215.js).
+- v1095 (15-12): Đánh giá dịch vụ (đơn/vụ án) thành bảng từ đáy kiểu tab Đánh giá Cổng: khối đầu nhãn loại + tên hồ sơ + dòng mã · Tòa án, đường kẻ dưới; bỏ nút Để sau, chân bảng chỉ Gửi đánh giá; nút Đánh giá mở bảng trên màn đang xem (va-danh-gia-ho-so-bang-tu-day-20261215.js)
+- v1096 (15-12): Kho dữ liệu – tab Kho của tôi: thẻ liền nhau (cách 1 đường kẻ), bỏ dòng Nguồn nạp, Vụ án gắn kèm thành dòng phụ như dòng PDF (va-kdl-the-lien-nhau-20261215.js)
 - v1067 (14-12): Chi tiết phiên tòa: vụ án về dòng chữ xám "mã · tên" dưới tiêu đề như v1058 (bỏ khối vụ án v1059), không liên kết sang màn vụ án.
 $L
 - v786 (09-12-2026): Lịch tố tụng – bảng từ đáy "Phiên tòa hoãn sát giờ" (LcKhanSheet) đồng nhất với hộp "Phiên bị đổi lịch sát giờ": khối cảnh báo đỏ nhạt viền trái đỏ thay khung ghi chú, thẻ trắng viền mảnh, Lịch cũ dạng chấm xám + gạch ngang, địa điểm/lý do thành dòng biểu tượng; giữ nguyên câu chữ và nút. Vá: de-xuat/ban-va/va-lich-bang-hoan-khan-dong-nhat-20261209.py. nerr 4.
