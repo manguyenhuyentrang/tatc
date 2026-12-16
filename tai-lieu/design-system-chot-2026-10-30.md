@@ -1139,6 +1139,13 @@ Nguồn: mã nguồn `tatc.congdichvu.web/src/screens/nop-don-khoi-kien/steps/st
 - v1124 (16-12): bỏ màn G33-078 copyListSaved (Theo dõi trích lục sau Lưu nháp, dải xanh); Lưu nháp ở soạn trích lục về danh sách, câu Đã lưu nháp hiện ở thanh thông báo đáy.
 - v1125 (16-12): Chi tiết yêu cầu trích lục – nghĩa vụ tài chính (G33-043): hộp nghĩa vụ tài chính vào khối đầu, nút Thanh toán bên phải trong hộp, Rút yêu cầu hàng dưới (Màn giữa).
 - v1126 (16-12): Nộp tài liệu bổ sung (Trích lục, copySupp…) gộp 1 khối liền, không thu gọn, hộp báo quá hạn trong khối; tiêu đề nhóm cùng kiểu nhãn ô 500 14/20.
+- v1127 (16-12): Cảnh báo trùng lịch (calDueClash) gọn theo thẻ cặp: dải tìm + số cặp, mỗi cặp 1 khối (nhãn Cách nhau N phút, ngày), mỗi phiên 1 dòng (giờ, hình thức | tên phiên, mã · tên vụ án, địa điểm), chạm dòng mở bảng từ đáy Chi tiết vụ án / Làm đơn xin hoãn phiên này; bỏ khối ghi chú
+- v1128 (16-12): Lịch tab Phiên đã diễn ra – nút Xem quyết định / Xem biên bản / Xem thông báo hoãn / Xem phiếu hẹn mở hộp giữa màn theo web (modal-van-ban-phat-sinh): tiêu đề = nhãn nút, Tên buổi, Thời gian & địa điểm, Kết quả tham gia, Nội dung ghi chú / kết quả; chân Đóng + Mở trong Hộp thư tống đạt (va-lc-xem-vb-hop-20261216.js)
+- v1129 (16-12): Cảnh báo trùng lịch – nhãn Cách nhau N phút chữ đỏ, đầu khối cặp chỉ ghi ngày (bỏ thứ)
+- v1130 (16-12): Cảnh báo trùng lịch chữ theo thẻ Buổi phải dự – giờ 16/700, tên phiên 16/700, vụ án 12 xám, địa điểm 14 đen
+- v1131 (16-12): Cảnh báo trùng lịch – đầu khối cặp đổi chỗ: ngày bên trái 14/700, nhãn Cách nhau N phút bên phải chữ đậm
+- v1132 (16-12): Cảnh báo trùng lịch – bỏ dòng đếm cặp dưới ô tìm; giờ và tên phiên cùng 14/700; vụ án và địa điểm cùng 12/16, địa điểm đậm đen
+- v1133 (16-12): Cảnh báo trùng lịch – ngày trong nhãn xám (StatusBadge neutral, chữ đậm đen) đặt bên trái cạnh nhãn Cách nhau N phút
 - v1067 (14-12): Chi tiết phiên tòa: vụ án về dòng chữ xám "mã · tên" dưới tiêu đề như v1058 (bỏ khối vụ án v1059), không liên kết sang màn vụ án.
 $L
 - v786 (09-12-2026): Lịch tố tụng – bảng từ đáy "Phiên tòa hoãn sát giờ" (LcKhanSheet) đồng nhất với hộp "Phiên bị đổi lịch sát giờ": khối cảnh báo đỏ nhạt viền trái đỏ thay khung ghi chú, thẻ trắng viền mảnh, Lịch cũ dạng chấm xám + gạch ngang, địa điểm/lý do thành dòng biểu tượng; giữ nguyên câu chữ và nút. Vá: de-xuat/ban-va/va-lich-bang-hoan-khan-dong-nhat-20261209.py. nerr 4.

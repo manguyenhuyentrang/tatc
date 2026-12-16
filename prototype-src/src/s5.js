@@ -9795,7 +9795,7 @@ LcQua = function (p) {
       h('div', { className: 'qc-top lc17-top' }, LcTag(r.loai), h(T.StatusBadge, { tone: r.kq[1], icon: false }, r.kq[0])),
       h('div', { className: 'qc-th' }, h('b', { className: 'qc-t' }, r.ten)),
       lcQuaDong(r, h('small', { className: 'lcq-kq2' }, h(T.Icon, { name: 'file' }), h('b', null, 'Kết quả: '), r.nd)),
-      h('div', { className: r.va ? 'lc16-2 lcq-nut' : 'lcq-nut' }, Btn(nut, 'secondary', { size: 'sm', block: !r.va, 'data-pt-go': 'calPastDoc', onClickCapture: mo }),
+      h('div', { className: r.va ? 'lc16-2 lcq-nut' : 'lcq-nut' }, h(LcVbHop, { nut: nut, r: r, block: !r.va }),
         r.va ? Btn('Hồ sơ vụ án', 'secondary', { size: 'sm', 'data-pt-go': 'caseDetail', onClickCapture: chon }) : null)));
   })));
 };
@@ -10125,4 +10125,73 @@ Tl1Va = function (p) {
       error: p.loiVb ? 'Không tải được văn bản đã chọn.' : undefined, onClick: function () { window.__ptGo('replace:tl1Sel'); } })),
     p.chuaBa ? h('div', { className: 'tl-canh' }, h(T.Icon, { name: 'alert' }), h('p', null, 'Vụ án này chưa có bản án/quyết định nào — chưa thể tạo yêu cầu cấp trích lục hoặc bản sao. Vui lòng quay lại khi Tòa án đã tuyên án.')) : null,
     e[0] ? TlLoi('Vui lòng chọn vụ án đã có bản án hoặc quyết định hợp lệ để tiếp tục.') : null), true) });
+};
+
+/* lc xem vb hop */
+function LcVbHop(p) {
+  var o = React.useState(false), anchor = React.useRef(null), host = useHost(anchor), r = p.r, dong = function () { o[1](false); };
+  var rows = [['Tên buổi', h('b', null, r.ten)], ['Thời gian & địa điểm', h('span', null, h('span', { className: 'tp-num' }, r.tg), ' · ' + [r.toa, r.dd].filter(Boolean).join(' · '))],
+    ['Kết quả tham gia', h(T.StatusBadge, { tone: r.kq[1], icon: false }, r.kq[0])]];
+  return h(F, null, h('span', { ref: anchor, hidden: true }), Btn(p.nut, 'secondary', { size: 'sm', block: p.block, onClick: function () { o[1](true); } }),
+    o[0] && host ? ReactDOM.createPortal(h(T.Dialog, { variant: 'center', inline: true, open: true, className: 'qd-dlg lcvh', title: p.nut, onClose: dong,
+      footer: h(F, null, h(T.Button, { variant: 'secondary', onClick: dong }, 'Đóng'), h(T.Button, { variant: 'primary', 'data-pt-go': 'mailDetail', onClick: dong }, 'Mở trong Hộp thư tống đạt')) },
+      h('div', { className: 'lcvh-b' }, phrKV(rows), r.nd ? h('div', { className: 'lcvh-nd' }, h('p', { className: 'lcvh-nd-h' }, 'Nội dung ghi chú / kết quả'), h('p', null, r.nd)) : null)), host) : null);
+}
+
+/* demo trung lich gon */
+var TRG_PA = 'D';
+function trgTg(tg) { var m = /(\d+):(\d+) · (\d+)-(\d+)-(\d+)/.exec(tg); return { gio: m[1] + ':' + m[2], ngay: m[3] + '-' + m[4] + '-' + m[5], thu: lsThu(m[3] + '/' + m[4] + '/' + m[5]), ph: +m[1] * 60 + +m[2] }; }
+function trgKc(a, b, ngan) { var n = Math.abs(trgTg(a.tg).ph - trgTg(b.tg).ph); return n === 0 ? 'Trùng giờ' : (ngan ? n + ' phút' : 'Cách nhau ' + n + ' phút' + (a.toa !== b.toa ? ' · khác tòa án' : '')); }
+function trgKhop(o, q) { return !q || khongDau([o.va, o.vaTen, o.tieu, o.toa, o.dd, o.tg].join(' ')).indexOf(q) >= 0; }
+function trgDong(o, mo) {
+  var g = trgTg(o.tg);
+  return h('button', { type: 'button', className: 'trg-r', onClick: function () { mo(o); }, 'aria-label': o.tieu + ' ' + o.tg },
+    h('span', { className: 'trg-g' }, h('b', { className: 'tp-num' }, g.gio), h('small', null, o.ht)),
+    h('i', { className: 'trg-bar tp-tag-' + LC_LOAI[o.loai][1], 'aria-hidden': 'true' }),
+    (TRG_PA === 'A' || TRG_PA === 'B' || TRG_PA === 'C') ? h('span', { className: 'trg-tx' }, h('b', null, o.tieu), h('small', null, h('span', { className: 'tp-num' }, o.va), ' · ' + o.toa))
+      : h('span', { className: 'trg-tx trg-du trg-du-' + TRG_PA.toLowerCase() }, TRG_PA === 'F' ? h('span', { className: 'lc17-top' }, LcTag(o.loai)) : null, h('b', null, o.tieu),
+        h('small', { className: 'trg-va' }, h('span', { className: 'tp-num' }, o.va), ' · ' + o.vaTen),
+        TRG_PA === 'D' ? h('small', null, [o.dd, o.toa].filter(Boolean).join(' · ')) : h('small', { className: 'trg-ic' }, h(T.Icon, { name: 'mapPin' }), [o.dd, o.toa].filter(Boolean).join(' · '))),
+    h(T.Icon, { name: 'chevronRight', className: 'trg-chv' }));
+}
+function trgCot(o, mo) {
+  var g = trgTg(o.tg);
+  return h('button', { type: 'button', className: 'trg-cot', onClick: function () { mo(o); } },
+    h('b', { className: 'trg-cot-g tp-num' }, g.gio), LcTag(o.loai), h('span', { className: 'trg-cot-t' }, o.tieu),
+    h('small', { className: 'tp-num' }, o.va), h('small', null, o.toa));
+}
+LcTrungScr = function () {
+  var q = React.useState(''), kq = khongDau(q[0].trim()), sel = React.useState(null), anchor = React.useRef(null), host = useHost(anchor);
+  var mo = function (o) { sel[1](o); };
+  var cap = [[LC_DU13[3], LC_DU13[4]], [LC_DU13[5], LC_DU13[6]]];
+  var loc = cap.filter(function (c) { return trgKhop(c[0], kq) || trgKhop(c[1], kq); });
+  var tim = h('div', { className: 'nv-stick qd-stick trd-bar' }, h('div', { className: 'fx-search' },
+    Tf('Tìm phiên trùng lịch', { icon: 'search', placeholder: 'Tìm mã vụ án, tên vụ án, tòa án…', value: q[0], onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } }))) /* v1132 bỏ dòng đếm */;
+  var ds;
+  if (!loc.length) ds = h(T.EmptyState, { variant: 'center', icon: 'alert', title: 'Không tìm thấy kết quả phù hợp' });
+  else if (TRG_PA !== 'C') ds = loc.map(function (c, i) {
+    var t = trgTg(c[0].tg);
+    return h('section', { key: i, className: 'trg-cap', 'aria-label': 'Cặp phiên trùng lịch ' + (i + 1) },
+      h('div', { className: 'trg-cap-h' }, h(T.StatusBadge, { tone: 'danger', icon: 'alert' }, trgKc(c[0], c[1])), h('span', { className: 'tp-num trg-ngay trg-ngay-c' }, h(T.StatusBadge, { tone: 'neutral' }, t.ngay))),
+      TRG_PA !== 'B' ? h(F, null, trgDong(c[0], mo), h('div', { className: 'trg-ke' }), trgDong(c[1], mo))
+        : h('div', { className: 'trg-2c' }, trgCot(c[0], mo), trgCot(c[1], mo)));
+  });
+  else {
+    var ngay = []; loc.forEach(function (c) { var n = trgTg(c[0].tg).ngay, g = ngay.filter(function (x) { return x.n === n; })[0]; if (!g) ngay.push(g = { n: n, thu: trgTg(c[0].tg).thu, c: [] }); g.c.push(c); });
+    ds = ngay.map(function (g) {
+      return h('section', { key: g.n, className: 'trg-ng' }, h('p', { className: 'trg-ng-h tp-num' }, g.thu + ', ' + g.n),
+        g.c.map(function (c, i) {
+          return h('div', { key: i, className: 'trg-ngoac' }, h('span', { className: 'trg-ngoac-l', 'aria-hidden': 'true' }, h('em', null, trgKc(c[0], c[1], true))),
+            h('div', { className: 'trg-ngoac-r' }, trgDong(c[0], mo), trgDong(c[1], mo)));
+        }));
+    });
+  }
+  var o = sel[0];
+  var sheet = o && host ? h(LvSheet, { host: host, title: o.tieu, onClose: function () { sel[1](null); },
+    foot: h('div', { className: 'ph-2btn trg-ft' }, Btn('Chi tiết vụ án', 'secondary', { 'data-pt-go': 'caseDetail' }), Btn('Làm đơn xin hoãn phiên này', 'primary', { 'data-pt-go': 'caseDetailHoan', onClickCapture: function () { window.__vaSel = { ma: o.va, ten: o.vaTen }; } })) },
+    h('div', { className: 'trg-sh' }, h('div', { className: 'lc17-top' }, LcTag(o.loai)),
+      h('div', { className: 'lcx-m' }, h('small', { className: 'lcx-va' }, h('span', null, h('span', { className: 'tp-num' }, o.va), ' · ' + o.vaTen)),
+        h('small', null, h(T.Icon, { name: 'clock' }), o.ht + ' · ', h('span', { className: 'tp-num' }, o.tg)),
+        h('small', null, h(T.Icon, { name: 'mapPin' }), [o.dd, o.toa].filter(Boolean).join(' · '))))) : null;
+  return SubS('Cảnh báo trùng lịch', h(F, null, h('span', { ref: anchor, hidden: true }), tim, h('div', { className: 'trd trg trg-pa-' + TRG_PA.toLowerCase() }, ds), sheet));
 };
