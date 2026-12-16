@@ -2213,6 +2213,9 @@ Mọi luồng nhiều bước dùng chung: header `AppBar plain` + "Lưu nháp" 
 - v1131 (16-12): Cảnh báo trùng lịch – đầu khối cặp đổi chỗ: ngày bên trái 14/700, nhãn Cách nhau N phút bên phải chữ đậm
 - v1132 (16-12): Cảnh báo trùng lịch – bỏ dòng đếm cặp dưới ô tìm; giờ và tên phiên cùng 14/700; vụ án và địa điểm cùng 12/16, địa điểm đậm đen
 - v1133 (16-12): Cảnh báo trùng lịch – ngày trong nhãn xám (StatusBadge neutral, chữ đậm đen) đặt bên trái cạnh nhãn Cách nhau N phút
+- v1134 (16-12): Giao nộp tài liệu, chứng cứ – Bước 1 (EviChon, s2.js): chọn hồ sơ bằng ô chọn mở bảng từ đáy "Hồ sơ, vụ án nhận tài liệu" (câu "Chỉ hiển thị hồ sơ…" + ô tìm trong bảng, Áp dụng); chọn xong hiện thẻ hồ sơ + Đổi hồ sơ; vá de-xuat/ban-va/va-gn-chon-ho-so-bang-tu-day-20261216.js.
+- v1135 (16-12): Giao nộp tài liệu, chứng cứ còn 2 bước (EVI_STEPS: 1. Hồ sơ, tài liệu · 2. Xem lại và ký số): bước 1 (EviChon, s2.js) gồm khối Hồ sơ, vụ án nhận tài liệu (giữ kiểu v1134, khối riêng tp-sec-card) + khối Tài liệu, chứng cứ; các màn bước 2 cũ (EviTL: đang tải, nạp nháp, lỗi tài liệu, tệp sai) thành bước 1 đã chọn hồ sơ; Tiếp theo sang evidence3, Quay lại về evidence1Chon; Lưu nháp có ở bước 1; vá de-xuat/ban-va/va-gn-gop-buoc-1-2-20261216.js.
+- v1136 (16-12): Giao nộp – bước 1: dòng mã + tên trong thẻ hồ sơ đã chọn cỡ chữ 14px/20px (trước 16px); vá de-xuat/ban-va/va-gn-the-ho-so-14-20261216.js.
 - v1067 (14-12): Chi tiết phiên tòa: vụ án về dòng chữ xám "mã · tên" dưới tiêu đề như v1058 (bỏ khối vụ án v1059), không liên kết sang màn vụ án.
 $L
 - v786 (09-12-2026): Lịch tố tụng – bảng từ đáy "Phiên tòa hoãn sát giờ" (LcKhanSheet) đồng nhất với hộp "Phiên bị đổi lịch sát giờ": khối cảnh báo đỏ nhạt viền trái đỏ thay khung ghi chú, thẻ trắng viền mảnh, Lịch cũ dạng chấm xám + gạch ngang, địa điểm/lý do thành dòng biểu tượng; giữ nguyên câu chữ và nút. Vá: de-xuat/ban-va/va-lich-bang-hoan-khan-dong-nhat-20261209.py. nerr 4.

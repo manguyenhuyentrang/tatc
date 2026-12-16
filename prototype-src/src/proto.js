@@ -1930,7 +1930,7 @@ function EviChan(p) {
   Object.keys(M).forEach(function (k) { SCR[k] = M[k]; BASE[k] = BASE[k] || (k.indexOf('evidence1') === 0 ? 'records' : 'evidence1'); });
   GROUPS2.forEach(function (g) { var j = g[1].indexOf('evidence2err'); if (j >= 0) g[1].splice.apply(g[1], [j + 1, 0].concat(Object.keys(M))); });
   SCR.evidence2err = ['Giao nộp – bước 2, Tiếp theo khi chưa có tài liệu', function () { return Evidence2(true); }];
-  R.unshift(['evidence2|evidence2Nhap|evidence2err|evidence2errDong|evidence2TepLoi|evidence3|evidence3DaKy', '=Lưu nháp', 'goSnack:caseDetailDon|Đã lưu nháp yêu cầu giao nộp.', '.tp-appbar']);
+  R.unshift(['evidence1|evidence1Chon|evidence1Loi|evidence2|evidence2Nhap|evidence2err|evidence2errDong|evidence2TepLoi|evidence3|evidence3DaKy', '=Lưu nháp', 'goSnack:caseDetailDon|Đã lưu nháp yêu cầu giao nộp.', '.tp-appbar']);
 })();
 
 /* v782: chạm tên tháng ở Lịch – bộ chọn tháng theo hệ điều hành (dev làm), prototype chỉ báo */

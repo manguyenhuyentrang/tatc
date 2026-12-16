@@ -5771,3 +5771,12 @@ section.ckb.qbx-b.lc9-ban{align-items:center;gap:8px;padding:12px}
 .trg-cap-h{flex-direction:row;justify-content:flex-start}
 .trg-cap-h>span.trg-ngay-c{order:-1;font:inherit}
 .trg-cap-h .trg-ngay-c .tp-badge{font-weight:700;color:var(--ink)}
+
+/* v1134: Giao nộp – chọn hồ sơ bằng bảng từ đáy */
+.gnbs .tp-field>label,.gnbs .tp-select>label,.gnbs .tp-sf-label{display:none}.gnbs-top>.ph-muted{margin:0 0 12px}
+
+/* v1135: Giao nộp – khối hồ sơ ở bước 1 gộp */
+.gn-hs-blk{padding:16px}.gn-mot .gnbs{margin:0;padding:0}.gn-mot .gnbs .ph-proc2{margin:0}
+
+/* v1136: Giao nộp – thẻ hồ sơ đã chọn: mã + tên 14px */
+.gn-hs-blk .tp-menu2-text>span,.gn-hs-blk .tp-menu2-text>span .ph-lv-code{font-size:14px;line-height:20px}
