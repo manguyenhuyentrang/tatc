@@ -1846,7 +1846,7 @@ function KetQua(o) {
 var NGUOI_ME = [['Họ và tên', 'Hoàng Dương'], ['Số định danh cá nhân', '001090012345'], ['Ngày sinh', '12-05-1990'], ['Giới tính', 'Nam']];
 
 /* ===== Cấp trích lục, bản sao (theo web /trich-luc/moi – moi-yeu-cau.tsx, 03/11/2026): 4 bước ===== */
-var TL_STEPS = ['Chọn bản án / quyết định', 'Loại và hình thức nhận', 'Tư cách người yêu cầu', 'Xem lại và gửi'];
+var TL_STEPS = ['Chọn bản án/quyết định', 'Loại và hình thức nhận', 'Tư cách người yêu cầu', 'Xem lại và gửi'];
 var TL_TITLE = 'Cấp trích lục, bản sao';
 /* vụ án mẫu của tài khoản và văn bản (bản án, quyết định) – dữ liệu mẫu */
 var TL_VA = [{ ma: 'DS-2026-0012', ten: 'Tranh chấp hợp đồng vay tài sản', vt: 'Nguyên đơn', toa: COURT1, vb: [['BA', '45/2026/DS-ST', 'Bản án dân sự sơ thẩm', '20-10-2026'], ['QD', '[Số quyết định]', 'Quyết định công nhận sự thỏa thuận', '15-10-2026']] },
@@ -1902,7 +1902,7 @@ function TlTuKhai(p) {
   var v = p.v, set = function (k, x) { var n = Object.assign({}, v); n[k] = x; p.set(n); };
   return h(F, null,
     h('section', { className: 'ph-s1-sec ph-fsec tl-lv-in' }, Lbl('Loại văn bản', 1), h(OptCards, { label: 'Loại văn bản', cur: v.lv, onPick: function (x) { set('lv', x); }, items: [{ id: 'BAN_AN', t: 'Bản án', d: 'Bản án sơ thẩm, phúc thẩm của Tòa án.' }, { id: 'QUYET_DINH', t: 'Quyết định', d: 'Quyết định giải quyết vụ việc, quyết định công nhận…' }] })),
-    Tf('Số bản án / quyết định', { required: true, placeholder: 'VD: 45/2026/DS-ST', value: v.so, onChange: function (e) { set('so', e.target.value); }, error: p.err && !v.so.trim() ? 'Vui lòng nhập số bản án / quyết định.' : undefined }),
+    Tf('Số bản án/quyết định', { required: true, placeholder: 'VD: 45/2026/DS-ST', value: v.so, onChange: function (e) { set('so', e.target.value); }, error: p.err && !v.so.trim() ? 'Vui lòng nhập số bản án/quyết định.' : undefined }),
     h(TlSel, { label: 'Năm ban hành', opts: TL_NAM, ph: '— Chọn năm —', v: v.nam, onChange: function (x) { set('nam', x); } }),
     h(TlSel, { label: 'Loại án', opts: TL_LOAI_AN, ph: '— Chọn loại án —', v: v.loaiAn, onChange: function (x) { set('loaiAn', x); } }),
     h(TlSel, { label: 'Tòa án ban hành', req: true, search: true, opts: TL_TOA, ph: '— Chọn tòa án —', v: v.toa, onChange: function (x) { set('toa', x); }, err: p.err && !v.toa ? 'Vui lòng chọn tòa án ban hành.' : '' }),
@@ -1910,7 +1910,7 @@ function TlTuKhai(p) {
 }
 function Tl1(p) {
   var tab = React.useState(p && p.tuKhai ? 'tk' : 'va');
-  return Wz({ title: TL_TITLE, steps: TL_STEPS, n: 1, go: tab[0] === 'tk' ? 'tl2k' : 'tl2', body: FCard('Chọn bản án / quyết định', h(F, null,
+  return Wz({ title: TL_TITLE, steps: TL_STEPS, n: 1, go: tab[0] === 'tk' ? 'tl2k' : 'tl2', body: FCard('Chọn bản án/quyết định', h(F, null,
     Lead('Chọn từ vụ án của bạn (thông tin được điền tự động, không thể sai) hoặc nhập thông tin bản án để Tòa án đối chiếu.'),
     h(T.Tabs, { label: 'Nguồn thông tin bản án', value: tab[0], onChange: tab[1], items: [{ key: 'va', label: 'Từ vụ án của tôi' }, { key: 'tk', label: 'Nhập thông tin bản án' }] }),
     tab[0] === 'va' ? h(TlTuVuAn) : h(TlTuKhai)), true) });
@@ -1926,13 +1926,13 @@ function Tl2(p) {
   var dc = React.useState(Object.assign({}, nh ? TL_DC_MAU : TL_DC0, p.dc0 || {})), gc = React.useState(p.gc0 || ''), md = React.useState(p.md0 || (nh ? 'Thi hành án' : '')), ct = React.useState(p.ct0 || '');
   var tep = React.useState(p.tep0 || (nh ? [TL_TEP_MAU[0]] : tk && TL_CHON.nguon === 'tk' && TL_CHON.tep ? TL_CHON.tep : [])), kt = React.useState(!!p.loi); /* demo TL R70: tự khai – tệp thêm ở bước 3 cũng có ở bước 2 */
   var tl = lv[0] === 'TRICH_LUC', maxSl = tl ? 10 : 20, can = tk || md[0] === 'Mục đích khác';
-  var g = gc[0], eGc = !tl || !g ? '' : !g.trim() ? 'Nội dung ghi chú không được chỉ chứa khoảng trắng.' : g.trim().length < 30 ? 'Vui lòng nhập tối thiểu 30 ký tự (hiện có ' + g.trim().length + ' ký tự).' : '';
+  var g = gc[0], eGc = !tl || !g ? '' : !g.trim() ? 'Nội dung ghi chú không được chỉ chứa khoảng trắng.' : '';
   var eDc = ht[0] === 'buu_chinh' ? tlLoiDc(dc[0]) : {}, eMd = md[0] ? '' : 'Vui lòng chọn mục đích sử dụng.', eCt = can && ct[0].trim().length < 30 ? 'Vui lòng điền thông tin mục đích sử dụng (tối thiểu 30 ký tự).' : '';
   var eTep = tep[0].some(function (f) { return tlLoiTep(f).length; });
   function tiep() { kt[1](true); if (eGc || tlCoLoi(eDc) || eMd || eCt || eTep) return; Object.assign(TL_CHON, c, { loai: lv[0], tep: tep[0] }); window.__ptGo(tk ? 'tl3k' : 'tl3'); }
   var tcBm = tk && TL_CHON.tcach && TL_CHON.tcach !== TL_TU_CACH[0];
   var oGc = function (nhan) { return Tf('Ghi chú phần cần trích', { className: 'tl-nolbl', /* nhãn = tiêu đề khối (từ vụ án) / không nhãn (tự khai, như web) */ multiline: true, maxLength: 500, value: g, onChange: function (e) { gc[1](e.target.value); }, error: kt[0] && eGc ? eGc : undefined,
-    placeholder: nhan ? 'Ghi chú phần cần trích (nếu có, từ 30 đến 500 ký tự), VD: phần quyết định của bản án sơ thẩm…' : 'Ghi chú phần cần trích (nếu có, từ 30 đến 500 ký tự), VD: phần quyết định của bản án…' }); };
+    placeholder: nhan ? 'Ghi chú phần cần trích (nếu có, tối đa 500 ký tự), VD: phần quyết định của bản án sơ thẩm…' : 'Ghi chú phần cần trích (nếu có, tối đa 500 ký tự), VD: phần quyết định của bản án…' }); };
   var hop = NoteBox(h('p', null, 'Tòa án quyết định nội dung trích lục phù hợp với mục đích sử dụng. Bạn có thể ghi chú phần cần trích để Tòa tham khảo.'));
   return TlWz({ title: TL_TITLE, sub: tlSub(c, null, p.pa), nguonB: tlWzNguon(c, p.pa), steps: TL_STEPS, n: 2, last: TlNext(tiep), body: h(F, null,
     tk ? FCard('Bạn cần cấp loại văn bản nào?', h(F, null, /* G33 tương tự: bỏ câu mô tả */
@@ -1940,10 +1940,9 @@ function Tl2(p) {
       tl ? h(F, null, hop, oGc(false)) : null), true) : null,
     FCard('Hình thức nhận kết quả', h(F, null, /* v726: bỏ câu mô tả (người dùng 03-12) */
       h(TlDem, { label: 'Số lượng bản giấy', v: sl[0], set: sl[1], max: maxSl }),
-      h(OptCards, { label: 'Hình thức nhận bản giấy', cur: ht[0], onPick: ht[1], items: [{ id: 'buu_chinh', t: 'Gửi qua bưu chính' }, { id: 'tai_toa', t: 'Nhận tại Bộ phận một cửa', d: (tk ? 'Mang CCCD + mã yêu cầu khi đến nhận.' : (c.toa || COURT1) + ' · Mang CCCD + mã yêu cầu') }] }),
+      h(TlHtNhan, { label: 'Hình thức nhận', cur: ht[0], onPick: ht[1], items: [{ id: 'buu_chinh', t: 'Gửi qua bưu chính' }, { id: 'tai_toa', t: 'Nhận tại Bộ phận một cửa', d: (tk ? 'Mang CCCD + mã yêu cầu khi đến nhận.' : (c.toa || COURT1) + ' · Mang CCCD + mã yêu cầu') }] }),
       ht[0] === 'buu_chinh' ? h(TlDiaChi, { v: dc[0], set: dc[1], kt: kt[0], moTinh: p.moTinh }) : null), true),
-    h(TlTep, { title: 'Tài liệu đính kèm (nếu có)', toiDa: 9, kt: kt[0], ds0: tep[0], onDoi: tep[1], khoMo: p.kho, loiTai: p.loiTai, loiMay: p.loiMay /* demo TL R64 */,
-      desc: 'Đính kèm giấy tờ liên quan (ví dụ: giấy ủy quyền, giấy tờ chứng minh mục đích) — không bắt buộc, tối đa 9 tệp (+1 đơn đề nghị ký số = 10 tệp). Chấp nhận PDF, JPG, PNG, DOCX (tối đa 10 MB/tệp, ảnh và Word được tự động chuyển sang PDF). Mỗi tài liệu phải có tên và loại tài liệu.' }),
+    h(TlTep, { title: 'Tài liệu đính kèm (nếu có)', toiDa: 9, kt: kt[0], ds0: tep[0], onDoi: tep[1], khoMo: p.kho, loiTai: p.loiTai, loiMay: p.loiMay /* demo TL R64 */ }),
     !tk && tl ? FCard('Ghi chú phần cần trích', h(F, null, hop, oGc(true)), true) : null,
     FCard('Mục đích sử dụng', h(F, null, h(TlSel, { label: 'Mục đích sử dụng', req: true, opts: TL_MUC_DICH, ph: '— Chọn mục đích —', v: md[0], onChange: md[1], err: kt[0] ? eMd : '' }),
       can ? Tf('Chi tiết mục đích sử dụng', { required: true, multiline: true, maxLength: 500, value: ct[0], onChange: function (e) { ct[1](e.target.value); }, error: kt[0] && eCt ? eCt : undefined,
@@ -1981,7 +1980,7 @@ function Tl4(p) {
   p = p || {};
   var c = Object.assign({}, TL_CHON, p.chon || {}), bs = (p.loai || c.loai) === 'BAN_SAO';
   var tl = c.tep && c.tep.length ? c.tep.map(function (f) { return [f.ten || f.tep, f.tep]; }) : TL4_TEP;
-  var tk = c.nguon === 'tk', rv = [[c.l === 'QD' ? 'Quyết định' : 'Bản án', c.so || '[Số bản án / quyết định]']].concat(tk ? [] : [['Vụ án', c.ma + ' — ' + (c.toa || COURT1)]],
+  var tk = c.nguon === 'tk', rv = [[c.l === 'QD' ? 'Quyết định' : 'Bản án', c.so || '[Số bản án/quyết định]']].concat(tk ? [] : [['Vụ án', c.ma + ' — ' + (c.toa || COURT1)]],
     [['Loại yêu cầu', bs ? 'Bản sao bản án/quyết định' : 'Trích lục bản án/quyết định'], ['Số lượng bản', '1'], ['Hình thức nhận', 'Bản giấy có dấu đỏ (chuyển phát bưu chính)'], ['Mục đích sử dụng', 'Thi hành án'],
      ['Tư cách người yêu cầu', tk ? (c.tcach || '[Tư cách người yêu cầu]') : 'Đương sự — ' + c.vt + ' · ' + c.ma]]);
   return KyGui({ wz: TlWz, sub: tlSub(c, null, p.pa), nguonB: tlWzNguon(c, p.pa), title: TL_TITLE, steps: TL_STEPS, n: 4, rvTitle: 'Xem lại thông tin trước khi gửi đến Tòa án', review: rv,

@@ -115,7 +115,7 @@ function Proceedings() {
 /* v251 (04/11/2026): Thông tin vụ việc theo UI chi tiết đơn khởi kiện – thay ở v308 */
 /* v308 (11/11/2026): Chi tiết vụ việc phục hồi phá sản theo khung Chi tiết vụ án (phần đầu: mã · loại, tên, trạng thái + vai trò, dải cấp xét xử; 8 tab cùng thứ tự).
    Dữ liệu mẫu theo thẻ PS-2026-0001; nội dung riêng của phục hồi, phá sản chưa có nguồn để trong [ngoặc vuông]. Không có nút "Tạo đơn liên quan" (chưa có danh mục đơn cho vụ việc phá sản). */
-var PS_TABS = [{ key: 'info', label: 'Thông tin chung' }, { key: 'don', label: 'Đơn trong vụ việc' }, { key: 'stages', label: 'Các cấp xét xử' }, { key: 'hearings', label: 'Lịch phiên tòa' }, { key: 'docs', label: 'Văn bản tống đạt' }, { key: 'evidence', label: 'Tài liệu, chứng cứ' }, { key: 'judgments', label: 'Bản án / Quyết định' }, { key: 'process', label: 'Lịch sử vụ việc' }];
+var PS_TABS = [{ key: 'info', label: 'Thông tin chung' }, { key: 'don', label: 'Đơn trong vụ việc' }, { key: 'stages', label: 'Các cấp xét xử' }, { key: 'hearings', label: 'Lịch phiên tòa' }, { key: 'docs', label: 'Văn bản tống đạt' }, { key: 'evidence', label: 'Tài liệu, chứng cứ' }, { key: 'judgments', label: 'Bản án/Quyết định' }, { key: 'process', label: 'Lịch sử vụ việc' }];
 function ProceedingDetail() {
   var ten = 'Yêu cầu mở thủ tục phá sản Công ty TNHH Thương mại Minh Phát', soTL = h('span', { className: 'tp-num' }, '[Số thụ lý]');
   return h(DtScreen, { title: 'Chi tiết vụ việc', tabLabel: 'Nội dung chi tiết vụ việc', tabs: PS_TABS, pre: null, headCls: 'dt-head-don', foot: function (t) { return t === 'info' ? h(PsTaoVb) : null; }, /* v395: Tạo văn bản (UC-115) */
@@ -142,7 +142,7 @@ function ProceedingDetail() {
       if (t === 'evidence') return FCard('Tài liệu, chứng cứ đã giao nộp · 2 tài liệu', h(F, null,
         h('p', { className: 'dt-grp-t' }, 'Nộp kèm đơn yêu cầu · 08-10-2026'), DtDocs([['Đơn yêu cầu mở thủ tục phá sản', 'Bản chính · Đã nộp lúc 08-10-2026 09:12'], ['Tài liệu chứng minh khoản nợ đến hạn', 'Bản sao có chứng thực · Đã nộp lúc 08-10-2026 09:12']], DOC_THE),
         h(T.Button, { variant: 'tint', icon: 'upload', className: 'ph-co-add', 'data-pt-go': 'evidence2' }, 'Giao nộp tài liệu, chứng cứ')), true);
-      if (t === 'judgments') return FCard('Bản án / Quyết định', h(F, null,
+      if (t === 'judgments') return FCard('Bản án/Quyết định', h(F, null,
         DtDocs([['Quyết định mở thủ tục phá sản', 'Ban hành ngày 20-10-2026 · ' + COURT1]], DOC_THE),
         h('button', { type: 'button', className: 'vk-link', 'data-pt-go': 'tl1' }, 'Yêu cầu cấp trích lục quyết định', h(T.Icon, { name: 'chevronRight' }))), true);
       return LsG1([['Quyết định mở thủ tục phá sản', '20-10-2026', 'Số [Số quyết định]'], ['Thông báo thụ lý đơn yêu cầu mở thủ tục phá sản', '15-10-2026', 'Số [Số thông báo] · ' + COURT1]]);
@@ -799,11 +799,11 @@ function DonChiTiet(p) {
 var VA_TABS = [{ key: 'info', label: 'Thông tin chung' }, { key: 'don', label: 'Đơn trong vụ án' }, { key: 'stages', label: 'Các cấp xét xử' }, { key: 'judgments', label: 'Bản án, quyết định' }, { key: 'hearings', label: 'Lịch phiên tòa' }, { key: 'docs', label: 'Văn bản tống đạt' }, { key: 'evidence', label: 'Tài liệu, chứng cứ' }, { key: 'process', label: 'Lịch sử vụ án' }]; /* v637 câu 1 PA A: Bản án, quyết định ngay sau Các cấp xét xử */
 /* 03/11/2026 (v149): nhận p.top (banner tạm đình chỉ / GĐT, TT) – xem s5.js */
 /* v251 (04/11/2026): áp UI chi tiết đơn khởi kiện – tab không số, tên 16px, khối nhắc (p.top) trước tab, đơn dạng thẻ + nút ghim Tạo đơn liên quan (tab Đơn), văn bản kiểu Hộp thư, tài liệu dạng thẻ có xem + tải về, lịch sử nhóm theo ngày */
-/* v539 (đối chiếu web, người dùng duyệt 21–22/11): đầu màn 4C.1 (ô viết tắt, mã + sao chép chỉ dấu tích, loại án, nhãn trạng thái + tình trạng, Tư cách của bạn, Xem bản án / quyết định đình chỉ → tab Bản án / Quyết định), màn đang tải / lỗi;
+/* v539 (đối chiếu web, người dùng duyệt 21–22/11): đầu màn 4C.1 (ô viết tắt, mã + sao chép chỉ dấu tích, loại án, nhãn trạng thái + tình trạng, Tư cách của bạn, Xem bản án/quyết định đình chỉ → tab Bản án/Quyết định), màn đang tải / lỗi;
    tab Thông tin chung theo 2A.1 (nút chức năng dòng khung viền cuối khối Các bên đương sự, bỏ "Xem nghĩa vụ tài chính") và 2A.2 (khối việc + 2 dòng khung viền);
    các tab khác, khối nhắc (p.top), Tạo đơn liên quan giữ nguyên bản gốc – không áp 4C.2–4F.4 (người dùng: không sửa màn Chi tiết vụ án nữa) */
 /* v583 (24-11-2026, phiên fork – ca F sheet 1 Vụ án): các tab theo web (1.18–1.42), banner gợi ý trước thanh tab (1.20), chấm "Có mục mới" ở tab Đơn / Văn bản tống đạt,
-   tab Bản án / Quyết định chỉ hiện khi có văn bản (1.21), bảng Chọn loại đơn cần tạo có nhãn giai đoạn và loại bị khóa (1.27) */
+   tab Bản án/Quyết định chỉ hiện khi có văn bản (1.21), bảng Chọn loại đơn cần tạo có nhãn giai đoạn và loại bị khóa (1.27) */
 function VuAnChiTiet(p) {
   p = p || {};
   var va = vaChon(p.ma), tb = React.useState(function () { var t = p.tab0 || window.__vaTabVe || 'info'; window.__vaTabVe = null; return t; }); /* demo TL R97 */
