@@ -5780,3 +5780,24 @@ section.ckb.qbx-b.lc9-ban{align-items:center;gap:8px;padding:12px}
 
 /* v1136: Giao nộp – thẻ hồ sơ đã chọn: mã + tên 14px */
 .gn-hs-blk .tp-menu2-text>span,.gn-hs-blk .tp-menu2-text>span .ph-lv-code{font-size:14px;line-height:20px}
+/* v1139: Phản hồi tham dự – báo vắng gộp Lý do, Tài liệu chứng minh, Đề nghị thành 1 khối */
+.lcg-blk{padding:16px;display:flex;flex-direction:column;gap:16px}.lcg-blk>*{margin:0}.lcg-sub{display:flex;flex-direction:column;gap:8px}.lcg-sub>*{margin:0}
+/* v1140: Chi tiết đơn – khối Tòa án yêu cầu bổ sung tài liệu: dòng tệp, nút tải kiểu chung */
+.ycg{display:flex;flex-direction:column;gap:12px}.ycg>*{margin:0}.ycg .q1s-dau{margin:0}.ycg .ph-tlr{margin:0}
+/* v1141: nút dài trong thẻ việc xuống một hàng riêng; Tiến độ ký số rộng 100% */
+.tdx-r-col{flex-direction:column;align-items:stretch}.tdx-c .tdx-r-col .tdx-btn{width:100%;max-width:none;min-height:36px;white-space:nowrap}.tdx-r-col .tdx-lb{-webkit-line-clamp:1}.dt-body>.dq-ky{margin-left:0;margin-right:0;border-radius:0}
+
+/* v1142 */
+.dq-ky-tt{margin:0 0 12px;font:400 14px/20px var(--font-sans);color:var(--ink-muted)}.dq-ky-nut{margin-top:12px}.dt-link-t{white-space:nowrap;flex:none}
+
+/* v1143 */
+.ph-ky li.gvb-li{flex-wrap:wrap}.ph-ky li>div.gvb-f{flex:0 0 100%;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:36px;padding-top:10px;border-top:1px solid var(--border)}.ph-ky li>div.gvb-f.gvb-qua{min-height:0;padding-top:0;border-top:0;margin-top:-2px}.gvb-han{display:flex;align-items:center;gap:6px;font:500 12px/16px var(--font-sans);color:var(--warning)}.gvb-han .tp-ico{width:16px;height:16px;flex:none}.gvb-qua .gvb-han{color:var(--danger)}
+
+/* v1145 */
+.ycd-a{display:flex;align-items:center;gap:6px;font:500 12px/16px var(--font-sans);color:var(--warning)}.ycd-a .tp-ico{width:16px;height:16px;flex:none}.ycd-a.ycd-het{color:var(--danger)}
+
+/* v1146 */
+.vbv{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:6px;padding-top:10px;border-top:1px solid var(--border)}.vbv-n{display:flex;gap:8px;margin-left:auto}.vbv-col .vbv-n{flex:0 0 100%;margin-left:0}.vbv-col .vbv-n>*{flex:1 1 0;min-width:0}.vbv-qua{margin-top:2px;padding-top:0;border-top:0}.vbv-qua .gvb-han{color:var(--danger)}
+
+/* v1147 */
+.dq-vb .vbv{flex:0 0 100%}

@@ -139,7 +139,7 @@ function ProceedingDetail() {
         FCard('Sơ thẩm · Đang giải quyết', RvKV([['Tòa án', COURT1], ['Số thụ lý', soTL], ['Ngày thụ lý', '15-10-2026'], ['Thẩm phán', '—'], ['Kết quả', '—']]), true),
         FCard('Phúc thẩm · Chưa phát sinh', P('Thông tin cấp phúc thẩm sẽ hiển thị khi vụ việc được thụ lý phúc thẩm.', 'ph-muted'), true));
       if (t === 'hearings') return FCard('Lịch phiên tòa', P('[Lịch phiên họp, hội nghị chủ nợ của vụ việc]', 'ph-muted'), true);
-      if (t === 'docs') return FCard('Văn bản tống đạt từ Tòa án', VbCards([{ t: 'Quyết định mở thủ tục phá sản', so: '[Số quyết định]', tg: '20-10-2026', moi: true }, { t: 'Thông báo thụ lý đơn yêu cầu mở thủ tục phá sản', so: '[Số thông báo]', tg: '15-10-2026' }]), true);
+      if (t === 'docs') return FCard('Văn bản tống đạt từ Tòa án', VbCards([{ t: 'Quyết định mở thủ tục phá sản', so: '[Số quyết định]', tg: '20-10-2026', moi: true, viec: { btns: [['Đề nghị xem xét lại QĐ mở / không mở thủ tục phá sản', 'xxl1']] } }, { t: 'Thông báo thụ lý đơn yêu cầu mở thủ tục phá sản', so: '[Số thông báo]', tg: '15-10-2026' }]), true);
       if (t === 'evidence') return FCard('Tài liệu, chứng cứ đã giao nộp · 2 tài liệu', h(F, null,
         h('p', { className: 'dt-grp-t' }, 'Nộp kèm đơn yêu cầu · 08-10-2026'), DtDocs([['Đơn yêu cầu mở thủ tục phá sản', 'Bản chính · Đã nộp lúc 08-10-2026 09:12'], ['Tài liệu chứng minh khoản nợ đến hạn', 'Bản sao có chứng thực · Đã nộp lúc 08-10-2026 09:12']], DOC_THE),
         h(T.Button, { variant: 'tint', icon: 'upload', className: 'ph-co-add', 'data-pt-go': 'evidence2' }, 'Giao nộp tài liệu, chứng cứ')), true);
@@ -710,8 +710,16 @@ function VbCards(list) {
       h('button', { type: 'button', className: 'ph-mail2-hit', 'aria-label': (moi ? 'Chưa xem. ' : '') + v.t, 'data-pt-go': 'mailDetail', onClickCapture: function () { window.__ibSel = 1000 + i; } }),
       h('div', { className: 'ib-c-h' }, h('span', { className: 'vk-tag' + ibTag(x.nh) }, IB_NHAN_TEN[x.nh]), h('span', { className: 'vk-code tp-num' }, v.so)),
       h('b', null, moi ? h('i', { className: 'ib-dot', 'aria-hidden': 'true' }) : null, v.t),
-      h('small', null, x.from + ' · ' + v.tg + (v.soHoa === 'chua' ? ' · Chưa có bản số hóa' : ''))); /* v348 (HG-W03) */
+      h('small', null, x.from + ' · ' + v.tg + (v.soHoa === 'chua' ? ' · Chưa có bản số hóa' : '')), /* v348 (HG-W03) */
+      v.viec ? VbViec(v.viec) : null);
   }));
+}
+/* v1146: hành động gắn với văn bản (theo web) – hạn bên trái, nút bên phải; nhiều nút hoặc nút dài thì nút xuống hàng riêng, chia đều */
+function VbViec(o) {
+  var btns = o.btns || [], col = btns.length > 1 || btns.some(function (b) { return b[0].length > 14; });
+  return h('div', { className: 'vbv' + (col ? ' vbv-col' : '') + (o.het ? ' vbv-qua' : '') + (btns.length ? '' : ' vbv-only') },
+    o.han ? h('span', { className: 'gvb-han' }, h(T.Icon, { name: 'clock' }), o.han) : null,
+    btns.length ? h('div', { className: 'vbv-n' }, btns.map(function (b) { return Btn(b[0], b[2] || 'primary', { key: b[0], size: 'sm', 'data-pt-go': b[1] }); })) : null);
 }
 /* ---- 2. dòng thời gian G1 dùng chung: [tên, 'dd/mm/yyyy[ hh:mm:ss]', dòng phụ, nhãn, màu] – không có giờ thì bỏ cột giờ ---- */
 function LsG1(list) { /* v440: theo ảnh người dùng – một danh sách liền, không tiêu đề nhóm ngày; cột trái giờ:phút:giây đậm, ngày dd/mm/yyyy bên dưới */
