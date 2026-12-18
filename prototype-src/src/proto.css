@@ -216,3 +216,6 @@ body{font-family:var(--font-sans);color:var(--ink);-webkit-font-smoothing:antial
 .lce-ls-i+.lce-ls-i{padding-top:10px;border-top:1px solid var(--border)}
 .qc .lce-ls .vk-link{position:relative;z-index:1;pointer-events:auto}
 .lce-lsvb{display:inline!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;font:inherit!important;color:var(--primary)!important;text-decoration:underline;text-underline-offset:2px}
+
+/* v1148 */
+.pt-jump-ma{margin-right:8px;font:500 12px/20px var(--font-sans);color:var(--ink-muted);font-variant-numeric:tabular-nums}
