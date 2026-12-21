@@ -755,17 +755,19 @@ function Sg4() {
   var ht = SG_UI.cach === 'ht', v = React.useState(ht ? 'l1' : 'bc');
   return Wz({ title: 'Sao gửi tài liệu, chứng cứ', steps: sgSteps(), n: 4, go: 'sg5', body: h(F, null,
     FCard(ht ? 'Lý do bạn không tự sao gửi được' : 'Phương thức sao gửi', h(F, null, ht ? Lead('Tòa án chỉ hỗ trợ khi bạn thực sự không tự thực hiện được.') : null /* v675 */,
-      h(ChonThe, { label: ht ? 'Lý do' : 'Phương thức sao gửi', v: v[0], onPick: v[1], items: (ht ? SG_LD : SG_PT).map(function (x) { return { id: x[0], t: x[1], d: x[2] }; }) }), /* v676 PA C: cảnh báo ngay dưới lựa chọn phương thức */ !ht && v[0] !== 'dt' ? h('div', { className: 'sg-bao-kq' }, h(NvCall, { tone: 'warning', title: 'Phải báo kết quả cho Tòa án:' }, 'Với phương thức bưu chính/giao trực tiếp, Cổng chỉ ghi nhận bạn đã thực hiện việc gửi — hãy giữ lại vận đơn/biên bản giao nhận để xuất trình khi Tòa án yêu cầu.')) : null,
+      h(ChonThe, { label: ht ? 'Lý do' : 'Phương thức sao gửi', v: v[0], onPick: v[1], items: (ht ? SG_LD : SG_PT).map(function (x) { return { id: x[0], t: x[1], d: x[2] }; }) }),
       Tf(ht ? 'Trình bày cụ thể' : 'Ghi chú thêm', { required: ht && v[0] === 'l5', multiline: true, placeholder: ht ? 'Tôi đã gửi bưu chính ngày… theo địa chỉ trong đơn khởi kiện nhưng bưu điện trả lại với lý do…' : 'Dự kiến gửi bưu chính trong ngày…' }),
-      ht ? P('Nêu việc bạn đã làm để tự sao gửi và kết quả.', 'ph-muted dt-small') : null /* v675 */), true),
+      ht ? P('Nêu việc bạn đã làm để tự sao gửi và kết quả.', 'ph-muted dt-small') : null /* v675 */,
+      /* v1150: hộp báo kết quả xuống dưới ô Ghi chú thêm */ !ht && v[0] !== 'dt' ? h('div', { className: 'sg-bao-kq' }, h(NvCall, { tone: 'warning', title: 'Phải báo kết quả cho Tòa án:' }, 'Với phương thức bưu chính/giao trực tiếp, Cổng chỉ ghi nhận bạn đã thực hiện việc gửi — hãy giữ lại vận đơn/biên bản giao nhận để xuất trình khi Tòa án yêu cầu.')) : null), true),
     null /* v676: khối HopGhi chuyển lên trong thẻ Phương thức */) });
 }
 function Sg5() {
   return Wz({ title: 'Sao gửi tài liệu, chứng cứ', steps: sgSteps(), n: 5, go: 'sg6', body: h(F, null,
-    /* v678 PA B, rộng 100% */ h('div', { className: 'sg5-nv' }, h(NvCall, { tone: 'warning', title: 'Nghĩa vụ sao gửi theo Khoản 5 Điều 96: 1/2 người nhận đã được gửi.' }, 'Nghĩa vụ chỉ hoàn tất khi đủ mọi đương sự phải nhận. Phần còn lại vẫn theo dõi trong hồ sơ vụ án.')),
-    FCard('Tình hình theo từng người nhận', h(F, null, Lead('Bốn trạng thái: chưa sao gửi, đã sao gửi một phần, đã hoàn tất, Tòa án hỗ trợ.'),
+    /* v678 PA B, rộng 100% */ h('div', { className: 'sg5-nv' }, h(NvCall, { tone: 'warning', title: '1/2 người nhận đã được gửi.' /* v1149 */ }, 'Nghĩa vụ chỉ hoàn tất khi đủ mọi đương sự phải nhận. Phần còn lại vẫn theo dõi trong hồ sơ vụ án.')),
+    FCard('Tình hình theo từng người nhận', h(F, null, 
       h('ul', { className: 'ph-ky' }, h('li', null, h('div', null, h('b', null, 'Trần Văn Bình'), h('small', null, 'Bị đơn · 2/2 tài liệu')), h(T.StatusBadge, { tone: 'success', icon: false }, 'Đã hoàn tất')),
-        h('li', null, h('div', null, h('b', null, 'Lê Thị Hoa'), h('small', null, 'Người có quyền lợi, nghĩa vụ liên quan · 0/2 tài liệu')), h(T.StatusBadge, { tone: 'warning', icon: false }, 'Chưa sao gửi')))), true)) });
+        h('li', null, h('div', null, h('b', null, 'Lê Thị Hoa'), h('small', null, 'Người có quyền lợi, nghĩa vụ liên quan · 0/2 tài liệu')), h(T.StatusBadge, { tone: 'warning', icon: false }, 'Chưa sao gửi')))), true),
+    /* v1149 */ h('div', { className: 'sg5-nv' }, h(NvCall, { tone: 'info' }, h('b', null, 'Tài liệu bị loại khỏi danh sách sao gửi'), h('br'), 'Theo Khoản 2 Điều 109 BLTTDS, tài liệu thuộc bí mật nhà nước không sao gửi cho đương sự khác; tài liệu thuộc bí mật kinh doanh, đời tư chỉ loại trừ nếu đương sự có yêu cầu và được Tòa án chấp nhận. Cổng chưa tự động phân loại được — vui lòng tự cân nhắc trước khi chọn tài liệu ở bước 2.'))) });
 }
 function Sg6() {
   var ht = SG_UI.cach === 'ht';
@@ -9497,9 +9499,9 @@ function KdlGn(p) {
           : h(T.SelectField, { label: 'Hồ sơ, vụ án nhận tài liệu', placeholder: 'Chọn hồ sơ, vụ án nhận tài liệu', open: moHs[0], onClick: function () { moHs[1](true); } })),
       moHs[0] && host ? h(LvSheet, { host: host, title: 'Hồ sơ, vụ án nhận tài liệu', onClose: function () { moHs[1](false); } }, h(LvRows, { label: 'Hồ sơ, vụ án nhận tài liệu', menu: true, the: true, cur: hs[0], items: EVI_HS.map(function (x) { return { id: x.id, code: x.code, name: x.name, desc: x.desc }; }), onPick: function (id) { hs[1](id); moHs[1](false); } })) : null,
       Blk('Chọn tài liệu từ Kho dữ liệu điện tử', h(F, null,
-        h('ul', { className: 'kdl-gn-ds' }, ds.map(function (x) {
+        h('ul', { className: 'ph-ky dt-docs dt-docs-the kdl-gn-tl' }, ds.map(function (x) { /* v1151 PA B */
           var on = chon[0].indexOf(x.id) >= 0;
-          return h('li', { key: x.id, className: 'kdl-gn-it' + (on ? ' kdl-gn-on' : '') }, h(ids ? 'div' : 'button', ids ? { className: 'kdl-gn-tx' } : { type: 'button', className: 'kdl-gn-tx', 'aria-pressed': on, onClick: function () { bat(x.id); } }, h('b', { className: 'kdl-ten' }, x.ten), h('small', null, ['PDF', x.kt].concat(x.ky ? ['đã ký số'] : []).concat(['nạp ' + x.ngay]).join(' · '))));
+          return h('li', { key: x.id }, ids ? null : h(T.Checkbox, { checked: on, onChange: function () { bat(x.id); }, 'aria-label': 'Chọn ' + x.ten }), h('div', null, h('b', null, x.ten), h('small', null, ['PDF', x.kt].concat(x.ky ? ['đã ký số'] : []).concat(['nạp ' + x.ngay]).join(' · '))), XemTep(x.ten + '.pdf'), IcoBtn('download', 'Tải về ' + x.ten, 'snack:Đã tải về ' + x.ten + '.pdf'));
         })))),
       Blk('Phiếu giao nộp', h(F, null, dsRows([['Hồ sơ', va ? h('span', { className: 'tp-num' }, va.code) : '— Chưa chọn'], ['Số tài liệu', h('span', { className: 'tp-num' }, String(n))], ['Hình thức', 'Ký số cá nhân']]),
         n ? null : h('div', { className: 'kdl-note' }, 'Chưa chọn tài liệu nào. Vui lòng tích chọn ít nhất 1 tài liệu ở danh sách bên trái.'),
