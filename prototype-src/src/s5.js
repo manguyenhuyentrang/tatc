@@ -730,14 +730,14 @@ var SG_UI = { cach: 'tu' };
 function sgSteps() { return ['Cách thực hiện', 'Tài liệu cần sao gửi', 'Người nhận', SG_UI.cach === 'ht' ? 'Lý do đề nghị hỗ trợ' : 'Phương thức sao gửi', 'Tình hình sao gửi', 'Xem lại và ký gửi']; }
 var SG_TL = ['Sao kê chuyển khoản', 'Tin nhắn trao đổi'];
 /* v1152: Chọn lần giao nộp cần sao gửi (web sao-gui-chung-cu/index.tsx khi chưa chọn lần giao nộp): mỗi lần giao nộp/cung cấp theo yêu cầu của Tòa án một thẻ, chạm sang bước 1 */
-var SG_LAN = [{ id: 1, so: 'BN-2026-0105', n: 2, d: 'Giao nộp 24-10-2026' }, { id: 2, so: '[Số biên nhận]', n: 1, d: 'Cung cấp theo yêu cầu của Tòa án 02-11-2026' }];
+var SG_LAN = [{ id: 1, so: 'BN-2026-01561', n: 1, d: 'Giao nộp 21-12-2026 09:48 · Biên nhận BN-2026-01561' }, { id: 2, so: 'BN-2026-01562', n: 1, d: 'Giao nộp 21-12-2026 09:49 · Biên nhận BN-2026-01562' }]; /* v1154 */
 function Sg0(p) {
   p = p || {};
   return SubS('Sao gửi tài liệu, chứng cứ', FCard('Chọn lần giao nộp cần sao gửi', h(F, null, /* v1153: bỏ câu dẫn */
     p.rong ? h(T.EmptyState, { variant: 'center', icon: 'folder', title: 'Vụ án này chưa có lần giao nộp tài liệu, chứng cứ nào', text: 'Hãy giao nộp trước khi sao gửi.', actionLabel: 'Giao nộp tài liệu, chứng cứ', actionIcon: 'upload', onAction: noop, className: 'sg0-rong' })
       : h('ul', { className: 'ph-lvr ph-lvr-the sg0-ds', 'aria-label': 'Lần giao nộp cần sao gửi' }, SG_LAN.map(function (x) {
         return h('li', { key: x.id }, h('button', { type: 'button', className: 'ph-lvr-it', 'data-pt-go': 'sg1' },
-          h('span', { className: 'ph-lvr-tx' }, h('span', { className: 'ph-lvr-t' }, h('span', { className: 'ph-lv-code' }, x.so), x.n + ' tài liệu'), h('span', { className: 'ph-lvr-d' }, x.d)),
+          h('span', { className: 'ph-lvr-tx' }, h('span', { className: 'ph-lvr-t' }, h('span', { className: 'ph-lv-code' }, x.so), h(T.Tag, { className: 'sg0-tag' }, x.n + ' tài liệu')), h('span', { className: 'ph-lvr-d' }, x.d)),
           h(T.Icon, { name: 'chevronRight', className: 'sg0-chev' })));
       }))), true));
 }
