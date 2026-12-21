@@ -3173,8 +3173,8 @@ function LcDetailMoi(p) { /* v1057–v1058 (14-12): Chi tiết phiên tòa theo 
       h('div', { className: 'lcd-ib' }, h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Xem ' + vbTen, 'data-pt-go': d.vbKhongTep ? 'hearingDecree' : 'hearingDocView', onClickCapture: function () { window.__lcVb = vbTen; } }, h(T.Icon, { name: 'eye' })), h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Tải về ' + vbTen, 'data-pt-go': d.vbKhongTep ? 'hearingDecree' : 'snack:Đã tải về ' + vbTen + '.pdf' }, h(T.Icon, { name: 'download' })))));
   var lsDs = LC_LS_MOI; /* v1068: dữ liệu mẫu theo web */
   var ls = Blk('Lịch sử tố tụng', h('ol', { className: 'g1 lcd-ls' } /* v1066: kiểu lịch sử đơn */, lsDs.map(function (x, i) {
-    return h('li', { key: i, className: 'g1-2' + (i === lsDs.length - 1 ? ' g1-now' : '') }, h('time', { className: 'g1-t2 tp-num' }, h('b', null, x.ngay)),
-      h('span', { className: 'g1-dot', 'aria-hidden': 'true' }), h('div', { className: 'g1-c' }, h('b', null, x.loai),
+    return h('li', { key: i, className: 'g1-nt' + (i === lsDs.length - 1 ? ' g1-now' : '') } /* v1155: ngày lên trên tên mốc */,
+      h('span', { className: 'g1-dot', 'aria-hidden': 'true' }), h('div', { className: 'g1-c' }, h('time', { className: 'lcd-ls-ng tp-num' }, x.ngay), h('b', null, x.loai),
         x.cu ? h('small', null, 'Lịch cũ: ' + x.cu) : null, x.cu ? h('small', null, 'Lịch mới: ' + x.moi) : x.nd ? h('small', null, x.nd) : null,
         x.lyDo ? h('small', null, 'Lý do: ' + x.lyDo) : null,
         x.qd ? h('div', { className: 'lsq' } /* v1068 */, h('small', null, 'Quyết định số: ', h('span', { className: 'tp-num' }, x.qd), ' (' + x.ngayQd + ')'), h('div', { className: 'lcd-ib' }, h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Xem văn bản ' + x.qd, 'data-pt-go': 'mailDetail', onClickCapture: vaMoVb(x.vbT, x.qd, x.ngayQd) }, h(T.Icon, { name: 'eye' })))) : null));
