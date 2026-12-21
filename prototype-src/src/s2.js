@@ -621,7 +621,7 @@ var DT_TAO = [
   ['Đơn liên quan đến khởi kiện', 'Bổ sung, sửa đổi, rút đơn và các điều chỉnh yêu cầu khởi kiện', [['Bổ sung tài liệu cho hồ sơ', 'bs1'], ['Sửa đổi, bổ sung đơn theo yêu cầu của Tòa án', 'sd1'], ['Thay đổi, rút một phần yêu cầu khởi kiện', 'tr1'], ['Yêu cầu rút đơn khởi kiện', 'rd1']]],
   ['Đơn liên quan biện pháp khẩn cấp tạm thời', 'Áp dụng biện pháp khẩn cấp tạm thời', [['Đơn yêu cầu áp dụng biện pháp khẩn cấp tạm thời', 'bp1']]],
   ['Đơn liên quan án phí, lệ phí, chi phí tố tụng', 'Miễn, giảm tạm ứng án phí, lệ phí khi có thông báo của Tòa án', [['Đề nghị miễn, giảm tạm ứng án phí', 'mg1']]],
-  ['Đơn yêu cầu khác', 'Sao gửi tài liệu, chứng cứ và các yêu cầu khác', [['Sao gửi tài liệu, chứng cứ cho đương sự khác', 'sg1']]]];
+  ['Đơn yêu cầu khác', 'Sao gửi tài liệu, chứng cứ và các yêu cầu khác', [['Sao gửi tài liệu, chứng cứ cho đương sự khác', 'sg0']]]];
 /* v242 (04/11/2026): khối "Tạo đơn liên quan" → nút "Tạo đơn liên quan đến vụ việc"; bấm nút mở bảng từ đáy "Chọn loại đơn cần tạo"
    (chọn C3 + D3): tên nhóm ngắn, mỗi nhóm một khối nền xám, mỗi dòng = biểu tượng tờ đơn + huy hiệu hành động màu theo nhóm + tên loại đơn; bấm dòng mở màn soạn */
 var TAO_NGAN = ['Khởi kiện', 'Biện pháp khẩn cấp', 'Án phí, lệ phí', 'Yêu cầu khác'], TAO_MAU = ['do', 'xanh', 'vang', 'luc'];

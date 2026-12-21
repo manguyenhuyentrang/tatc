@@ -729,6 +729,18 @@ function BpNone() { return SubS('Yêu cầu BPKCTT', h(F, null, h(IbEmpty, { tit
 var SG_UI = { cach: 'tu' };
 function sgSteps() { return ['Cách thực hiện', 'Tài liệu cần sao gửi', 'Người nhận', SG_UI.cach === 'ht' ? 'Lý do đề nghị hỗ trợ' : 'Phương thức sao gửi', 'Tình hình sao gửi', 'Xem lại và ký gửi']; }
 var SG_TL = ['Sao kê chuyển khoản', 'Tin nhắn trao đổi'];
+/* v1152: Chọn lần giao nộp cần sao gửi (web sao-gui-chung-cu/index.tsx khi chưa chọn lần giao nộp): mỗi lần giao nộp/cung cấp theo yêu cầu của Tòa án một thẻ, chạm sang bước 1 */
+var SG_LAN = [{ id: 1, so: 'BN-2026-0105', n: 2, d: 'Giao nộp 24-10-2026' }, { id: 2, so: '[Số biên nhận]', n: 1, d: 'Cung cấp theo yêu cầu của Tòa án 02-11-2026' }];
+function Sg0(p) {
+  p = p || {};
+  return SubS('Sao gửi tài liệu, chứng cứ', FCard('Chọn lần giao nộp cần sao gửi', h(F, null, /* v1153: bỏ câu dẫn */
+    p.rong ? h(T.EmptyState, { variant: 'center', icon: 'folder', title: 'Vụ án này chưa có lần giao nộp tài liệu, chứng cứ nào', text: 'Hãy giao nộp trước khi sao gửi.', actionLabel: 'Giao nộp tài liệu, chứng cứ', actionIcon: 'upload', onAction: noop, className: 'sg0-rong' })
+      : h('ul', { className: 'ph-lvr ph-lvr-the sg0-ds', 'aria-label': 'Lần giao nộp cần sao gửi' }, SG_LAN.map(function (x) {
+        return h('li', { key: x.id }, h('button', { type: 'button', className: 'ph-lvr-it', 'data-pt-go': 'sg1' },
+          h('span', { className: 'ph-lvr-tx' }, h('span', { className: 'ph-lvr-t' }, h('span', { className: 'ph-lv-code' }, x.so), x.n + ' tài liệu'), h('span', { className: 'ph-lvr-d' }, x.d)),
+          h(T.Icon, { name: 'chevronRight', className: 'sg0-chev' })));
+      }))), true));
+}
 function Sg1() {
   var c = React.useState(SG_UI.cach); SG_UI.cach = c[0];
   return Wz({ title: 'Sao gửi tài liệu, chứng cứ', steps: sgSteps(), n: 1, go: 'sg2', body: h(F, null,
@@ -1027,7 +1039,7 @@ var VA_TAO = [
   ['Đơn liên quan biện pháp khẩn cấp tạm thời', 'Áp dụng, thay đổi hoặc hủy bỏ biện pháp khẩn cấp tạm thời', [['Yêu cầu áp dụng biện pháp khẩn cấp tạm thời', 'Bảo vệ tài sản, chứng cứ hoặc giữ nguyên tình trạng hiện có', 'bp1'], ['Đề nghị thay đổi biện pháp đang áp dụng', 'Đổi sang biện pháp khác, thu hẹp hoặc mở rộng phạm vi áp dụng', 'bpt1'], ['Đề nghị hủy bỏ biện pháp đang áp dụng', 'Chấm dứt hoàn toàn biện pháp vì lý do áp dụng không còn', 'bph1']]],
   ['Đơn liên quan án phí, lệ phí, chi phí tố tụng', 'Miễn, giảm tạm ứng và các đề nghị về chi phí trong quá trình giải quyết', [['Đề nghị về chi phí tố tụng', 'Chi phí giám định, định giá, người làm chứng, người phiên dịch', 'dyc1_gd']]],
   ['Đơn yêu cầu khác', 'Yêu cầu, đề nghị phát sinh trong tố tụng và các thủ tục riêng', [['Đơn yêu cầu, đề nghị khác trong tố tụng', 'Hoãn phiên tòa · chứng cứ · người làm chứng · giám định, định giá · tạm đình chỉ', 'dyc1']]],
-  ['Giao nộp và sao gửi tài liệu, chứng cứ', 'Nộp bổ sung tài liệu, chứng cứ cho vụ án và thực hiện nghĩa vụ sao gửi cho đương sự khác', [['Giao nộp tài liệu, chứng cứ cho vụ án', 'Nộp bổ sung tài liệu, chứng cứ cho hồ sơ vụ án đang giải quyết (Điều 96 BLTTDS)', 'evidence2'], ['Sao gửi tài liệu, chứng cứ cho đương sự khác', 'Tự sao gửi hoặc đề nghị Tòa án hỗ trợ khi không tự thực hiện được (Khoản 5 Điều 96, Khoản 9 Điều 70)', 'sg1']]]];
+  ['Giao nộp và sao gửi tài liệu, chứng cứ', 'Nộp bổ sung tài liệu, chứng cứ cho vụ án và thực hiện nghĩa vụ sao gửi cho đương sự khác', [['Giao nộp tài liệu, chứng cứ cho vụ án', 'Nộp bổ sung tài liệu, chứng cứ cho hồ sơ vụ án đang giải quyết (Điều 96 BLTTDS)', 'evidence2'], ['Sao gửi tài liệu, chứng cứ cho đương sự khác', 'Tự sao gửi hoặc đề nghị Tòa án hỗ trợ khi không tự thực hiện được (Khoản 5 Điều 96, Khoản 9 Điều 70)', 'sg0'] /* v1152 */]]];
 /* v251: bảng chọn loại đơn của vụ án (kiểu C3/D3, giữ tên nhóm đầy đủ): [tên nhóm, màu huy hiệu, [[tên đơn, đích, biểu tượng]]] */
 var VA_TAO_IC = { rd1: 'logout', tr1: 'swap', bp1: 'shield', bpt1: 'pen', bph1: 'x', evidence2: 'filePlus', sg1: 'send' };
 var VA_TAO_G = VA_TAO.map(function (g, i) { return [g[0], ['do', 'xanh', 'vang', 'luc', 'luc'][i], g[2].map(function (x) { return [x[0], x[2], VA_TAO_IC[x[2]] || (/chi phí/.test(x[0]) ? 'wallet' : 'file')]; })]; });
@@ -7932,7 +7944,7 @@ var VA_TAO4 = [
     { k: 'dyc', t: 'Đơn yêu cầu, đề nghị khác trong tố tụng', d: 'Hoãn phiên tòa · chứng cứ · người làm chứng · giám định, định giá · tạm đình chỉ', go: 'dyc1', ic: 'pen', gd: 's' }]],
   ['Giao nộp và sao gửi tài liệu, chứng cứ', 'Nộp bổ sung tài liệu, chứng cứ cho vụ án và thực hiện nghĩa vụ sao gửi cho đương sự khác', 'g5', [
     { k: 'gn', t: 'Giao nộp tài liệu, chứng cứ cho vụ án', d: 'Nộp bổ sung tài liệu, chứng cứ cho hồ sơ vụ án đang giải quyết (Điều 96 BLTTDS)', go: 'evidence2', ic: 'upload', gd: 's' },
-    { k: 'gn', t: 'Sao gửi tài liệu, chứng cứ cho đương sự khác', d: 'Tự sao gửi hoặc đề nghị Tòa án hỗ trợ khi không tự thực hiện được (Khoản 5 Điều 96, Khoản 9 Điều 70)', go: 'sg1', ic: 'send', gd: 's' }]]];
+    { k: 'gn', t: 'Sao gửi tài liệu, chứng cứ cho đương sự khác', d: 'Tự sao gửi hoặc đề nghị Tòa án hỗ trợ khi không tự thực hiện được (Khoản 5 Điều 96, Khoản 9 Điều 70)', go: 'sg0' /* v1152 */, ic: 'send', gd: 's' }]]];
 /* trạng thái vụ án: 'dgq' đang giải quyết | 'tdc' tạm đình chỉ | 'xong' đã giải quyết; nhomKK: người dùng thuộc nhóm khởi kiện */
 function vaTaoMuc(x, tt, nhomKK) {
   if (x.k === 'rut') return (tt === 'dgq' || tt === 'tdc') && nhomKK ? {} : null;
