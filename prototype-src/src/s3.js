@@ -1440,6 +1440,7 @@ function TaiLieuCard(p) {
   React.useEffect(function () { if (p.ndkk && !!NDB.kt5 !== !!p.kt) ndbDat('kt5', !!p.kt); }, []);
   var rows = TLB.map(function (r) { var d = bb[0][r.id]; return { key: r.id, id: r.id, bat: true, vb: r.ten, tep: d && d.tep, ten: d && d.tep, loai: d && d.loai, nguon: d && d.nguon }; })
     .concat(bs[0].map(function (x) { return { key: 'bs' + x.k, k: x.k, bat: false, tep: x.tep, ten: x.ten, loai: x.loai, nguon: x.nguon }; }));
+  React.useEffect(function () { if (p.onRows) p.onRows(bs[0]); }, [bs[0]]); /* v1212: báo tài liệu bổ sung cho màn sau */
   if (p.ndkk) TL5.rows = rows;
   function mo(r, tep, nguon) { ed[1]({ r: r, d: { tep: tep || r.tep, ten: r.ten || '', loai: r.loai || '', nguon: nguon || r.nguon } }); }
   function moi(tep) { mo({ key: 'moi', bat: false, moi: true }, tep); }

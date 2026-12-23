@@ -225,6 +225,9 @@ html.pt-xem .pt-phone{zoom:var(--pt-zoom,.9)}
 
 /* v1173 */
 .dq-tl-k>.tp-sec-body{padding-top:16px!important}
+.dq-tl-k .mg-opt-tx b{font-weight:500}
+.ky-phang .ph-rv2{border:0;border-radius:0;overflow:visible}.ky-phang .ph-rv2-h{padding:0;min-height:36px;margin-bottom:8px}.ky-phang .ph-rv2-b{padding:0}.ky-phang .ph-rv2-tg{font-size:16px;line-height:24px}
+.khoi-cd>.tp-sec-head{cursor:default;padding-right:16px}.khoi-cd .dq-ky-dem>*{font-weight:500}
 
 /* v1177: Chi tiết đơn – Đương sự khác mỗi người một thẻ */
 .dq-cb-va .vds-ds{gap:8px;border:0;border-radius:0;overflow:visible;background:transparent}
@@ -279,3 +282,19 @@ html.pt-xem .pt-phone{zoom:var(--pt-zoom,.9)}
 .dqv-xem{display:inline-flex;align-items:center}
 .dqv-note{margin:0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
 .dqv div.vka-b{cursor:default}
+
+/* v1194: các đơn khác theo kiểu Chi tiết đơn khởi kiện */
+.dqv{position:relative}
+.dqv .ib-khoi-h:has(>.q3-x){padding-right:28px}
+.dt-pre>.dk-acts{margin-top:14px}.dt-pre>.dk-acts:first-child{margin-top:0}
+.dq-cb-ps .vds-ds{margin-top:8px!important}
+.ph-body:has(>.dt-head.ctd) .knh-dt-h{margin-bottom:8px;font:700 14px/20px var(--font-sans);color:var(--ink)}
+.dq-vb-ng{white-space:nowrap} /* v1195: ngày tống đạt không bị bẻ đôi dòng */
+/* v1222: tài liệu Tòa án yêu cầu (cc1) */
+.cc-yc{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}.cc-yc li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font:400 14px/20px var(--font-sans);color:var(--ink)}.cc-yc li:first-child{padding-top:0}.cc-yc li:last-child{border-bottom:0;padding-bottom:0}.cc-yc span{flex:none;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:var(--surface-sunken);color:var(--ink-muted);font:500 12px/16px var(--font-sans)}
+.cc-gop{padding-top:16px;border-top:1px solid var(--border)}.cc-gop>b{display:block;margin-bottom:10px;font:500 14px/20px var(--font-sans);color:var(--ink)}
+.cc-ko{font-weight:500} /* v1223 */
+.cc-ko-d{color:var(--ink-muted)} /* v1225 */
+/* v1228: chữ trong bảng chọn thẳng lề tiêu đề */
+.ph-lv-pa2 .tp-dlg-body:has(.ph-lvr:not(.ph-lvr-the)){margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+.ph-lv-pa2 .tp-dlg-body .ph-lvr:not(.ph-lvr-the){margin-left:-12px;margin-right:-12px}
