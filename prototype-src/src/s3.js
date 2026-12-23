@@ -1735,7 +1735,7 @@ function KySoScreen(p) {
     setTimeout(function () { gui[1](false); if (p.guiLoi) { window.__ptSnackLoi('Gửi đơn thất bại. Vui lòng thử lại.'); return; } window.__ptGo('replace:success'); /* 1.92 (người dùng 21/11): bỏ thanh báo thành công */ }, 900);
   }
   var cnRow = h('li', null, h('span', { className: 'ph-ky-no' }, '1'), h('div', null, h('b', null, 'Hoàng Dương'), h('small', null, ten[0]), ky[0] ? h('small', { className: 'ph-ky-da' }, KY_LUC) : null),
-    ky[0] ? h(T.StatusBadge, { tone: 'success', icon: 'checkCircle' }, 'Đã ký') : h(T.Button, { size: 'sm', icon: 'pen', className: 'ph-ky-btn', disabled: khoa, onClick: function () { moKy('cn'); } }, 'Ký số'));
+    ky[0] ? h(T.StatusBadge, { tone: 'success', icon: 'badgeCheck' }, 'Đã ký') : h(T.Button, { size: 'sm', icon: 'pen', className: 'ph-ky-btn', disabled: khoa, onClick: function () { moKy('cn'); } }, 'Ký số'));
   var khoiKy = !tcz && p.chuaXn ? h('p', { className: 'kytc-ban', role: 'status' }, h(T.Icon, { name: 'alert' }), h('span', null, 'Vui lòng bấm "Xác nhận" ở bước trước để tiếp tục.')) /* 1.84 (người dùng 21/11): banner vàng */
     : !tcz && p.tai ? h('p', { className: 'ph-ky-tt', role: 'status' }, h('span', { className: 'tp-spinner', 'aria-hidden': 'true' }), 'Đang tải tiến độ ký…')
     : !tcz && p.loi ? h('p', { className: 'kytc-loi', role: 'alert' }, h(T.Icon, { name: 'alert' }), 'Không tải được tiến độ ký. Vui lòng thử lại.')
@@ -1748,7 +1748,7 @@ function KySoScreen(p) {
   return Submit(7, h(F, null, h('span', { ref: anchor, hidden: true }),
     FCard('Ký số', h(F, null, /* v561 (người dùng 23/11): bỏ câu mô tả */ khoiKy), true, da ? 'signed' : 'unsigned'),
     FCard('Tài liệu đính kèm (' + KY_TL.length + ' tệp)', h('ul', { className: 'ph-ky' }, KY_TL.map(function (x) {
-      return h('li', { key: x[1] }, h('div', null, h('b', null, x[0]), h('small', null, x[1])), da ? h(T.StatusBadge, { tone: 'success', icon: 'checkCircle' }, 'Đã ký') : null, IcoBtn('eye', 'Xem ' + x[0]));
+      return h('li', { key: x[1] }, h('div', null, h('b', null, x[0]), h('small', null, x[1])), da ? h(T.StatusBadge, { tone: 'success', icon: 'badgeCheck' }, 'Đã ký') : null, IcoBtn('eye', 'Xem ' + x[0]));
     })), true),
     sh[0] && host ? ReactDOM.createPortal(h(KySheet, { nd: true, ai: sh[0].ai, kq: p.kq, kqSan: p.kqSan, choSan: p.choSan, caTrang: p.caTrang, rong: p.rong, ban: p.banKy, ddTrang: p.ddTrang, tuCach: kyTc ? (sh[0].ai === 'tc' ? 'TO_CHUC' : 'DAI_DIEN') : null,
       onClose: function () { sh[1](null); }, onKy: function () { var ai = sh[0].ai; sh[1](null); if (kyTc) (ai === 'tc' ? tc : dd)[1](true); else ky[1](true); } }), host) : null),
@@ -1826,9 +1826,9 @@ function KyGui(o) {
       h('ul', { className: 'ph-ky' },
         h('li', null, h('div', null, h('b', null, o.don)), IcoBtn('eye', 'Xem ' + o.don)),
         laTC() ? h(KyTcRows, { tep: tep, onXong: function () { ky[1](true); } }) /* v334 */ : h('li', null, h('span', { className: 'ph-ky-no' }, '1'), h('div', null, h('b', null, 'Hoàng Dương'), h('small', null, o.vaiTro), da ? h('small', { className: 'ph-ky-da' }, KY_LUC) : null),
-          da ? h(T.StatusBadge, { tone: 'success', icon: 'checkCircle' }, 'Đã ký') : h(T.Button, { size: 'sm', icon: 'pen', className: 'ph-ky-btn', onClick: function () { sh[1](true); } }, 'Ký số')))), true, da ? 'signed' : 'unsigned'),
+          da ? h(T.StatusBadge, { tone: 'success', icon: 'badgeCheck' }, 'Đã ký') : h(T.Button, { size: 'sm', icon: 'pen', className: 'ph-ky-btn', onClick: function () { sh[1](true); } }, 'Ký số')))), true, da ? 'signed' : 'unsigned'),
     o.tl.length ? FCard('Tài liệu đính kèm (' + o.tl.length + ' tệp)', h('ul', { className: 'ph-ky' }, o.tl.map(function (d) {
-      return h('li', { key: d[1] }, h('div', null, h('b', null, d[0]), h('small', null, d[1])), da ? h(T.StatusBadge, { tone: 'success', icon: 'checkCircle' }, 'Đã ký') : null, IcoBtn('eye', 'Xem ' + d[0]));
+      return h('li', { key: d[1] }, h('div', null, h('b', null, d[0]), h('small', null, d[1])), da ? h(T.StatusBadge, { tone: 'success', icon: 'badgeCheck' }, 'Đã ký') : null, IcoBtn('eye', 'Xem ' + d[0]));
     })), true) : null,
     h('div', { className: 'ph-commit' }, h(T.Checkbox, { label: o.camDoan })),
     sh[0] && host ? ReactDOM.createPortal(h(KySheet, { tep: tep, onClose: function () { sh[1](false); }, onKy: function () { sh[1](false); ky[1](true); } }), host) : null),
@@ -2416,8 +2416,8 @@ var KYTC_DD = 'Chữ ký cá nhân đại diện', KYTC_TC = 'Chữ ký tổ ch�
 function KyToChuc(p) {
   if (p.loi) return h('p', { className: 'kytc-loi', role: 'alert' }, h(T.Icon, { name: 'alert' }), 'Không tải được tiến độ ký. Vui lòng thử lại.');
   var dd = p.dd, tc = p.tc, khoa = p.ban, chan = p.khongDd || p.hetDd;
-  var nutDD = dd ? h(T.StatusBadge, { tone: 'success', icon: 'checkCircle' }, 'Đã ký') : chan ? KyChua() : h(T.Button, { size: 'sm', icon: 'pen', className: 'ph-ky-btn pt-chk', disabled: khoa || p.cho === 'dd', onClick: p.onDD }, 'Ký số đại diện'); /* demo TL R76/R94 tổ chức: p.cho – ô đang chờ xác nhận */
-  var nutTC = tc ? h(T.StatusBadge, { tone: 'success', icon: 'checkCircle' }, 'Đã ký') : h(T.Button, { size: 'sm', icon: dd && !khoa ? 'pen' : 'lock', className: 'ph-ky-btn pt-chk', disabled: !dd || khoa || p.cho === 'tc', onClick: p.onTC }, 'Ký số tổ chức');
+  var nutDD = dd ? h(T.StatusBadge, { tone: 'success', icon: 'badgeCheck' }, 'Đã ký') : chan ? KyChua() : h(T.Button, { size: 'sm', icon: 'pen', className: 'ph-ky-btn pt-chk', disabled: khoa || p.cho === 'dd', onClick: p.onDD }, 'Ký số đại diện'); /* demo TL R76/R94 tổ chức: p.cho – ô đang chờ xác nhận */
+  var nutTC = tc ? h(T.StatusBadge, { tone: 'success', icon: 'badgeCheck' }, 'Đã ký') : h(T.Button, { size: 'sm', icon: dd && !khoa ? 'pen' : 'lock', className: 'ph-ky-btn pt-chk', disabled: !dd || khoa || p.cho === 'tc', onClick: p.onTC }, 'Ký số tổ chức');
   return h(F, null,
     khoa ? h('p', { className: 'kytc-ban', role: 'status' }, h(T.Icon, { name: 'alert' }), h('span', null, 'Hồ sơ đang có người ký, hệ thống đang xử lý — vui lòng chờ rồi thử lại.')) : null,
     h('div', { className: 'kytc' },
@@ -2443,10 +2443,10 @@ function KyNhom(p) {
         if (g.tc && g.toi) { /* v542: tổ chức đang đăng nhập – Ký số đại diện, rồi Ký số tổ chức (khóa tới khi đại diện ký xong) */
           var daO = dg.ai === 'dd' ? p.dd : p.tc, choDd = dg.ai === 'tc' && !p.dd;
           return h('li', { key: di }, h('span', { className: 'ph-ky-no' }, String(so)), h('div', null, h('b', null, dg.nhan), daO ? h('small', { className: 'ph-ky-da' }, KY_LUC) : choDd ? h('small', null, KYTC_CAN) : null),
-            daO ? h(T.StatusBadge, { tone: 'success', icon: 'checkCircle' }, 'Đã ký') : h(T.Button, { size: 'sm', icon: choDd || p.khoa ? 'lock' : 'pen', className: 'ph-ky-btn pt-chk', disabled: !!p.khoa || choDd, onClick: dg.ai === 'dd' ? p.onDD : p.onTC }, dg.ai === 'dd' ? 'Ký số đại diện' : 'Ký số tổ chức'));
+            daO ? h(T.StatusBadge, { tone: 'success', icon: 'badgeCheck' }, 'Đã ký') : h(T.Button, { size: 'sm', icon: choDd || p.khoa ? 'lock' : 'pen', className: 'ph-ky-btn pt-chk', disabled: !!p.khoa || choDd, onClick: dg.ai === 'dd' ? p.onDD : p.onTC }, dg.ai === 'dd' ? 'Ký số đại diện' : 'Ký số tổ chức'));
         }
         var daKy = dg.toi ? p.daKy : !!dg.daKy, sub = [dg.vai, daKy ? (dg.toi ? KY_LUC : dg.daKy) : null].filter(Boolean).join(' · ');
-        var phai = daKy ? h(T.StatusBadge, { tone: 'success', icon: 'checkCircle' }, 'Đã ký') : dg.toi ? h(T.Button, { size: 'sm', icon: 'pen', className: 'ph-ky-btn pt-chk', disabled: !!p.khoa, onClick: p.onKy }, 'Ký số') : KyChua();
+        var phai = daKy ? h(T.StatusBadge, { tone: 'success', icon: 'badgeCheck' }, 'Đã ký') : dg.toi ? h(T.Button, { size: 'sm', icon: 'pen', className: 'ph-ky-btn pt-chk', disabled: !!p.khoa, onClick: p.onKy }, 'Ký số') : KyChua();
         return h('li', { key: di }, h('span', { className: 'ph-ky-no' }, String(so)), h('div', null, h('b', null, dg.nhan), sub ? h('small', null, sub) : null), phai);
       })),
       null /* v543 (người dùng 23/11): bỏ ghi chú nền xám "Chờ {tổ chức} ký. …" cuối nhóm tổ chức khác (1.85 PA-B cũ) */);

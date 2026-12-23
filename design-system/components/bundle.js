@@ -29,7 +29,7 @@
     upload: ['M12 16V4', 'M7 9l5-5 5 5', 'M4 20h16'],
     arrowRight: ['M5 12h14', 'M13 6l6 6-6 6'],
     lock: ['M6 11h12v10H6z', 'M8.5 11V8a3.5 3.5 0 0 1 7 0v3'],
-    checkCircle: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M8.5 12.5l2.5 2.5 4.5-5'],
+    checkCircle: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M8.5 12.5l2.5 2.5 4.5-5'], badgeCheck: ['M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76z', 'M9 12l2 2 4-4'],
     mail: ['M3.5 6h17v12h-17z', 'M4 7l8 6 8-6'],
     phone: ['M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z'],
     shield: ['M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', 'M8.5 12l2.5 2.5 4.5-5'],
@@ -191,7 +191,7 @@
     return h('section', { className: cx('tp-sec-card', open && 'tp-sec-open', p.className) },
       h('button', { type: 'button', className: 'tp-sec-head', 'aria-expanded': open ? 'true' : 'false', onClick: toggle },
         h('span', null, p.title),
-        p.status ? (function () { var ok = done || p.status === 'signed'; var txt = p.status === 'signed' ? 'Đã ký số' : p.status === 'unsigned' ? 'Chưa ký số' : done ? 'Đã nhập' : 'Chưa nhập'; return h(StatusBadge, { variant: 'outline', tone: ok ? 'success' : 'neutral', icon: ok ? 'checkCircle' : undefined }, txt); })() : null,
+        p.status ? (function () { var ok = done || p.status === 'signed'; var txt = p.status === 'signed' ? 'Đã ký số' : p.status === 'unsigned' ? 'Chưa ký số' : done ? 'Đã nhập' : 'Chưa nhập'; return h(StatusBadge, { variant: 'outline', tone: ok ? 'success' : 'neutral', icon: p.status === 'signed' ? 'badgeCheck' : ok ? 'checkCircle' : undefined }, txt); })() : null,
         h(Icon, { name: 'chevronRight' })),
       open ? h('div', { className: 'tp-sec-body' }, p.children) : null);
   }
@@ -845,7 +845,7 @@
       (p.signers || []).map(function (s, i) {
         return h('li', { key: s.name }, h('span', { className: 'tp-signers-no' }, i + 1),
           h('div', null, h('b', null, s.name), s.role ? h('small', null, s.role) : null, s.signedAt ? h('small', { className: 'tp-signers-at' }, s.signedAt) : null),
-          s.signed ? h(StatusBadge, { tone: 'success', icon: 'checkCircle' }, 'Đã ký') : s.onSign ? h(Button, { size: 'sm', icon: 'pen', onClick: s.onSign }, s.signLabel || 'Ký số') : h(StatusBadge, { tone: 'neutral', icon: false }, 'Chưa ký'));
+          s.signed ? h(StatusBadge, { tone: 'success', icon: 'badgeCheck' }, 'Đã ký') : s.onSign ? h(Button, { size: 'sm', icon: 'pen', onClick: s.onSign }, s.signLabel || 'Ký số') : h(StatusBadge, { tone: 'neutral', icon: false }, 'Chưa ký'));
       }));
   }
 

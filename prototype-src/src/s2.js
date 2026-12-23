@@ -828,7 +828,7 @@ function VuAnChiTiet(p) {
   return h(VaDt, { tab: tb[0], setTab: tb[1], tabs: tabs,
     head: h(VaHead, { va: va, vaiTro: p.vaiTro, banAn: p.banAn, onBanAn: function () { moTab('judgments'); } }),
     pre: pre,
-    foot: tb[0] === 'don' ? h(TaoBtn, { groups: vaTaoG(p), hl: p.noiBat === 'hoan-phien' ? 'Đơn yêu cầu khác' : null, open: p.noiBat === 'hoan-phien' || !!p.taoMo }) : null,
+    foot: tb[0] === 'don' && vaTaoG(p).some(function (g) { return g[2].some(function (x) { return !x[4]; }); }) /* v1186: khóa hết thì ẩn nút */ ? h(TaoBtn, { groups: vaTaoG(p), hl: p.noiBat === 'hoan-phien' ? 'Đơn yêu cầu khác' : null, open: p.noiBat === 'hoan-phien' || !!p.taoMo }) : null,
     render: function (t) { return VaTab5(p, va, t); } });
 }
 
@@ -844,7 +844,7 @@ function EviKy(p) {
   var tlDs = h('ol', { className: 'dt-num' }, tlMau.map(function (x, j) { return h('li', { key: j }, h('b', null, x[0]), h('small', null, x[1])); }));
   var kyRows = laTC() ? h(KyTcRows, { tep: ['bien-ban-giao-nhan.pdf', 'sao-ke-chuyen-khoan.pdf', 'tin-nhan.png'], onXong: daKy })
     : h('li', null, h('span', { className: 'ph-ky-no' }, '1'), h('div', null, h('b', null, 'Hoàng Dương'), h('small', null, 'Người giao nộp'), da ? h('small', { className: 'ph-ky-da' }, KY_LUC) : null),
-      da ? h(T.StatusBadge, { tone: 'success', icon: 'checkCircle' }, 'Đã ký') : h(T.Button, { size: 'sm', icon: 'pen', className: 'ph-ky-btn', onClick: function () { sh[1](true); } }, 'Ký số'));
+      da ? h(T.StatusBadge, { tone: 'success', icon: 'badgeCheck' }, 'Đã ký') : h(T.Button, { size: 'sm', icon: 'pen', className: 'ph-ky-btn', onClick: function () { sh[1](true); } }, 'Ký số'));
   var bbBody = p.bb === 'tao' ? VaTai('Đang tạo biên bản…')
     : p.bb === 'loi' ? h('div', { className: 'gn-bb-loi' }, h('p', { className: 'kytc-loi', role: 'alert' }, h(T.Icon, { name: 'alert' }), 'Không tạo được biên bản.'), h(T.Button, { size: 'sm', variant: 'secondary', icon: 'swap' }, 'Thử lại'))
     : h(F, null, h('ul', { className: 'ph-ky' },
@@ -878,11 +878,9 @@ function DtNoiDung(p) {
   var mo = React.useState(false);
   if (p.kieu === 'file') return h('div', { className: 'nd-v' },
     /* v375: bỏ dòng "Cách nhập nội dung: Tải đơn có sẵn" */
-    h('div', { className: 'nd-file' }, h('span', { className: 'nd-file-ic', 'aria-hidden': 'true' }, 'PDF'),
-      h('div', { className: 'nd-file-tx' }, h('b', null, 'Đơn khởi kiện tự soạn'), h('small', null, 'don-khoi-kien-nguyen-minh-an.pdf · 1,2 MB'), h('small', null, 'Loại tài liệu: Đơn khởi kiện'),
-        h(T.StatusBadge, { tone: 'success', icon: false }, 'Đã ký số')),
-      h('div', { className: 'nd-file-b' }, IcoBtn('eye', 'Xem đơn'), IcoBtn('download', 'Tải về'))),
-    h('p', { className: 'nd-note' }, h(T.Icon, { name: 'info' }), 'Nội dung đơn nằm trong tệp bạn đã tải lên. Mở tệp để xem đầy đủ.'));
+    h('div', { className: 'nd-file nd-file-g' },
+      h('div', { className: 'nd-file-tx' }, h('b', null, 'Đơn khởi kiện tự soạn'), h('small', null, 'don-khoi-kien-nguyen-minh-an.pdf · 1,2 MB')),
+      h('div', { className: 'nd-file-b' }, IcoBtn('eye', 'Xem đơn'), IcoBtn('download', 'Tải về'))));
   return h('div', { className: 'nd-v' },
     /* v375: bỏ dòng "Cách nhập nội dung: Nhập thông tin" */
     h('div', { className: 'nd-text' + (mo[0] ? ' nd-open' : '') }, DT_ND.map(function (x, i) { return h('p', { key: i }, x); })),

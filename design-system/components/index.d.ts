@@ -1,6 +1,6 @@
 import type * as React from 'react';
 
-export type IconName = 'home' | 'file' | 'filePlus' | 'scale' | 'route' | 'send' | 'copy' | 'message' | 'calendar' | 'bell' | 'settings' | 'user' | 'search' | 'chevronRight' | 'arrowLeft' | 'check' | 'clock' | 'alert' | 'x' | 'info' | 'grid' | 'building' | 'upload' | 'arrowRight' | 'lock' | 'checkCircle' | 'mail' | 'phone' | 'shield' | 'idCard' | 'mapPin' | 'swap' | 'plus' | 'folder' | 'chevronLeft' | 'menu' | 'chevronDown' | 'eye' | 'eyeOff' | 'trash' | 'star' | 'archive' | 'filter' | 'sort' | 'briefcase' | 'wallet' | 'pen' | 'logout' | 'funnel' | 'sortDesc' | 'download';
+export type IconName = 'home' | 'file' | 'filePlus' | 'scale' | 'route' | 'send' | 'copy' | 'message' | 'calendar' | 'bell' | 'settings' | 'user' | 'search' | 'chevronRight' | 'arrowLeft' | 'check' | 'clock' | 'alert' | 'x' | 'info' | 'grid' | 'building' | 'upload' | 'arrowRight' | 'lock' | 'checkCircle' | 'badgeCheck' | 'mail' | 'phone' | 'shield' | 'idCard' | 'mapPin' | 'swap' | 'plus' | 'folder' | 'chevronLeft' | 'menu' | 'chevronDown' | 'eye' | 'eyeOff' | 'trash' | 'star' | 'archive' | 'filter' | 'sort' | 'briefcase' | 'wallet' | 'pen' | 'logout' | 'funnel' | 'sortDesc' | 'download';
 
 export interface IconProps { name: IconName; label?: string; className?: string }
 export declare function Icon(props: IconProps): React.ReactElement;
