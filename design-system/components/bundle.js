@@ -508,7 +508,7 @@
         h('span', { className: 'tp-upload-ico' }, h(Icon, { name: 'upload' })),
         p.hint ? h('p', { className: 'tp-upload-hint' }, p.hint) : null,
         h(FilePick, { className: cx('tp-btn tp-btn-primary tp-btn-block tp-filepick', p.disabled && 'tp-filepick-off'), accept: p.accept, multiple: p.multiple !== false, disabled: p.disabled, onPick: p.onPick }, h(Icon, { name: 'upload' }), uploadLabel),
-        p.onLibrary ? h(Button, { variant: 'ghost', icon: 'folder', disabled: p.disabled, onClick: p.onLibrary }, p.libraryLabel || 'Lấy từ kho dữ liệu cá nhân') : null, err);
+        p.onLibrary ? h(Button, { variant: 'ghost', icon: 'folder', disabled: p.disabled, onClick: p.onLibrary }, p.libraryLabel || 'Kho dữ liệu cá nhân') : null, err);
     }
     full = full || !!p.disabled;
     return h('div', { className: cx('tp-upload-list', p.className) },

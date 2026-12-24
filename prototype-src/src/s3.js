@@ -862,7 +862,7 @@ function DocCard(p) {
         h('button', { type: 'button', className: 'ph-doc-del', 'aria-label': 'Xóa tài liệu', onClick: p.onDel }, h(T.Icon, { name: 'trash' }))),
       menu[0] ? h('ul', { className: 'tp-listbox ph-doc-list', role: 'menu' },
         h('li', { role: 'menuitem', onClick: function () { menu[1](false); p.onDevice(); } }, 'Tải từ thiết bị'),
-        p.onLib ? h('li', { role: 'menuitem', onClick: function () { menu[1](false); p.onLib(); } }, 'Lấy từ kho dữ liệu cá nhân') : null) : null),
+        p.onLib ? h('li', { role: 'menuitem', onClick: function () { menu[1](false); p.onLib(); } }, 'Kho dữ liệu cá nhân') : null) : null),
     o[0] && host ? h(LvSheet, { host: host, title: 'Chọn loại tài liệu', onClose: function () { o[1](false); } },
       h(LvRows, { label: 'Loại tài liệu', cur: d.loai, items: LOAI_TL.map(function (x) { return { id: x, name: x }; }), onPick: function (x) { if (p.onDoi) p.onDoi({ loai: x }); o[1](false); } })) : null);
 }
@@ -978,7 +978,7 @@ function RepSheet(p) {
       /* phương án C dạng 2 ô vuông 1 hàng (chọn 02/11/2026); 1.40: luôn giữ 2 ô tải để thêm tiếp tệp */
       h('div', { className: 'ph-up2 ph-up3' },
         h('button', { type: 'button', className: 'ph-up2-it', onClick: pickDevice }, h('span', { className: 'ph-up3-ic' }, h(T.Icon, { name: 'upload' })), h('b', null, 'Tải lên từ thiết bị')),
-        h('button', { type: 'button', className: 'ph-up2-it', onClick: function () { lib[1](true); } }, h('span', { className: 'ph-up3-ic' }, h(T.Icon, { name: 'folder' })), h('b', null, 'Từ kho dữ liệu'))),
+        h('button', { type: 'button', className: 'ph-up2-it', onClick: function () { lib[1](true); } }, h('span', { className: 'ph-up3-ic' }, h(T.Icon, { name: 'folder' })), h('b', null, 'Kho dữ liệu cá nhân'))),
       P('Định dạng PDF, PNG, JPG, Tối đa 10MB/tệp', 'ph-muted fx-help ph-up2-hint'),
       loiTep[0] ? h('p', { className: 'q2-err', role: 'alert' }, h(T.Icon, { name: 'alert' }), loiTep[0]) : null));
   var step1 = ok[0]
@@ -1354,7 +1354,7 @@ function UpTiles(onDev, onLib, sub, o) {
   o = o || {};
   return h('div', { className: 'ph-up2 ph-up3' + (onLib ? '' : ' ph-up1') + (o.loi ? ' ph-up-loi' : '') },
     h('button', { type: 'button', className: 'ph-up2-it', disabled: !!o.dang, onClick: onDev }, h('span', { className: 'ph-up3-ic' }, o.dang ? h('span', { className: 'tp-spinner', 'aria-hidden': 'true' }) : h(T.Icon, { name: 'upload' })), h('b', null, o.dang ? 'Đang tải lên…' : 'Tải lên từ thiết bị'), sub && !o.dang ? h('small', null, sub) : null),
-    onLib ? h('button', { type: 'button', className: 'ph-up2-it', onClick: onLib }, h('span', { className: 'ph-up3-ic' }, h(T.Icon, { name: 'folder' })), h('b', null, 'Từ kho dữ liệu')) : null);
+    onLib ? h('button', { type: 'button', className: 'ph-up2-it', onClick: onLib }, h('span', { className: 'ph-up3-ic' }, h(T.Icon, { name: 'folder' })), h('b', null, 'Kho dữ liệu cá nhân')) : null);
 }
 /* bước 4 – Nội dung (chọn 02/11/2026): Nhập thông tin = 1 ô nhập nhiều dòng cho cả bước; Tải đơn có sẵn = 1 tệp PDF/DOCX chỉ từ thiết bị, có Tên tài liệu* + Loại tài liệu* */
 /* bước 4 – Tải đơn có sẵn (03/11/2026): chọn tệp → bảng từ đáy "Tài liệu đơn có sẵn" như bước 5 (dòng tệp + Thay tệp, Tên tài liệu*, Loại giấy tờ* → bảng chồng, Xóa | Hủy | Lưu); lưu xong hiện thẻ tài liệu như bước 5 (nút bút sửa) */
@@ -1405,7 +1405,7 @@ function NguonMenu(p) {
     h('button', { type: 'button', className: 'ph-doc-swap', 'aria-haspopup': 'menu', 'aria-expanded': m[0], onClick: function () { m[1](!m[0]); } }, p.label), /* 03/11/2026: bỏ mũi tên ở "Tải lên" và "Thay tệp" */
     m[0] ? h('ul', { className: 'tp-listbox ph-tl-list', role: 'menu' },
       h('li', { role: 'menuitem', onClick: function () { chon('tb'); } }, h(T.Icon, { name: 'upload' }), 'Tải từ thiết bị'),
-      h('li', { role: 'menuitem', onClick: function () { chon('kho'); } }, h(T.Icon, { name: 'folder' }), 'Lấy từ kho dữ liệu cá nhân')) : null);
+      h('li', { role: 'menuitem', onClick: function () { chon('kho'); } }, h(T.Icon, { name: 'folder' }), 'Kho dữ liệu cá nhân')) : null);
 }
 /* bước 5 – phương án S1 (chọn 03/11/2026): thông tin của 1 tài liệu nhập trong bảng từ đáy; ô "Tải lên tài liệu bổ sung" / "Lấy từ kho dữ liệu cá nhân" và nút "Tải lên ▾" của tài liệu bắt buộc ở màn bước 5.
    Mỗi tài liệu một thẻ riêng (03/11/2026): biểu tượng trạng thái, Loại văn bản* (tài liệu bắt buộc) hoặc Tên tài liệu (tự tải lên), dòng phụ "tên tệp · Loại giấy tờ" / "Chưa tải lên"; có tệp: nút sửa chỉ biểu tượng bút xám (mở bảng), chưa có: "Tải lên ▾".
@@ -1481,7 +1481,7 @@ function TaiLieuCard(p) {
     })) : null,
     h('div', { className: 'ph-up2 ph-up3' },
       h('button', { type: 'button', className: 'ph-up2-it', disabled: dang[0], onClick: taiBoSung }, h('span', { className: 'ph-up3-ic' }, dang[0] ? h('span', { className: 'tp-spinner', 'aria-hidden': 'true' }) : h(T.Icon, { name: 'upload' })), h('b', null, dang[0] ? 'Đang tải lên…' : p.taiTen || 'Tải lên tài liệu bổ sung')),
-      h('button', { type: 'button', className: 'ph-up2-it', onClick: function () { lib[1](nd ? { bs: 1 } : 'bs'); } }, h('span', { className: 'ph-up3-ic' }, h(T.Icon, { name: 'folder' })), h('b', null, p.khoTen || 'Từ kho dữ liệu cá nhân'))), /* 03/11/2026: đổi chữ ô nét đứt */
+      h('button', { type: 'button', className: 'ph-up2-it', onClick: function () { lib[1](nd ? { bs: 1 } : 'bs'); } }, h('span', { className: 'ph-up3-ic' }, h(T.Icon, { name: 'folder' })), h('b', null, p.khoTen || 'Kho dữ liệu cá nhân'))), /* 03/11/2026: đổi chữ ô nét đứt */
     tl[0] ? h('p', { className: 'q2-err', role: 'alert' }, tl[0]) : null,
     p.cuoi || null, /* v641: phần cuối khối (dòng lỗi của TlSd) */
     ed[0] && host ? ReactDOM.createPortal(h(TLSheet, { loai: p.loai, ktLoi: nd, xem: !!p.gn, r: ed[0].r, d: ed[0].d, set: setD, onClose: function () { ed[1](null); }, onSave: luu,
@@ -1791,10 +1791,10 @@ function SelSheet(p) {
   var items = p.opts.map(function (x) { return typeof x === 'string' ? { id: x, name: x } : x; }), cur = v[0];
   var kq = khongDau(q[0].trim()), loc = items.filter(function (x) { return !kq || khongDau(x.name + ' ' + (x.desc || '')).indexOf(kq) >= 0; }), ci = items.filter(function (x) { return x.id === cur; })[0];
   return h('div', { className: 'ph-selsh' }, h('span', { ref: anchor, hidden: true }),
-    h(T.SelectField, { label: p.label, labelVisible: true, required: p.req, placeholder: p.ph || ('Chọn ' + p.label), value: ci ? ci.name : undefined, open: o[0], onClick: function () { q[1](''); o[1](true); } }),
+    h(T.SelectField, { label: p.label, labelVisible: true, required: p.req, goiYGiu: p.goiYGiu, placeholder: p.ph || ('Chọn ' + p.label), value: ci ? ci.name : undefined, open: o[0], onClick: function () { q[1](''); o[1](true); } }),
     o[0] && host ? h(LvSheet, { host: host, title: p.title || 'Chọn ' + p.label.charAt(0).toLowerCase() + p.label.slice(1), onClose: function () { o[1](false); },
       top: items.length > 10 || p.search ? h('div', { className: 'fx-search' }, Tf('Tìm', { icon: 'search', placeholder: 'Nhập để tìm', value: q[0], onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } })) : null },
-      loc.length ? h(LvRows, { label: p.label, cur: cur, items: loc, onPick: function (id) { v[1](id); if (p.onChange) p.onChange(id); o[1](false); } }) : h('p', { className: 'ph-lv-empty' }, 'Không có mục khớp «' + q[0] + '».')) : null);
+      loc.length ? h(LvRows, { label: p.label, cur: cur, the: p.the, items: loc, onPick: function (id) { v[1](id); if (p.onChange) p.onChange(id); o[1](false); } }) : h('p', { className: 'ph-lv-empty' }, 'Không có mục khớp «' + q[0] + '».')) : null);
 }
 /* thẻ chọn một trên màn (thẻ viền: tên đậm + mô tả), mục chọn viền đỏ nền đỏ nhạt */
 function OptCards(p) {
@@ -2667,7 +2667,7 @@ function TlBatPa(pa, r, dev, kho) {
   var ten = h('b', null, r.vb, h('span', { className: 'tp-field-req' }, ' *'));
   if (pa === 'B') return h('li', { key: r.key, className: 'tlb-b' }, h('span', { className: 'ph-up3-ic ph-tl-ic', 'aria-hidden': 'true' }, h(T.Icon, { name: 'upload' })),
     h('span', { className: 'ph-tlr-tx' }, ten, h('small', null, 'Bắt buộc ít nhất một tài liệu để gửi đơn')),
-    h('span', { className: 'tlb-b-bt' }, h(T.Button, { variant: 'secondary', size: 'sm', icon: 'upload', onClick: dev }, 'Từ thiết bị'), h(T.Button, { variant: 'secondary', size: 'sm', icon: 'folder', onClick: kho }, 'Từ kho dữ liệu')));
+    h('span', { className: 'tlb-b-bt' }, h(T.Button, { variant: 'secondary', size: 'sm', icon: 'upload', onClick: dev }, 'Từ thiết bị'), h(T.Button, { variant: 'secondary', size: 'sm', icon: 'folder', onClick: kho }, 'Kho dữ liệu cá nhân')));
   if (pa === 'C') return h(TlBatC, { key: r.key, ten: ten, dev: dev, kho: kho });
   if (pa === 'D') return h(TlBatC, { key: r.key, ten: ten, dev: dev, kho: kho, icon: true });
   return h('li', { key: r.key, className: 'tlb-a' }, h('span', { className: 'ph-up3-ic ph-tl-ic', 'aria-hidden': 'true' }, h(T.Icon, { name: 'upload' })),
@@ -2677,7 +2677,7 @@ function TlBatPa(pa, r, dev, kho) {
 function TlBatC(p) {
   var o = React.useState(false), a = React.useRef(null), host = useHost(a);
   var sheet = o[0] && host ? h(LvSheet, { host: host, title: 'Tải lên tài liệu, chứng cứ', onClose: function () { o[1](false); } },
-      h(LvRows, { menu: true, label: 'Nguồn tệp', items: [{ id: 'tb', name: 'Tải từ thiết bị' }, { id: 'kho', name: 'Lấy từ kho dữ liệu cá nhân' }], onPick: function (x) { o[1](false); if (x === 'kho') p.kho(); else p.dev(); } })) : null;
+      h(LvRows, { menu: true, label: 'Nguồn tệp', items: [{ id: 'tb', name: 'Tải từ thiết bị' }, { id: 'kho', name: 'Kho dữ liệu cá nhân' }], onPick: function (x) { o[1](false); if (x === 'kho') p.kho(); else p.dev(); } })) : null;
   if (p.icon) return h('li', { className: 'tlb-a' }, h('span', { ref: a, hidden: true }), h('span', { className: 'ph-up3-ic ph-tl-ic', 'aria-hidden': 'true' }, h(T.Icon, { name: 'upload' })),
     h('span', { className: 'ph-tlr-tx' }, p.ten, h('small', { className: 'tlb-warn' }, 'Bắt buộc ít nhất một tài liệu để gửi đơn')),
     h(T.Button, { variant: 'secondary', size: 'sm', icon: 'upload', className: 'ph-lib-view ph-tlr-edit', 'aria-label': 'Tải lên', onClick: function () { o[1](true); } }), sheet);
@@ -2685,7 +2685,7 @@ function TlBatC(p) {
     h('button', { type: 'button', className: 'tlb-c-bt', onClick: function () { o[1](true); } }, h('span', { className: 'ph-up3-ic ph-tl-ic', 'aria-hidden': 'true' }, h(T.Icon, { name: 'upload' })),
       h('span', { className: 'ph-tlr-tx' }, p.ten, h('small', null, 'Chưa tải lên · Chạm để tải lên')), h(T.Icon, { name: 'chevronRight', className: 'tlb-c-chev' })),
     o[0] && host ? h(LvSheet, { host: host, title: 'Tải lên tài liệu, chứng cứ', onClose: function () { o[1](false); } },
-      h(LvRows, { menu: true, label: 'Nguồn tệp', items: [{ id: 'tb', name: 'Tải từ thiết bị' }, { id: 'kho', name: 'Lấy từ kho dữ liệu cá nhân' }], onPick: function (x) { o[1](false); if (x === 'kho') p.kho(); else p.dev(); } })) : null);
+      h(LvRows, { menu: true, label: 'Nguồn tệp', items: [{ id: 'tb', name: 'Tải từ thiết bị' }, { id: 'kho', name: 'Kho dữ liệu cá nhân' }], onPick: function (x) { o[1](false); if (x === 'kho') p.kho(); else p.dev(); } })) : null);
 }
 
 /* ===================================================================================================
