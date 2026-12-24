@@ -19167,14 +19167,14 @@ function dyThe(p) { return h(ChonThe, { label: p.nhan, v: p.v, onPick: p.onPick,
 /* bước 1 */
 function Dyc1(p) {
   if (DY.gui) { DY.k = ''; DY.v = dyMau(); DY.gui = false; }
-  var s = React.useState(p.k || DY.k), kt = React.useState(!!p.err), k = s[0], hoi = 'Bạn muốn đề nghị điều gì?', dan = 'Chọn loại yêu cầu. Biểu mẫu ở bước sau sẽ hiển thị theo đúng loại bạn chọn.';
+  var s = React.useState(p.k || DY.k), kt = React.useState(!!p.err), k = s[0], hoi = 'Loại đề nghị';
   var ds = DYC.filter(function (x) { return !x[3] && x[0] !== 'ykc'; }).map(function (x) { return { id: x[0], t: x[1], d: x[2] }; }), loi = kt[0] && !k ? 'Chọn loại yêu cầu.' : '';
   function pick(id) { if (id === k) return; DY.k = id; DY.v[id] = dyMau()[id]; s[1](id); kt[1](false); }
   var vu = [['Mã vụ án', h('span', { className: 'tp-num' }, 'DS-2026-0012')], ['Tên vụ án', 'Tranh chấp hợp đồng vay tài sản'], ['Vai trò của bạn', 'Nguyên đơn'], ['Giai đoạn của vụ án', 'Sơ thẩm · Đang giải quyết']];
   var tr = p.k && dyLoai(p.k);
   return h(F, null, DyWz(k || 'tt', 1, h(F, null,
     tr ? kcKhoi('Loại yêu cầu', bpNhom('Loại yêu cầu', true, h(ChonThe, { label: 'Loại yêu cầu', v: p.k, onPick: noop, items: [{ id: p.k, t: tr[1], d: tr[2] }] })))
-      : kcKhoi(hoi, bpNhom(hoi, true, h(F, null, trMo(dan), dyThe({ nhan: hoi, v: k, onPick: pick, items: ds }), loi ? bxLoi(loi) : null))),
+      : kcKhoi(hoi, bpNhom(hoi, true, h(F, null, dyThe({ nhan: hoi, v: k, onPick: pick, items: ds }), loi ? bxLoi(loi) : null))),
     KhoiCd('Vụ án liên quan', RvKV(k === 'hoan' ? vu.concat([['Phiên tòa đề nghị hoãn', DY_PHIEN]]) : vu)),
     ['tt', 'xt', 'tl', 'gd'].indexOf(k) >= 0 ? KhoiCd('Hạn nộp đề nghị về chứng cứ', h('p', { className: 'bp-hq' }, 'Nên nộp trước phiên họp kiểm tra việc giao nộp, tiếp cận, công khai chứng cứ ngày 03-12-2026 09:00. Nộp sau thời điểm này, Tòa án có thể không chấp nhận.'), true, null, null, h(T.StatusBadge, { tone: 'warning', icon: false }, 'Còn 6 ngày')) : null,
     k === 'thtt' ? kcKhoi('Thời điểm yêu cầu', trLuu('Thời điểm yêu cầu thay đổi người tiến hành tố tụng', 'Yêu cầu phải được gửi trước khi mở phiên tòa. Tại phiên tòa, việc thay đổi do Hội đồng xét xử quyết định sau khi nghe ý kiến của người bị yêu cầu thay đổi.')) : null),
