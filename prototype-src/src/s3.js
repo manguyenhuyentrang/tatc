@@ -1480,8 +1480,8 @@ function TaiLieuCard(p) {
           : h(NguonMenu, { label: 'Tải lên', onDev: function () { mo(r, KHO[0].tep, 'tb'); }, onLib: function () { lib[1](r); } }));
     })) : null,
     h('div', { className: 'ph-up2 ph-up3' },
-      h('button', { type: 'button', className: 'ph-up2-it', disabled: dang[0], onClick: taiBoSung }, h('span', { className: 'ph-up3-ic' }, dang[0] ? h('span', { className: 'tp-spinner', 'aria-hidden': 'true' }) : h(T.Icon, { name: 'upload' })), h('b', null, dang[0] ? 'Đang tải lên…' : 'Tải lên tài liệu bổ sung')),
-      h('button', { type: 'button', className: 'ph-up2-it', onClick: function () { lib[1](nd ? { bs: 1 } : 'bs'); } }, h('span', { className: 'ph-up3-ic' }, h(T.Icon, { name: 'folder' })), h('b', null, 'Từ kho dữ liệu cá nhân'))), /* 03/11/2026: đổi chữ ô nét đứt */
+      h('button', { type: 'button', className: 'ph-up2-it', disabled: dang[0], onClick: taiBoSung }, h('span', { className: 'ph-up3-ic' }, dang[0] ? h('span', { className: 'tp-spinner', 'aria-hidden': 'true' }) : h(T.Icon, { name: 'upload' })), h('b', null, dang[0] ? 'Đang tải lên…' : p.taiTen || 'Tải lên tài liệu bổ sung')),
+      h('button', { type: 'button', className: 'ph-up2-it', onClick: function () { lib[1](nd ? { bs: 1 } : 'bs'); } }, h('span', { className: 'ph-up3-ic' }, h(T.Icon, { name: 'folder' })), h('b', null, p.khoTen || 'Từ kho dữ liệu cá nhân'))), /* 03/11/2026: đổi chữ ô nét đứt */
     tl[0] ? h('p', { className: 'q2-err', role: 'alert' }, tl[0]) : null,
     p.cuoi || null, /* v641: phần cuối khối (dòng lỗi của TlSd) */
     ed[0] && host ? ReactDOM.createPortal(h(TLSheet, { loai: p.loai, ktLoi: nd, xem: !!p.gn, r: ed[0].r, d: ed[0].d, set: setD, onClose: function () { ed[1](null); }, onSave: luu,
