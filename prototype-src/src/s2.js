@@ -447,8 +447,8 @@ var IB_NHOM = {
 var IB_KHOI = {
   'nop-tien': { f: [['Loại khoản', 'Tạm ứng án phí phúc thẩm'], ['Số tiền', '300.000 đồng'], ['Mã thông báo nộp tiền', 'TB-2026-0030', 1], ['Tình trạng', 'Chưa nộp']], b: [['Nộp tạm ứng án phí', 'finance']] }, /* đối chiếu 2A.1 / 2A.3 */
   'bo-sung': { f: [['Nội dung yêu cầu', 'Thiếu hoặc sai thông tin Người khởi kiện'], ['Hạn bổ sung', '03-11-2026']], b: [['Sửa đổi, bổ sung đơn khởi kiện', 'sub1'], ['Bổ sung tài liệu, chứng cứ', 'evidence1']] },
-  'lich-phien': { f: [['Loại phiên', 'Phiên tòa'], ['Thời gian', '10-11-2026 08:00'], ['Hình thức', 'Trực tiếp và trực tuyến'], ['Địa điểm', 'Phòng xử án số 1, ' + COURT1]], ph: [['Đường dẫn', 'https://phonghop.toaan.gov.vn/p/ds20260012'], ['Mã phòng', '4815 2026', 1], ['Mật khẩu', 'TA2026', 1]], b: [['Xác nhận tham dự', 'sh:attendance'], ['Xem lịch phiên tòa', 'calMonth']] },
-  'lich-phien-tt': { f: [['Loại phiên', 'Phiên đối thoại'], ['Thời gian', '06-11-2026 14:00'], ['Hình thức', 'Trực tuyến']], ph: [['Đường dẫn', 'https://phonghop.toaan.gov.vn/p/hg20260018'], ['Mã phòng', '2207 1846', 1], ['Mật khẩu', 'HG0018', 1]], b: [['Xác nhận tham dự', 'sh:attendance'], ['Xem lịch phiên họp', 'calMonth']] },
+  'lich-phien': { f: [['Loại phiên', 'Phiên tòa'], ['Thời gian', '10-11-2026 08:00'], ['Hình thức', 'Trực tiếp và trực tuyến'], ['Địa điểm', 'Phòng xử án số 1, ' + COURT1]], ph: [['Đường dẫn', 'https://phonghop.toaan.gov.vn/p/ds20260012'], ['Mã phòng', '4815 2026', 1], ['Mật khẩu', 'TA2026', 1]], b: [['Xác nhận tham dự', 'attendReply'], ['Xem lịch phiên tòa', 'calPersonal']] },
+  'lich-phien-tt': { f: [['Loại phiên', 'Phiên đối thoại'], ['Thời gian', '06-11-2026 14:00'], ['Hình thức', 'Trực tuyến']], ph: [['Đường dẫn', 'https://phonghop.toaan.gov.vn/p/hg20260018'], ['Mã phòng', '2207 1846', 1], ['Mật khẩu', 'HG0018', 1]], b: [['Xác nhận tham dự', 'attendReplyOnline'], ['Xem lịch phiên họp', 'calPersonal']] },
   'ban-an': { f: [['Số bản án', '[Số bản án]', 1], ['Ngày tuyên án', '25-10-2026']], b: [['Nộp đơn kháng cáo', ''], ['Yêu cầu cấp trích lục / bản sao', 'tl1']] },
   'phan-hoi': { f: [['Việc có thể làm', 'Nộp văn bản ý kiến về kháng cáo']], b: [['Nộp ý kiến về kháng cáo', '']] },
   'thu-ly': { f: [['Số thụ lý', '120/2026/TLST-DS', 1], ['Ngày thụ lý', '20-10-2026'], ['Vụ án', 'DS-2026-0021', 1], ['Tư cách của bạn', 'Người khởi kiện']], b: [['Xem vụ án', 'caseDetail']], vo: true },
@@ -827,7 +827,7 @@ function VuAnChiTiet(p) {
   var pre = ban || p.top || p.goiY ? h(F, null, ban, p.top || null, p.goiY ? vaGoiYs(p.goiY) : null) : null;
   return h(VaDt, { tab: tb[0], setTab: tb[1], tabs: tabs,
     head: h(VaHead, { va: va, vaiTro: p.vaiTro, banAn: p.banAn, onBanAn: function () { moTab('judgments'); } }),
-    pre: pre,
+    pre: pre, viec: vaViecCt(p, va), /* v1230 */
     foot: tb[0] === 'don' && vaTaoG(p).some(function (g) { return g[2].some(function (x) { return !x[4]; }); }) /* v1186: khóa hết thì ẩn nút */ ? h(TaoBtn, { groups: vaTaoG(p), hl: p.noiBat === 'hoan-phien' ? 'Đơn yêu cầu khác' : null, open: p.noiBat === 'hoan-phien' || !!p.taoMo }) : null,
     render: function (t) { return VaTab5(p, va, t); } });
 }

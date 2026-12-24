@@ -2368,7 +2368,7 @@ function NgayBanhXe(p) {
   var ngay = [], thang = [], nam = [];
   for (var i = 1; i <= soNgay; i++) ngay.push(i);
   for (i = 1; i <= soThang; i++) thang.push(i);
-  for (i = 1950; i <= nay.getFullYear(); i++) nam.push(i);
+  for (i = p.nam ? p.nam[0] : 1950; i <= (p.nam ? p.nam[1] : nay.getFullYear()); i++) nam.push(i); /* v1229: p.nam = [năm đầu, năm cuối] */
   return h(LvSheet, { host: p.host, title: p.title, onClose: p.onClose, foot: h(T.Button, { block: true, onClick: function () { p.onOk(hai(dd) + '-' + hai(mm) + '-' + y[0]); } }, 'Áp dụng') },
     h('div', { className: 'bx' },
       h('div', { className: 'bx-nhan' }, h('span', null, 'Ngày'), h('span', null, 'Tháng'), h('span', null, 'Năm')),
@@ -2379,9 +2379,9 @@ function NgayBanhXe(p) {
 }
 function NgayChonO(p) {
   var o = React.useState(false), anchor = React.useRef(null), host = useHost(anchor);
-  return h('div', { className: 'ph-sel-ngay' }, h('span', { ref: anchor, hidden: true }),
+  return h('div', { className: 'ph-sel-ngay' + (p.vien ? ' ph-loi' : '') }, h('span', { ref: anchor, hidden: true }), /* v1229: p.vien – chỉ viền đỏ */
     Sf(p.label, { required: p.required, error: p.error, value: p.v || undefined, open: o[0], onClick: function () { o[1](true); } }),
-    o[0] && host ? h(NgayBanhXe, { host: host, title: 'Chọn ' + thuongDau(p.label), v: p.v, maxNay: p.maxNay, onClose: function () { o[1](false); }, onOk: function (x) { p.onDoi(x); o[1](false); } }) : null);
+    o[0] && host ? h(NgayBanhXe, { host: host, title: 'Chọn ' + thuongDau(p.label), v: p.v, maxNay: p.maxNay, nam: p.nam, onClose: function () { o[1](false); }, onOk: function (x) { p.onDoi(x); o[1](false); } }) : null);
 }
 function NoiDungTruong(p) {
   var td = React.useState(ND_ST.td), cc = React.useState(ND_ST.cc), loi = p.loi || {};

@@ -242,7 +242,7 @@ html.pt-xem .pt-phone{zoom:var(--pt-zoom,.9)}
 .dtg-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .dtg-tx small{font:400 12px/16px var(--font-sans);color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* v1183: Chi tiết đơn – chỉ dùng 12/14/16 (trừ header); phần tử con không lớn hơn, không đậm hơn tiêu đề. Phạm vi: lớp ctd ở đầu màn, không gồm Chi tiết vụ án */
+/* v1183: Chi tiết đơn – chỉ dùng 12/14/16 (trừ header); phần tử con không lớn hơn, không đậm hơn tiêu đề. Phạm vi: lớp ctd ở đầu màn (từ v1230 gồm cả Chi tiết vụ án) */
 /* tiêu đề khối 16 đậm */
 .ph-body:has(>.dt-head.ctd) .tp-sec-head,
 .ph-body:has(>.dt-head.ctd) .tp-sec-head>span,
@@ -298,3 +298,108 @@ html.pt-xem .pt-phone{zoom:var(--pt-zoom,.9)}
 /* v1228: chữ trong bảng chọn thẳng lề tiêu đề */
 .ph-lv-pa2 .tp-dlg-body:has(.ph-lvr:not(.ph-lvr-the)){margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
 .ph-lv-pa2 .tp-dlg-body .ph-lvr:not(.ph-lvr-the){margin-left:-12px;margin-right:-12px}
+
+/* v1229: Tiếp công dân */
+.tcd-c>.tp-btn{pointer-events:auto;margin-top:4px}
+/* thẻ hình thức tiếp chưa mở */
+.tcd-khoa{background:var(--surface-sunken);cursor:not-allowed}
+.tcd-khoa .mg-opt-r{background:var(--surface-sunken);box-shadow:inset 0 0 0 1.5px var(--border)}
+.tcd-khoa .mg-opt-tx{flex:1;flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+.tcd-khoa .mg-opt-tx b{color:var(--ink-subtle)}
+.tcd-khoa .mg-opt-tx em{align-self:center;background:var(--surface);color:var(--ink-muted);white-space:nowrap}
+/* nhãn nhóm + thẻ chọn, câu lỗi, khung tệp */
+.tcd-nhom,.tcd-ngay{display:flex;flex-direction:column;gap:8px}
+.tcd-gc,.tcd-loi{margin:0;font:400 12px/16px var(--font-sans);color:var(--ink-subtle)}
+.tcd-loi,.tcd-nhom .tp-field-error .tp-field-help{color:var(--danger)} /* kể cả ô đang khóa */
+.tcd-tep-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.tcd-tep-h>span:last-child{flex:none;font:400 12px/16px var(--font-sans);color:var(--ink-subtle)}
+.tcd-tep .tp-file{padding:9px 4px 9px 12px}
+.tcd-tep .dm-del{border:0;background:none}
+.tcd-tep.ph-loi .tp-upload-row{border-color:var(--danger)}
+/* nhãn – giá trị 30 / 5 / 65 ngoài màn xem lại */
+.ph-rv2-b.tcd-kv{padding:0}
+/* đầu màn chi tiết */
+.tcd-dai{margin-top:4px}
+.tcd-dai .nv-call{padding:10px 12px}
+.tcd-dai .nv-call p{font:400 14px/20px var(--font-sans)}
+.tcd-dai+.knh-nut{margin-top:4px;padding-top:0;border-top:0}
+/* người đến tiếp ở chi tiết */
+.tcd-ng{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.tcd-ng>li{display:flex;flex-direction:column;padding:12px 0;border-top:1px solid var(--border)}
+.tcd-ng>li:last-child{border-bottom:1px solid var(--border)}
+.tcd-ng b{font:700 14px/20px var(--font-sans);color:var(--ink)}
+.tcd-ng small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.tcd-ng .tcd-kv{margin-top:8px}
+.tcd-p{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink)}
+.tcd-p.tcd-xam{color:var(--ink-muted)}
+/* màn chưa gửi được; hộp giữa màn */
+.ph-ok-b:has(.tcd-cb) .ph-success-ico{background:var(--warning-tint);color:var(--warning);box-shadow:inset 0 0 0 1px var(--warning-border)}
+.tcd-cb{display:block}
+.tcd-dlg .tp-dlg-foot>.tp-btn{flex:1}
+
+/* ===== v1230 (24-12-2026): Vụ án, vụ việc của tôi (va6-l) và Chi tiết vụ án (va6) theo mẫu Danh sách đơn, Chi tiết đơn khởi kiện – Phương án A.
+   Chi tiết căn một khung: lề màn 16, chữ trong thẻ 30, cột giá trị thẳng nhau ở mọi khối ===== */
+/* danh sách */
+.va6-l .nv-stick{z-index:6}
+.va6-l .qbx-p b{font:700 14px/20px var(--font-sans)}.va6-l .qbx-p>span{display:block;text-wrap:pretty}
+.va6-l .qc-t{text-wrap:pretty}.va6-l .va5-khoa>span{text-wrap:balance}
+.va6-l .qd-c-f>.nh-c-cuoi,.va6-l .qd-c-f>.va5-khoa{flex:1;margin:0;padding:9px 12px;border-radius:var(--radius-md)}
+.va6-l div.vka-b{cursor:default}
+.va6-l .qc-tinh::before{flex:none}
+/* chi tiết: cột nhãn – giá trị */
+.ph-body.va6 dt{text-wrap:balance}
+.ph-body.va6 .ph-rvkv{grid-template-columns:131px minmax(0,1fr)!important;column-gap:8.3px!important}
+.ph-body.va6 .dt-party .ct-dl,.ph-body.va6 .va6-kv{display:grid!important;grid-template-columns:117px minmax(0,1fr)!important;column-gap:8.3px!important;row-gap:6px!important;margin:0}
+.va6-kv dt{font:400 14px/20px var(--font-sans);color:var(--ink-subtle)}.va6-kv dd{margin:0;min-width:0;font:400 14px/20px var(--font-sans);color:var(--ink)}
+.va6-kv dd small{display:block;font:400 12px/16px var(--font-sans);color:var(--ink-muted);margin-top:2px}.va6-kv dd .dqv-xem{margin-top:4px}
+.va6-hd .ph-rvkv{margin:4px 0 0}
+/* thẻ: chữ ở 30, bo góc lg, cách nhau 8 */
+.ph-body.va6 .dt-pre>.dqv{padding:13px}
+.ph-body.va6 .dpg-h,.ph-body.va6 .dpg-b{padding:11px 13px}.ph-body.va6 .dpg-ten{gap:4px}.ph-body.va6 .dpg-vt{color:var(--ink-muted)}
+.ph-body.va6 .dpg-h>.tp-ico{flex:none;width:20px;height:20px;color:var(--ink-muted)}
+.ph-body.va6 .ib-c{padding:11px 13px;border-radius:var(--radius-lg)}
+.ph-body.va6 .dt-fee{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:20px auto;grid-auto-flow:column;align-items:center;gap:4px 12px;padding:12px 14px;border-radius:var(--radius-lg)}
+.ph-body.va6 .dt-fee>div{display:contents}.ph-body.va6 .dt-fee b{font-weight:700}.ph-body.va6 .dt-fee-r>*{justify-self:end}
+.ph-body.va6 .dt-qc,.ph-body.va6 .vb1{gap:8px}
+.ph-body.va6 .dt-qc .qd-c{border-radius:var(--radius-lg)}
+.va6-act{display:flex;flex-direction:column;gap:8px}
+.va6-act button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);text-align:left;cursor:pointer}
+.va6-act button>span:first-child{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.va6-act b{font:700 14px/20px var(--font-sans);color:var(--ink)}.va6-act small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+/* tên + nhãn cùng hàng */
+.va6-ten{display:flex;align-items:center;gap:8px;min-width:0}.va6-ten>b{min-width:0;font:700 14px/20px var(--font-sans);color:var(--ink)}.va6-ten .tp-badge{flex:none}
+.va6-ten-w{flex-wrap:wrap;row-gap:6px}
+/* bộ lọc: một khối trắng ngay dưới thanh tab */
+.ph-body.va6 .va5-lan-locs{margin:0;padding:12px 16px 16px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ph-body.va6 .va5-lan-locs .va5-loc-b{height:44px;padding:0 14px;border-radius:var(--radius-md)}
+.ph-body.va6 .va6-loc2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.va6-loc2>div{min-width:0}
+/* đương sự */
+.va6-ds .vds-oh{margin:16px 0 8px!important;gap:4px}
+.dq-cb-va.va6-ds .vds-oh small{margin:0;padding:0;border:0;background:none;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}.dq-cb-va.va6-ds .vds-oh small .tp-ico{width:16px;height:16px;margin:0 0 0 -2px;color:var(--ink-muted)}
+/* văn bản, bản án, quyết định */
+.ph-body.va6 .ib-c>b{gap:8px}
+.ph-body.va6 .va6-ba{flex-wrap:wrap;row-gap:0}.ph-body.va6 .va6-ba>.vbv,.ph-body.va6 .va6-ba>.va5-ba-ly{flex:0 0 100%;margin-top:12px}
+.ph-body.va6 .vbv{margin-top:8px;padding-top:12px;gap:10px}
+/* lịch phiên tòa: tình trạng trả lời */
+.va6-ph-ok{color:var(--success)}.va6-ph-vang{color:var(--ink-muted)}.va6-ph-het{color:var(--danger)}
+.va6-ph-d{flex:0 0 100%;margin:0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.ph-body.va6 .vbv>.dqv-xem{margin-left:auto}
+/* các cấp xét xử */
+.va6-cap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.va6-cap>span:first-child{flex:none;display:flex;align-items:baseline;gap:8px}.va6-cap .tp-num{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.ph-body.va6 .va4-sub{margin:0 0 12px;font:700 14px/20px var(--font-sans);color:var(--ink)}.ph-body.va6 .va5-cap-gd{margin-top:4px;padding-top:16px}.ph-body.va6 .va-gdv li:last-child{min-height:0}.ph-body.va6 .va-gdv li:last-child span{padding-bottom:2px}
+/* lịch sử */
+.ph-body.va6 .g1s{margin:0}.ph-body.va6 .g1s .g1-c{gap:4px}.ph-body.va6 .g1s .g1-c>b{text-wrap:balance}.ph-body.va6 .g1s .g1-t2 b{white-space:nowrap}
+.va6-nh{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+/* các trường hợp khác: dải báo, nút của Bị đơn / Người liên quan, dòng khóa thẳng lề 16; cỡ chữ 12, 14, 16 */
+.ph-body.va6 .dt-pre>.va5-ban{margin:0}.ph-body.va6 .dt-pre>.va5-ban+.dqv,.ph-body.va6 .dt-pre>.px-acts+.dqv{margin-top:4px}.ph-body.va6 .va5-ban b{font:500 14px/20px var(--font-sans)}
+.ph-body.va6 .dt-pre>.px-acts{padding:0;border-radius:0;background:none;box-shadow:none}.ph-body.va6 .px-acts .ph-2btn{flex-wrap:wrap}
+.ph-body.va6 .tp-sec-body>.va5-khoa:first-child{margin-top:0}
+.ph-body.va6 .qd-c>.vbv{align-self:stretch}
+.va6-l .vka-tx b,.ph-body.va6 .vka-tx b{text-wrap:pretty}
+.ph-body.va6 .lc-khan b{font:700 14px/20px var(--font-sans)}.ph-body.va6 .va5-tam{font:500 12px/16px var(--font-sans)}
+.ph-body.va6 .va5-kq-h .tp-badge{margin-left:4px}.va6-ngay{white-space:nowrap}
+/* chỗ trống cuối thanh tab để tab đầu tiên nhìn thấy thẳng lề (VaDt) */
+.va6-dem{flex:none}
+/* v1234: thẻ chọn bị khóa (đã ký số / xem lại) */
+.mg-opt:disabled{opacity:.55;cursor:default}
+.hg-xem:disabled{opacity:.45}
