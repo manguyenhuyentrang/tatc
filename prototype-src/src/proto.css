@@ -425,3 +425,30 @@ html.pt-xem .pt-phone{zoom:var(--pt-zoom,.9)}
 .dy-nbs .ph-s1-note.ph-note-vang{flex-direction:column;align-items:stretch;gap:12px}.dy-nbs .dy-y{display:flex;align-items:flex-start;gap:8px}.dy-nbs .dy-y+.dy-y{padding-top:12px;border-top:1px solid var(--warning-border)}.dy-nbs .dy-y b{font:500 14px/20px var(--font-sans)}
 .dy-tra{display:flex;align-items:flex-start;gap:8px}.dy-tra>.tp-field{flex:1;min-width:0}.dy-tra>.tp-btn{flex:none;margin-top:28px;padding:0 12px}.dy-tra-kq{margin-top:4px}
 .dy-mo{border:1px solid var(--border);border-radius:var(--radius-md)}.dy-mo>button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:12px;border:0;background:none;text-align:left;cursor:pointer}.dy-mo>button span{display:flex;flex-direction:column;gap:4px}.dy-mo b{font:500 14px/20px var(--font-sans);color:var(--ink)}.dy-mo small{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}.dy-mo>button .tp-ico{flex:none;width:20px;height:20px;color:var(--ink-muted)}.dy-mo-on>button .tp-ico{transform:rotate(180deg)}.dy-mo-b{display:flex;flex-direction:column;gap:16px;padding:12px;border-top:1px solid var(--border)}
+/* bảng chọn từ kho: danh sách kiểu Kho của tôi */
+.ph-lib-kho{gap:0}.ph-lib-kho>.ph-lib-it{padding:8px 16px;border-radius:0;box-shadow:none;border-bottom:1px solid var(--border)}.ph-lib-kho>.ph-lib-on{background:var(--brand-tint)}
+.ph-lib-kho .ph-lib-tx .ph-lib-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-break:normal}.ph-lib-kho .ph-lib-hh{margin-top:6px!important}.ph-lib-kho>.ph-lib-off{opacity:1}.ph-lib-kho>.ph-lib-off>*{opacity:.6}
+.ph-lib-sheet .ph-grab{flex:none}.ph-lib-body.ph-rep-body{overflow:hidden;padding-bottom:0;margin-bottom:calc(-1*var(--space-3))}.ph-lib-body.ph-rep-body>.ph-lib-cuon{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin:0 -16px;border-top:1px solid var(--border)}.ph-lib-cuon-b{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}.ph-lib-cuon-b>:not(ul){padding-left:16px;padding-right:16px}
+.ph-lib-tc{position:absolute;top:0;right:4px;width:4px;border-radius:2px;background:var(--border-strong);opacity:.5;touch-action:none;cursor:pointer}.ph-lib-tc::before{content:"";position:absolute;inset:0 -4px 0 -8px}
+/* đơn kháng cáo: danh sách + chi tiết theo mẫu đơn khởi kiện */
+.dqv .kcx-mo{margin:-8px 0 0;font:400 14px/20px var(--font-sans);color:var(--ink-muted)}
+.kcx-dau~* .dq-vb>b .ib-dot{align-self:flex-start;margin-top:6px}
+/* hai nút dài trên thẻ văn bản: mỗi nút một hàng */
+.kcx-dau~* .vbv-col .vbv-n{flex-direction:column;width:100%}
+.kcx-goc{display:flex}.kcx-ma{white-space:nowrap}
+/* hàng nút nằm ngoài khung, thẳng hai lề */
+.dt-pre>.dqv+.kcx-nut,.dt-pre>.kcx-nut+.kcx-tt{margin-top:12px}
+.kcx-nut{display:flex;gap:8px}.kcx-nut>.tp-btn{flex:1 1 0;min-width:0;padding:0 12px}
+.kcx-tt{padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg)}
+.dt-pre>.dqv+.kcx-tt{margin-top:8px}
+.kcx-sb{display:flex;gap:2px;margin:2px 0 10px}.kcx-sb i{flex:1;height:4px;background:var(--border)}.kcx-sb i:first-child{border-radius:2px 0 0 2px}.kcx-sb i:last-child{border-radius:0 2px 2px 0}.kcx-sb .on{background:var(--brand-800)}
+.kcx-sbt{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.kcx-sbt b{font:700 14px/20px var(--font-sans);color:var(--ink)}.kcx-sbt span{flex:none;font:500 12px/16px var(--font-sans);color:var(--ink-muted)}
+.kcx-tt p{margin:2px 0 0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.kcx-nd{margin:-4px 0 0;padding:0}.kcx-nd>div{padding:12px 0;border-bottom:1px solid var(--border)}.kcx-nd>div:first-child{padding-top:0}.kcx-nd>div:last-child{padding-bottom:0;border-bottom:0}
+.kcx-nd dt{margin:0 0 2px;font:400 12px/16px var(--font-sans);color:var(--ink-subtle)}.kcx-nd dd{position:relative;margin:0}
+.kcx-nd p{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink)}.kcx-gon{max-height:80px;overflow:hidden}
+.kcx-xem{position:absolute;right:0;bottom:0;padding:0 0 0 32px;border:0;background:linear-gradient(to right,transparent,var(--surface) 28px);font:500 14px/20px var(--font-sans);color:var(--success);cursor:pointer}
+.kcx-xem span{font-weight:400;color:var(--ink)}.kcx-thu{position:static;display:block;margin:4px 0 0 auto;padding:0;background:none}
+.kcx-xem:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+/* gạch chân thẻ đang chọn vẽ bằng nền: bóng đổ trong để lại vạch dọc khi bề ngang thẻ lẻ điểm ảnh */
+.kcx-dau~.dt-tabs .tp-tab{box-shadow:none}.kcx-dau~.dt-tabs .tp-tab-on{background:linear-gradient(var(--brand-800),var(--brand-800)) bottom/100% 3px no-repeat}

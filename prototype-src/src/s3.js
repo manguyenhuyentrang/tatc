@@ -841,9 +841,9 @@ function DaiDienRow(p) {
 /* bảng Thêm người đại diện: bước 1 nhập và xác minh (Cá nhân: Số định danh/Số CCCD, Họ và tên, Ngày sinh; Tổ chức: Tên tổ chức/doanh nghiệp, Mã số thuế/MSDN) → Xác minh → thẻ thông tin đã xác minh + báo thành công → bước 2 bổ sung thông tin đại diện → Lưu */
 /* kho dữ liệu cá nhân (theo ảnh web 02/11/2026): tệp mẫu */
 var KHO = [{ id: 'k1', ten: 'vn-11134207-820l4-mesft1tpvhmo8c', tep: 'vn-11134207-820l4-mesft1tpvhmo8c.jpg', loai: 'Tài liệu khác', kt: '118.8 KB', dang: 'JPG', nguon: 'Tải từ thiết bị', ngay: '28-10-2026' }];
-/* kho mẫu 24 tệp để xem phân trang (phương án A, chọn 02/11/2026); tên, ngày, nguồn là dữ liệu mẫu. Thẻ tệp: tên tài liệu / loại văn bản · ngày / Nguồn */
+/* kho mẫu 24 tệp để xem thanh cuộn; tên, ngày, nguồn là dữ liệu mẫu. Thẻ tệp: tên tài liệu / loại văn bản · ngày / Nguồn */
 (function () { var L = ['Giấy ủy quyền', 'Hợp đồng ủy quyền', 'Căn cước công dân', 'Tài liệu khác'], N = ['giay-uy-quyen', 'hop-dong-uy-quyen', 'cccd-mat-truoc', 'tai-lieu'], D = ['PDF', 'PDF', 'JPG', 'PNG'];
-  for (var i = 1; i < 24; i++) KHO.push({ id: 'k' + (i + 1), ten: N[i % 4] + '-' + (24 - i), tep: N[i % 4] + '-' + (24 - i) + '.' + D[i % 4].toLowerCase(), loai: L[i % 4], kt: (80 + i * 37 % 900) + ' KB', dang: D[i % 4], nguon: i % 3 === 1 ? 'Quyết định thông báo từ tòa' : 'Tải từ thiết bị', ngay: (28 - (i % 28)) + '-' + (i < 12 ? '10' : '09') + '-2026' }); })();
+  for (var i = 1; i < 24; i++) KHO.push({ id: 'k' + (i + 1), ten: N[i % 4] + '-' + (24 - i), tep: N[i % 4] + '-' + (24 - i) + '.' + D[i % 4].toLowerCase(), loai: L[i % 4], kt: (80 + i * 37 % 900) + ' KB', dang: D[i % 4], nguon: i % 3 === 1 ? 'Quyết định thông báo từ tòa' : 'Tải từ thiết bị', ngay: ('0' + (28 - (i % 28))).slice(-2) + '-' + (i < 12 ? '10' : '09') + '-2026' }); })();
 /* thẻ tài liệu đã chọn: dấu tích xanh, ô tên tài liệu (sửa được), tên tệp xanh, Loại tài liệu*, nút Xem / Thay tệp (Tải từ thiết bị, Lấy từ kho) / Xóa */
 /* demo NDKK 1.40: tên tài liệu bắt buộc (*), chọn loại tài liệu bằng bảng từ đáy, báo lỗi theo từng tệp */
 function DocCard(p) {
@@ -866,7 +866,7 @@ function DocCard(p) {
     o[0] && host ? h(LvSheet, { host: host, title: 'Chọn loại tài liệu', onClose: function () { o[1](false); } },
       h(LvRows, { label: 'Loại tài liệu', cur: d.loai, items: LOAI_TL.map(function (x) { return { id: x, name: x }; }), onPick: function (x) { if (p.onDoi) p.onDoi({ loai: x }); o[1](false); } })) : null);
 }
-/* bảng "Chọn tệp từ kho dữ liệu cá nhân" (chồng lên bảng Thêm người đại diện): tìm, 3 bộ lọc, danh sách tệp có ô đánh dấu + Xem; > 10 tệp thì phân trang 10 tệp/trang (phương án A, 02/11/2026); Hủy / Chọn tệp (n) – khóa khi chưa chọn */
+/* bảng "Chọn tệp từ kho dữ liệu cá nhân" (chồng lên bảng Thêm người đại diện): tìm, 3 bộ lọc, danh sách tệp có ô đánh dấu, cuộn trong vùng riêng có thanh cuộn (v1257, bỏ phân trang); Hủy / Chọn tệp (n) – khóa khi chưa chọn */
 /* demo NDKK 1.67 / 1.69: p.nhieu – chọn nhiều tệp (nút "Chọn {n} tệp"); p.moTa – mô tả định dạng theo nơi mở; p.daCo – tên tệp đã đính kèm;
    p.trang – 'loi' (không tải được) | 'rong' (kho rỗng); mỗi tệp: nhãn định dạng, tên, loại · dung lượng · ngày, Nguồn, Vụ án liên quan, huy hiệu lý do không chọn được / Đã ký số */
 var LIB_LY_DO = function (f, daCo, dd) { return (daCo || []).indexOf(f.tep) >= 0 ? 'Đã đính kèm' : f.quaCo ? 'Vượt quá 10MB' : (dd || ['PDF', 'PNG', 'JPG']).indexOf(f.dang) >= 0 ? null : 'Định dạng không hỗ trợ'; };
@@ -881,43 +881,49 @@ function KhoLoc(p) {
       top: h('div', { className: 'fx-search' }, Tf('Tìm', { icon: 'search', placeholder: 'Nhập để tìm', value: q[0], onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } })) },
       ds.length ? h(LvRows, { label: p.tatCa, cur: p.v || '', items: ds, onPick: function (x) { p.onDoi(x); o[1](false); } }) : h('p', { className: 'ph-lv-empty' }, 'Không có mục khớp «' + q[0].trim() + '».')) : null);
 }
+/* vùng cuộn của danh sách kho: thanh cuộn nổi sát mép phải, kéo được; đủ chỗ thì không hiện */
+function LibCuon(p) {
+  var r = p.vung, s = React.useState(null), keo = React.useRef(null);
+  function do_() { var e = r.current; if (!e) return; var c = e.clientHeight, t = e.scrollHeight, cao = Math.max(32, Math.round((c - 8) * c / t)); s[1](t > c + 1 ? { cao: cao, y: 4 + Math.round((c - 8 - cao) * e.scrollTop / (t - c)), ti: (t - c) / (c - 8 - cao) } : null); }
+  React.useLayoutEffect(function () { do_(); var o = window.ResizeObserver && new ResizeObserver(do_); if (o) { o.observe(r.current); if (r.current.firstChild) o.observe(r.current.firstChild); } return function () { if (o) o.disconnect(); }; }, [p.n]);
+  return h('div', { className: 'ph-lib-cuon' }, h('div', { className: 'ph-lib-cuon-b', ref: r, onScroll: do_ }, p.children),
+    s[0] ? h('span', { className: 'ph-lib-tc', 'aria-hidden': 'true', style: { height: s[0].cao, transform: 'translateY(' + s[0].y + 'px)' },
+      onPointerDown: function (e) { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); keo.current = [e.clientY, r.current.scrollTop]; },
+      onPointerMove: function (e) { if (keo.current) r.current.scrollTop = keo.current[1] + (e.clientY - keo.current[0]) * s[0].ti; },
+      onPointerUp: function () { keo.current = null; }, onPointerCancel: function () { keo.current = null; } }) : null);
+}
 function LibSheet(p) {
-  var sel = React.useState([]), q = React.useState(''), pg = React.useState(1), tr = React.useState(p.trang || ''), body = React.useRef(null), PER = 10, lt = React.useState(''), va = React.useState('');
+  var sel = React.useState([]), q = React.useState(''), tr = React.useState(p.trang || ''), body = React.useRef(null), lt = React.useState(''), va = React.useState('');
   var kq = khongDau(q[0].trim()), all = tr[0] === 'rong' ? [] : KHO.filter(function (f) { return (!kq || khongDau(f.ten + ' ' + f.tep).indexOf(kq) >= 0) && (!lt[0] || f.loai === lt[0]) && (!va[0] || (va[0] === KHO_CHUA_GAN ? !f.vuAn : f.vuAn === va[0])); });
   var dsVa = [KHO_CHUA_GAN].concat(KHO.map(function (f) { return f.vuAn; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }));
-  var pages = Math.max(1, Math.ceil(all.length / PER)), cur = Math.min(pg[0], pages), list = all.slice((cur - 1) * PER, cur * PER);
-  function go(n) { pg[1](n); if (body.current) body.current.scrollTop = 0; }
+  function dau() { if (body.current) body.current.scrollTop = 0; } /* tìm, lọc lại thì về đầu danh sách */
   function bam(f) { var on = sel[0].indexOf(f.id) >= 0; sel[1](p.nhieu ? (on ? sel[0].filter(function (x) { return x !== f.id; }) : sel[0].concat([f.id])) : (on ? [] : [f.id])); }
   var n = sel[0].length, nhan = p.nhieu ? (n ? 'Chọn ' + n + ' tệp' : 'Chọn tệp') : 'Chọn tệp';
   var khoiDs = tr[0] === 'loi' ? h('div', { className: 'ph-lib-tt' }, h(T.Icon, { name: 'alert', className: 'ph-lib-tt-loi' }), h('p', null, 'Không tải được danh sách tài liệu trong kho.'),
       h(T.Button, { variant: 'secondary', size: 'sm', className: 'pt-chk', onClick: function () { tr[1](''); } }, 'Thử lại'))
     : !all.length && !kq ? h('div', { className: 'ph-lib-tt' }, h(T.Icon, { name: 'folder' }), h('p', null, 'Kho chưa có tệp phù hợp.'), h('button', { type: 'button', className: 'ph-lib-mo' }, 'Mở Kho dữ liệu điện tử'))
-    : list.length ? h('ul', { className: 'ph-lib-list' }, list.map(function (f) {
+    : all.length ? h('ul', { className: 'ph-lib-list ph-lib-kho' }, all.map(function (f) {
       var on = sel[0].indexOf(f.id) >= 0, ly = LIB_LY_DO(f, p.daCo, p.dinhDang);
       return h('li', { key: f.id, className: 'ph-lib-it' + (on ? ' ph-lib-on' : '') + (ly ? ' ph-lib-off' : '') },
         p.nhieu ? h(T.Checkbox, { 'aria-label': 'Chọn ' + f.ten, checked: on, disabled: !!ly, onChange: function () { bam(f); } })
           : h('label', { className: 'ph-radio ph-lib-rd' }, h('input', { type: 'radio', name: 'ph-lib-1', 'aria-label': 'Chọn ' + f.ten, checked: on, disabled: !!ly, onChange: noop, onClick: function () { bam(f); } }), h('span', { className: 'ph-radio-dot', 'aria-hidden': 'true' })), /* v705: chọn một tệp → nút tròn */
         /* 1.67 (người dùng 21/11): bỏ biểu tượng loại tệp ở kho dữ liệu cá nhân */
         h('div', { className: 'ph-lib-tx' }, h('p', { className: 'ph-lib-n' }, f.ten), h('p', null, f.loai + ' · ' + f.kt + ' · ' + f.ngay),
-          h('p', null, 'Nguồn: ', h('b', null, f.nguon)), f.vuAn ? h('p', null, 'Vụ án liên quan: ', h('b', null, f.vuAn)) : null,
-          ly || f.daKy ? h('p', { className: 'ph-lib-hh' }, ly ? h('span', { className: 'ph-lib-ly' }, ly) : null, f.daKy ? h('span', { className: 'ph-lib-ky' }, h(T.Icon, { name: 'shield' }), 'Đã ký số') : null) : null,
-          p.chosen && p.chosen.id === f.id ? h('p', null, 'Đã chọn cho người đại diện này') : null),
-        h(T.Button, { variant: 'secondary', size: 'sm', icon: 'eye', className: 'ph-lib-view', 'aria-label': 'Xem ' + f.ten, 'data-pt-go': 'attachment', onClickCapture: function () { window.__ibFile = f.tep; } })); /* v351 */
+          h('p', null, 'Nguồn: ' + f.nguon),
+          ly ? h('p', { className: 'ph-lib-hh' }, h(T.StatusBadge, { tone: 'danger', icon: false }, ly)) : null,
+          p.chosen && p.chosen.id === f.id ? h('p', null, 'Đã chọn cho người đại diện này') : null));
     })) : h('p', { className: 'ph-lv-empty' }, q[0].trim() ? 'Không có tệp khớp «' + q[0] + '».' : 'Không có tệp phù hợp với bộ lọc.');
   return h('div', { className: 'tp-dlg-wrap tp-dlg-inline ph-co-sheet ph-rep-sheet ph-lib-sheet' }, h('div', { className: 'ph-scrim', onClick: p.onClose }),
     h('div', { className: 'tp-dlg tp-dlg-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ph-lib-t' },
       h('span', { className: 'ph-grab', 'aria-hidden': 'true' }),
       h('div', { className: 'tp-dlg-head' }, h('h3', { id: 'ph-lib-t' }, 'Chọn tệp từ kho dữ liệu cá nhân'), h('button', { type: 'button', className: 'tp-icon-btn', 'aria-label': 'Đóng', onClick: p.onClose }, h(T.Icon, { name: 'x' }))),
       /* v705 (duyệt 01-12): bỏ dòng mô tả dưới tiêu đề */
-      h('div', { className: 'tp-dlg-body ph-rep-body', ref: body },
-        h('div', { className: 'fx-search' }, Tf('Tìm tệp', { icon: 'search', placeholder: 'Tìm theo tên tài liệu, tên tệp...', value: q[0], onChange: function (e) { q[1](e.target.value); pg[1](1); }, onClear: function () { q[1](''); pg[1](1); } })),
+      h('div', { className: 'tp-dlg-body ph-rep-body ph-lib-body' },
+        h('div', { className: 'fx-search' }, Tf('Tìm tệp', { icon: 'search', placeholder: 'Tìm theo tên tài liệu, tên tệp...', value: q[0], onChange: function (e) { q[1](e.target.value); dau(); }, onClear: function () { q[1](''); dau(); } })),
         h('div', { className: 'ph-lib-filt' }, /* v554 (người dùng 23/11): bộ lọc là bảng chọn có ô tìm, như web modal-chon-tu-kho.tsx (Select có "Tất cả", bỏ chọn được) */
-          h(KhoLoc, { tatCa: 'Tất cả loại tài liệu', tieuDe: 'Chọn loại tài liệu', items: KHO_LOAI, v: lt[0], onDoi: function (x) { lt[1](x); pg[1](1); } }),
-          h(KhoLoc, { tatCa: 'Mọi vụ án gắn kèm', tieuDe: 'Chọn vụ án gắn kèm', items: dsVa, v: va[0], onDoi: function (x) { va[1](x); pg[1](1); } })),
-        khoiDs,
-        tr[0] === 'loi' || !all.length ? null : h('div', { className: 'ph-lib-pg' }, h('span', null, ((cur - 1) * PER + 1) + '–' + ((cur - 1) * PER + list.length) + ' / ' + all.length),
-          h('span', { className: 'ph-lib-pgr' }, h('button', { type: 'button', className: 'tp-icon-btn', disabled: cur <= 1, 'aria-label': 'Trang trước', onClick: function () { go(cur - 1); } }, h(T.Icon, { name: 'chevronLeft' })), cur + ' / ' + pages,
-            h('button', { type: 'button', className: 'tp-icon-btn', disabled: cur >= pages, 'aria-label': 'Trang sau', onClick: function () { go(cur + 1); } }, h(T.Icon, { name: 'chevronRight' }))))),
+          h(KhoLoc, { tatCa: 'Tất cả loại tài liệu', tieuDe: 'Chọn loại tài liệu', items: KHO_LOAI, v: lt[0], onDoi: function (x) { lt[1](x); dau(); } }),
+          h(KhoLoc, { tatCa: 'Mọi vụ án gắn kèm', tieuDe: 'Chọn vụ án gắn kèm', items: dsVa, v: va[0], onDoi: function (x) { va[1](x); dau(); } })),
+        h(LibCuon, { vung: body, n: all.length + tr[0] }, khoiDs)),
       h('div', { className: 'tp-dlg-foot' }, h(T.Button, { variant: 'tonal', onClick: p.onClose }, 'Hủy'),
         h(T.Button, { disabled: !n, onClick: function () { var ds = KHO.filter(function (f) { return sel[0].indexOf(f.id) >= 0; }); if (p.nhieu && p.onPickNhieu) p.onPickNhieu(ds); else p.onPick(ds[0]); } }, nhan))));
 }

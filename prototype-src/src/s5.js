@@ -828,31 +828,55 @@ function dkPhatSinh(lead, list) {
 /* v1195: khối Tiến độ ký số của đơn chờ ký – một người ký, nút Ký số mở bước ký của đơn đó */
 function dkKy(go) { return h(DqKy, { nhom: [{ ten: 'Hoàng Dương', o: [{ n: 1, ten: 'Hoàng Dương', luc: null, nut: 'Ký số', go: go }] }] }); }
 function dkVanBan(list) {
-  return FCard('Văn bản tống đạt', list.length ? DqVbDs(list.map(function (x, i) {
+  return KcKhoiThe('Văn bản tống đạt', list.length ? DqVbDs(list.map(function (x, i) {
     var p = String(x[1]).split(' · '), so = (p[0] || '').replace(/^Số /, ''), tg = ((p.filter(function (s) { return /Tống đạt/.test(s); })[0]) || '').replace('Tống đạt ', '');
     return { t: x[0], so: so, tg: tg, moi: i === 0 };
-  })) : P('Tòa án chưa gửi văn bản nào về đơn này.', 'ph-muted'), true);
+  })) : P('Tòa án chưa gửi văn bản nào về đơn này.', 'ph-muted'));
 }
 function dkLichSu(steps) { return DqLs(steps.map(function (s) { return [s.title, s.date, s.description || null]; })); }
 /* ---- Đơn kháng cáo ---- */
 var KC_TABS = [{ key: 'noi-dung', label: 'Nội dung kháng cáo' }, { key: 'van-ban', label: 'Văn bản tống đạt' }, { key: 'phat-sinh', label: 'Đơn phát sinh' }, { key: 'lich-su', label: 'Lịch sử đơn' }]; /* v251: bỏ số lượng */
 /* v352 (13/11/2026): Chi tiết đơn kháng cáo theo web (QLD3-W02…W09) – o.st: gui | sua | suaLai | quaHan | tamUng | nhap | ky; o.loi; nút Bổ sung mở kcs1 (trước mở nhầm sd1) */
+/* theo mẫu Chi tiết đơn khởi kiện: đầu màn (mã, ngày gửi, tên đơn, nhãn), khối việc, tiến trình; các khối nội dung theo web */
+var KC_CT = { ma: 'TN-20261025-0015', gui: '25-10-2026 10:20', so: '25/2026/DS-\u2060ST', vb: 'Bản án dân sự sơ thẩm' };
+KC_CT.ten = 'Kháng cáo một phần ' + KC_CT.vb + ' số\u00a0' + KC_CT.so;
+/* hết hạn nộp tạm ứng: đơn TN-20261009-0010 của danh sách */
+var KC_CT_HET = { ma: 'TN-20261009-0010', gui: '20-10-2026 08:45', so: '[Số bản án]', vb: 'Bản án sơ thẩm', toanBo: 1 };
+KC_CT_HET.ten = 'Kháng cáo toàn bộ ' + KC_CT_HET.vb + ' số\u00a0' + KC_CT_HET.so;
+function kcCt(st) { return st === 'tamUngHet' ? KC_CT_HET : KC_CT; }
+var KC_CT_LD = 'Bản án sơ thẩm chưa xem xét chứng cứ chuyển khoản ngày 05-\u206001-\u20602026 mà tôi đã giao nộp. Hội đồng xét xử chỉ căn cứ lời trình bày của bị đơn để xác định số tiền còn nợ, không đối chiếu với biên nhận chuyển khoản và sao kê ngân hàng có trong hồ sơ vụ án. Vì vậy, bản án buộc tôi chịu 12.000.000 đồng án phí là không đúng với kết quả tranh tụng tại phiên tòa.';
+function KcDoan(p) { /* Nội dung kháng cáo, phương án A: nhãn trên, nội dung dưới; quá 4 dòng thì rút gọn, mở tại chỗ */
+  var mo = React.useState(false), can = React.useState(false), r = React.useRef(null);
+  React.useLayoutEffect(function () { var el = r.current; if (el && !mo[0]) { var d = el.scrollHeight > el.clientHeight + 1; if (d !== can[0]) can[1](d); } });
+  return h('div', null, h('dt', null, p.nhan), h('dd', null, h('p', { ref: r, className: mo[0] ? undefined : 'kcx-gon' }, p.children), can[0] ? KcXem(mo) : null));
+}
+function KcXem(mo) {
+  return h('button', { type: 'button', className: 'kcx-xem' + (mo[0] ? ' kcx-thu' : ''), 'aria-expanded': mo[0], onClick: function () { mo[1](!mo[0]); } }, mo[0] ? 'Thu gọn' : h(F, null, h('span', { 'aria-hidden': 'true' }, '… '), 'Xem đầy đủ'));
+}
 function AppealDetail(o) {
-  o = o || {}; var st = o.st || 'gui', bd = KC_BADGE[st];
-  if (o.loi) return h(Phone, { cls: 'ph-hd' }, h(T.AppBar, { variant: 'plain', title: 'Đơn kháng cáo', onBack: noop }), h(Body, { cls: 'ph-plain dt-body' }, /* v352 (QLD3-W09 */
-    o.loi === 'ko' ? h(T.EmptyState, { variant: 'center', icon: 'search', title: 'Không tìm thấy đơn kháng cáo', text: 'Đơn không tồn tại hoặc bạn không có quyền xem đơn này.', actionLabel: 'Về danh sách đơn', onAction: noop, className: 'nv-err' })
+  o = o || {}; var st = o.st || 'gui', bd = KC_BADGE[st], chua = st === 'nhap' || st === 'ky', ct = kcCt(st), nga = ct.gui.split(' ')[0], so = function (x) { return h('span', { className: 'tp-num' }, x); };
+  if (o.loi) return h(Phone, { cls: 'ph-hd' }, h(T.AppBar, { variant: 'plain', title: 'Đơn kháng cáo', onBack: noop }), h(Body, { cls: 'ph-plain dt-body dyc-tai-w' }, /* v352 (QLD3-W09; nền trắng: không đặt chữ trên nền xám */
+    o.loi === 'tai' ? VaTai('Đang tải chi tiết đơn kháng cáo…') : o.loi === 'ko' ? h(T.EmptyState, { variant: 'center', icon: 'search', title: 'Không tìm thấy đơn kháng cáo', text: 'Đơn không tồn tại hoặc bạn không có quyền xem đơn này.', className: 'nv-err' }) /* màn chi tiết không có nút Về danh sách, đầu màn đã có quay lại */
       : h(T.EmptyState, { variant: 'center', icon: 'alert', title: 'Không tải được chi tiết đơn kháng cáo.', text: 'Mã lỗi: [mã lỗi]', actionLabel: 'Thử lại', actionIcon: 'swap', onAction: noop, className: 'nv-err' })));
-  return h(F, null, h(DonKhac, { title: 'Đơn kháng cáo', tabs: KC_TABS, foot: function (t) { return t === 'phat-sinh' && st !== 'nhap' && st !== 'ky' ? h(TaoBtn, { snack: 'Chức năng đang được phát triển' }) : null; }, /* v1185 */
-    meta: h(F, null, h('span', { className: 'vk-tag q3-tag' }, 'Đơn kháng cáo'), ' ', h('span', { className: 'tp-num' }, st === 'nhap' || st === 'ky' ? '—' : 'TN-20261025-0015')),
-    name: 'Kháng cáo bản án sơ thẩm số 25/2026/DS-ST', badges: qdBadges(bd[0], bd[1]),
-    info: [['Vụ án', h('span', { className: 'tp-num' }, 'DS-2026-0012')], ['Số thụ lý vụ án', h('span', { className: 'tp-num' }, '12/2026/TLST-DS')], ['Ngày thụ lý vụ án', '15-10-2026'], ['Tòa án xét xử sơ thẩm', COURT1], ['Loại kháng cáo', st === 'quaHan' ? 'Kháng cáo quá hạn' : 'Kháng cáo bản án'], ['Văn bản bị kháng cáo', 'Bản án số 25/2026/DS-ST'], ['Tư cách', 'Nguyên đơn'], ['Mã tiếp nhận kháng cáo', h('span', { className: 'tp-num' }, st === 'nhap' || st === 'ky' ? '—' : 'TN-20261025-0015')]],
-    viec: st === 'ky' ? null : kcViec(st), top: st === 'ky' ? dkKy('kc5') : null, acts: KcTienTrinh(st), /* v1195 */
+  return h(F, null, h(DtScreen, { title: 'Đơn kháng cáo', tabLabel: 'Nội dung chi tiết đơn', tabs: KC_TABS, headCls: 'dt-head-don ctd kcx-dau',
+    meta: chua ? 'Ngày tạo ' + nga : h(F, null, so(ct.ma), ' · Ngày gửi ' + nga),
+    name: ct.ten, badges: st === 'dxl' ? h(F, null, h(T.StatusBadge, { tone: bd[0][1], icon: false }, bd[0][0]), h('span', { className: 'qd-tinh qc-tinh qd-tinh-' + QD_TINH_DOT.cho, title: bd[1][0] }, h('span', { className: 'qc-tinh-tx' }, bd[1][0]))) : qdBadges(bd[0], bd[1]), /* chấm tình trạng như thẻ danh sách */
+    pre: h(F, null, h(KcViecKhoi, Object.assign({ key: st }, kcViec(st))), KcTienTrinh(st)),
+    top: st === 'ky' ? dkKy('kc5') : null, /* v1195 */
     render: function (t) {
-      if (t === 'noi-dung') return h(F, null, FCard('Nội dung kháng cáo', RvKV([['Phạm vi kháng cáo', 'Một phần bản án/quyết định'], ['Chi tiết phần bị kháng cáo', 'Mục 2 phần Quyết định của bản án'], ['Nội dung không đồng ý', 'Không đồng ý với việc Tòa án buộc nguyên đơn chịu toàn bộ án phí sơ thẩm.'], ['Lý do kháng cáo', 'Tòa án cấp sơ thẩm chưa xem xét chứng cứ chuyển khoản ngày 05-01-2026 do nguyên đơn giao nộp.'], ['Yêu cầu Tòa án cấp phúc thẩm', 'Sửa phần án phí của bản án sơ thẩm.']]), true),
-        FCard('Tài liệu đính kèm', DtTepThe([['Đơn kháng cáo', 'don-khang-cao.pdf', 'Bản chính', st === 'nhap' || st === 'ky' ? null : '25-10-2026 10:20'], ['Bản án sơ thẩm', 'ban-an-25-2026-DS-ST.pdf', 'Bản chính', st === 'nhap' || st === 'ky' ? null : '25-10-2026 10:20']], { tai: true }), true)); /* v352 (QLD3-W06: thêm nút Tải về */
+      if (t === 'noi-dung') return h(F, null,
+        FCard('Nội dung kháng cáo', h('dl', { className: 'kcx-nd' }, h(KcDoan, { nhan: 'Phạm vi kháng cáo' }, ct.toanBo ? 'Toàn bộ bản án / quyết định' : 'Một phần bản án / quyết định'),
+          ct.toanBo ? null : h(KcDoan, { nhan: 'Chi tiết phần bị kháng cáo' }, 'Phần quyết định buộc nguyên đơn chịu 12.000.000 đồng án phí.'),
+          h(KcDoan, { nhan: 'Nội dung trình bày lý do' }, ct.toanBo ? '[Nội dung trình bày lý do]' : KC_CT_LD),
+          h(KcDoan, { nhan: 'Yêu cầu Tòa án cấp phúc thẩm' }, ct.toanBo ? '[Yêu cầu Tòa án cấp phúc thẩm]' : 'Đề nghị Tòa án cấp phúc thẩm sửa bản án sơ thẩm, chấp nhận toàn bộ yêu cầu khởi kiện.'),
+          st === 'quaHan' ? h(KcDoan, { nhan: 'Lý do kháng cáo quá hạn' }, 'Từ ngày 28-\u206010-\u20602026 đến ngày 04-\u206011-\u20602026 tôi điều trị nội trú tại bệnh viện nên không thể nộp đơn kháng cáo đúng hạn.') : null), true),
+        FCard('Tài liệu đính kèm', st === 'nhap' ? P('Đơn chưa có tài liệu đính kèm.', 'ph-muted') : DtTepThe([['Biên nhận chuyển khoản', 'bien-nhan-chuyen-khoan.pdf', 'Bản sao không có chứng thực', chua ? null : KC_CT.gui], ['Bản sao văn bản bị kháng cáo', 'ban-an-25-2026-DS-ST.pdf', 'Bản chính', chua ? null : KC_CT.gui]], { tai: true }), true),
+        FCard('Thông tin đơn và hồ sơ pháp lý', RvKV([['Vụ án', ct.toanBo ? '[Mã vụ án] - Ly hôn, tranh chấp nuôi con' : h(F, null, so('DS-2026-0012'), ' - Tranh chấp hợp đồng vay tài sản')], ['Số thụ lý vụ án', ct.toanBo ? '[Số thụ lý]' : so('12/2026/TLST-DS')], ['Ngày thụ lý vụ án', ct.toanBo ? '[Ngày thụ lý]' : '15-10-2026'], ['Tòa án xét xử sơ thẩm', COURT1], ['Loại kháng cáo', 'Kháng cáo bản án'], ['Văn bản bị kháng cáo', h(F, null, ct.vb + ' ', so(ct.so))], ['Tư cách', 'Nguyên đơn'], ['Mã tiếp nhận kháng cáo', chua ? '—' : so(ct.ma)]]), true));
       if (t === 'van-ban') return kcVanBan(st);
-      if (t === 'phat-sinh') return kcPhatSinh();
-      return dkLichSu([{ title: 'Đang xử lý đơn', date: '28-10-2026', state: 'current' }, { title: 'Đã gửi đơn', date: '25-10-2026', state: 'done' }, { title: 'Chờ đủ chữ ký', date: '25-10-2026', state: 'done' }]);
+      if (t === 'phat-sinh') return kcPhatSinh(st);
+      /* như KhangCaoHanhDong.java: nộp đơn, Tòa án gửi <văn bản>, Gửi <đơn phát sinh> (<mã>); mới nhất trước */
+      var khoa = function (x) { return x[1].replace(/^(..)-(..)-(....)/, '$3$2$1'); };
+      return DqLs(kcDsVb(st).map(function (x) { return ['Tòa án gửi ' + x.t, x.tg]; }).concat(kcDsPs(st).filter(function (x) { return x.ma; }).map(function (x) { return ['Gửi ' + x.t + ' (' + x.ma + ')', x.ngay]; }), [[st === 'nhap' ? 'Lưu tạm đơn kháng cáo' : 'Nộp đơn kháng cáo', ct.gui]]).sort(function (a, b) { return khoa(a) < khoa(b) ? 1 : -1; }), '');
     } }), o.dlg ? h(DlgOver, o.dlg) : null);
 }
 /* ---- Đơn giám đốc thẩm, tái thẩm ---- */
@@ -860,7 +884,7 @@ var GDT_TABS = [{ key: 'noi-dung', label: 'Nội dung đề nghị' }, { key: 'v
 /* v353 (13/11/2026): Chi tiết đơn GĐT/TT theo web (QLD4-W01…W09) – p.st: gui | sua | suaLai | suaHet | nhap | taiChinh; p.tt đơn tái thẩm; p.loi; p.sua giữ tương thích */
 function GdtDetail(p) {
   p = p || {}; var st = p.st || (p.sua ? 'sua' : 'gui'), tt = !!p.tt, ten = tt ? 'tái thẩm' : 'giám đốc thẩm', bd = GDT_BADGE[st];
-  if (p.loi) return h(Phone, { cls: 'ph-hd' }, h(T.AppBar, { variant: 'plain', title: 'Đơn giám đốc thẩm, tái thẩm', onBack: noop }), h(Body, { cls: 'ph-plain dt-body' }, /* v353 (QLD4-W09 */
+  if (p.loi) return h(Phone, { cls: 'ph-hd' }, h(T.AppBar, { variant: 'plain', title: 'Đơn giám đốc thẩm, tái thẩm', onBack: noop }), h(Body, { cls: 'ph-plain dt-body dyc-tai-w' }, /* v353 (QLD4-W09 */
     p.loi === 'ko' ? h(T.EmptyState, { variant: 'center', icon: 'search', title: 'Không tìm thấy đơn đề nghị', text: 'Đơn không tồn tại hoặc bạn không có quyền xem đơn này.', actionLabel: 'Về danh sách đơn', onAction: noop, className: 'nv-err' })
       : h(T.EmptyState, { variant: 'center', icon: 'alert', title: 'Không tải được chi tiết đơn đề nghị.', text: 'Mã lỗi: [mã lỗi]', actionLabel: 'Thử lại', actionIcon: 'swap', onAction: noop, className: 'nv-err' })));
   return h(F, null, h(DonKhac, { title: 'Đơn giám đốc thẩm, tái thẩm', tabs: GDT_TABS,
@@ -884,7 +908,7 @@ var PT_TABS = [{ key: 'noi-dung', label: 'Nội dung yêu cầu' }, { key: 'tai-
 /* v351 (13/11/2026): Đơn phản tố / yêu cầu độc lập theo web (QLD2-W01, W03, W04, W06, W07, W08; M02) – o.loai PT | YC, o.st trạng thái; PtDetail(false/true) giữ tương thích */
 function PtDetail(a, b) {
   var o = typeof a === 'object' && a ? a : { st: a ? 'tra' : 'gui' }, c = PT_L[o.loai || 'PT'], st = o.st || 'gui', bd = PT_BADGE[st];
-  if (o.loi) return h(Phone, { cls: 'ph-hd' }, h(T.AppBar, { variant: 'plain', title: c.tieu, onBack: noop }), h(Body, { cls: 'ph-plain dt-body' },
+  if (o.loi) return h(Phone, { cls: 'ph-hd' }, h(T.AppBar, { variant: 'plain', title: c.tieu, onBack: noop }), h(Body, { cls: 'ph-plain dt-body dyc-tai-w' },
     o.loi === 'ko' ? h(T.EmptyState, { variant: 'center', icon: 'search', title: 'Không tìm thấy đơn', text: 'Đơn không tồn tại hoặc bạn không có quyền xem đơn này.', actionLabel: 'Về danh sách đơn', onAction: noop, className: 'nv-err' })
       : h(T.EmptyState, { variant: 'center', icon: 'alert', title: 'Không tải được chi tiết đơn.', text: 'Mã lỗi: [mã lỗi]', actionLabel: 'Thử lại', actionIcon: 'swap', onAction: noop, className: 'nv-err' })));
   return h(F, null, h(DonKhac, { title: c.tieu, tabs: PT_TABS, meta: h(F, null, h('span', { className: 'vk-tag q2-tag-' + (o.loai || 'PT') }, c.tag), ' ', h('span', { className: 'tp-num' }, c.ma)),
@@ -894,7 +918,7 @@ function PtDetail(a, b) {
     viec: st === 'ky' ? null : ptViec(st, c), top: st === 'ky' ? dkKy(o.loai === 'YC' ? 'yx6' : 'px6') : null, /* v1195 */
     render: function (t) {
       if (t === 'noi-dung') return FCard('Nội dung yêu cầu', RvKV([['Yêu cầu', c.yc], ['Giá trị yêu cầu', c.gt], ['Bên bị yêu cầu', c.bb]]), true); /* M02: bỏ dòng "Nội dung yêu cầu" thứ tư */
-      if (t === 'tai-lieu') return FCard('Tài liệu đính kèm', DtTepThe([['Đơn ' + c.ten, 'don-' + (o.loai === 'YC' ? 'yeu-cau-doc-lap' : 'phan-to') + '.pdf', 'Bản chính', st === 'ky' ? null : '28-10-2026 09:15'], ['Biên nhận đặt cọc', 'bien-nhan-dat-coc.pdf', 'Bản chính', st === 'ky' ? null : '28-10-2026 09:15']], DOC_THE), true);
+      if (t === 'tai-lieu') return KcKhoiThe('Tài liệu đính kèm', DtTepThe([['Đơn ' + c.ten, 'don-' + (o.loai === 'YC' ? 'yeu-cau-doc-lap' : 'phan-to') + '.pdf', 'Bản chính', st === 'ky' ? null : '28-10-2026 09:15'], ['Biên nhận đặt cọc', 'bien-nhan-dat-coc.pdf', 'Bản chính', st === 'ky' ? null : '28-10-2026 09:15']], DOC_THE));
       if (t === 'van-ban') return dkVanBan([['Thông báo thụ lý yêu cầu ' + c.ten, 'Số [Số thông báo] · Tống đạt 30-10-2026']]);
       if (t === 'phat-sinh') return ptPhatSinh(c);
       return dkLichSu([{ title: /tra/.test(st) ? 'Kết quả · Trả lại đơn' : 'Xem xét đơn', date: /tra/.test(st) ? '31-10-2026' : '29-10-2026', state: 'current' }, { title: 'Gửi đơn', date: '28-10-2026', state: 'done' }]);
@@ -4162,7 +4186,7 @@ function ptPhatSinh(c) {
   var ds = [
     { loai: 'Đơn rút', t: 'Rút đơn ' + c.ten, tt: ['Đã gửi', 'info'], ma: 'TN-20261103-0040', ngay: ['Ngày gửi', '03-11-2026 09:30'], file: 'Don-rut-TN-20261103-0040.pdf' },
     { loai: 'Hồ sơ bổ sung', t: 'Bổ sung hồ sơ đơn ' + c.ten, tt: ['Lưu nháp', 'neutral'], ma: null, ngay: ['Lưu nháp', '30-10-2026 16:05'], go: bsGo }];
-  return FCard('Đơn phát sinh', h(F, null, h('ul', { className: 'qd-list dt-qc' }, ds.map(DtDonThe))), true);
+  return KcKhoiThe('Đơn phát sinh', h('ul', { className: 'qd-list dt-qc' }, ds.map(DtDonThe)));
 }
 function AutoSnack(p) { React.useEffect(function () { var t = setTimeout(function () { window.__ptSnack && window.__ptSnack(p.m); }, 300); return function () { clearTimeout(t); }; }, []); return null; }
 /* v351 (QLD2-W05: hộp "Xác nhận nộp thêm đơn" */
@@ -4290,32 +4314,83 @@ function PbsS1(loai) {
 
 /* ===== v352 (13/11/2026): Quản lý đơn nhóm 3 – Kháng cáo theo web (QLD3-W01…W09), người dùng duyệt demo ===== */
 /* v352 (QLD3-W02 + W04: khối đầu màn theo tình trạng (cau-hinh.ts) – nút theo ma trận, nút khóa có dòng lý do, có nút X đóng */
-var KC_KHOA_BS = '[Lý do khóa: Tòa án chưa yêu cầu sửa đổi, bổ sung]';
 function kcViec(st) {
+  var rut = { t: 'Rút đơn', go: 'kct1', nut: true }, bs = { t: 'Bổ sung', khoa: true, nut: true }, mien = 'Đề nghị miễn, giảm án phí';
   switch (st) {
-    case 'sua': case 'suaLai': return { dong: 1, vb: 'Thông báo yêu cầu sửa đổi, bổ sung đơn kháng cáo', t: 'Tòa án yêu cầu sửa đổi, bổ sung đơn kháng cáo · hạn 08-11-2026', han: 'Đọc văn bản yêu cầu trong Hộp thư tống đạt, sau đó sửa đổi, bổ sung đơn kháng cáo.', btn: { l: 'Bổ sung', go: st === 'suaLai' ? 'appealLai' : 'kcs1' }, more: [{ l: 'Xem văn bản', go: 'mailDetail' }, { l: 'Rút đơn', go: 'kct1' }] };
-    case 'quaHan': return { dong: 1, t: 'Kháng cáo quá hạn, cần giải trình · hạn 08-11-2026', han: 'Trình bày lý do trở ngại khách quan dẫn đến việc kháng cáo quá hạn để Tòa án xem xét.', btn: { l: 'Trình bày lý do và xuất trình chứng cứ về việc kháng cáo quá hạn', go: 'kqh1' } };
-    case 'tamUng': return { dong: 1, t: 'Nộp tạm ứng án phí phúc thẩm · hạn 06-11-2026', han: 'Nộp tạm ứng án phí và gửi biên lai cho Tòa án trong thời hạn.', btn: { l: 'Nộp tạm ứng', go: 'dvcqgExt' } };
-    case 'nhap': return { tone: 'neutral', dong: 1, t: 'Đơn đang lưu tạm', han: 'Đơn kháng cáo chưa được gửi đến Tòa án. Tiếp tục soạn để hoàn tất và gửi đơn.', btn: { l: 'Tiếp tục soạn', go: 'kc1' } };
-    case 'ky': return { tone: 'neutral', dong: 1, t: 'Đơn chưa được gửi đến Tòa án', han: 'Đang chờ đủ chữ ký số. Ngày nộp đơn tính từ lúc đủ chữ ký và gửi thành công.', btn: { l: 'Ký số', go: 'kc5' } };
-    default: return { tone: 'info', dong: 1, t: 'Đơn đã đến hệ thống Tòa án', han: 'Đang chờ Tòa án vào sổ nhận đơn kháng cáo.', two: [{ l: 'Bổ sung', v: 'secondary', khoa: KC_KHOA_BS }, { l: 'Rút đơn', v: 'secondary', go: 'kct1' }], note: KC_KHOA_BS };
+    case 'sua': case 'suaLai': return { t: 'Tòa án yêu cầu sửa đổi, bổ sung đơn kháng cáo', mo: 'Đọc văn bản yêu cầu trong Hộp thư tống đạt, sau đó sửa\u00a0đổi, bổ sung đơn kháng cáo.', vb: KC_VB_SUA, viec: [{ t: 'Bổ sung', go: st === 'suaLai' ? 'appealLai' : 'kcs1', han: '08-11-2026', con: 'Còn 4 ngày' }, rut] };
+    case 'quaHan': return { t: 'Kháng cáo quá hạn, cần giải trình', mo: 'Trình bày lý do trở ngại khách quan dẫn đến việc kháng cáo quá hạn để Tòa án xem xét.', viec: [{ t: 'Giải trình quá hạn', go: 'kqh1', han: '08-11-2026', con: 'Còn 4 ngày' }, bs, rut] };
+    case 'tamUng': return { t: 'Nộp tạm ứng án phí phúc thẩm', mo: 'Nộp tạm ứng án phí và gửi biên lai cho Tòa án trong thời\u00a0hạn.', viec: [{ t: 'Nộp tạm ứng', go: 'dvcqgExt', han: '06-11-2026', con: 'Còn 2 ngày' }, { t: mien, go: 'mg1', han: '06-11-2026', con: 'Còn 2 ngày' }, bs, rut] };
+    case 'tamUngHet': return { t: 'Đã hết hạn nộp tạm ứng án phí phúc thẩm', mo: 'Công dân không thể nộp sau khi hết hạn — vui lòng liên hệ Tòa\u00a0án.', viec: [{ t: 'Nộp tạm ứng', han: '03-11-2026', qua: 'Đã quá 1 ngày', khoa: 'Đã hết thời hạn nộp tiền theo thông báo của Tòa án.' }, { t: mien, han: '03-11-2026', qua: 'Đã quá 1 ngày', khoa: 'Đã hết thời hạn đề nghị miễn, giảm án phí.' }, bs, rut] };
+    case 'nhap': return { t: 'Đơn đang lưu tạm', mo: 'Đơn kháng cáo chưa được gửi đến Tòa án. Tiếp tục soạn để hoàn tất và gửi đơn.', viec: [], nutS: { t: 'Tiếp tục soạn', go: 'kc1' } }; /* phương án B: nút nhỏ trong khung */
+    case 'ky': return { t: 'Đơn chưa được gửi đến Tòa án', mo: 'Đang chờ đủ chữ ký số. Ngày nộp đơn tính từ lúc đủ chữ ký và gửi thành công.', viec: [] }; /* nút Ký số ở khối Tiến độ ký số */
+    case 'thuLy': return { viec: [{ t: 'Xem vụ án', go: 'caseDetail', nut: true }, bs, rut] };
+    case 'dxl': case 'traLai': return { viec: [bs, rut] };
+    case 'rut': return { viec: [] }; /* đã rút đơn: web khóa cả hai nút, khóa hết thì ẩn */
+    default: return { t: 'Đơn đã đến hệ thống Tòa án', mo: 'Đang chờ Tòa án vào sổ nhận đơn kháng cáo.', viec: [bs, rut] };
   }
 }
-var KC_BADGE = { gui: [['Đã gửi đơn', 'info'], ['Đang chờ Tòa án xem xét đơn', 'neutral']], sua: [['Đang xử lý', 'info'], ['Yêu cầu làm lại / sửa đổi đơn kháng cáo', 'warning']], suaLai: [['Đang xử lý', 'info'], ['Yêu cầu làm lại / sửa đổi đơn kháng cáo', 'warning']], quaHan: [['Đang xử lý', 'info'], ['Đang xem xét lý do kháng cáo quá hạn', 'warning']], tamUng: [['Đang xử lý', 'info'], ['Chờ nộp tạm ứng án phí phúc thẩm', 'warning']], nhap: [['Chưa gửi', 'neutral']], ky: [['Chờ ký số', 'warning']] };
+function KcNutS(v) { return h('div', { className: 'kcx-trong' }, h(T.Button, { size: 'sm', 'data-pt-go': v.go }, v.t)); }
+/* đóng thông báo (✕) chỉ ẩn phần thông báo, các việc vẫn còn như web (nút của web nằm ngoài khung thông báo) */
+function KcViecKhoi(o) {
+  var an = React.useState(false);
+  /* việc không có hạn (Rút đơn, Bổ sung) là nút bấm chung một hàng, nằm ngoài khung thông báo như web; việc có hạn giữ dòng việc tô màu theo hạn trong khung */
+  var nut = o.viec.filter(function (v) { return v.nut; }), han = o.viec.filter(function (v) { return !v.nut; }), khung = han.length || (o.t && !an[0]);
+  if (!nut.length && !khung) return o.nutS ? KcNutS(o.nutS) : null; /* đóng thông báo thì vẫn còn nút */
+  return h(F, null, khung ? h(DqViec, Object.assign({}, o, { viec: han, dong: function () { an[1](true); } }, an[0] ? { t: null, mo: null } : {})) : null,
+    nut.length ? h('div', { className: 'kcx-nut' }, nut.map(function (v) { return h(T.Button, Object.assign({ key: v.t, variant: 'secondary' }, v.khoa ? { disabled: true } : { 'data-pt-go': v.go }), v.t); })) : null);
+}
+var KC_BADGE = { gui: [['Đã gửi đơn', 'info'], ['Đang chờ Tòa chấp nhận', 'neutral']], sua: [['Đang xử lý', 'info'], ['Yêu cầu làm lại / sửa đổi đơn kháng cáo', 'warning']], suaLai: [['Đang xử lý', 'info'], ['Yêu cầu làm lại / sửa đổi đơn kháng cáo', 'warning']], quaHan: [['Đang xử lý', 'info'], ['Đang xem xét lý do kháng cáo quá hạn', 'warning']], tamUng: [['Đang xử lý', 'info'], ['Chờ nộp tạm ứng án phí phúc thẩm', 'warning']], tamUngHet: [['Đang xử lý', 'info'], ['Chờ nộp tạm ứng án phí phúc thẩm', 'warning']], dxl: [['Đang xử lý', 'info'], ['Vụ án có kháng cáo', 'neutral']], thuLy: [['Đang xử lý', 'info'], ['Đã thụ lý phúc thẩm', 'success']],
+  traLai: [['Đã xử lý', 'success'], ['Đã trả lại đơn kháng cáo', 'neutral']], rut: [['Đã xử lý', 'success'], ['Người nộp đã rút đơn', 'neutral']], nhap: [['Chưa gửi', 'neutral']], ky: [['Chờ ký số', 'warning']] };
 /* v352 (QLD3-W05: tiến trình 3 bước */
-function KcTienTrinh(st) { return h(T.CaseProgress, { label: 'Tiến trình', steps: ['Đã gửi đơn', 'Đang xử lý đơn', 'Đã xử lý đơn'], current: st === 'nhap' || st === 'ky' ? 0 : 1 }); }
+function KcTienTrinh(st) {
+  /* kiểu thanh bước như màn soạn đơn: tên bước hiện tại, tình trạng và ngày văn bản kết quả (nếu có), bước tiếp theo */
+  if (st === 'nhap' || st === 'ky') return null; /* đơn chưa gửi thì chưa có tiến trình */
+  var xong = st === 'traLai' || st === 'rut' ? 3 : 1, tt = ((KC_BADGE[st][1] || [])[0] || '').replace(/(án phí|kháng cáo|sửa đổi)/g, function (x) { return x.replace(' ', '\u00a0'); }), vb = kcDsVb(st)[0];
+  var bu = [['Đã gửi đơn', null], ['Đang xử lý đơn', st !== 'gui' ? tt : null], ['Đã xử lý đơn', xong === 3 ? tt + ' · ' + vb.tg : null]], n = Math.min(xong, 2), b = bu[n];
+  return h('div', { className: 'kcx-tt' },
+    h('div', { className: 'kcx-sb', role: 'progressbar', 'aria-label': 'Tiến trình đơn', 'aria-valuemin': 1, 'aria-valuemax': 3, 'aria-valuenow': n + 1 }, bu.map(function (x, i) { return h('i', { key: i, className: i <= n ? 'on' : undefined }); })),
+    h('div', { className: 'kcx-sbt' }, h('b', null, n + 1 + '. ' + b[0]), h('span', { className: 'tp-num' }, 'Bước ' + (n + 1) + '/3')),
+    b[1] ? h('p', { className: 'tp-num' }, b[1]) : null,
+    n < 2 ? h('p', null, 'Tiếp theo: ' + bu[n + 1][0]) : null);
+}
 /* v352 (QLD3-W07: văn bản tống đạt – văn bản gửi đương sự khác ghi "Không có trong Hộp thư của bạn" */
+var KC_VB_SUA = 'Thông báo về yêu cầu làm lại hoặc sửa đổi, bổ sung đơn kháng cáo', KC_VB_TU = 'Thông báo nộp tiền tạm ứng án phí phúc thẩm', KC_VB_KC = 'Thông báo về việc kháng cáo';
+function kcDsVb(st) {
+  switch (st) {
+    case 'sua': case 'suaLai': return [{ t: KC_VB_SUA, tg: '28-10-2026 09:15', viec: { han: 'Hạn xử lý: 08-11-2026', btns: [['Bổ sung', st === 'suaLai' ? 'appealLai' : 'kcs1']] } }];
+    case 'quaHan': return [{ t: 'Thông báo về yêu cầu trình bày lý do kháng cáo quá hạn', tg: '29-10-2026 10:05', viec: { han: 'Hạn xử lý: 08-11-2026', btns: [['Giải trình quá hạn', 'kqh1']] } }];
+    case 'tamUng': return [{ t: KC_VB_TU, tg: '27-10-2026 15:20', viec: { han: 'Hạn xử lý: 06-11-2026', btns: [['Nộp tạm ứng', 'dvcqgExt'], ['Đề nghị miễn, giảm án phí', 'mg1', 'secondary']] } }];
+    case 'tamUngHet': return [{ t: KC_VB_TU, tg: '24-10-2026 15:20', viec: { het: 1, han: 'Đã quá hạn: 03-11-2026' } }];
+    case 'dxl': return [{ t: KC_VB_KC, tg: '27-10-2026 14:30' }];
+    case 'thuLy': return [{ t: KC_VB_KC, tg: '30-10-2026 08:40' }, { t: KC_VB_TU, tg: '27-10-2026 15:20' }];
+    case 'traLai': return [{ t: 'Thông báo trả lại đơn kháng cáo', tg: '02-11-2026 09:00' }];
+    case 'rut': return [{ t: 'Thông báo về việc rút kháng cáo (kháng nghị)', tg: '03-11-2026 09:30' }];
+    default: return [];
+  }
+}
+/* thẻ chỉ có một khối: không lặp tên thẻ, không nút thu gọn */
+function KcKhoiThe(nhan, con) { return h('section', { className: 'tp-sec-card tp-sec-open ls-card', 'aria-label': nhan }, h('div', { className: 'tp-sec-body' }, con)); }
 function kcVanBan(st) { /* v1147: hành động gắn với văn bản; bỏ trường hợp Không có trong Hộp thư */
-  var sua = st === 'sua' || st === 'suaLai';
-  return FCard('Văn bản tống đạt', h(F, null, DqVbDs([{ t: 'Thông báo yêu cầu sửa đổi, bổ sung đơn kháng cáo', so: '[Số thông báo]', tg: '28-10-2026', moi: true, viec: sua ? { han: 'Hạn xử lý: 08-11-2026', btns: [['Bổ sung', st === 'suaLai' ? 'appealLai' : 'kcs1']] } : null },
-    { t: 'Thông báo về việc kháng cáo', so: '[Số thông báo]', tg: '29-10-2026' }])), true);
+  var ds = kcDsVb(st);
+  return KcKhoiThe('Văn bản tống đạt', ds.length ? DqVbDs(ds.map(function (v) { return Object.assign({ so: '[Số thông báo]', moi: !!v.viec }, v); })) : P('Tòa án chưa gửi văn bản nào về đơn này.', 'ph-muted'));
 }
 /* v352 (QLD3-W08: Đơn phát sinh – đơn đã gửi bấm xem đơn; nháp Tiếp tục soạn mở đúng trình tự */
-function kcPhatSinh() {
-  return FCard('Đơn phát sinh', h(F, null, h('ul', { className: 'qd-list dt-qc' }, [
-    { loai: 'Đơn ban đầu', t: 'Kháng cáo bản án sơ thẩm số 25/2026/DS-ST', tt: ['Đã gửi', 'info'], ma: 'TN-20261025-0015', ngay: ['Ngày gửi', '25-10-2026 10:20'], file: 'Don-khang-cao-TN-20261025-0015.pdf' },
-    { loai: 'Đơn sửa đổi, bổ sung', t: 'Sửa đổi, bổ sung đơn kháng cáo', tt: ['Lưu nháp', 'neutral'], ma: null, ngay: ['Lưu nháp', '29-10-2026 15:40'], go: 'kcs1' },
-    { loai: 'Trình bày lý do quá hạn', t: 'Trình bày lý do kháng cáo quá hạn', tt: ['Lưu nháp', 'neutral'], ma: null, ngay: ['Lưu nháp', '30-10-2026 08:05'], go: 'kqh1' }].map(DtDonThe))), true);
+function kcDsPs(st) {
+  var ma = '[Mã\u00a0tiếp\u00a0nhận]', sua = 'Sửa đổi, bổ sung đơn kháng cáo';
+  switch (st) {
+    case 'sua': return [{ t: sua, ngay: '29-10-2026 15:40', go: 'kcs1' }];
+    case 'suaLai': return [{ t: sua, ma: ma, ngay: '30-10-2026 16:05', file: 'Don-sua-doi-bo-sung-khang-cao.pdf' }];
+    case 'quaHan': return [{ t: 'Trình bày lý do kháng cáo quá hạn', ngay: '30-10-2026 08:05', go: 'kqh1' }];
+    case 'tamUng': return [{ t: 'Đề nghị miễn, giảm án phí', ngay: '28-10-2026 16:30', go: 'mg1' }];
+    case 'rut': return [{ t: 'Đơn rút toàn bộ kháng cáo', ma: ma, ngay: '01-11-2026 10:15', file: 'Don-rut-khang-cao.pdf' }];
+    default: return [];
+  }
+}
+function kcPhatSinh(st) {
+  var chua = st === 'nhap' || st === 'ky', ct = kcCt(st), goc = h('div', { className: 'kcx-goc' }, h(T.StatusBadge, { tone: 'neutral', icon: false }, 'Đơn ban đầu'));
+  return KcKhoiThe('Đơn phát sinh', h('ul', { className: 'qd-list dt-qc' }, [Object.assign({ t: ct.ten, nhan: goc, ngay: ct.gui }, chua ? { go: st === 'ky' ? 'kc5' : 'kc1' } : { ma: ct.ma, file: 'Don-khang-cao-' + ct.ma + '.pdf' })].concat(kcDsPs(st)).map(function (d) {
+    return DtDonThe(Object.assign({}, d, { ngay: [d.ma ? 'Ngày gửi' : 'Lưu nháp', d.ngay] }));
+  })));
 }
 
 /* v352 (QLD3-W01: Thay đổi, rút kháng cáo – 3 bước (khang-cao-thay-doi-rut) */
@@ -4362,15 +4437,15 @@ var GDT_BADGE = { gui: [['Đã gửi đơn', 'info']], sua: [['Đang xử lý', 
 /* v353 (QLD4-W04: văn bản tống đạt – nút Xem ngay tại dòng; văn bản của người khác ghi "Không có trong Hộp thư của bạn" */
 function gdtVanBan(st) { /* v1195: thẻ văn bản như đơn khởi kiện; hết hạn thì ẩn nút */
   var sua = st === 'sua' || st === 'suaLai', het = st === 'suaHet', toa = 'Tòa án nhân dân cấp cao tại Hà Nội';
-  return FCard('Văn bản tống đạt', DqVbDs([{ t: 'Thông báo yêu cầu sửa đổi, bổ sung đơn đề nghị', so: '[Số thông báo]', tg: '30-10-2026', from: toa, moi: true, viec: het ? { het: 1, han: 'Đã quá hạn: 25-10-2026' } : sua ? { han: 'Hạn xử lý: 29-11-2026', btns: [['Bổ sung', st === 'suaLai' ? 'gdtLai' : 'gsgdt1']] } : null },
-    { t: 'Thông báo thụ lý đơn đề nghị', so: '[Số thông báo]', tg: '31-10-2026', from: toa }]), true);
+  return KcKhoiThe('Văn bản tống đạt', DqVbDs([{ t: 'Thông báo yêu cầu sửa đổi, bổ sung đơn đề nghị', so: '[Số thông báo]', tg: '30-10-2026', from: toa, moi: true, viec: het ? { het: 1, han: 'Đã quá hạn: 25-10-2026' } : sua ? { han: 'Hạn xử lý: 29-11-2026', btns: [['Bổ sung', st === 'suaLai' ? 'gdtLai' : 'gsgdt1']] } : null },
+    { t: 'Thông báo thụ lý đơn đề nghị', so: '[Số thông báo]', tg: '31-10-2026', from: toa }]));
 }
 /* v353 (QLD4-W08: Danh sách đơn – nháp Tiếp tục soạn mở đúng trình tự theo loại nháp */
 function gdtPhatSinh(ten) {
-  return FCard('Danh sách đơn', h(F, null, h('ul', { className: 'qd-list dt-qc' }, [
+  return KcKhoiThe('Danh sách đơn', h(F, null, h('ul', { className: 'qd-list dt-qc' }, [
     { loai: 'Đơn ban đầu', t: 'Đề nghị ' + ten + ' – 18/\u20602026/\u2060DS-\u2060PT', tt: ['Đã gửi', 'info'], ma: 'TN-20261029-0020', ngay: ['Ngày gửi', '29-10-2026 09:00'], file: 'Don-de-nghi-TN-20261029-0020.pdf' },
     { loai: 'Đơn sửa đổi, bổ sung', t: 'Sửa đổi, bổ sung đơn đề nghị', tt: ['Lưu nháp', 'neutral'], ma: null, ngay: ['Lưu nháp', '02-11-2026 14:10'], go: 'gsgdt1' },
-    { loai: 'Đơn rút', t: 'Yêu cầu rút đơn đề nghị ' + ten, tt: ['Lưu nháp', 'neutral'], ma: null, ngay: ['Lưu nháp', '03-11-2026 08:40'], go: 'grgdt1nhap' }].map(DtDonThe))), true);
+    { loai: 'Đơn rút', t: 'Yêu cầu rút đơn đề nghị ' + ten, tt: ['Lưu nháp', 'neutral'], ma: null, ngay: ['Lưu nháp', '03-11-2026 08:40'], go: 'grgdt1nhap' }].map(DtDonThe))));
 }
 /* v353 (QLD4-W10: rút đơn – ô cam đoan bắt buộc; W14: chặn khi đã có kết quả; W15: nạp lại bản nháp */
 function GrChan() {
@@ -5842,7 +5917,7 @@ var XD_PA = 'A';
 function DtDonThe(d) { /* v1181: thẻ gọn */
   return h('li', { key: d.t + d.ngay[1], className: 'qd-c dtg' },
     d.go ? h('button', { type: 'button', className: 'ph-mail2-hit', 'aria-label': 'Soạn tiếp: ' + d.t, 'data-pt-go': d.go }) : h('button', { type: 'button', className: 'ph-mail2-hit', 'aria-label': 'Xem đơn: ' + d.t, 'data-pt-go': 'attachment', onClickCapture: function () { window.__ibFile = d.file; } }),
-    h('div', { className: 'dtg-tx' }, h('b', { className: 'qc-t' }, d.t), h('small', null, d.go ? 'Lưu ' + d.ngay[1] : d.ma + ' · ' + d.ngay[1])),
+    h('div', { className: 'dtg-tx' }, h('b', { className: 'qc-t' }, d.t), h('small', null, d.go ? 'Lưu ' + d.ngay[1] : d.ma + ' · ' + d.ngay[1]), d.nhan || null),
     h('div', { className: 'nd-file-b' }, d.go ? IcoBtn('pen', 'Soạn tiếp ' + d.t, d.go) : h(F, null, XemTep(d.file), IcoBtn('download', 'Tải về ' + d.t, 'snack:Đã tải về ' + d.file))));
 }
 
