@@ -432,7 +432,6 @@ html.pt-xem .pt-phone{zoom:var(--pt-zoom,.9)}
 .ph-lib-tc{position:absolute;top:0;right:4px;width:4px;border-radius:2px;background:var(--border-strong);opacity:.5;touch-action:none;cursor:pointer}.ph-lib-tc::before{content:"";position:absolute;inset:0 -4px 0 -8px}
 /* đơn kháng cáo: danh sách + chi tiết theo mẫu đơn khởi kiện */
 .dqv .kcx-mo{margin:-8px 0 0;font:400 14px/20px var(--font-sans);color:var(--ink-muted)}
-.kcx-dau~* .dq-vb>b .ib-dot{align-self:flex-start;margin-top:6px}
 /* hai nút dài trên thẻ văn bản: mỗi nút một hàng */
 .kcx-dau~* .vbv-col .vbv-n{flex-direction:column;width:100%}
 .kcx-goc{display:flex}.kcx-ma{white-space:nowrap}
@@ -446,9 +445,32 @@ html.pt-xem .pt-phone{zoom:var(--pt-zoom,.9)}
 .kcx-tt p{margin:2px 0 0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
 .kcx-nd{margin:-4px 0 0;padding:0}.kcx-nd>div{padding:12px 0;border-bottom:1px solid var(--border)}.kcx-nd>div:first-child{padding-top:0}.kcx-nd>div:last-child{padding-bottom:0;border-bottom:0}
 .kcx-nd dt{margin:0 0 2px;font:400 12px/16px var(--font-sans);color:var(--ink-subtle)}.kcx-nd dd{position:relative;margin:0}
-.kcx-nd p{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink)}.kcx-gon{max-height:80px;overflow:hidden}
-.kcx-xem{position:absolute;right:0;bottom:0;padding:0 0 0 32px;border:0;background:linear-gradient(to right,transparent,var(--surface) 28px);font:500 14px/20px var(--font-sans);color:var(--success);cursor:pointer}
-.kcx-xem span{font-weight:400;color:var(--ink)}.kcx-thu{position:static;display:block;margin:4px 0 0 auto;padding:0;background:none}
+.kcx-nd p{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink)}.kcx-gon{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .kcx-xem:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
 /* gạch chân thẻ đang chọn vẽ bằng nền: bóng đổ trong để lại vạch dọc khi bề ngang thẻ lẻ điểm ảnh */
 .kcx-dau~.dt-tabs .tp-tab{box-shadow:none}.kcx-dau~.dt-tabs .tp-tab-on{background:linear-gradient(var(--brand-800),var(--brand-800)) bottom/100% 3px no-repeat}
+/* đơn giám đốc thẩm, tái thẩm: căn cứ gồm tên và mô tả */
+.gdx-cc{margin:0;padding:0;list-style:none}.gdx-cc li+li{margin-top:12px}
+.gdx-cc b{display:block;font:500 14px/20px var(--font-sans);color:var(--ink)}
+.gdx-mt{position:relative;margin-top:2px}.gdx-mt p{color:var(--ink-muted)}
+.gdx-dau>.dt-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.gdx-tt{margin-top:4px;padding-top:12px;border-top:1px solid var(--border)}
+.ph .gdx-tt .ph-rvkv{grid-template-columns:max-content 1fr !important}.gdx-tt .ph-rvkv dt{white-space:nowrap}
+.gdx-goc{gap:8px;flex-wrap:wrap}
+/* hai nút một hàng: đủ chỗ thì chia đều, máy hẹp thì nút chữ dài rộng hơn, không cắt chữ; 320px không đủ chỗ thì xuống hàng */
+.kcx-nut{flex-wrap:wrap}.kcx-nut>.tp-btn{min-width:max-content}
+/* 4 thẻ: khoảng cách 14px để thẻ Lịch sử đơn lộ ra, biết còn thẻ phía sau */
+.gdx-dau~.dt-tabs .tp-tabs-underline{gap:14px}
+.gdx-lk{display:inline;padding:0;border:0;background:none;font:inherit;color:var(--brand-800);text-decoration:underline;text-underline-offset:2px;cursor:pointer}.gdx-lk:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+/* Chi tiết đơn phá sản, phục hồi */
+.psx-tt{margin-top:6px}
+.psx-nd{gap:0;max-height:none}.psx-nd-d{display:flex;flex-direction:column;gap:6px}
+.psx-nd .kcx-xem{align-self:flex-start}.psx-nd-d.kcx-gon{display:-webkit-box}.psx-nd-d.kcx-gon p+p{margin-top:6px}
+.dq-k+.psx-nut{margin-top:12px}
+/* thẻ văn bản tống đạt, mọi loại đơn */
+.ph-body:not(.va6) .dq-vb>b .ib-dot{align-self:flex-start;margin-top:6px}
+.ph-body:not(.va6) .dq-vb.ib-un>small,.ph-body:not(.va6) .dq-vb.ib-un>.vbv{margin-left:14px}
+.ph-body:not(.va6) .vb1:has(.ib-un) .dq-vb:not(.ib-un)>:not(button){margin-left:14px}
+.ph-body:not(.va6) .dq-vb .vbv-col .vbv-n{flex-wrap:wrap}
+.ph-body:not(.va6) .dq-vb .vbv-col .vbv-n>*{flex:1 1 auto}
+.ph-body:not(.va6) .dq-vb.ib-un .vbv-col .vbv-n>*{padding-left:8px;padding-right:8px}

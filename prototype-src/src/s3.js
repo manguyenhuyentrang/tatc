@@ -1785,7 +1785,7 @@ function Wz(o) {
     h('div', { className: 'ph-hd-step' }, h(T.AppBar, { variant: 'plain', title: o.title, onBack: noop, actions: o.save === false ? [] : [{ text: 'Lưu nháp' }] }),
       h(StepStrip, { cur: o.n, steps: o.steps })),
     h(Body, { cls: 'ph-plain ph-steps' + (o.cls ? ' ' + o.cls : '') }, o.body),
-    h('div', { className: 'ph-foot' }, o.n === 1 ? (o.huy ? Bar(Btn('Hủy', 'tonal'), nx) : Bar(nx)) : Bar(Btn('Quay lại', 'tonal', o.quayLai ? { 'data-pt-go': o.quayLai } : undefined), nx))); /* v638: o.huy – nút Hủy ở bước 1; v705: o.quayLai – đích riêng của Quay lại */
+    h('div', { className: 'ph-foot' }, o.n === 1 ? (o.huy ? Bar(Btn('Hủy', 'tonal', { 'data-pt-go': 'back' }), nx) : Bar(nx)) : Bar(Btn('Quay lại', 'tonal', o.quayLai ? { 'data-pt-go': o.quayLai } : undefined), nx))); /* v638: o.huy – nút Hủy ở bước 1; v705: o.quayLai – đích riêng của Quay lại */
 }
 /* màn một khối (không nhiều bước) theo kiểu khối 100% */
 function SubS(title, body, footer) {

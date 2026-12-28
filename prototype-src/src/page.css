@@ -4667,10 +4667,6 @@ button.faqk-hb{width:100%;border:0;text-align:left;cursor:pointer;padding:12px 1
 .gyc .gyc-nd{position:relative;background:var(--surface);border:1px solid var(--border)}
 .gyc-tx{display:block}
 .gyc-tx.gyc-gon{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.gyc-them-in{position:absolute;right:12px;bottom:8px;display:inline-flex;align-items:baseline;gap:4px;padding:0 0 0 32px;border:0;background:linear-gradient(to right,transparent,var(--surface) 28px);font:500 14px/20px var(--font-sans);color:var(--success);cursor:pointer}
-.gyc-them-in .gyc-3c{font-weight:400;color:var(--ink-muted)}
-.gyc-thugon{display:block;margin:4px 0 0 auto;padding:0;border:0;background:none;font:500 14px/20px var(--font-sans);color:var(--success);cursor:pointer}
-.gyc-them-in:focus-visible,.gyc-thugon:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
 
 /* 10-12 PA C: Cảnh báo trùng lịch – form thẻ phiên tòa */
 .lc12{display:flex;flex-direction:column;gap:12px}
@@ -4681,7 +4677,7 @@ button.faqk-hb{width:100%;border:0;text-align:left;cursor:pointer;padding:12px 1
 .lc12-va:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
 
 /* 10-12: Góp ý – bật bấm Xem thêm */
-.qd-c .gyc-them-in,.qd-c .gyc-thugon{pointer-events:auto;z-index:1}
+.qd-c .gyc-xem{position:relative;pointer-events:auto;z-index:1}
 
 /* 10-12: Lịch – khối tháng không có sự kiện đặt dưới thẻ lịch */
 .lc9-ky-duoi{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
@@ -5811,3 +5807,8 @@ section.ckb.qbx-b.lc9-ban{align-items:center;gap:8px;padding:12px}
 /* v1155 */ .lcd-ls-ng{display:inline-flex;align-items:center;min-height:20px;padding:0 8px;border-radius:var(--radius-pill);background:var(--surface-sunken);font:500 12px/16px var(--font-sans);color:var(--ink-muted);margin-bottom:2px}.lcd-ls .g1-dot{margin-top:5px}
 /* v1157 */ .qh-cong{display:contents}.qh>.qh-sel:last-child{margin-right:-4px}.qh-chon .ld-row{padding-left:16px;padding-right:16px}
 /* v1163 */ .tp-appbar-plain>.tp-appbar-btn:first-child{justify-items:start;padding:0 0 0 7px;margin:0 -3px 0 -4px}
+
+/* 25-12: Hộp thư – nút Sắp xếp tròn cạnh Bộ lọc; khác mặc định thì nền trắng; cụm trạng thái đọc tự co khi thiếu chỗ */
+.ib-ol-r2{gap:6px}.ib-ol-seg{flex:0 1 218px;min-width:0;margin-right:auto}.ib-ol-sb{flex:1 1 auto;justify-content:center;padding:0;min-width:0}
+.ib-ol-sx{width:32px;padding:0;justify-content:center}.ib-ol-sx::after{left:-3px;right:-3px}
+.ib-ol-sx-on{background:var(--on-brand);color:var(--brand-800)}
