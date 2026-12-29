@@ -8457,14 +8457,19 @@ function VaDt(o) {
   React.useEffect(function () {
     var b = tabsRef.current && tabsRef.current.querySelector('.tp-tabs'); if (!b) return;
     var t = [].slice.call(b.querySelectorAll('.tp-tab')), i = t.findIndex(function (x) { return x.classList.contains('tp-tab-on'); }); if (i < 0) return;
-    var e = b.querySelector('.va6-dem'); if (!e) { e = document.createElement('i'); e.className = 'va6-dem'; e.setAttribute('aria-hidden', 'true'); b.appendChild(e); }
-    var cu = b.scrollLeft, dau = !b.__va6; b.__va6 = true; e.style.display = 'none'; b.scrollLeft = 0;
-    var x0 = b.getBoundingClientRect().left + 16, W = b.clientWidth - 32, n = t.length - 1, c = 0;
-    var L = t.map(function (x) { return x.getBoundingClientRect().left - x0; }), P1 = t.map(function (x) { return x.getBoundingClientRect().right - x0; });
-    while (c < n && P1[n] - L[c] > W) c++;
-    var s = Math.min(Math.max(0, i - 1), c), thua = W - (P1[n] - L[s]);
-    if (thua > 0) { e.style.display = ''; e.style.width = Math.max(0, thua - 18) + 'px'; } /* 28: khoảng cách giữa hai tab */
-    if (dau) b.scrollLeft = L[s]; else { b.scrollLeft = cu; b.scrollTo({ left: L[s], behavior: 'smooth' }); }
+    var can = function (muot) {
+      if (!b.isConnected) return;
+      var n = t.length - 1, c = 0, W = b.clientWidth - 32, k = b.getBoundingClientRect().width / b.offsetWidth || 1, cu = b.scrollLeft;
+      t.forEach(function (x) { x.style.marginLeft = ''; }); b.scrollLeft = 0;
+      var x0 = t[0].getBoundingClientRect().left, L = t.map(function (x) { return (x.getBoundingClientRect().left - x0) / k; }), P1 = (t[n].getBoundingClientRect().right - x0) / k;
+      while (c < n && P1 - L[c] > W) c++;
+      /* v1287: các tab cuối giãn đều để tab cuối sát lề phải 16 */
+      if (c < n) t.slice(c + 1).forEach(function (x) { x.style.marginLeft = (W - (P1 - L[c])) / (n - c) + 'px'; });
+      var s = i >= c ? c : Math.max(0, i - 1);
+      if (muot) { b.scrollLeft = cu; b.scrollTo({ left: L[s], behavior: 'smooth' }); } else b.scrollLeft = L[s];
+    };
+    can(b.__va6); b.__va6 = true;
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(function () { can(false); }); /* phông chữ tải xong mới đo đúng */
   }, [o.tab]);
   return h(Phone, { cls: 'ph-hd' }, h(T.AppBar, { variant: 'plain', title: 'Chi tiết vụ án', onBack: noop }),
     h(Body, { cls: 'ph-plain ph-steps dt-body va6' },
