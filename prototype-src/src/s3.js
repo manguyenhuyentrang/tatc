@@ -1446,7 +1446,7 @@ function TaiLieuCard(p) {
   React.useEffect(function () { if (p.ndkk && !!NDB.kt5 !== !!p.kt) ndbDat('kt5', !!p.kt); }, []);
   var rows = TLB.map(function (r) { var d = bb[0][r.id]; return { key: r.id, id: r.id, bat: true, vb: r.ten, tep: d && d.tep, ten: d && d.tep, loai: d && d.loai, nguon: d && d.nguon }; })
     .concat(bs[0].map(function (x) { return { key: 'bs' + x.k, k: x.k, bat: false, tep: x.tep, ten: x.ten, loai: x.loai, nguon: x.nguon }; }));
-  React.useEffect(function () { if (p.onRows) p.onRows(bs[0]); }, [bs[0]]); /* v1212: báo tài liệu bổ sung cho màn sau */
+  React.useEffect(function () { if (p.onRows) p.onRows(bs[0], bb[0]); }, [bs[0], bb[0]]); /* v1212: báo tài liệu bổ sung cho màn sau */
   if (p.ndkk) TL5.rows = rows;
   function mo(r, tep, nguon) { ed[1]({ r: r, d: { tep: tep || r.tep, ten: r.ten || '', loai: r.loai || '', nguon: nguon || r.nguon } }); }
   function moi(tep) { mo({ key: 'moi', bat: false, moi: true }, tep); }
@@ -1465,14 +1465,14 @@ function TaiLieuCard(p) {
     setTimeout(function () { dang[1](false); tl[1](''); if (p.tepLoi) { tl[1](p.tepLoi); return; } mo({ key: 'moi', bat: false, moi: true }, KHO[2].tep, 'tb'); }, 700); /* v708: chọn tệp xong mở luôn bảng nhập tên, loại tài liệu */
   }
   var daCo = rows.filter(function (r) { return r.tep; }).map(function (r) { return r.tep; });
-  return FCard(p.title || 'Tài liệu và chứng cứ', h(F, null, h('span', { ref: anchor, hidden: true }),
+  return (p.phang ? kcKhoi : FCard)(p.title || 'Tài liệu và chứng cứ', h(F, null, h('span', { ref: anchor, hidden: true }), p.dau || null,
     p.desc === null ? null : P(p.desc || 'Định dạng PDF, JPG, PNG, DOCX · tối đa 10MB/tệp.', 'ph-muted'),
     p.he ? h('ul', { className: 'ph-tlr' }, p.he.map(function (x) {
       return h('li', { key: x[0] }, h('span', { className: 'ph-up3-ic ph-tl-ic ph-tl-ok', 'aria-hidden': 'true' }, h(T.Icon, { name: 'lock' })), h('span', { className: 'ph-tlr-tx' }, h('b', null, x[0]), h('small', null, x[1])), x[2] ? IcoBtn('eye', 'Xem ' + x[2]) : null); /* v400 */
     })) : null,
     p.batPa === 'C' ? h('p', { className: 'tlb-c-note' }, h(T.Icon, { name: 'info' }), 'Bắt buộc ít nhất một tài liệu, chứng cứ để gửi đơn.') : null, /* v413 */
     p.dmTai ? h('p', { className: 'ph-dm-tai', role: 'status' }, h('span', { className: 'tp-spinner', 'aria-hidden': 'true' }), 'Đang tải danh mục tài liệu…') : null,
-    rows.length && !p.dmTai ? h('ul', { className: 'ph-tlr' }, rows.map(function (r) {
+    (p.giua ? [rows.filter(function (r) { return r.bat; }), 0, rows.filter(function (r) { return !r.bat; })] : [rows]).map(function (nh, ni) { return nh === 0 ? h(F, { key: ni }, p.giua) : nh.length && !p.dmTai ? h('ul', { key: ni, className: 'ph-tlr' }, nh.map(function (r) {
       if (p.batPa && r.bat && !r.tep) return TlBatPa(p.batPa, r, function () { mo(r, KHO[0].tep); }, function () { lib[1](r); });
       var sub = r.tep ? r.tep + ' · ' + (r.loai || 'Chưa chọn loại tài liệu') : 'Chưa tải lên', ten = r.bat ? r.vb : (r.ten || r.tep);
       var loiR = kt && r.tep ? [!r.bat && !(r.ten || '').trim() ? 'Vui lòng nhập tên tài liệu' : null, !r.loai ? 'Vui lòng chọn loại tài liệu' : null].filter(Boolean) : [];
@@ -1484,7 +1484,7 @@ function TaiLieuCard(p) {
             nd ? h(T.Button, { variant: 'secondary', size: 'sm', icon: 'trash', className: 'ph-lib-view ph-tlr-xoa', 'aria-label': 'Xóa tệp ' + ten, onClick: function () { if (r.bat) { var n = Object.assign({}, bb[0]); delete n[r.id]; bb[1](n); } else bs[1](bs[0].filter(function (y) { return y.k !== r.k; })); } }) : null, /* v707: nút Xóa tệp (biểu tượng đỏ) thay nút Xem */
             h(T.Button, { variant: 'secondary', size: 'sm', icon: 'pen', className: 'ph-lib-view ph-tlr-edit', 'aria-label': 'Sửa ' + ten, onClick: function () { mo(r); } }))
           : h(NguonMenu, { label: 'Tải lên', onDev: function () { mo(r, KHO[0].tep, 'tb'); }, onLib: function () { lib[1](r); } }));
-    })) : null,
+    })) : null; }),
     h('div', { className: 'ph-up2 ph-up3' },
       h('button', { type: 'button', className: 'ph-up2-it', disabled: dang[0], onClick: taiBoSung }, h('span', { className: 'ph-up3-ic' }, dang[0] ? h('span', { className: 'tp-spinner', 'aria-hidden': 'true' }) : h(T.Icon, { name: 'upload' })), h('b', null, dang[0] ? 'Đang tải lên…' : p.taiTen || 'Tải lên tài liệu bổ sung')),
       h('button', { type: 'button', className: 'ph-up2-it', onClick: function () { lib[1](nd ? { bs: 1 } : 'bs'); } }, h('span', { className: 'ph-up3-ic' }, h(T.Icon, { name: 'folder' })), h('b', null, p.khoTen || 'Kho dữ liệu cá nhân'))), /* 03/11/2026: đổi chữ ô nét đứt */
@@ -1797,7 +1797,7 @@ function SelSheet(p) {
   var items = p.opts.map(function (x) { return typeof x === 'string' ? { id: x, name: x } : x; }), cur = v[0];
   var kq = khongDau(q[0].trim()), loc = items.filter(function (x) { return !kq || khongDau(x.name + ' ' + (x.desc || '')).indexOf(kq) >= 0; }), ci = items.filter(function (x) { return x.id === cur; })[0];
   return h('div', { className: 'ph-selsh' }, h('span', { ref: anchor, hidden: true }),
-    h(T.SelectField, { label: p.label, labelVisible: true, required: p.req, goiYGiu: p.goiYGiu, placeholder: p.ph || ('Chọn ' + p.label), value: ci ? ci.name : undefined, open: o[0], onClick: function () { q[1](''); o[1](true); } }),
+    h(T.SelectField, { label: p.label, labelVisible: true, required: p.req, goiYGiu: p.goiYGiu, placeholder: p.ph || ('Chọn ' + p.label), value: ci ? ci.name : undefined, error: p.loi, open: o[0], onClick: function () { q[1](''); o[1](true); } }),
     o[0] && host ? h(LvSheet, { host: host, title: p.title || 'Chọn ' + p.label.charAt(0).toLowerCase() + p.label.slice(1), onClose: function () { o[1](false); },
       top: items.length > 10 || p.search ? h('div', { className: 'fx-search' }, Tf('Tìm', { icon: 'search', placeholder: 'Nhập để tìm', value: q[0], onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } })) : null },
       loc.length ? h(LvRows, { label: p.label, cur: cur, the: p.the, items: loc, onPick: function (id) { v[1](id); if (p.onChange) p.onChange(id); o[1](false); } }) : h('p', { className: 'ph-lv-empty' }, 'Không có mục khớp «' + q[0] + '».')) : null);
