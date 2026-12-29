@@ -2663,3 +2663,22 @@ R.unshift(['home|homeAll', '=Nộp đơn', function () { return laTC() ? 'draftN
   cmpThem('Hành động theo trạng thái (v207)', null, M, B); BASE.ykc1 = 'caseDetail';
   R.unshift([['1', '1Thieu', '1ThieuErr', '1Trung', '2', '2Moi', '2Err', '2Loi', '3', '3Rong', '3Err', '4', '4Da'].map(function (x) { return 'ykc' + x; }).join('|'), '=Lưu nháp', 'goSnack:caseDetail|Đã lưu nháp yêu cầu khác.', '.tp-appbar']);
 })();
+
+/* DEMO-VVZ (29-12-2026): màn trạng thái Vụ việc phục hồi phá sản */
+(function () {
+  var L = function (o) { return function () { return h(VvList, o); }; }, D = function (o) { return function () { return h(VvChiTiet, o); }; };
+  cmpThem('Theo dõi vụ án, vụ việc', null, {
+    proceedingsLoc: ['Vụ việc phục hồi phá sản – bộ lọc', L({ locMo: true })],
+    proceedingsRong: ['Vụ việc phục hồi phá sản – chưa có vụ việc', L({ rong: true })],
+    proceedingsKhop: ['Vụ việc phục hồi phá sản – không có vụ việc phù hợp', L({ q0: 'Hải Long' })],
+    proceedingsTai: ['Vụ việc phục hồi phá sản – đang tải', L({ tai: 'loading' })],
+    proceedingsLoi: ['Vụ việc phục hồi phá sản – không tải được', L({ tai: 'err' })],
+    proceedingDetailTao: ['Chi tiết vụ việc – gửi yêu cầu/đề nghị', D({ taoMo: true, ma: 'PS-2026-0001' })],
+    proceedingDetailChuyen: ['Chi tiết vụ việc – đã chuyển tòa', D({ ma: 'PS-2026-0003' })],
+    proceedingDetailKhoa: ['Chi tiết vụ việc – không tham gia lần thụ lý hiện tại', D({ ma: 'PS-2026-0004' })],
+    proceedingDetailTai: ['Chi tiết vụ việc – đang tải', D({ tai: 'loading' })],
+    proceedingDetailLoi: ['Chi tiết vụ việc – không tải được', D({ tai: 'err' })],
+    proceedingDetailKo: ['Chi tiết vụ việc – không tìm thấy', D({ tai: 'ko' })],
+    proceedingDetailQuyen: ['Chi tiết vụ việc – không có quyền xem', D({ tai: 'quyen' })]
+  }, { proceedingsLoc: 'records', proceedingsRong: 'records', proceedingsKhop: 'records', proceedingsTai: 'records', proceedingsLoi: 'records', proceedingDetailTao: 'proceedings', proceedingDetailChuyen: 'proceedings', proceedingDetailKhoa: 'proceedings', proceedingDetailTai: 'proceedings', proceedingDetailLoi: 'proceedings', proceedingDetailKo: 'proceedings', proceedingDetailQuyen: 'proceedings' });
+})();

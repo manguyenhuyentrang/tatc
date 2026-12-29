@@ -747,7 +747,7 @@ function TaoBtn(p) {
   React.useEffect(function () { if (!o[0] || !p.hl || !host) return; var t = setTimeout(function () { var e = hlRef.current, b = e && e.closest('.tp-dlg-body'); if (e && b) b.scrollTop = e.offsetTop - 8; }, 80); return function () { clearTimeout(t); }; }, [o[0], host]);
   return h(T.ActionBar, null, h('div', { className: 'tao-wrap tao-bar' }, h('span', { ref: anchor, hidden: true }),
     h(T.Button, Object.assign({ block: true, variant: 'tint', icon: 'plus' }, p.snack ? { 'data-pt-go': 'snack:' + p.snack } : { onClick: function () { o[1](true); } }), p.nhan || 'Tạo đơn liên quan đến vụ việc')),
-    o[0] && host ? h(LvSheet, { host: host, title: 'Chọn loại đơn cần tạo', onClose: function () { o[1](false); } },
+    o[0] && host ? h(LvSheet, { host: host, title: p.tieuDe || 'Chọn loại đơn cần tạo', onClose: function () { o[1](false); } },
       h('div', { className: 'tc3 tc4' }, p.groups.map(function (g) { /* v603: PA A/A2/M1 */
         var hl = p.hl === g[0];
         return h('section', { key: g[0], ref: hl ? hlRef : undefined, className: hl ? 'tc3-hl' : null }, h('p', { className: 'tc-gh' }, g[0], hl ? h('span', { className: 'tc3-hl-t' }, ' · Nộp đơn đề nghị hoãn phiên tòa tại đây') : null), h('ul', { className: 'tc3-l' }, g[2].map(function (x) {

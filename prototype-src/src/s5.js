@@ -8471,11 +8471,11 @@ function VaDt(o) {
     can(b.__va6); b.__va6 = true;
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(function () { can(false); }); /* phông chữ tải xong mới đo đúng */
   }, [o.tab]);
-  return h(Phone, { cls: 'ph-hd' }, h(T.AppBar, { variant: 'plain', title: 'Chi tiết vụ án', onBack: noop }),
+  return h(Phone, { cls: 'ph-hd' }, h(T.AppBar, { variant: 'plain', title: o.tieuDe || 'Chi tiết vụ án', onBack: noop }),
     h(Body, { cls: 'ph-plain ph-steps dt-body va6' },
       h('section', { className: 'dt-head dt-head-don ctd' }, o.head),
       o.pre || o.viec.length ? h('section', { className: 'dt-pre va4-pre' }, o.pre || null, o.viec.length ? h(DqViec, { t: 'Việc cần làm', viec: o.viec }) : null) : null,
-      h('div', { className: 'dt-tabs', ref: tabsRef }, h(T.Tabs, { label: 'Nội dung chi tiết vụ án', value: o.tab, onChange: o.setTab, items: o.tabs })),
+      h('div', { className: 'dt-tabs', ref: tabsRef }, h(T.Tabs, { label: o.nhanTab || 'Nội dung chi tiết vụ án', value: o.tab, onChange: o.setTab, items: o.tabs })),
       o.render(o.tab)),
     o.foot || null);
 }
@@ -11283,3 +11283,231 @@ vaGoiYs = function (ks) {
   }))];
 };
 VA_TL_DS.forEach(function (r) { if (r[3] === 'Biên nhận BN-2026-0105') r[3] += ' · Người nộp: Bạn'; if (r[1].indexOf('Sao gửi bởi') === 0) { r[1] += ' · ' + r[2]; r[2] = ''; } });
+
+/* ===== DEMO-VVZ (29-12-2026): Vụ việc phục hồi phá sản và Chi tiết vụ việc theo mẫu Vụ án, vụ việc của tôi; nội dung theo web develop 29-12 (/vu-viec, 7 tab) ===== */
+VV = [
+  { ma: 'PS-2026-0001', lv: 'PS', loai: 'Phá sản', tt: ['Đang giải quyết', 'info'], t: 'Công ty TNHH Thương mại Minh Phát', mst: '0100000123', vt: 'Người yêu cầu', cap: [['Sơ thẩm', 'cur']], toa: COURT1, thuLy: '15-10-2026', nop: '08-10-2026', don: 'TN-20261008-0004', viec: 3, han: '04-11-2026', go: 'proceedingDetail' },
+  { ma: 'PS-2026-0002', lv: 'PS', loai: 'Phục hồi', tt: ['Đang giải quyết', 'info'], t: 'Công ty Cổ phần Xây dựng Hòa Bình An', mst: '0100000268', vt: 'Người yêu cầu', cap: [['Sơ thẩm', 'cur']], toa: COURT1, thuLy: '02-10-2026', nop: '25-09-2026', don: '[Mã tiếp nhận]', go: 'proceedingDetail' },
+  { ma: 'PS-2026-0003', lv: 'PS', loai: 'Phá sản', tt: ['Đang giải quyết', 'info'], t: 'Hợp tác xã Nông nghiệp Đông Anh', mst: '0100000345', vt: 'Người yêu cầu', cap: [['Sơ thẩm', 'cur']], toa: VA_TOA_KV3, thuLy: '12-10-2026', nop: '14-09-2026', don: '[Mã tiếp nhận]', viec: 1, han: '20-11-2026', truoc: { ma: 'PS-2026-0006', toa: COURT1, ngay: '24-09-2026' }, go: 'proceedingDetail' },
+  { ma: 'PS-2026-0004', lv: 'PS', loai: 'Phá sản', tt: ['Đang giải quyết', 'info'], t: 'Công ty TNHH Vận tải Sao Mai', mst: '0100000417', vt: 'Người đại diện theo ủy quyền', vtCt: 'Người đại diện của đương sự', cap: [['Sơ thẩm', 'cur']], toa: VA_TOA_KV3, thuLy: '28-09-2026', nop: '18-08-2026', don: '[Mã tiếp nhận]', khoa: 1, truoc: { ma: 'PS-2026-0004', toa: COURT1, ngay: '25-08-2026' }, go: 'proceedingDetail' },
+  { ma: 'PS-2026-0005', lv: 'PS', loai: 'Phá sản', tt: ['Bản án/quyết định có hiệu lực pháp luật', 'success'], t: 'Công ty TNHH Dệt may Phú Hưng', mst: '0100000582', vt: 'Người yêu cầu', cap: [['Sơ thẩm', 'done']], toa: COURT1, thuLy: '12-05-2026', nop: '04-05-2026', don: '[Mã tiếp nhận]', go: 'proceedingDetail' }];
+VV_LOC = [['loai', 'Loại vụ việc', ['Tất cả loại vụ việc', 'Phá sản', 'Phục hồi']], ['tt', 'Trạng thái', VA_LOC[2][2].slice(0, -1)], ['vt', 'Vai trò', ['Tất cả vai trò', 'Người đại diện theo ủy quyền', 'Người yêu cầu']]];
+function vvMo(v, tab) { return function () { window.__vvSel = v.ma; window.__vvTab = tab || null; }; }
+function vvGach(s) { return s.replace(/ \/ /g, '/'); }
+
+/* ---------- Danh sách ---------- */
+/* khối nhắc việc cuối thẻ: "n việc cần làm", "Hạn gần nhất dd-mm-yyyy" (người dùng đổi chữ 29-12), chạm mở tab Việc cần làm */
+function VvViecCuoi(v) {
+  return h('div', { className: 'qd-c-f vvk' }, h('button', { type: 'button', className: 'vvk-b', 'data-pt-go': 'proceedingDetail', onClickCapture: vvMo(v, 'yc') }, h(T.Icon, { name: 'clock' }), h('b', null, v.viec + ' việc cần làm'),
+    h('span', { className: 'vvk-han' }, 'Hạn gần nhất ' + v.han), h('span', { className: 'vkd-chv', 'aria-hidden': 'true' }, h(T.Icon, { name: 'chevronRight' }))));
+}
+function VvCard(p) {
+  var v = p.v;
+  var rows = [['Mã hồ sơ', vaSo(vaMaDd(v))], ['Loại vụ việc', v.loai], ['Vai trò', v.vt], v.khoa ? null : ['Lần thụ lý hiện tại', vaSo(v.ma)], ['Tòa án', v.toa]].filter(Boolean); /* 29-12: người dùng bỏ dòng Thụ lý, Nộp đơn; gộp MST vào tên */
+  return h('li', { className: 'qd-c qc va5-c vvz-c', 'data-ma': v.ma },
+    h('button', { type: 'button', className: 'ph-mail2-hit', 'aria-label': 'Xem chi tiết vụ việc ' + v.t, 'data-pt-go': v.go, onClickCapture: vvMo(v) }),
+    v.khoa ? null : h('div', { className: 'qc-top va-mau-top' }, VaNhanTT(v)),
+    h('div', { className: 'qc-th' }, h('b', { className: 'qc-t' }, vaSo(v.mst), ' - ' + v.t)),
+    h('dl', { className: 'qc-ben' }, rows.map(function (r) { return h('div', { key: r[0] }, h('dt', null, r[0] + ':'), h('dd', null, r[1])); })),
+    v.khoa ? h('div', { className: 'qd-c-f' }, vazCuoi('', 'lock', 'Bạn không tham gia lần thụ lý hiện tại'))
+      : v.viec ? VvViecCuoi(v) : null);
+}
+/* dải nhắc việc cần làm: mở vụ việc có hạn gần nhất ở tab Việc cần làm; web không có nút đóng */
+function VvBan(ds) {
+  var co = ds.filter(function (v) { return v.viec; }).sort(function (a, b) { return vaNgay(a.han) - vaNgay(b.han); }); if (!co.length) return null;
+  var n = co.reduce(function (s, v) { return s + v.viec; }, 0);
+  return h('section', { className: 'ckb qbx-b vaz-pb vvz-pb', role: 'status' }, h('span', { className: 'qbx-ic', 'aria-hidden': 'true' }, h(T.Illustration, { name: 'nhacViec' })),
+    h('div', { className: 'ckb-tx' }, h('p', { className: 'qbx-p' }, h('b', null, 'Bạn có ' + n + ' việc cần làm.'), ' Hạn gần nhất ' + co[0].han + '. ',
+      h('button', { type: 'button', className: 'qd-band-link', 'data-pt-go': 'proceedingDetail', onClickCapture: vvMo(co[0], 'yc') }, 'Xem việc cần làm →'))));
+}
+function VvList(p) {
+  var lc = React.useState(Object.assign({ loai: 0, tt: 0, vt: 0 }, p.loc0 || {})), q = React.useState(p.q0 || ''), sh = React.useState(!!p.locMo), anchor = React.useRef(null), host = useHost(anchor);
+  var v = lc[0], L = VV_LOC, tk = khongDau(q[0].trim()), soLoc = ['loai', 'tt', 'vt'].filter(function (k) { return v[k]; }).length, coVv = !p.rong;
+  var ds = (coVv ? VV : []).filter(function (x) { return (!tk || khongDau([x.ma, vaMaDd(x), x.t, x.mst].join(' ')).indexOf(tk) >= 0) && (!v.loai || x.loai === L[0][2][v.loai]) && (!v.tt || x.tt[0] === L[1][2][v.tt]) && (!v.vt || x.vt === L[2][2][v.vt]); });
+  return h(Phone, { cls: 'ph-hd qh-ph' }, h('span', { ref: anchor, hidden: true }),
+    h('header', { className: 'qh' + HdCls() }, h('button', { type: 'button', className: 'tp-icon-btn qh-back', 'aria-label': 'Quay lại', 'data-pt-go': 'back' }, h(T.Icon, { name: 'chevronLeft' })),
+      h('div', { className: 'qh-sel qh-tt' }, h('span', null, h('b', null, 'Vụ việc phục hồi phá sản')))),
+    h(Body, { cls: 'ph-plain va6-l' },
+      coVv ? h('div', { className: 'nv-stick qd-stick' }, h('div', { className: 'ph-ibar tl-ibar' },
+        h('div', { className: 'fx-search' }, Tf('Tìm kiếm vụ việc', { icon: 'search', placeholder: 'Tìm theo mã hồ sơ vụ việc, tên doanh nghiệp, mã số thuế…', value: q[0], maxLength: 100, onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } })),
+        h('button', { type: 'button', className: 'sf-pill' + (soLoc ? ' sf-on' : ''), 'aria-label': soLoc ? 'Bộ lọc, đang lọc ' + soLoc + ' điều kiện' : 'Bộ lọc', onClick: function () { sh[1](true); } }, h(T.Icon, { name: 'filter' }), 'Bộ lọc', soLoc ? h('span', { className: 'sf-badge tp-num', 'aria-hidden': 'true' }, soLoc) : null))) : null,
+      coVv && !p.tai ? VvBan(VV) : null,
+      p.tai === 'loading' ? VaTai('Đang tải danh sách vụ việc…') : p.tai === 'err' ? VaLoi('Không tải được danh sách vụ việc.')
+        : ds.length ? h('ul', { className: 'qd-list' }, ds.map(function (x) { return h(VvCard, { key: x.ma, v: x }); }))
+        : h(T.EmptyState, { goc: true, variant: 'center', icon: 'folder', title: coVv ? 'Không có vụ việc phù hợp.' : 'Bạn chưa tham gia vụ việc phá sản, phục hồi nào.', text: coVv ? undefined : 'Vụ việc hiện ở đây sau khi Tòa án đồng bộ hồ sơ.' })),
+    sh[0] && host ? h(VaLocSheet, { host: host, L: L, loc: v, onClose: function () { sh[1](false); }, onApply: function (x) { lc[1](x); sh[1](false); } }) : null);
+}
+Proceedings = function (p) { return h(VvList, p && p.vvz ? p : {}); };
+
+/* ---------- Chi tiết: dữ liệu ---------- */
+var VV_XXL = 'Đề nghị xem xét lại quyết định mở/không mở thủ tục phá sản', VV_CHUA = 'snack:Chức năng đang được phát triển';
+/* các lần thụ lý, mới nhất trước; lần không tham gia chỉ có Tòa án, số và ngày thụ lý */
+function vvLan(v) {
+  var ds = [{ ma: v.khoa ? null : v.ma, toa: v.toa, ngay: v.thuLy, ht: 1, tg: !v.khoa }];
+  if (v.truoc) ds.push({ ma: v.truoc.ma, toa: v.truoc.toa, ngay: v.truoc.ngay, tg: true });
+  return ds;
+}
+/* văn bản tống đạt của từng lần: tên theo danh mục biểu mẫu */
+function vvVb(v, ma) {
+  var tl = 'Thông báo về việc thụ lý đơn yêu cầu áp dụng thủ tục ' + (v.loai === 'Phục hồi' ? 'phục hồi' : 'phá sản'), tp = 'Thẩm phán [Họ tên]', so = '[Số quyết định]', sb = '[Số thông báo]';
+  if (v.truoc && ma === v.truoc.ma) return [{ t: 'Thông báo yêu cầu chuyển đơn', so: sb, nhan: v.khoa ? '15-09-2026' : '05-10-2026', bh: tp }, { t: tl, so: sb, nhan: v.truoc.ngay, bh: tp }];
+  if (v.loai === 'Phục hồi') return [{ t: 'Quyết định chỉ định Quản tài viên, doanh nghiệp quản lý, thanh lý tài sản', so: so, nhan: '12-10-2026', bh: tp }, { t: tl, so: sb, nhan: v.thuLy, bh: tp }];
+  if (v.truoc) return [{ t: 'Quyết định triệu tập hội nghị chủ nợ', so: so, nhan: '30-10-2026', bh: tp, moi: 1, viec: 'Tham dự tại [Địa điểm]', han: '20-11-2026 08:30' }, { t: tl, so: sb, nhan: v.thuLy, bh: tp }];
+  if (v.ma === 'PS-2026-0005') return [{ t: 'Quyết định tuyên bố doanh nghiệp, hợp tác xã phá sản', so: so, nhan: '20-08-2026', bh: tp, han: '30-08-2026', qua: 1 }, { t: tl, so: sb, nhan: v.thuLy, bh: tp }];
+  return [
+    { t: 'Quyết định triệu tập hội nghị chủ nợ', so: so, nhan: '30-10-2026', bh: tp, moi: 1, viec: 'Tham dự tại [Địa điểm]', han: '20-11-2026 08:30' },
+    { t: 'Quyết định mở thủ tục phá sản', so: so, nhan: '28-10-2026', bh: tp, moi: 1, viec: VV_XXL, th: 'xxl1', han: '12-11-2026', btns: [[VV_XXL, 'xxl1'], ['Gửi giấy đòi nợ', VV_CHUA]] },
+    { t: 'Quyết định chỉ định Quản tài viên, doanh nghiệp quản lý, thanh lý tài sản', so: so, nhan: '28-10-2026', bh: tp },
+    { t: 'Thông báo nộp tiền tạm ứng chi phí phá sản/phục hồi', so: sb, nhan: '26-10-2026', bh: tp, viec: 'Nộp tiền 5.000.000 đ (thông báo [Mã thông báo])', han: '04-11-2026', gap: 'Còn 2 ngày' },
+    { t: tl, so: sb, nhan: v.thuLy, bh: tp }];
+}
+function vvViec(v) { return v.khoa ? [] : vvVb(v, v.ma).filter(function (x) { return x.viec; }).sort(function (a, b) { return vaNgay(a.han) - vaNgay(b.han); }); }
+/* đơn, văn bản của từng lần: [tên, trạng thái, mã tiếp nhận, ngày nộp, người nộp, văn bản căn cứ, nút] */
+function vvDon(v, ma) {
+  var goc = { t: v.loai === 'Phục hồi' ? 'Đơn yêu cầu áp dụng thủ tục phục hồi' : 'Đơn yêu cầu mở thủ tục phá sản', tt: ['Đơn gốc', 'success'], ma: v.don, ngay: v.nop, nguoi: 'Hoàng Dương', cc: '—', xem: 'psDonDetail' };
+  if (v.truoc) return [goc];
+  if (v.ma !== 'PS-2026-0001') return [goc];
+  return [
+    { t: 'Đề nghị thay đổi Thẩm phán', tt: ['Nháp', 'neutral'], ma: '—', ngay: '01-11-2026', nguoi: 'Bạn', cc: 'Tự khởi tạo', soan: VV_CHUA },
+    { t: 'Yêu cầu áp dụng biện pháp khẩn cấp tạm thời', tt: ['Đã gửi, chờ Tòa án xử lý', 'info'], ma: '[Số tiếp nhận]', ngay: '20-10-2026', nguoi: 'Bạn', cc: '—' }, goc];
+}
+function vvTl(v, ma) {
+  var ds = [{ t: 'Giấy tờ chứng minh khoản nợ đến hạn', nguon: 'Đơn', ngay: v.nop, phu: 'Bản sao có chứng thực' }, { t: 'Giấy tờ về tư cách pháp lý của người yêu cầu', nguon: 'Đơn', ngay: v.nop, phu: 'Bản sao có chứng thực' }];
+  if (v.ma === 'PS-2026-0001') ds.unshift({ t: '[Tên tệp đính kèm]', nguon: 'Tòa án cung cấp', ngay: '28-10-2026', phu: 'Quyết định mở thủ tục phá sản · Số [Số quyết định]' });
+  return ds;
+}
+/* văn bản tự khởi tạo của người tham gia thủ tục, nhóm theo web; dòng chưa đủ điều kiện thì ẩn */
+function vvTao(v) {
+  if (v.khoa) return [];
+  var ps = v.loai === 'Phá sản', G = [];
+  if (ps) G.push(['Yêu cầu biện pháp khẩn cấp tạm thời, giao dịch vô hiệu', 'xanh', [['Yêu cầu áp dụng biện pháp khẩn cấp tạm thời', 'bp1', 'shield'], ['Yêu cầu tạm đình chỉ thực hiện hợp đồng', VV_CHUA, 'file']]]);
+  G.push(['Đề nghị thay đổi người tiến hành thủ tục, khiếu nại', 'vang', [['Đề nghị thay đổi Quản tài viên', VV_CHUA, 'swap', 'Gửi đến: Thẩm phán được phân công'], ['Đề nghị thay đổi Thẩm phán', VV_CHUA, 'swap', 'Gửi đến: Chánh án Tòa án đang giải quyết'], ['Khiếu nại, tố cáo quyết định, hành vi của người tiến hành thủ tục', VV_CHUA, 'message', 'Gửi đến: Tòa án đang giải quyết']]]);
+  G.push(['Đề nghị hòa giải, giải quyết tranh chấp', 'luc', [['Đề nghị Quản tài viên tiến hành hòa giải', VV_CHUA, 'scale', 'Gửi đến: Quản tài viên, doanh nghiệp quản lý, thanh lý tài sản']].concat(ps ? [['Đề nghị Thẩm phán hòa giải tranh chấp về tài sản', VV_CHUA, 'scale', 'Gửi đến: Thẩm phán được phân công']] : [])]);
+  return G;
+}
+
+/* ---------- Chi tiết: đầu màn ---------- */
+function vvSoDs(v) { return 2; }
+function VvHead(p) {
+  var v = p.v, rows = (v.khoa ? [] : [['Lần thụ lý hiện tại', vaSo(v.ma)]]).concat([['Vai trò của bạn', v.vtCt || v.vt],
+    /* web chỉ mở được đơn do chính tài khoản tạo */
+    ['Từ đơn', v.khoa ? vaSo(v.don) : h('button', { type: 'button', className: 'gdx-lk tp-num', 'aria-label': 'Xem đơn ' + v.don, 'data-pt-go': 'psDonDetail' }, v.don)],
+    ['Hồ sơ vụ việc', vvSoDs(v) + ' đương sự · ' + vvVb(v, v.khoa ? v.truoc.ma : v.ma).length + ' văn bản tống đạt']]);
+  return h(F, null, h('p', { className: 'dt-meta' }, h('span', { className: 'vk-tag vaz-loai' }, v.loai), vaSo(vaMaDd(v))), h('h1', null, v.t),
+    h('div', { className: 'dt-badges' }, VaNhanTT(v)),
+    h('div', { className: 'gdx-tt' }, h('dl', { className: 'ph-rvkv' }, rows.map(function (r) { return h('div', { key: r[0] }, h('dt', null, r[0]), h('dd', null, r[1])); }))));
+}
+function vvBan(v) {
+  var ds = [], toaMoi = v.truoc && v.toa !== v.truoc.toa;
+  if (toaMoi) ds.push(['xanh', 'swap', 'Vụ việc đã chuyển tòa.', 'Tòa án đang giải quyết: ' + v.toa + '. Văn bản, đơn của lần trước vẫn xem được qua bộ lọc Lần thụ lý.']);
+  if (v.khoa) ds.push(['xam', 'lock', 'Bạn không tham gia lần thụ lý hiện tại', 'Bạn xem được văn bản, đơn của lần thụ lý bạn đã tham gia; không gửi được văn bản mới.']);
+  return ds.length ? ds.map(function (b) { return h('section', { key: b[2], className: 'vaz-ban vaz-ban-' + b[0], role: 'status' }, h(T.Icon, { name: b[1] }), h('div', null, h('b', null, b[2]), h('p', null, b[3]))); }) : null;
+}
+
+/* ---------- Chi tiết: các tab ---------- */
+var VV_TABS = [['tc', 'Thông tin chung'], ['yc', 'Việc cần làm'], ['td', 'Văn bản tống đạt'], ['tl', 'Tài liệu, chứng cứ'], ['don', 'Đơn trong vụ việc'], ['tt', 'Lịch sử vụ việc'], ['ltl', 'Các lần thụ lý']];
+var VV_KHOA = 'Bạn không tham gia lần thụ lý hiện tại';
+function vvKhoa(t) { return h('p', { className: 'va5-khoa' }, h(T.Icon, { name: 'lock' }), h('span', null, t)); }
+function VvTabTc(v) {
+  var ps = v.loai === 'Phá sản', nd = (ps ? 'Yêu cầu mở thủ tục phá sản đối với ' : 'Yêu cầu áp dụng thủ tục phục hồi đối với ') + v.t + '.', lan = vvLan(v), ma = v.khoa ? v.truoc.ma : v.ma;
+  var ds = [{ ten: 'Hoàng Dương', ban: true, vt: v.vt === 'Người yêu cầu' ? v.vt : 'Người yêu cầu', rows: [['Số CCCD', vaSo('001090012345')], ['Điện thoại', vaSo('0912345678')], ['Ngày sinh', '—'], ['Giới tính', 'Nam'], ['Quốc tịch', 'Việt Nam'], ['Địa chỉ', 'Số 8 Phạm Hùng, Phường Từ Liêm, Thành phố Hà Nội']] },
+    { ten: v.t, vt: 'Người bị yêu cầu', rows: [['Mã số thuế', vaSo(v.mst)], ['Điện thoại', '—'], ['Loại hình', '—'], ['Lĩnh vực', '—'], ['Quy mô', '—'], ['Niêm yết', '—'], ['Người đại diện', '[Họ tên]'], ['Địa chỉ', '—']] }];
+  if (v.khoa) ds[0].ban = false, ds[0].ten = '[Họ tên]', ds[0].rows = ds[0].rows.map(function (r) { return [r[0], '—']; });
+  var gach = function (r) { return r[1] === '—' ? [r[0], h('span', null, '—')] : r; }; /* giữ dấu — của web */
+  ds.forEach(function (d) { d.rows = d.rows.map(gach); });
+  var ban = ds.filter(function (d) { return d.ban; }), khac = ds.filter(function (d) { return !d.ban; }), yc = ps ? ['Mở thủ tục phá sản đối với ' + v.t, '[Yêu cầu khác của người nộp đơn]'] : ['Áp dụng thủ tục phục hồi đối với ' + v.t];
+  var che = h('small', null, h(T.Icon, { name: 'lock' }), h('span', null, 'Một số thông tin của đương sự khác được che theo quy định bảo vệ dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP); dấu "—" là chưa có dữ liệu.'));
+  return h(F, null,
+    FCard('Nội dung vụ việc', h('dl', { className: 'kcx-nd vvz-nd' }, h('div', null, h('dd', null, h('p', null, nd))),
+      h('div', null, h('dt', null, 'Yêu cầu Tòa án giải quyết'), h('dd', null, h('ol', { className: 'vvz-yc' }, yc.map(function (x, i) { return h('li', { key: i }, h('span', { className: 'tp-num', 'aria-hidden': 'true' }, i + 1 + '.'), h('span', null, x)); }))))), true),
+    /* thẻ đương sự như Chi tiết vụ án: thẻ của bạn mở sẵn, đương sự khác thu gọn */
+    FCard('Các bên đương sự', h('div', { className: 'dq-cb-ds dq-cb-va va6-ds vvz-ds' }, ban.map(VazDs),
+      h('div', { className: 'vds-oh' }, ban.length ? h('b', null, 'Đương sự khác (' + khac.length + ')') : null, che), h('div', { className: 'vds-ds' }, khac.map(VazDs))), true),
+    FCard('Người đại diện', h('div', { className: 'dq-cb-ds dq-cb-va va6-ds' }, h('div', { className: 'vds-ds' }, VazDs({ ten: v.khoa ? 'Hoàng Dương' : '[Họ tên]', ban: !!v.khoa, mo: true, vt: v.khoa ? 'Người đại diện theo ủy quyền' : 'Người đại diện theo pháp luật', rows: [gach(['Số thẻ luật sư', '—']), ['Đại diện cho', v.khoa ? '[Họ tên]' : v.t]] }))), true),
+    FCard('Tòa án và Thẩm phán', VaKV([['Tòa án đang giải quyết', v.toa], ['Thẩm phán', '[Họ tên]']]), true),
+    FCard('Định danh và tình trạng vụ việc', VaKV([['Mã hồ sơ vụ việc', vaSo(vaMaDd(v))]].concat(v.khoa ? [] : [['Mã vụ việc (lần thụ lý hiện tại)', vaSo(v.ma)]], [['Loại vụ việc', v.loai], ['Số thụ lý', vaSo('[Số thụ lý]')], ['Trạng thái', v.tt[0]], ['Vai trò của bạn', v.vtCt || v.vt], ['Cập nhật lúc', vaSo('30-10-2026 09:15')]])), true),
+    v.ma === 'PS-2026-0001' ? FCard('Vụ việc liên quan', h('button', { type: 'button', className: 'vaz-vu vvz-lq', 'data-pt-go': 'proceedingDetail', 'aria-label': 'Mở vụ việc PS-2026-0002', onClickCapture: vvMo(VV[1]) }, h('span', { className: 'vaz-vu-tx' }, h('b', { className: 'tp-num' }, 'PS-2026-0002'), h('small', null, 'Phục hồi')), h(T.Icon, { name: 'chevronRight' })), true) : null);
+}
+function VvTabYc(v) {
+  var ds = vvViec(v), G = vvTao(v);
+  return h(F, null,
+    FCard('Việc cần làm theo văn bản Tòa án', ds.length ? h('ul', { className: 'qd-list dt-qc' }, ds.map(function (x) {
+      return VaThe({ k: x.t, cls: 'va6-ba vvz-viec' + (x.gap ? ' vvz-gap' : ''), t: x.viec, phu: ['Theo ' + x.t + ' số ' + x.so],
+        them: VbViec({ han: x.gap || 'Hạn ' + x.han, btns: [x.th ? ['Thực hiện', x.th, 'primary'] : ['Xem văn bản', 'mailDetail', 'tonal']] }) });
+    })) : vazRong('Không có việc phải làm. Khi Tòa án gửi văn bản yêu cầu, việc cần làm hiện ở đây và trong Hộp thư.'), true),
+    FCard('Văn bản bạn có thể gửi', v.khoa ? vvKhoa(VV_KHOA) : h('div', { className: 'vvz-gui' }, G.map(function (g) {
+      return h('div', { key: g[0] }, h('p', { className: 'vaz-nhom' }, g[0]), h('div', { className: 'va6-act' }, g[2].map(function (x) {
+        return h('button', { key: x[0], type: 'button', 'data-pt-go': x[1] }, h('span', null, h('b', null, x[0])), h('span', { className: 'va-actd-go', 'aria-hidden': 'true' }, h(T.Icon, { name: 'plus' })));
+      })));
+    })), true));
+}
+/* ô lọc Lần thụ lý dùng chung cho bốn tab; mặc định lần hiện tại, không có mặt ở lần đó thì lần đã tham gia */
+function VvLanTab(o) {
+  var v = o.v, co = vvLan(v).filter(function (x) { return x.tg; }), l = React.useState(co[0].ma), chon = l[0] === '*' ? co : co.filter(function (x) { return x.ma === l[0]; });
+  var it = co.map(function (x) { return { id: x.ma, name: x.ma + (x.ht ? ' (hiện tại)' : '') }; }).concat(co.length > 1 ? [{ id: '*', name: 'Tất cả lần thụ lý' }] : []);
+  return h(F, null, h('div', { className: 'va5-locs va5-lan-locs' }, h('div', { className: 'va5-lan-nhan' }, 'Lần thụ lý (mã vụ việc)'), h(VaDonLoc, { title: 'Lần thụ lý', v: l[0], onPick: l[1], items: it })), o.r(chon, l[0] === '*'));
+}
+function vvGop(chon, f) { return chon.reduce(function (a, l) { return a.concat(f(l.ma).map(function (x) { return Object.assign({}, x, { lan: l.ma, ht: l.ht }); })); }, []); }
+function vvLanDong(x, tat) { return tat ? h('small', null, 'Lần thụ lý ', vaSo(x.lan)) : null; }
+function VvTabTd(v, chon, tat) {
+  var ds = vvGop(chon, function (ma) { return vvVb(v, ma); });
+  if (!ds.length) return KcKhoiThe('Văn bản tống đạt', vazRong('Không có văn bản ở lần thụ lý đã chọn.'));
+  return KcKhoiThe('Văn bản tống đạt', h('ul', { className: 'vb1' }, ds.map(function (x) {
+    var i = vbReg({ t: x.t, so: x.so, tg: x.nhan, moi: x.moi }), moi = !IB_X[i].doc, nut = v.khoa || !x.ht || x.qua ? [] : x.btns || [];
+    return h('li', { key: x.lan + x.t, className: 'ib-c dq-vb' + (moi ? ' ib-un' : '') },
+      h('button', { type: 'button', className: 'ph-mail2-hit', 'aria-label': x.t + (moi ? '. Chưa đọc' : ''), 'data-pt-go': 'mailDetail', onClickCapture: function () { window.__ibSel = 1000 + i; } }),
+      h('b', null, moi ? h('i', { className: 'ib-dot', 'aria-hidden': 'true' }) : null, x.t),
+      h('small', null, 'Số ' + x.so + ' · Ngày nhận ' + x.nhan), h('small', null, 'Ban hành: ' + x.bh + (x.han ? '' : ' · Để biết')), vvLanDong(x, tat),
+      x.han ? VbViec({ han: (x.qua ? 'Đã quá hạn ' : 'Hạn ') + x.han, het: x.qua, btns: nut.map(function (b, n) { return [b[0], b[1], n ? 'secondary' : 'primary']; }) }) : null);
+  })));
+}
+function VvTabTl(v, chon, tat) {
+  var ds = vvGop(chon, function (ma) { return vvTl(v, ma); });
+  return KcKhoiThe('Tài liệu, chứng cứ', ds.length ? h('ul', { className: 'qd-list dt-qc' }, ds.map(function (x, i) {
+    return VaThe({ k: i, t: x.t, phu: [x.phu, x.nguon + ' · ' + x.ngay, tat ? h('span', null, 'Lần thụ lý ', vaSo(x.lan)) : null], nut: h(F, null, XemTep(x.t), IcoBtn('download', 'Tải về ' + x.t, 'snack:Đã tải về ' + x.t)) });
+  })) : vazRong('Chưa có tài liệu, chứng cứ.'));
+}
+function VvTabDon(v, chon, tat) {
+  var ds = vvGop(chon, function (ma) { return vvDon(v, ma); });
+  return KcKhoiThe('Đơn trong vụ việc', ds.length ? h('ul', { className: 'qd-list dt-qc' }, ds.map(function (x, i) {
+    var ma = x.ma === '—' ? null : x.ma;
+    return VaThe({ k: i, cls: 'vvz-don', t: x.t, nhan: h('span', { className: 'qd-tinh qc-tinh va-st-du qd-tinh-' + x.tt[1] }, h('span', { className: 'qc-tinh-tx' }, x.tt[0])),
+      phu: [ma ? h('span', { className: 'tp-num' }, ma + ' · ' + x.ngay) : 'Ngày nộp ' + x.ngay, 'Người nộp: ' + x.nguoi, x.cc === '—' ? null : 'Văn bản căn cứ: ' + x.cc, tat ? h('span', null, 'Lần thụ lý ', vaSo(x.lan)) : null],
+      nut: x.soan ? IcoBtn('pen', 'Tiếp tục ' + x.t, x.soan) : x.xem ? IcoBtn('eye', 'Xem đơn ' + x.t, x.xem) : null });
+  })) : vazRong('Không có đơn ở lần thụ lý đã chọn.'));
+}
+function VvTabTt(v, chon, tat) {
+  var ds = vvGop(chon, function (ma) { return vvVb(v, ma).map(function (x) { return { t: x.t, ngay: x.nhan, mo: x.bh + ' → Bạn' }; }).concat(vvDon(v, ma).filter(function (x) { return !x.soan; }).map(function (x) { return { t: x.nguoi === 'Bạn' ? 'Bạn gửi: ' + x.t : x.nguoi + ' gửi: ' + x.t, ngay: x.ngay, mo: x.nguoi === 'Bạn' ? 'Số tiếp nhận ' + x.ma : 'Mã ' + x.ma, di: 1 }; })); })
+    .sort(function (a, b) { return vaNgay(b.ngay) - vaNgay(a.ngay); });
+  return KcKhoiThe('Lịch sử vụ việc', h(F, null, h('p', { className: 'vvz-tths' }, h('span', null, 'Trạng thái hiện tại:'), VaNhanTT(v)),
+    ds.length ? h('ol', { className: 'g1 g1s vvz-ls' }, ds.map(function (x, i) {
+      return h('li', { key: i, className: 'g1-2' + (i === 0 ? ' g1-now' : '') }, h('time', { className: 'g1-t2 tp-num' }, h('b', null, x.ngay)), h('span', { className: 'g1-dot', 'aria-hidden': 'true' }),
+        h('div', { className: 'g1-c' }, h('b', null, x.t), h('small', null, x.mo), tat ? h('small', null, 'Lần ', vaSo(x.lan)) : null));
+    })) : vazRong('Chưa có văn bản hay đơn nào ở lần thụ lý đã chọn.')));
+}
+function VvTabLtl(v) {
+  var ds = vvLan(v);
+  return h(F, null, ds.map(function (l, i) {
+    return h(F, { key: i }, FCard(h('span', { className: 'va6-cap' }, h('span', null, 'Lần thụ lý ' + (ds.length - i)), i === 0 ? h(T.StatusBadge, { tone: 'info', icon: false }, 'Hiện tại') : v.khoa && l.tg ? h(T.StatusBadge, { tone: 'info', icon: false }, 'Đang xem') : null),
+      h(F, null, VaKV([['Tòa án', l.toa]].concat(l.tg ? [['Mã vụ việc', vaSo(l.ma)]] : [], [['Số thụ lý', vaSo('[Số thụ lý]')], ['Ngày thụ lý', vaSo(l.ngay)]])), l.tg ? null : vvKhoa('Bạn không tham gia lần thụ lý này')), true));
+  }));
+}
+function VvChiTiet(p) {
+  p = p || {};
+  var v = VV.filter(function (x) { return x.ma === (p.ma || window.__vvSel); })[0] || VV[0];
+  var tb = React.useState(function () { var t = p.tab0 || window.__vvTab || 'tc'; window.__vvTab = null; return t; });
+  if (p.tai) return h(Phone, { cls: 'ph-hd' }, h(T.AppBar, { variant: 'plain', title: 'Chi tiết vụ việc', onBack: noop }), h(Body, { cls: 'ph-plain dt-body va6 vvz-tt' },
+    p.tai === 'loading' ? VaTai('Đang tải thông tin hồ sơ…') : p.tai === 'err' ? VaLoi('Không tải được thông tin hồ sơ.')
+      : h('div', { className: 'va4-loi-k' }, h(T.EmptyState, { goc: true, variant: 'center', icon: 'alert', title: p.tai === 'quyen' ? 'Bạn không có quyền xem vụ việc này.' : 'Không tìm thấy vụ việc.', className: 'nv-err' }))));
+  var viec = vvViec(v), G = vvTao(v);
+  var tabs = VV_TABS.map(function (t) { return { key: t[0], label: t[0] === 'yc' && viec.length ? h(F, null, t[1], h('i', { className: 'va4-tdot', role: 'img', 'aria-label': 'Có ' + viec.length + ' việc cần làm' })) : t[1] }; });
+  return h(VaDt, { key: v.ma, tieuDe: 'Chi tiết vụ việc', nhanTab: 'Nội dung vụ việc', tab: tb[0], setTab: tb[1], tabs: tabs, head: h(VvHead, { v: v }), ban: vvBan(v), viec: [] /* 29-12: người dùng bỏ ô nhắc việc ở đầu màn; tab Việc cần làm có chấm báo */, pre: null,
+    foot: tb[0] === 'tc' && G.length ? h(TaoBtn, { groups: G, nhan: 'Gửi yêu cầu/đề nghị', tieuDe: 'Gửi yêu cầu/đề nghị', open: !!p.taoMo }) : null,
+    render: function (t) {
+      if (t === 'tc') return VvTabTc(v);
+      if (t === 'yc') return VvTabYc(v);
+      if (t === 'ltl') return VvTabLtl(v);
+      return h(VvLanTab, { key: t, v: v, r: function (chon, tat) { return t === 'td' ? VvTabTd(v, chon, tat) : t === 'tl' ? VvTabTl(v, chon, tat) : t === 'don' ? VvTabDon(v, chon, tat) : VvTabTt(v, chon, tat); } });
+    } });
+}
+ProceedingDetail = function () { return h(VvChiTiet); };
