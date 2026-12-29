@@ -565,3 +565,18 @@ section.ckb.qbx-b.vaz-pb{align-items:flex-start;gap:8px;padding:12px 44px 12px 1
 .dq-cb-va.va6-ds.vvz-ds .vds-oh:first-child{margin-top:0!important}
 .ph-body.va6 .vvz-viec .va6-ten>b,.ph-body.va6 .vb1 .dq-vb>b,.ph-body.va6 .vvz-yc>li>span{text-wrap:pretty}
 .ph-body.va6.vvz-tt{padding-inline:0}
+
+/* thẻ văn bản tống đạt có nút Xem, Tải về ở bên phải */
+.dq-vb:has(>.dq-vb-nut){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:4px;align-items:start}
+.dq-vb:has(>.dq-vb-nut)>b,.dq-vb:has(>.dq-vb-nut)>small{grid-column:1}
+.dq-vb>.dq-vb-nut{grid-column:2;grid-row:1/3;align-self:center;position:relative;z-index:1;margin-left:0!important}
+.dq-vb:has(>.dq-vb-nut)>.vbv{grid-column:1/-1}
+.dq-vb:has(>.dq-vb-nut)>b,.dq-vb:has(>.dq-vb-nut)>small{text-wrap:pretty}.dq-vb:has(>.dq-vb-nut) .dq-vb-ng{display:block}
+/* đầu màn Đơn kháng cáo: tỉ lệ cột chung 30 · 5 · 65, nhãn dài xuống hai dòng đều nhau */
+.ph .gdx-tt.kc-tt .ph-rvkv{grid-template-columns:30% 65%!important}.gdx-tt.kc-tt .ph-rvkv dt{white-space:normal;text-wrap:balance}
+
+/* đơn kháng cáo: thẻ văn bản tống đạt theo web */
+.ph .kc-vb>b{display:block;font-weight:700;text-wrap:pretty}
+.kc-vb .vbv-col .vbv-n{flex-wrap:wrap}.kc-vb .vbv-col .vbv-n>*{flex:1 1 auto}
+/* đơn kháng cáo: không còn việc, thông báo nào (đơn đã rút) thì không chừa khoảng trống phía trên thanh tab */
+.kcx-dau+.dt-pre:empty{padding-bottom:0}

@@ -544,7 +544,7 @@ function DtScreen(o) {
   var tab = React.useState(o.tab0 || o.tabs[0].key); /* v207: mở sẵn tab */
   return h(Phone, { cls: 'ph-hd' }, h(T.AppBar, { variant: 'plain', title: o.title, onBack: noop }),
     h(Body, { cls: 'ph-plain ph-steps dt-body' },
-      h('section', { className: 'dt-head' + (o.headCls ? ' ' + o.headCls : '') }, h('p', { className: 'dt-meta' }, o.meta), h('h1', null, o.name), o.badges ? h('div', { className: 'dt-badges' }, o.badges) : null, o.headExtra || null),
+      h('section', { className: 'dt-head' + (o.headCls ? ' ' + o.headCls : '') }, o.meta ? h('p', { className: 'dt-meta' }, o.meta) : null, o.badges && o.ttTren ? h('div', { className: 'dt-badges' }, o.badges) : null, h('h1', null, o.name), o.badges && !o.ttTren ? h('div', { className: 'dt-badges' }, o.badges) : null, o.headExtra || null), /* ttTren: trạng thái đặt trên tên đơn */
       o.pre ? h('section', { className: 'dt-pre' }, o.pre) : null, /* v245: khối nhắc việc đặt trước thanh tab */
       h('div', { className: 'dt-tabs' }, h(T.Tabs, { label: o.tabLabel, value: tab[0], onChange: tab[1], items: o.tabs })),
       o.top || null,

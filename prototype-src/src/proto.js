@@ -520,6 +520,7 @@ function Proto() {
       if (kind === 'reset') return arg.split(',');
       if (kind === 'replace') return s.slice(0, -1).concat([arg]);
       if (kind === 'backTo') { var j = s.lastIndexOf(arg); return j >= 0 ? s.slice(0, j + 1) : s.concat([arg]); }
+      if (kind === 'veDs') { var vd = s.lastIndexOf(arg); return vd >= 0 ? s.slice(0, vd + 1) : baseOf(arg).concat([arg]); } /* về danh sách: có trong đường đi thì lùi về, chưa có thì mở mới */
       if (kind === 'sheet') { var base = s.slice(0, -1); return base.concat([arg]); }
       return s.concat([t]);
     });
@@ -1821,12 +1822,18 @@ function DqTaiLieu() {
 }
 
 /* ---------- 1.46: văn bản tống đạt bỏ nhãn loại ---------- */
+function DqVbNut(v, x) { /* nút Xem, Tải về trên thẻ văn bản, cùng cụm nút của thẻ Tài liệu chứng cứ */
+  var ten = (v.so ? v.so.replace(/\//g, '-') : 'van-ban') + '.pdf'; /* cùng tên tệp với màn Văn bản tống đạt */
+  return h('div', { className: 'nd-file-b dq-vb-nut', onClickCapture: function (e) { if (e.target.closest('[data-pt-go]')) x.doc = true; } }, XemTep(ten),
+    h(T.Button, { variant: 'secondary', size: 'sm', icon: 'download', className: 'ph-lib-view', 'aria-label': 'Tải về ' + v.t, onClick: function () { htTaiTep(ten); } }));
+}
 function DqVbThe(v, i) {
   var x = IB_X[i], moi = !x.doc;
   return h('li', { key: v.so + '|' + i, className: 'ib-c dq-vb' + (moi ? ' ib-un' : '') },
     h('button', { type: 'button', className: 'ph-mail2-hit', 'aria-label': (moi ? 'Chưa xem. ' : '') + v.t, 'data-pt-go': 'mailDetail', onClickCapture: function () { window.__ibSel = 1000 + i; } }),
     h('b', null, moi ? h('i', { className: 'ib-dot', 'aria-hidden': 'true' }) : null, v.t),
-    h('small', null, v.so + ' · ' + COURT1 + ' · ', h('span', { className: 'dq-vb-ng' }, 'Tống đạt ' + v.tg.split(' ')[0])),
+    h('small', null, v.so + ' · ' + COURT1, h('span', { className: 'dq-vb-ng' }, 'Tống đạt ' + v.tg.split(' ')[0])),
+    DqVbNut(v, x),
     i === 0 ? VbViec({ han: 'Hạn xử lý: 26-10-2026', btns: [['Sửa đổi, bổ sung đơn', 'sd1'], ['Nộp tài liệu bổ sung', 'bs1', 'secondary']] }) : null); /* v1147 */
 }
 
@@ -2175,6 +2182,8 @@ Object.assign(SCR, {
   appDetailReturnedNbv: ['Chi tiết đơn – người bảo vệ, đơn bị trả lại', function () { return AppDetailReturned(); }]
 });
 ['appSaoLoi', 'appLoaiKoRo', 'appKcThieuVb', 'applicationsLoading'].forEach(function (k) { BASE[k] = 'records'; });
+/* Chi tiết đơn kháng cáo: nút quay lại luôn về danh sách đơn kháng cáo (người dùng 29-12-2026) */
+(function () { var ds = Object.keys(SCR).filter(function (k) { return /^appeal/.test(k); }); ds.forEach(function (k) { BASE[k] = 'appK_khangcao'; }); R.unshift([ds.join('|'), '=Quay lại', 'veDs:appK_khangcao', '.tp-appbar']); })();
 ['ptDetailConfirm'].forEach(function (k) { BASE[k] = 'appK_phanto'; });
 ['vdsGui', 'vdsBs', 'vdsHet', 'vdsDaBs'].forEach(function (k) { BASE[k] = 'appK_viecdansu'; });
 ['psGui', 'psDaNhan', 'psChuyenDon', 'psLePhi', 'psLePhiHet', 'psDaBs', 'psDaXemXet', 'psTraLaiHet', 'psChoRut', 'psThuLy', 'psKy', 'psKyDu', 'psDonDetailTraLai', 'psDonDetailHet'].forEach(function (k) { BASE[k] = 'appK_phasan'; });
