@@ -2428,7 +2428,7 @@ function KyToChuc(p) {
   return h(F, null,
     khoa ? h('p', { className: 'kytc-ban', role: 'status' }, h(T.Icon, { name: 'alert' }), h('span', null, 'Hồ sơ đang có người ký, hệ thống đang xử lý — vui lòng chờ rồi thử lại.')) : null,
     h('div', { className: 'kytc' },
-      h('div', { className: 'kytc-h' }, h(T.Icon, { name: 'building' }), h('b', null, ACC_TC.ten), h('span', null, 'cần 2 chữ ký')),
+      h('div', { className: 'kytc-h' }, h(T.Icon, { name: 'building' }), h('b', null, ACC_TC.ten), p.khongDem ? null : h('span', null, 'cần 2 chữ ký')),
       h('ul', { className: 'ph-ky kytc-l' },
         h('li', null, h('span', { className: 'ph-ky-no' }, '1'), h('div', null, h('b', null, KYTC_DD), dd ? h('small', { className: 'ph-ky-da' }, KY_LUC) : null, !dd && p.cho === 'dd' ? kyChoGc() : null), nutDD,
           p.khongDd ? KyXuLy('Tổ chức chưa có người đại diện hợp lệ để ký.', 'Vào mục Hồ sơ tổ chức → Người đại diện để bổ sung người đại diện mới, hoặc gia hạn hiệu lực cho người đã có. Đơn vẫn được giữ ở trạng thái chờ ký, không mất dữ liệu.')
@@ -3076,7 +3076,7 @@ function ChonDs(p) {
   var kq = khongDau(q[0].trim()), loc = p.ds.filter(function (x) { return !kq || khongDau(x).indexOf(kq) >= 0; });
   var thuong = p.label.charAt(0).toLowerCase() + p.label.slice(1);
   return h('div', { className: 'ph-selsh' }, h('span', { ref: anchor, hidden: true }),
-    h(T.SelectField, { label: p.label, labelVisible: true, required: !!p.req, placeholder: p.ph || ('Chọn ' + thuong), value: v[0] || undefined, open: o[0], disabled: !!p.khoa, error: p.loi || undefined, onClick: function () { q[1](''); o[1](true); } }),
+    h(T.SelectField, { label: p.label, labelVisible: true, required: !!p.req, goiYGiu: !!p.goiYGiu || undefined, placeholder: p.ph || ('Chọn ' + thuong), value: v[0] || undefined, open: o[0], disabled: !!p.khoa, error: p.loi || undefined, onClick: function () { q[1](''); o[1](true); } }),
     o[0] && host ? h(LvSheet, { host: host, title: p.tieuDe || ('Chọn ' + thuong), onClose: function () { o[1](false); },
       top: p.ds.length > 10 ? h('div', { className: 'fx-search' }, Tf('Tìm', { icon: 'search', placeholder: 'Nhập để tìm', value: q[0], onChange: function (e) { q[1](e.target.value); }, onClear: function () { q[1](''); } })) : null },
       loc.length ? h(LvRows, { label: p.label, cur: v[0], items: loc.map(function (x) { return { id: x, name: x }; }), onPick: function (x) { v[1](x); o[1](false); if (p.onChange) p.onChange(x); } })

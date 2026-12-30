@@ -609,3 +609,108 @@ section.ckb.qbx-b.vaz-pb{align-items:flex-start;gap:8px;padding:12px 44px 12px 1
 .gx-trung .tp-dlg-body{display:flex;flex-direction:column;gap:12px}.gx-trung .tp-dlg-body p{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink);text-wrap:pretty}.gx-trung strong{font-weight:700}
 .gx-trung-ba{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--border);border-radius:var(--radius-md)}.gx-trung-ba b{font:700 14px/20px var(--font-sans);color:var(--ink)}.gx-trung-ba span{font:400 14px/20px var(--font-sans);color:var(--ink-muted);text-wrap:balance}
 .gx-cancu{display:flex;flex-direction:column;gap:8px}
+
+/* ===== 30-12-2026: Nghĩa vụ tài chính – danh sách theo mẫu Danh sách đơn, bảng Thống kê ===== */
+.nvz-tabs .tp-tab{flex:1;justify-content:center;text-align:center}.nvz .nvz-dau{padding-top:0!important}.nvz-dau .nvz-tabs{margin-bottom:4px}
+.nvz .nvz-ban{padding-right:12px!important}.nvz .nvz-ban.nvz-ban0{background:var(--surface);box-shadow:0 0 0 1px var(--border)}
+.nvz-giam{display:block;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}.nvz .qc-ben dd{text-wrap:pretty}
+.nvz-bl{align-items:center}.nvz-nut{position:relative;z-index:1;margin-top:0}
+.nvz-ds{margin:0}.nvz-ds>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0}.nvz-ds>div+div{border-top:1px solid var(--border)}
+.nvz-ds dt{font:400 14px/20px var(--font-sans);color:var(--ink-muted)}.nvz-ds dd{margin:0;font:700 16px/24px var(--font-sans);color:var(--ink);white-space:nowrap}
+.nvz-ds .nvz-gap dd{color:var(--danger)}.nvz-ds .nvz-da dd{color:var(--success)}.nvz-ds .nvz-lc dd>span{font-weight:400;font-size:14px;color:var(--ink-muted)}
+/* 30-12-2026: Chi tiết khoản theo mẫu Chi tiết đơn khởi kiện */
+.nvd-dau .dt-meta+.dt-meta{margin-top:-4px}
+.nvd-tien{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}.nvd-tien b{font:700 16px/24px var(--font-sans);color:var(--ink)}.nvd-tien small{font-size:12px}
+.nvd-dau+.dt-pre{display:flex;flex-direction:column;gap:12px}.nvd-dau+.dt-pre .nv-call p{font:400 14px/20px var(--font-sans)}.nvd-dau+.dt-pre .dqv .kcx-mo{margin:0;color:var(--ink)}
+.nvd-cuoi{margin:12px 0 0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+/* 31-12-2026: Nộp tiền */
+.nvp-t{margin:0;font:700 16px/24px var(--font-sans);color:var(--ink)}.nvp-d{margin:4px 0 16px;font:400 14px/20px var(--font-sans);color:var(--ink)}.nvp .nv-copy-btn{margin:-4px 0}.nvp-tien{font:700 16px/20px var(--font-sans);color:var(--ink)}.ph-success .nvp-kq{text-wrap:balance}
+/* ===== Hòa giải đối thoại (30-12-2026) ===== */
+.hgx-l .sf-chip{flex:0 1 auto;min-width:0}
+.hgx-l .sf-chip-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hgx-l .sf-chip .tp-icon,.hgx-l .sf-pill{flex:none}
+/* Chi tiết hồ sơ: dòng thời gian như Lịch sử vụ án, liên kết phụ */
+.dt-body:has(>.hgx-ct) .hgx-so{display:block;margin-top:2px;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.hgx-g .g1-c>b{text-wrap:pretty}
+.hgx-g .g1-t2 b{white-space:nowrap}
+.hgx-lk{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.hgx-vb .dq-vb-ng{display:block}
+/* Trả lời lựa chọn: nhãn–giá trị 30/5/65 như Chi tiết đơn */
+.hgx-kv .ph-rvkv.ph-rvkv{display:grid;grid-template-columns:30% 65% !important;column-gap:5%;row-gap:6px}
+.hgx-kv .ph-rvkv.ph-rvkv>div{display:contents}
+.ph .hgx-kv.hgx-kv.hgx-kv.hgx-kv .ph-rvkv dt{max-width:none;margin:0;font:400 14px/20px var(--font-sans);color:var(--ink-subtle);overflow-wrap:anywhere}
+.ph .hgx-kv.hgx-kv.hgx-kv.hgx-kv .ph-rvkv dd{min-width:0;text-align:left;font:400 14px/20px var(--font-sans);color:var(--ink)}
+.hgx-yk .hgy-g,.hgx-yk .hgd-dl>div{grid-template-columns:30% 65%;gap:0 5%;align-items:start}
+.hgx-yk .hgd-dl dt{font:400 14px/20px var(--font-sans);color:var(--ink-subtle)}
+.hgx-yk .hgd-dl dd{font:400 14px/20px var(--font-sans);color:var(--ink)}
+.hgx-yk .hgd-dl dd small{display:block;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.hgx-nb{white-space:nowrap}
+.ph-selsh>.tp-field-error.tp-field-off>.tp-field-help{color:var(--danger)}
+/* Đề nghị thay đổi, hoãn phiên, xem xét lại: tệp chứng minh, nút gửi */
+.hgx-tep{display:flex;flex-direction:column;gap:8px}
+.hgx-gui{flex:1;display:flex;min-width:0}.hgx-gui>.tp-btn{flex:1}
+/* căn cứ ở màn xem lại (người dùng chọn Kiểu D 31-12): mỗi căn cứ một đoạn, quá 5 dòng rút gọn có nút Xem toàn bộ */
+.hgx-cc>span{display:block}
+.rv-toan .hgx-cc>span+span{margin-top:8px}
+.hgx-ccd li{font:400 14px/20px var(--font-sans);color:var(--ink);text-wrap:pretty}
+/* khung thông tin lấy từ hồ sơ, câu lỗi ngay dưới khung */
+.hgx-tt{display:flex;flex-direction:column;gap:6px}
+.tlp-tt p b .hgx-nb.hgx-nb{font:inherit;color:inherit}
+/* Lịch phiên họp: đường dẫn dài thì ngắt dòng */
+.hgx-lp dd{overflow-wrap:anywhere}
+/* ===== Đơn phản tố, yêu cầu độc lập (demo 31-12-2026) ===== */
+.px-gt{display:flex;flex-direction:column}
+.px-y{padding:12px 0;border-top:1px solid var(--border)}
+.px-y:first-child{padding-top:0;border-top:0}.px-y:last-child{padding-bottom:0}
+.px-y h3{margin:0;font-size:14px;line-height:20px;font-weight:500;color:var(--ink)}
+.px-y p{margin:4px 0 0;font-size:14px;line-height:20px;color:var(--ink-muted)}
+.px-y b{font-weight:500;color:var(--ink)}
+.px-cuoi{margin:0;padding-top:12px;border-top:1px solid var(--border);font-size:14px;line-height:20px;color:var(--ink-muted)}
+.px-cuoi b{font-weight:500;color:var(--ink)}
+.px-phi{display:block;font-size:14px;line-height:20px}
+.px-ben{display:block}
+.nv-call p:has(>.px-phi){font-size:14px;line-height:20px}.nv-call p:has(>.px-phi)>b{display:block}
+.px-gt>.nv-call+.px-cuoi{margin-top:12px}
+.px1k{display:flex;flex-direction:column;gap:12px}
+.px1k h3{margin:0;font:700 16px/24px var(--font-sans);color:var(--ink)}
+.px1k p{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink-muted);text-wrap:pretty}
+.px1k p b{font-weight:500;color:var(--ink)}
+.px1k .nv-call p{color:var(--ink)}.px1k .nv-call p>b{font-weight:700}
+.px1k .px-dau{margin:-16px -16px 0;padding:20px 20px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:linear-gradient(180deg,var(--brand-tint) 0%,var(--surface) 100%)}
+.px1k .px-dau-i{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 1px var(--border);margin-bottom:6px}.px1k .px-dau-i .tp-illo{width:56px;height:56px}
+.px1k .px-dau h3{font-size:18px;line-height:26px}.px1k .px-dau p{text-wrap:balance}
+.px1k .px-the{display:flex;gap:12px;align-items:flex-start;padding:14px 12px;border-radius:var(--radius-lg);box-shadow:inset 0 0 0 1px var(--border)}.px1k .px-the>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.px1k .px-o{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px}.px1k .px-o .tp-illo{width:30px;height:30px}
+.px1k .px-t-xanh .px-o{background:var(--success-tint)}.px1k .px-t-vang .px-o{background:var(--warning-tint)}
+.px1k .px-cuoi{border-top:0;padding:4px 0 0}
+/* bước 2 */
+b.px-dam,.px-dam{font-weight:700}
+.px-khoa-k{border-top:1px solid var(--border);padding-top:12px}
+/* bước 3 */
+.px3k{display:flex;flex-direction:column;gap:20px}
+.px-goi{margin:-4px 0 0;font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
+.px-nguoi{cursor:default;align-items:center}
+/* bước 4: đơn vị VNĐ nằm trong ô như web */
+.px-vnd{position:relative}.px-vnd input{padding-right:60px}
+.px-vnd-t{position:absolute;right:16px;bottom:13px;font:400 14px/20px var(--font-sans);color:var(--ink-muted);pointer-events:none}
+/* màn chặn: chữ xuống dòng cân, không rơi một chữ lẻ */
+.px-chan2 .ph-success h2,.px-chan2 .ph-success p{text-wrap:balance}
+/* bổ sung hồ sơ bước 2: nội dung Tòa án yêu cầu, hộp vàng như web */
+.ph-body .nv-call.ps-yc p{font:400 14px/20px var(--font-sans);white-space:pre-line}
+/* câu hướng dẫn nằm trên ô nhập như web, bộ đếm sát dưới ô */
+.ps-goi>.tp-field-input{order:1}.ps-goi>.tp-field-count{order:2}
+/* thẻ lý do một dòng: chấm chọn thẳng giữa chữ */
+.ps-ld .mg-opt{align-items:center}.ps-ld .mg-opt-r{margin-top:0}
+/* thông tin đơn gốc nằm dưới lựa chọn, cùng khối */
+.ps-tt{padding-top:16px;border-top:1px solid var(--border)}
+/* câu hướng dẫn nằm giữa nhãn và ô nhập, không mất khi báo lỗi */
+.ps-nd{position:relative;display:flex;flex-direction:column;gap:8px}.ps-nd>p{margin:0}.ps-nd .tp-field-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ps-nd>.tx-dem.tp-field-error>.tp-field-help,.ps-nd>.tx-dem.tp-field-error>.tp-field-count{grid-row:2}
+/* quy tắc 31-12: con không hơn cha – chữ lựa chọn 14/400, nhãn nhóm 16/500 */
+.ps-ld .mg-opt-tx b,.ps-lc .mg-opt-tx b{font-weight:400}
+.ps-k{display:contents}.ps-k .tp-field-label{font-size:16px;line-height:24px}
+/* lựa chọn không hơn tiêu đề: chỉ thêm luật của màn đã chốt */
+/* Rút đơn giám đốc thẩm, tái thẩm bước 2 (chốt kiểu 1, 31-12-2026) */
+.gr-ld{display:contents}.gr-ld .mg-opt .mg-opt-tx b{font-weight:400}
+.gr-hq{padding:12px 16px}.gr-hq ul{list-style:none;margin:0;padding:0}.gr-hq li{padding:12px 0}.gr-hq li:first-child{padding-top:4px}.gr-hq li:last-child{padding-bottom:0}
+.gr-hq li+li{border-top:1px solid var(--warning-border)}.gr-hq li b{display:block;font:500 14px/20px var(--font-sans);color:var(--ink)}.gr-hq li p{margin:4px 0 0;font:400 14px/20px var(--font-sans);color:var(--ink-muted)}
