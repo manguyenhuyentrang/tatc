@@ -1013,7 +1013,7 @@ function ptxViec(loai, st) {
     case 'tra': return { viec: [{ t: 'Khiếu nại việc trả lại đơn ' + ten, go: yc ? 'ykn1' : 'pkn1', nut: true }] }; /* khiếu nại là quyền (DM_HANHDONG.TINH_CHAT = QUYEN), không phải Việc cần làm */
     case 'traKn': return { viec: [{ t: 'Khiếu nại việc trả lại đơn ' + ten, go: yc ? 'ycKnChan' : 'ptKnChan', nut: true }] }; /* đã khiếu nại một lần: nút vẫn còn như web, bấm thì báo chặn (biChanNopLai) */
     case 'traHet': return { viec: [] }; /* hết hạn thì ẩn nút, thẻ Văn bản Tòa án ghi Đã quá hạn */
-    case 'vaoVA': return { viec: [{ t: 'Thay đổi, bổ sung yêu cầu', go: yc ? 'ycLaiTd' : 'ptLaiTd', nut: true }, /* đơn mẫu đã nộp đơn thay đổi, bổ sung nên hỏi nộp thêm trước khi mở */ { t: 'Rút một phần yêu cầu', go: yc ? 'ytd1' : 'ptd1', nut: true }, { t: 'Rút toàn bộ yêu cầu', go: yc ? 'yrd1' : 'prdVA1', nut: true }] };
+    case 'vaoVA': return { viec: [{ t: 'Thay đổi, bổ sung yêu cầu', go: yc ? 'ycLaiTd' : 'ptLaiTd', nut: true }, /* đơn mẫu đã nộp đơn thay đổi, bổ sung nên hỏi nộp thêm trước khi mở */ { t: 'Rút một phần yêu cầu', go: yc ? 'ytd1' : 'ptd1', nut: true }, { t: 'Rút toàn bộ yêu cầu', go: yc ? 'yrdVA1' : 'prdVA1', nut: true }] };
     case 'rut': return { viec: [] };
     case 'ky': return { t: 'Đơn chưa được gửi đến Tòa án', mo: 'Đang chờ đủ chữ ký số. Ngày nộp đơn tính từ lúc đủ chữ ký và gửi thành công.', viec: [] }; /* nút Ký số ở khối Tiến độ ký số */
     default: return { t: 'Đơn đã đến hệ thống Tòa án', mo: 'Chờ Tòa án vào sổ nhận đơn.', viec: [] };
@@ -4083,7 +4083,7 @@ function ptViec(st, c) {
     case 'ky': return { tone: 'neutral', t: 'Đơn chưa được gửi đến Tòa án', han: 'Đang chờ đủ chữ ký số. Ngày nộp đơn tính từ lúc đủ chữ ký và gửi thành công.', btn: { l: 'Rút đơn', v: 'secondary', khoa: '[Lý do khóa: đơn chưa có mã tiếp nhận]' } };
     case 'tra': return { tone: 'danger', t: 'Tòa án đã trả lại đơn · ngày 31-10-2026', hanMot: ['[Hạn khiếu nại]', 'Còn 6 ngày'], han: 'Còn lại 6 ngày để khiếu nại việc trả lại đơn.', btn: { l: 'Khiếu nại việc trả lại đơn', go: c === PT_L.PT ? 'pkn1' : 'ykn1' } };
     case 'traHet': return { tone: 'danger', t: 'Tòa án đã trả lại đơn · ngày 15-10-2026', han: 'Đã hết thời hạn khiếu nại việc trả lại đơn.', btn: { l: 'Khiếu nại việc trả lại đơn', khoa: '[Lý do khóa từ hệ thống]' } };
-    case 'vaoVA': return { tone: 'neutral', t: 'Yêu cầu đã được đưa vào vụ án ' + c.va, two: [{ l: 'Thay đổi, bổ sung yêu cầu', v: 'secondary', go: dkL }, { l: 'Rút toàn bộ yêu cầu', v: 'secondary', go: c === PT_L.PT ? 'prdVA1' : 'yrd1' }] };
+    case 'vaoVA': return { tone: 'neutral', t: 'Yêu cầu đã được đưa vào vụ án ' + c.va, two: [{ l: 'Thay đổi, bổ sung yêu cầu', v: 'secondary', go: dkL }, { l: 'Rút toàn bộ yêu cầu', v: 'secondary', go: c === PT_L.PT ? 'prdVA1' : 'yrdVA1' }] };
     default: return { tone: 'info', t: 'Đơn đã đến hệ thống Tòa án', han: 'Chờ Tòa án vào sổ nhận đơn. Bạn vẫn rút được đơn ở giai đoạn này.', two: [{ l: 'Rút đơn', v: 'secondary', go: c === PT_L.PT ? 'prd1' : 'yrd1' }, { l: 'Thay đổi yêu cầu', v: 'secondary', go: dkL }] };
   }
 }
@@ -4131,7 +4131,7 @@ function PbsOk() { return h(PtDaGui, { title: 'Đã gửi hồ sơ bổ sung', t
 /* v351 (QLD2-W10, M03: rút đơn phản tố / yêu cầu độc lập – 3 bước riêng, không còn khối hệ quả và thẻ tạm ứng của đơn khởi kiện */
 var PRD_STEPS = ['Đơn cần rút', 'Lý do và hệ quả', 'Xác nhận và ký gửi'];
 function prdTen(c, va) { return (va ? 'Rút toàn bộ yêu cầu ' : 'Rút đơn ') + c.ten; }
-function prdId(loai, va) { return loai === 'YC' ? 'yrd' : va ? 'prdVA' : 'prd'; }
+function prdId(loai, va) { return (loai === 'YC' ? 'yrd' : 'prd') + (va ? 'VA' : ''); }
 function Prd1(loai, va) {
   var c = PT_L[loai || 'PT'];
   return Wz({ title: prdTen(c, va), steps: PRD_STEPS, n: 1, go: prdId(loai, va) + '2', body: h(F, null, Lead('Bạn đề nghị Tòa án cho rút. Việc rút chỉ có hiệu lực khi Tòa án chấp nhận.'),
@@ -4458,7 +4458,7 @@ function KyGuiSd(o) {
       h('ul', { className: 'ph-ky' }, h('li', null, h('div', null, h('b', null, don.replace(/\.pdf$/, '')), o.tepMeta ? h('small', null, o.tepMeta) : null), IcoBtn('eye', 'Xem ' + don)),
         laTC() ? h(KyTcRows, { tep: o.tep, onDD: function () { dd[1](true); }, onXong: function () { ky[1](true); } }) : h('li', null, h('span', { className: 'ph-ky-no' }, '1'), h('div', null, h('b', null, 'Hoàng Dương'), h('small', null, o.vaiTro || 'Người nộp đơn'), da ? h('small', { className: 'ph-ky-da' }, KY_LUC) : null),
           da ? h(T.StatusBadge, { tone: 'success', icon: 'badgeCheck' }, 'Đã ký') : h(T.Button, { size: 'sm', icon: 'pen', className: 'ph-ky-btn', onClick: function () { sh[1](true); } }, 'Ký số')))), true, da ? 'signed' : 'unsigned', laTC() ? [da ? 2 : dd[0] ? 1 : 0, 2] : [da ? 1 : 0, 1]),
-    tl.length ? Khoi((o.tlTen || 'Tài liệu đính kèm') + ' (' + tl.length + ' tệp)', h('ul', { className: 'ph-ky' }, tl.map(function (f, i) { var tn = o.tepTen && o.tepTen[i]; return h('li', { key: f + i }, h('div', null, h('b', null, tn || f), tn ? h('small', null, f, o.tepLoai && o.tepLoai[i] ? ' · ' + o.tepLoai[i] : null) : null), da && !(o.chiPdf && !/\.pdf$/i.test(f)) ? h(T.StatusBadge, { tone: 'success', icon: 'badgeCheck' }, 'Đã ký') : null, IcoBtn('eye', 'Xem ' + f)); })), true, null, null, o.tlSua ? IcoBtn('pen', 'Chỉnh sửa tài liệu đính kèm', 'replace:' + o.tlSua) : null) : null,
+    tl.length || o.tlHe ? Khoi((o.tlTen || 'Tài liệu đính kèm') + ' (' + (tl.length + (o.tlHe ? 1 : 0)) + ' tệp)', h('ul', { className: 'ph-ky' }, o.tlHe ? h('li', { key: 'he' }, h('div', null, h('b', null, o.tlHe[0]), h('small', null, o.tlHe[1]))) : null, tl.map(function (f, i) { var tn = o.tepTen && o.tepTen[i]; return h('li', { key: f + i }, h('div', null, h('b', null, tn || f), tn ? h('small', null, f, o.tepLoai && o.tepLoai[i] ? ' · ' + o.tepLoai[i] : null) : null), da && !(o.chiPdf && !/\.pdf$/i.test(f)) ? h(T.StatusBadge, { tone: 'success', icon: 'badgeCheck' }, 'Đã ký') : null, IcoBtn('eye', 'Xem ' + f)); })), true, null, null, o.tlSua ? IcoBtn('pen', 'Chỉnh sửa tài liệu đính kèm', 'replace:' + o.tlSua) : null) : null,
     o.bottom || null,
     o.camDoan ? h('div', { className: 'ph-commit' }, h(T.Checkbox, { label: o.camDoan, checked: cd[0], onChange: function (e) { cd[1](e.target.checked); } })) : null,
     sh[0] && host ? ReactDOM.createPortal(h(KySheet, { tep: o.tep, onClose: function () { sh[1](false); }, onKy: function () { sh[1](false); ky[1](true); } }), host) : null),
@@ -4534,7 +4534,7 @@ function Pkn3(loai) {
     top: h(F, null, h(T.FormSection, { title: PKN_STEPS[0], sdGo: (loai === 'YC' ? 'ykn' : 'pkn') + '1' }, RvKV([['Thủ tục', '[Tên thủ tục] ([căn cứ])'], ['Đơn bị trả lại', h('span', { className: 'tp-num' }, c.ma)], ['Gửi tới', 'Tòa án nhân dân thành phố Hà Nội'], ['Tóm tắt', 'Tòa án trả lại đơn ' + c.ten + ' khi tôi đã nộp đủ tài liệu'], ['Yêu cầu giải quyết', 'Đề nghị Chánh án hủy thông báo trả lại đơn ' + c.ten + ' và yêu cầu Tòa án nhận lại đơn']])), h(T.FormSection, { title: PKN_STEPS[1], sdGo: (loai === 'YC' ? 'ykn' : 'pkn') + '2' }, RvKV([['Tài liệu kèm theo', h(F, null, 'Thông báo trả lại [đơn bị trả lại] (hệ thống tự đính kèm)', h('br'), 'bien-lai-nop-tai-lieu-25-10.pdf')]]))) });
 }
 
-function PknOk(loai) { var c = PT_L[loai || 'PT']; return h(OkSd, { title: 'Đã gửi đơn khiếu nại việc trả lại đơn', info: [['Mã hồ sơ', h('span', { className: 'tp-num' }, 'KN-2026-0031')], ['Mã tiếp nhận', 'Chờ Tòa án tiếp nhận'], ['Đơn bị trả lại', h('span', { className: 'tp-num' }, c.ma)], ['Gửi tới', 'Tòa án nhân dân thành phố Hà Nội']],
+function PknOk(loai) { var c = PT_L[loai || 'PT']; PS_D = {}; return h(OkSd, { title: 'Đã gửi đơn khiếu nại việc trả lại đơn', info: [['Mã hồ sơ', h('span', { className: 'tp-num' }, 'KN-2026-0031')], ['Mã tiếp nhận', 'Chờ Tòa án tiếp nhận'], ['Đơn bị trả lại', h('span', { className: 'tp-num' }, c.ma)], ['Gửi tới', 'Tòa án nhân dân thành phố Hà Nội']],
   btns: h(F, null, Btn('Xem đơn liên quan', 'primary', { 'data-pt-go': 'reset:records,appK_phanto,' + c.go }), Btn('Về danh sách đơn', 'secondary', { 'data-pt-go': 'reset:records,appK_phanto' })) }); }
 function PknChan() {
   return h(Phone, { cls: 'ph-ok' }, h(Body, { cls: 'ph-ok-b' }, h('div', { className: 'ph-success' }, h('span', { className: 'ph-success-ico q2-chan-ico' }, h(T.Icon, { name: 'shield' })), h('h2', null, 'Không thể khiếu nại việc trả lại đơn')),
@@ -11867,7 +11867,7 @@ function Px6M(p) {
 }
 function PxOkM(p) {
   var c = PX[p.k]; delete PX_D[p.k];
-  return h(OkScr, { title: 'Đã gửi ' + c.don + ' thành công', text: c.donHoa + ' của bạn đã được tiếp nhận. Tòa án sẽ xem xét và thông báo qua Hộp thư tống đạt.', info: [['Mã đơn', 'Chờ cấp số'], ['Thời điểm gửi', '04-11-2026 09:30']],
+  return h(OkSd, { title: trCum('Đã gửi ' + c.don + ' ', 'thành công'), text: c.donHoa + ' của bạn đã được tiếp nhận. Tòa án sẽ xem xét và thông báo qua Hộp thư tống đạt.', info: [['Mã đơn', psSo(PT_L[p.k === 'yc' ? 'YC' : 'PT'].ma)], ['Thời điểm gửi', '04-11-2026 09:30']],
     btns: h(F, null, Btn('Xem tại Vụ án của tôi', 'primary', { 'data-pt-go': 'reset:records,cases' }), Btn('Về Trang chủ', 'secondary', { 'data-pt-go': 'tab:home' })) });
 }
 function PxChanM(p) {
@@ -11879,7 +11879,7 @@ function PxTai(p) { var c = PX[p.k]; return h(Phone, { cls: 'ph-hd' }, h(T.AppBa
 /* ---------- Đơn phát sinh: bổ sung hồ sơ · rút đơn · điều chỉnh yêu cầu · khiếu nại việc trả lại đơn ---------- */
 function psSo(t) { return h('span', { className: 'tp-num' }, t); }
 /* thông tin đơn gốc (web the-don-goc.tsx) */
-function psGoc(c, tt, them) { return [['Đơn', tt], ['Vụ án', h('b', { className: 'px-dam' }, psSo(c.va), ' · ' + c.vu)], ['Tòa án', COURT1], ['Tư cách', c.tc], ['Mã tiếp nhận', psSo(c.ma)]].concat(them || []); }
+function psGoc(c, tt, them) { return [['Đơn', tt], ['Vụ án', h('b', { className: 'px-dam' }, psSo(c.va), ' · ' + (c === PT_L.YC ? c.vu.replace('thừa kế', 'thừa\u00a0kế') : c.vu))], ['Tòa án', COURT1], ['Tư cách', c.tc], ['Mã tiếp nhận', psSo(c.ma)]].concat(them || []); }
 function psMuc(ten, ds) { return kcKhoi(ten, h('div', { className: 'px-gt' }, ds.map(function (x) { return pxY(x[0], x[1]); }))); }
 function psD(k, mau) { return PS_D[k] || (PS_D[k] = mau()); }
 function psTep(v) { return { tepTen: v.tl.map(function (x) { return x[0]; }), tepLoai: v.tl.map(function (x) { return x[2]; }) }; }
@@ -11913,7 +11913,7 @@ function PbsS4M(loai) {
   var c = PT_L[loai || 'PT'], v = pbsD(loai), id = pbsId(loai);
   return h(KyGuiSd, Object.assign(psTep(v), { phang: true, tach: true, title: 'Bổ sung hồ sơ đơn ' + c.ten, steps: PBS_STEPS, sua: id + '3', tlSua: id + '2', tlTen: 'Tài liệu đã bổ sung', ok: id + 'Ok', vaiTro: c.tc, sendLabel: 'Ký và gửi', chiPdf: true, tepMeta: 'Bản in hồ sơ bổ sung',
     tep: ['Hồ sơ bổ sung đơn ' + c.ten + '.pdf'].concat(v.tl.map(function (x) { return x[1]; })), kyMoTa: psGhiKy(v.tl),
-    top: h(T.FormSection, { title: 'Hồ sơ bổ sung', sdGo: id + '3' }, RvKV([['Đơn ' + c.ten, psSo(c.ma)], ['Văn bản yêu cầu', '[Số thông báo]'], ['Trường đã sửa', v.nd.trim() ? 'Nội dung yêu cầu' : 'Không có'], ['Hạn', loai === 'YC' ? 'Còn 4 ngày' : 'Còn 2 ngày']])),
+    top: h(T.FormSection, { title: 'Hồ sơ bổ sung', sdGo: id + '3' }, RvKV([[('Đơn ' + c.ten).replace('độc lập', 'độc\u00a0lập'), psSo(c.ma)], ['Văn bản yêu cầu', '[Số thông báo]'], ['Trường đã sửa', v.nd.trim() ? 'Nội dung yêu cầu' : 'Không có'], ['Hạn', loai === 'YC' ? 'Còn 4 ngày' : 'Còn 2 ngày']])),
     camDoan: 'Tôi cam đoan nội dung sửa đổi, bổ sung và tài liệu kèm theo là đúng sự thật.' }));
 }
 /* rút đơn, rút toàn bộ yêu cầu */
@@ -11921,7 +11921,7 @@ function prdD(loai, va) { return psD('rd' + prdId(loai, va), function () { retur
 function prdWz(p, n, body, last) { return Wz({ title: prdTen(PT_L[p.loai || 'PT'], p.va), steps: PRD_STEPS, n: n, go: prdId(p.loai, p.va) + (n + 1), last: last, body: body }); }
 function Prd1M(loai, va) {
   var c = PT_L[loai || 'PT'];
-  return prdWz({ loai: loai, va: va }, 1, KhoiCd('Đơn bạn đề nghị rút', RvKV([['Mã tiếp nhận', psSo(c.ma)], ['Loại đơn', c.tieu], ['Ngày gửi', '28-10-2026 09:15'], ['Tòa án tiếp nhận', COURT1], ['Trạng thái hiện tại', h('b', { className: 'px-dam' }, va ? 'Đang xử lý · Đã đưa vào vụ án' : 'Đã gửi đơn')], ['Vụ án liên quan', h(F, null, psSo(c.va), ' · ' + c.vu)]])));
+  return prdWz({ loai: loai, va: va }, 1, KhoiCd('Đơn bạn đề nghị rút', RvKV([['Mã tiếp nhận', psSo(c.ma)], ['Loại đơn', c.tieu], ['Ngày gửi', '28-10-2026 09:15'], ['Tòa án tiếp nhận', COURT1], ['Trạng thái hiện tại', h('b', { className: 'px-dam' }, va ? 'Đang xử lý · Đã đưa vào vụ án' : 'Đã gửi đơn')], ['Vụ án liên quan', h(F, null, psSo(c.va), ' · ' + (c === PT_L.YC ? c.vu.replace('thừa kế', 'thừa\u00a0kế') : c.vu))]])));
 }
 function prdKiem(v) { var e = {}; if (!v.ld) e.ld = 'Vui lòng chọn lý do rút.'; else if (v.tb.trim().length < 10) e.tb = 'Trình bày lý do rút (tối thiểu 10 ký tự).'; return e; }
 function Prd2M(p) {
@@ -11934,7 +11934,7 @@ function Prd2M(p) {
 function Prd3M(loai, va) {
   var c = PT_L[loai || 'PT'], v = prdD(loai, va), id = prdId(loai, va), ten = prdTen(c, va);
   return h(KyGuiSd, { phang: true, tach: true, title: ten, steps: PRD_STEPS, sua: id + '2', ok: id + 'Ok', tep: [ten + '.pdf'], tepMeta: 'Bản in đơn rút', vaiTro: c.tc, sendLabel: 'Gửi đơn',
-    top: h(T.FormSection, { title: 'Đơn bạn đề nghị rút', sdGo: id + '2' }, RvKV([['Loại', ten], ['Đơn ' + c.ten, psSo(c.ma)], ['Lý do', PT_RUT[+v.ld.slice(1)]], ['Trình bày', dyNgay(v.tb.trim())]])),
+    top: h(T.FormSection, { title: 'Đơn bạn đề nghị rút', sdGo: id + '2' }, RvKV([['Loại', ten.replace('độc lập', 'độc\u00a0lập')], [('Đơn ' + c.ten).replace('độc lập', 'độc\u00a0lập'), psSo(c.ma)], ['Lý do', PT_RUT[+v.ld.slice(1)]], ['Trình bày', dyNgay(v.tb.trim())]])),
     camDoan: 'Tôi hiểu hệ quả của việc rút ' + (va ? 'yêu cầu' : 'đơn') + ' ' + c.ten + ' và tự nguyện đề nghị Tòa án cho rút.' });
 }
 /* điều chỉnh yêu cầu: thay đổi, bổ sung · rút một phần */
@@ -11950,7 +11950,7 @@ function PtdWzM(p, n, body, rut, last) { var c = PT_L[p.loai || 'PT'], id = p.lo
 function Ptd1M(p) {
   var c = PT_L[p.loai || 'PT'], v = React.useState(p.err ? '' : 'TD-01'), rut = v[0] === 'TD-02', hoi = 'Bạn muốn điều chỉnh yêu cầu ' + c.ten + ' thế nào?', loi = React.useState(!!p.err);
   return PtdWzM({ loai: p.loai, chon: !!v[0] }, 1, h(F, null, kcKhoi('Loại điều chỉnh', h('div', { className: 'ps-k' },
-    bpNhom(hoi, false, h('div', { className: 'ps-lc' }, h(ChonThe, { label: hoi, v: v[0], onPick: v[1], items: [{ id: 'TD-01', t: 'Thay đổi, bổ sung yêu cầu ' + c.ten, d: 'Sửa nội dung một yêu cầu đã nêu, hoặc thêm yêu cầu có liên quan.' }, { id: 'TD-02', t: 'Rút một phần yêu cầu ' + c.ten, d: 'Giữ đơn nhưng bỏ bớt một hoặc vài yêu cầu. Muốn bỏ toàn bộ thì dùng đơn rút toàn bộ yêu cầu.', off: !!p.khoa }] }),
+    bpNhom(hoi, false, h('div', { className: 'ps-lc' + ' ps-lc-b' }, h(ChonThe, { label: hoi, v: v[0], onPick: v[1], items: [{ id: 'TD-01', t: 'Thay đổi, bổ sung yêu cầu ' + c.ten, d: 'Sửa nội dung một yêu cầu đã nêu, hoặc thêm yêu cầu có liên quan.' }, { id: 'TD-02', t: 'Rút một phần yêu cầu ' + c.ten, d: 'Giữ đơn nhưng bỏ bớt một hoặc vài yêu cầu. Muốn bỏ toàn bộ thì dùng đơn rút toàn bộ yêu cầu.', off: !!p.khoa }] }),
       loi[0] && !v[0] ? bxLoi('Chọn loại điều chỉnh bạn muốn thực hiện.') : null)),
     h('div', { className: 'ps-tt' }, RvKV(psGoc(c, 'Đã đưa vào vụ án', [['Giai đoạn', 'Sơ thẩm · Yêu cầu đã được đưa vào vụ án'], ['Số yêu cầu hiện có', '1 yêu cầu'], ['Phiên họp kiểm tra giao nộp chứng cứ', dyNgay('17-11-2026 · còn 13 ngày')]]))))),
     pxLuuY('Thời điểm được thay đổi yêu cầu', dyNgay('Trước khi mở phiên họp kiểm tra việc giao nộp, tiếp cận, công khai chứng cứ (17-11-2026), bạn được thay đổi, bổ sung yêu cầu ' + c.ten + '. Sau thời điểm đó, Tòa án chỉ chấp nhận nếu không vượt quá phạm vi yêu cầu ban đầu. Việc rút một phần yêu cầu thì được thực hiện ở bất kỳ giai đoạn nào.'))),
@@ -12006,7 +12006,38 @@ function PtdTl(p) {
 function Ptd5M(p) {
   var c = PT_L[p.loai || 'PT'], rut = !!p.rut, id = ptdId(p), k = rut ? 'TD-02' : 'TD-01', v = ptdD(p), ten = ptdTen(c, rut), st = ptdSteps(rut);
   return h(KyGuiSd, Object.assign(psTep(v), { phang: true, tach: true, title: ten, steps: st, sua: id + '2', tlSua: id + '4', tlTen: 'Tài liệu kèm theo', ok: id + 'Ok', vaiTro: c.tc, sendLabel: 'Gửi đơn', chiPdf: true, tepMeta: 'Bản in đơn', tep: [ten + '.pdf'].concat(v.tl.map(function (x) { return x[1]; })), kyMoTa: psGhiKy(v.tl),
-    top: h(T.FormSection, { title: st[1], sdGo: id + '2' }, RvKV([['Loại điều chỉnh', ten], ['Đơn ' + c.ten, psSo(c.ma)], ['Vụ án', h(F, null, psSo(c.va), ' · ' + c.vu)], ['Nội dung đã nộp', c.yc], [rut ? 'Phần yêu cầu xin rút' : 'Nội dung sau thay đổi, bổ sung', v.nd.trim()], ['Lý do', PTD_LD[k][+v.ld.slice(1)]], ['Trình bày', dyNgay(v.tb.trim())]])),
+    top: h(T.FormSection, { title: st[1], sdGo: id + '2' }, RvKV([['Loại điều chỉnh', ten.replace('độc lập', 'độc\u00a0lập')], [('Đơn ' + c.ten).replace('độc lập', 'độc\u00a0lập'), psSo(c.ma)], ['Vụ án', h(F, null, psSo(c.va), ' · ' + (c === PT_L.YC ? c.vu.replace('thừa kế', 'thừa\u00a0kế') : c.vu))], ['Nội dung đã nộp', c.yc], [rut ? 'Phần yêu cầu xin rút' : 'Nội dung sau thay đổi, bổ sung', v.nd.trim()], ['Lý do', PTD_LD[k][+v.ld.slice(1)]], ['Trình bày', dyNgay(v.tb.trim())]])),
     bottom: h(F, null, v.tl.length ? null : pxChuaTep(id + '4', 'Tài liệu kèm theo', 'Không có'), pxLuuY(PTD_CB[k][0], PTD_CB[k][1])),
     camDoan: rut ? 'Tôi tự nguyện rút phần yêu cầu đã nêu và hiểu rằng phần đó sẽ bị đình chỉ giải quyết.' : 'Tôi cam đoan nội dung yêu cầu thay đổi, bổ sung và tài liệu kèm theo là đúng sự thật.' }));
+}
+/* khiếu nại việc trả lại đơn (demo) */
+function psHan(t) { return h('span', { className: 'vka-han vka-han-sap' }, t); }
+function pknId(loai) { return loai === 'YC' ? 'ykn' : 'pkn'; }
+function pknD(loai) {
+  var c = PT_L[loai || 'PT'];
+  return psD('kn' + (loai || 'PT'), function () { return { tt: 'Tòa án trả lại đơn ' + c.ten + ' khi tôi đã nộp đủ tài liệu', db: 'Ngày 25-10-2026 tôi đã nộp đủ biên nhận đặt cọc theo Thông báo [Số thông báo], nhưng ngày 31-10-2026 Tòa án vẫn trả lại đơn với lý do chưa bổ sung tài liệu.', yc: 'Đề nghị Chánh án hủy thông báo trả lại đơn ' + c.ten + ' và yêu cầu Tòa án nhận lại đơn', tl: [['Biên lai nộp tài liệu 25/10', 'bien-lai-nop-tai-lieu-25-10.pdf', 'Bản chính']] }; });
+}
+function PknWzM(loai, n, body, last) { return Wz({ title: PKN_TEN(loai), steps: PKN_STEPS, n: n, go: pknId(loai) + (n + 1), last: last, body: body }); }
+function PKN_TEN(loai) { return 'Khiếu nại việc trả lại đơn ' + PT_L[loai || 'PT'].ten; }
+var PKN_CC = 'Điều 194 Bộ luật Tố tụng dân sự 2015 (áp dụng theo Điều 202)';
+function pknKiem(v) { var e = {}; if (v.tt.trim().length < 10) e.tt = 'Nhập một câu tóm tắt vấn đề (tối thiểu 10 ký tự).'; if (v.db.trim().length < 30) e.db = 'Nêu rõ thời gian, địa điểm, người liên quan và hậu quả (tối thiểu 30 ký tự).'; if (v.yc.trim().length < 15) e.yc = 'Nêu rõ yêu cầu giải quyết khiếu nại (tối thiểu 15 ký tự).'; return e; }
+function Pkn1M(p) {
+  var c = PT_L[p.loai || 'PT'], v = React.useState(function () { return p.err ? { tt: '', db: '', yc: '' } : pknD(p.loai); })[0], d = dyDung(v, pknKiem, p.err), sai = Object.keys(d.sai).length;
+  if (p.err && !sai) Object.assign(pknD(p.loai), v);
+  var o = function (k, t, rows, max) { return n7Tf(t, [v[k], function (x) { d.dat(k, x); }], { className: 'tx-dem', required: true, rows: rows, max: max, maxLength: max, placeholder: 'Nhập ' + t.charAt(0).toLowerCase() + t.slice(1), error: d.loi[k] || undefined }); };
+  return PknWzM(p.loai, 1, h(F, null,
+    KhoiCd('Đơn bị trả lại', RvKV([['Hạn khiếu nại', psHan(dyNgay('10-11-2026 · Còn 6 ngày'))], ['Loại đơn', c.tieu], ['Mã tiếp nhận', psSo(c.ma)], ['Vụ án', h(F, null, psSo(c.va), ' · ' + (c === PT_L.YC ? c.vu.replace('thừa kế', 'thừa\u00a0kế') : c.vu))], ['Tòa án đã trả lại đơn', COURT1], ['Văn bản trả lại', dyNgay('Thông báo trả lại đơn ' + c.ten + ' · số [Số thông báo] · tống đạt 31-10-2026')], ['Tòa án nhận đơn khiếu nại', 'Tòa án nhân dân thành phố Hà Nội'], ['Căn cứ', PKN_CC]])),
+    kcKhoi('Nội dung khiếu nại', h(F, null, o('tt', 'Tóm tắt nội dung', 2, 200), o('db', 'Diễn biến, nội dung khiếu nại', 8, 2000), o('yc', 'Yêu cầu giải quyết khiếu nại', 4, 1000)))), trTiep(sai, d.bat));
+}
+function Pkn2M(loai) { return h(PknTl, { loai: loai }); }
+function PknTl(p) {
+  var c = PT_L[p.loai || 'PT'], v = pknD(p.loai), r = React.useState(v.tl.map(function (x) { return { ten: x[0], tep: x[1], loai: x[2] }; })), xem = React.useState(false), loi = r[0].length ? bpLoiTl(r[0]) : [];
+  return PknWzM(p.loai, 2, TlSd({ title: 'Tài liệu, chứng cứ kèm theo', desc: 'Định dạng PDF, JPG, PNG, DOCX · tối đa 10MB/tệp.', he: [['Thông báo trả lại đơn ' + c.ten, 'Hệ thống tự đính kèm']], f: v.tl, loi: xem[0] ? loi : [],
+    onRows: function (x) { r[1](x); if (!x.length || !bpLoiTl(x).length) v.tl = kcTep(x); } }), trTiep(loi.length, function () { xem[1](true); }));
+}
+function Pkn3M(loai) {
+  var c = PT_L[loai || 'PT'], v = pknD(loai), id = pknId(loai), ten = PKN_TEN(loai);
+  return h(KyGuiSd, Object.assign(psTep(v), { phang: true, tach: true, title: ten, steps: PKN_STEPS, sua: id + '1', tlSua: id + '2', tlTen: 'Tài liệu kèm theo', tlHe: ['Thông báo trả lại đơn ' + c.ten, 'Hệ thống tự đính kèm'], ok: id + 'Ok', vaiTro: c.tc, sendLabel: 'Gửi đơn', chiPdf: true, tepMeta: 'Bản in đơn', tep: ['Đơn khiếu nại việc trả lại đơn ' + c.ten + '.pdf'].concat(v.tl.map(function (x) { return x[1]; })), kyMoTa: psGhiKy(v.tl),
+    top: h(T.FormSection, { title: 'Nội dung khiếu nại', sdGo: id + '1' }, RvKV([['Thủ tục', ten + ' (' + PKN_CC + ')'], ['Đơn bị trả lại', psSo(c.ma)], ['Gửi tới', 'Tòa án nhân dân thành phố Hà Nội'], ['Tóm tắt', v.tt.trim()], ['Yêu cầu giải quyết', v.yc.trim()]])),
+    camDoan: 'Tôi cam đoan những nội dung khiếu nại và tài liệu kèm theo là đúng sự thật; tôi hiểu rằng việc khiếu nại sai sự thật có thể bị xử lý theo quy định của pháp luật.' }));
 }
