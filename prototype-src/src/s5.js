@@ -4571,6 +4571,7 @@ function Kct3(loai) {
 }
 
 function KctOk(loai) {
+  PS_D = {};
   var T1 = { td: ['Đã gửi đơn thay đổi, bổ sung kháng cáo', 'Tòa án sẽ xem xét nội dung thay đổi và thông báo kết quả vào Hộp thư tống đạt.'], rmp: ['Đã gửi đơn rút một phần kháng cáo', 'Phần kháng cáo đã rút sẽ không được Tòa án cấp phúc thẩm xem xét nữa.'], rtb: ['Đã gửi đơn rút toàn bộ kháng cáo', 'Tòa án sẽ ra quyết định đình chỉ xét xử phúc thẩm và thông báo cho các đương sự.'] }[loai || 'td'];
   return h(OkSd, { title: T1[0], text: T1[1], info: [['Trạng thái', h(T.StatusBadge, { tone: 'info', icon: false }, 'Đã gửi đơn')]],
     btns: h(F, null, Btn('Xem đơn liên quan', 'primary', { 'data-pt-go': 'reset:records,appK_khangcao,appealDetail' }), Btn('Về danh sách đơn', 'secondary', { 'data-pt-go': 'reset:records,appK_khangcao' })) });
@@ -11981,7 +11982,8 @@ function Ptd3M(p) {
 
 /* rút đơn giám đốc thẩm, tái thẩm bước 2: hệ quả không lồng thẻ, lý do chữ thường (chốt 31-12-2026) */
 function Gr2(p) {
-  var l = React.useState(p.err ? '' : 'LDRDGDT_01'), t = React.useState(''), khac = l[0] === 'LDRDGDT_05', d = t[0].trim().length;
+  var g = grD(p.k), l = React.useState(p.err ? '' : g.ld), t = React.useState(p.err ? '' : g.tb), khac = l[0] === 'LDRDGDT_05', d = t[0].trim().length, xem = React.useState(!!p.err), sai = !l[0] || (khac && d < 15);
+  if (!sai) { g.ld = l[0]; g.tb = t[0]; }
   var hq = [['Tòa án dừng xem xét đơn đề nghị này', 'Sau khi Tòa án phê duyệt, đơn chuyển "Đã rút đơn"; người có thẩm quyền không xem xét kháng nghị theo đơn này.'], ['Bản án, quyết định vẫn giữ nguyên hiệu lực', 'Việc rút đơn không làm thay đổi hay tạm dừng thi hành bản án, quyết định.'],
     ['Gửi lại đơn mới phải còn thời hạn', p.k === 'tt' ? 'Tái thẩm: 01 năm kể từ ngày biết được căn cứ (Điều 355 BLTTDS).' : 'Giám đốc thẩm: 01 năm kể từ ngày bản án, quyết định có hiệu lực (Điều 327 BLTTDS).']];
   if (p.sua) hq.push(['Yêu cầu sửa đổi, bổ sung đang mở', 'Bạn không cần bổ sung đơn nữa nếu Tòa án phê duyệt yêu cầu rút.']);
@@ -11989,9 +11991,9 @@ function Gr2(p) {
     KhT(h('div', { className: 'rd-hq gr-hq' }, h('p', { className: 'rd-hq-h' }, h(T.Icon, { name: 'alert' }), 'Hệ quả của việc rút đơn ở trạng thái hiện tại'), h('ul', null, hq.map(function (x) { return h('li', { key: x[0] }, h('b', null, x[0]), h('p', null, x[1])); })))),
     FCard('Lý do rút đơn', h(F, null, /* v670: bỏ câu dẫn */
       h('div', { className: 'gr-ld' }, h(ChonThe, { label: 'Lý do rút đơn', v: l[0], onPick: l[1], items: GR_LYDO.map(function (x) { return { id: x[0], t: x[1], d: x[2] }; }) })),
-      p.err && !l[0] ? h('p', { className: 'px-err', role: 'alert' }, 'Vui lòng chọn lý do rút đơn.') : null,
+      xem[0] && !l[0] ? h('p', { className: 'px-err', role: 'alert' }, 'Vui lòng chọn lý do rút đơn.') : null,
       Tf(khac ? 'Trình bày thêm' : 'Trình bày thêm (tùy chọn)', { required: khac, multiline: true, maxLength: 2000, showCount: true, value: t[0], onChange: function (e) { t[1](e.target.value); }, placeholder: 'Hai bên đã thỏa thuận xong việc thi hành bản án ngày 05-10-2026…',
-        help: khac ? 'Bắt buộc khi chọn lý do này, tối thiểu 15 ký tự.' : 'Nêu thêm nếu bạn muốn Tòa án biết rõ hoàn cảnh.', error: khac && d > 0 && d < 15 ? 'Nội dung trình bày thêm phải có tối thiểu 15 ký tự.' : undefined })), true)));
+        help: khac ? 'Bắt buộc khi chọn lý do này, tối thiểu 15 ký tự.' : 'Nêu thêm nếu bạn muốn Tòa án biết rõ hoàn cảnh.', error: khac && d > 0 && d < 15 ? 'Nội dung trình bày thêm phải có tối thiểu 15 ký tự.' : khac && !d && xem[0] ? 'Vui lòng nhập nội dung trình bày thêm.' : undefined })), true)), undefined, trTiep(sai, function () { xem[1](true); }));
 }
 /* Thay đổi, bổ sung yêu cầu phản tố: bước 4 giữ hình cũ, nhớ tệp đã thêm để hiện ở bước 5; bước 5 chốt 31-12-2026 */
 var PTD_CB = {
@@ -12041,3 +12043,47 @@ function Pkn3M(loai) {
     top: h(T.FormSection, { title: 'Nội dung khiếu nại', sdGo: id + '1' }, RvKV([['Thủ tục', ten + ' (' + PKN_CC + ')'], ['Đơn bị trả lại', psSo(c.ma)], ['Gửi tới', 'Tòa án nhân dân thành phố Hà Nội'], ['Tóm tắt', v.tt.trim()], ['Yêu cầu giải quyết', v.yc.trim()]])),
     camDoan: 'Tôi cam đoan những nội dung khiếu nại và tài liệu kèm theo là đúng sự thật; tôi hiểu rằng việc khiếu nại sai sự thật có thể bị xử lý theo quy định của pháp luật.' }));
 }
+
+/* ===== thay đổi, bổ sung, rút kháng cáo: kiểu đơn kháng cáo (web khang-cao-thay-doi-rut, develop 31-12-2026) ===== */
+var KCT_TEN = 'Thay đổi, bổ sung, rút kháng cáo';
+function kctId(n, loai) { return 'kct' + n + (loai && loai !== 'td' ? loai : ''); }
+function kctLuu() { return psD('kct', function () { return { loai: 'td' }; }); }
+function kctD(loai) {
+  return psD('kct' + loai, function () { return { nd: loai === 'td' ? 'Bổ sung đề nghị Tòa án cấp phúc thẩm xem xét chứng cứ chuyển khoản ngày 05-01-2026.' : loai === 'rmp' ? 'Rút phần kháng cáo về án phí sơ thẩm (Mục 2 phần Quyết định).' : '', ld: '' }; });
+}
+Kct1 = function () {
+  var k = kctLuu(), v = React.useState(k.loai), hoi = 'Bạn muốn làm gì với kháng cáo?';
+  return Wz({ title: KCT_TEN, steps: KCT_STEPS, n: 1, go: kctId(2, v[0]), body: kcKhoi('Đơn kháng cáo và việc cần làm', h('div', { className: 'ps-k' },
+    bpNhom('Đơn kháng cáo của bạn', false, RvKV([['Mã đơn', psSo('TN-20261025-0015')], ['Văn bản bị kháng cáo', dyNgay('Bản án số 25/2026/DS-ST ngày 21-10-2026')], ['Phạm vi hiện tại', 'Một phần bản án'], ['Giai đoạn', '[Giai đoạn]'], ['Tòa án nhận đơn kháng cáo', COURT1]])),
+    h('div', { className: 'ps-tt' }, bpNhom(hoi, false, h('div', { className: 'ps-lc ps-lc-b' }, h(ChonThe, { label: hoi, v: v[0], onPick: function (x) { k.loai = x; v[1](x); }, items: KCT_LOAI })))))) });
+};
+function kctKiem(loai) { return function (v) { return loai !== 'rtb' && !v.nd.trim() ? { nd: 'Nhập nội dung thay đổi hoặc phần kháng cáo muốn rút.' } : {}; }; }
+Kct2 = function (p) {
+  var l = p.loai || 'td', v = React.useState(function () { return p.err ? { nd: '', ld: '' } : kctD(l); })[0], d = dyDung(v, kctKiem(l), p.err), sai = Object.keys(d.sai).length, nhan = l === 'rmp' ? 'Phần kháng cáo muốn rút' : 'Nội dung thay đổi, bổ sung';
+  if (p.err && !sai) Object.assign(kctD(l), v);
+  return Wz({ title: KCT_TEN, steps: KCT_STEPS, n: 2, go: kctId(3, l), body: kcKhoi('Nội dung', h('div', { className: 'ps-k' },
+    l === 'rtb' ? null : n7Tf(nhan, [v.nd, function (x) { d.dat('nd', x); }], { className: 'tx-dem', required: true, rows: 5, max: 2000, maxLength: 2000, placeholder: 'Nhập ' + nhan.charAt(0).toLowerCase() + nhan.slice(1), error: d.loi.nd || undefined }),
+    n7Tf('Lý do (không bắt buộc)', [v.ld, function (x) { d.dat('ld', x); }], { className: 'tx-dem', rows: 4, max: 2000, maxLength: 2000, placeholder: 'Nhập lý do' }))), last: trTiep(sai, d.bat) });
+};
+Kct3 = function (loai) {
+  var id = loai || 'td', l = kctLoai(id), v = kctD(id), rut = id !== 'td';
+  return h(KyGuiSd, { phang: true, tach: true, title: KCT_TEN, steps: KCT_STEPS, sua: 'kct1', ok: 'kctOk' + (rut ? id : ''), tep: ['Đơn ' + l.t.charAt(0).toLowerCase() + l.t.slice(1) + '.pdf'], tepMeta: 'Xem trước đơn', vaiTro: 'Người kháng cáo', sendLabel: 'Gửi đơn',
+    top: h(T.FormSection, { title: 'Xác nhận thông tin', sdGo: 'kct1' }, RvKV([['Đơn kháng cáo', psSo('TN-20261025-0015')], ['Tòa án nhận đơn', COURT1], ['Việc thực hiện', l.t]].concat(id === 'rtb' ? [] : [[id === 'rmp' ? 'Phần kháng cáo muốn rút' : 'Nội dung', dyNgay(v.nd.trim())]], [['Lý do', v.ld.trim() || 'Không có']]))),
+    camDoan: rut ? 'Tôi tự nguyện rút kháng cáo và hiểu rõ hệ quả pháp lý, chịu mọi trách nhiệm trước pháp luật.' : 'Tôi cam đoan nội dung thay đổi, bổ sung là đúng sự thật, chịu mọi trách nhiệm trước pháp luật.' });
+};
+
+/* rút đơn đề nghị giám đốc thẩm, tái thẩm: bước 1 và bước 3 kiểu đơn kháng cáo (web giam-doc-tham-rut-don, develop 31-12-2026) */
+function grD(k) { return psD('gr' + k, function () { return { ld: 'LDRDGDT_01', tb: '' }; }); }
+/* gửi xong hoặc thoát về Chi tiết đơn thì bỏ nội dung đã nhập; về bước 2, lưu nháp thì giữ */
+function GrXoa(p) { React.useEffect(function () { return function () { setTimeout(function () { if (/gdtDetail\w*$/.test(decodeURIComponent(location.hash))) delete PS_D['gr' + p.k]; }, 100); }; }, []); return null; }
+GrWz = function (k, n, body, go, last) { return Wz({ title: 'Yêu cầu rút đơn đề nghị ' + grTen(k), steps: GR_STEPS, n: n, go: go || ('gr' + k + (n + 1)), last: last, body: body }); };
+Gr1 = function (p) {
+  return h(F, null, GrWz(p.k, 1, KhoiCd('Đơn bạn đề nghị rút', RvKV([['Mã đơn', psSo('GT-2026-0049 · TN-20261029-0020')], ['Loại đơn', 'Đơn đề nghị ' + grTen(p.k)], ['Bản án, quyết định', 'Bản án phúc thẩm số 18/2026/DS-PT · TAND cấp cao tại Hà Nội'], ['Tòa án đang giải quyết', 'Tòa án nhân dân cấp cao tại Hà Nội'], ['Ngày gửi', '29-10-2026'], ['Trạng thái hiện tại', p.sua ? 'Yêu cầu sửa đổi, bổ sung đơn' : 'Đã gửi đơn']])), p.sua ? 'grgdt2sua' : undefined),
+    p.nhap ? h(AutoSnack, { m: 'Đã nạp bản nháp yêu cầu rút đơn bạn lưu trước đó.' }) : null);
+};
+Gr3 = function (p) {
+  var v = grD(p.k), don = 'Đơn yêu cầu rút đơn đề nghị ' + grTen(p.k), sua = 'gr' + p.k + '2';
+  return h(F, null, h(GrXoa, { k: p.k }), h(KyGuiSd, { phang: true, tach: true, title: 'Yêu cầu rút đơn đề nghị ' + grTen(p.k), steps: GR_STEPS, sua: sua, ok: 'gr' + p.k + 'Ok', go: 'goSnack:gdtDetail|Đã gửi yêu cầu rút đơn đề nghị ' + grTen(p.k) + '.', tep: [don + '.pdf'], tepMeta: 'Xem trước đơn', vaiTro: 'Người đề nghị', sendLabel: 'Gửi đơn',
+    top: h(T.FormSection, { title: 'Yêu cầu rút đơn', sdGo: sua }, RvKV([['Đơn cần rút', psSo('GT-2026-0049')], ['Bản án, quyết định', 'Bản án phúc thẩm số 18/2026/DS-PT'], ['Lý do rút đơn', GR_LYDO.filter(function (x) { return x[0] === v.ld; })[0][1]]].concat(v.tb.trim() ? [['Trình bày thêm', dyNgay(v.tb.trim())]] : []))),
+    camDoan: 'Tôi hiểu hệ quả của việc rút đơn và tự nguyện đề nghị Tòa án cho rút đơn này.' }));
+};
